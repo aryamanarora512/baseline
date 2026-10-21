@@ -1,0 +1,197 @@
+{
+ "calculation_version": "progress-1",
+ "context": "pool-25yd",
+ "contexts": [
+  {
+   "key": "pool-25yd",
+   "label": "25 yd pool",
+   "sessions": 1
+  }
+ ],
+ "disclosures": [],
+ "filters": {},
+ "has_activities": true,
+ "headline": {
+  "change": null,
+  "current": null,
+  "display": "1:20 /100 yd",
+  "label": "Active pace, 25 yd pool",
+  "period": "8 weeks: Aug 31 \u2013 Oct 25"
+ },
+ "metric": {
+  "definition": "Total active swimming time divided by the distance swum in that time, per 100 units, for swims in one pool setup. Rest and drill lengths are excluded, and swims are combined by total time and distance, never by averaging each swim's pace. Lower is faster, but a faster mixed-session pace is not by itself a sign of better fitness.",
+  "key": "pace",
+  "kind": "pace",
+  "label": "Active pace",
+  "unit": "/100 yd"
+ },
+ "metrics": [
+  {
+   "available": true,
+   "key": "distance",
+   "label": "Distance",
+   "reason": null
+  },
+  {
+   "available": true,
+   "key": "active_time",
+   "label": "Active time",
+   "reason": null
+  },
+  {
+   "available": true,
+   "key": "pace",
+   "label": "Active pace",
+   "reason": null
+  },
+  {
+   "available": true,
+   "key": "sessions",
+   "label": "Sessions",
+   "reason": null
+  }
+ ],
+ "observation": "Across 1 swim in a 25 yd pool over the last 7 complete weeks, active pace was 1:20 /100 yd, from 200 yd of 250 yd swum.",
+ "range": {
+  "end": "2026-10-25",
+  "key": "8w",
+  "start": "2026-08-31"
+ },
+ "rolling_mean_label": null,
+ "sport": "swimming",
+ "summaries": [],
+ "time_zone": "UTC",
+ "week_starts_on": "monday",
+ "weeks": [
+  {
+   "activity_count": 0,
+   "display": "No swims recorded",
+   "end": "2026-09-06",
+   "in_progress": false,
+   "included_count": 0,
+   "label": "Aug 31",
+   "notes": [],
+   "period": "Aug 31 \u2013 Sep 6",
+   "rolling_mean": null,
+   "rolling_mean_display": null,
+   "segments": [],
+   "start": "2026-08-31",
+   "status": "none_recorded",
+   "value": null
+  },
+  {
+   "activity_count": 0,
+   "display": "No swims recorded",
+   "end": "2026-09-13",
+   "in_progress": false,
+   "included_count": 0,
+   "label": "Sep 7",
+   "notes": [],
+   "period": "Sep 7\u201313",
+   "rolling_mean": null,
+   "rolling_mean_display": null,
+   "segments": [],
+   "start": "2026-09-07",
+   "status": "none_recorded",
+   "value": null
+  },
+  {
+   "activity_count": 0,
+   "display": "No swims recorded",
+   "end": "2026-09-20",
+   "in_progress": false,
+   "included_count": 0,
+   "label": "Sep 14",
+   "notes": [],
+   "period": "Sep 14\u201320",
+   "rolling_mean": null,
+   "rolling_mean_display": null,
+   "segments": [],
+   "start": "2026-09-14",
+   "status": "none_recorded",
+   "value": null
+  },
+  {
+   "activity_count": 0,
+   "display": "No swims recorded",
+   "end": "2026-09-27",
+   "in_progress": false,
+   "included_count": 0,
+   "label": "Sep 21",
+   "notes": [],
+   "period": "Sep 21\u201327",
+   "rolling_mean": null,
+   "rolling_mean_display": null,
+   "segments": [],
+   "start": "2026-09-21",
+   "status": "none_recorded",
+   "value": null
+  },
+  {
+   "activity_count": 0,
+   "display": "No swims recorded",
+   "end": "2026-10-04",
+   "in_progress": false,
+   "included_count": 0,
+   "label": "Sep 28",
+   "notes": [],
+   "period": "Sep 28 \u2013 Oct 4",
+   "rolling_mean": null,
+   "rolling_mean_display": null,
+   "segments": [],
+   "start": "2026-09-28",
+   "status": "none_recorded",
+   "value": null
+  },
+  {
+   "activity_count": 0,
+   "display": "No swims recorded",
+   "end": "2026-10-11",
+   "in_progress": false,
+   "included_count": 0,
+   "label": "Oct 5",
+   "notes": [],
+   "period": "Oct 5\u201311",
+   "rolling_mean": null,
+   "rolling_mean_display": null,
+   "segments": [],
+   "start": "2026-10-05",
+   "status": "none_recorded",
+   "value": null
+  },
+  {
+   "activity_count": 1,
+   "display": "1:20 /100 yd",
+   "end": "2026-10-18",
+   "in_progress": false,
+   "included_count": 1,
+   "label": "Oct 12",
+   "notes": [],
+   "period": "Oct 12\u201318",
+   "rolling_mean": null,
+   "rolling_mean_display": null,
+   "segments": [],
+   "start": "2026-10-12",
+   "status": "recorded",
+   "value": 80.0
+  },
+  {
+   "activity_count": 0,
+   "display": "No swims recorded",
+   "end": "2026-10-25",
+   "in_progress": true,
+   "included_count": 0,
+   "label": "Oct 19",
+   "notes": [
+    "Week in progress."
+   ],
+   "period": "Oct 19\u201325",
+   "rolling_mean": null,
+   "rolling_mean_display": null,
+   "segments": [],
+   "start": "2026-10-19",
+   "status": "none_recorded",
+   "value": null
+  }
+ ]
+}

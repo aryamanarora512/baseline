@@ -1,0 +1,21 @@
+# Secrets and local configuration
+.env
+
+# Python
+backend/.venv/
+__pycache__/
+*.pyc
+backend/db.sqlite3
+backend/staticfiles/
+
+# Xcode
+ios/build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+
+# macOS
+.DS_Store
+
+# Generated synthetic FIT files (python manage.py make_fit_fixtures)
+fixtures/fit/

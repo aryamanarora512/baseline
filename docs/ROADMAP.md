@@ -1,0 +1,42 @@
+# Roadmap: progress charts and explainable training review
+
+Based on the plan of 19 October 2026. Each increment is built only after the previous one meets its acceptance gate. Nothing here is validated with athletes or coaches yet.
+
+## Increment 1: working Progress screen *(built)*
+
+Cycling distance/time/elevation/sessions, running likewise, swimming distance/active time/active pace/sessions, and stacked triathlon time. Includes date ranges, metric chips below the chart, a tap-to-inspect week card, a per-week evidence sheet, an accessible table, a 4-week mean, an indoor filter, a pool-setup selector, FIT import with preview, duplicate detection, manual rides/runs/swims, and edit/delete.
+
+**Gate status:** met for synthetic FIT files and manual entries. **Not yet met for real device exports.** The gate requires one real cycling export and one real swim export to import and reconcile with the source app's numbers.
+
+## Increment 2: correctness and benchmarks
+
+- **FTP history:** dated records (date, effective date, watts, source, method). Actual points only; an optional step line labelled "FTP setting" with its last-updated date. Never inferred from average power or relabelled best 20-minute power.
+- **Saved benchmarks:** start with a cycling interval set and a swim repeat set (e.g. 8 × 100 yd free, same pool length, same rest or send-off, same equipment). The athlete confirms the protocol; matching sessions are *suggested*, and membership can be inspected and overridden. Show per-repetition values, median, spread, first-to-last change, and every inclusion or exclusion with its reason.
+- **Laps/intervals** stored only where comparisons need them.
+- **Running routes** (user-tagged) and **strength sets** (exercise, variant, set type, per-dumbbell vs total load) with rep-specific bests.
+- **Gate:** the athlete can explain why two sessions were compared and point to a deliberately incompatible session that was excluded.
+
+## Increment 3: weekly review
+
+- **Check-ins:** purpose (easy, endurance, threshold, intervals, technique, strength, test, other), 1–10 session effort with explained anchors, completed as intended (yes/partly/no plus reason), and optional recovery/sleep/stress. Missing answers stay missing.
+- **Weekly intentions:** a weekly goal and a few key sessions with purpose and day. Not a calendar.
+- **Deterministic rules** (`rule_id`, version, required inputs, exclusions, supporting observation IDs, one explicit action; allowed to return nothing):
+  1. Sparse history → ask for more context or suggest choosing a benchmark. Never "plateau".
+  2. Repeated incomplete key sessions + athlete-reported poor recovery (not explained by time/equipment) → offer rest or an easier option for the next key session; ask about a coach plan. No diagnosis.
+  3. Planned threshold sessions missed or replaced → ask why first. A flat FTP line alone never triggers this.
+  4. Faster swim set but longer rest or added fins → explain the mismatch and suggest repeating the protocol.
+  5. Stable benchmark with repeatedly lower reported effort → report it and offer to review the next planned progression. No automatic increase.
+  - Reported pain or illness suppresses any intensity-increase suggestion and points to human guidance.
+- **Insight card:** what changed (with units), evidence (linked sessions, span, count), one next step, why (rule plus goal), limits, data support (sufficient / limited / insufficient by published criteria, never a probability), and accept/edit/dismiss/report-incorrect controls. Accepting a suggestion is tracked separately from usefulness and from outcomes.
+- Edits to activities, check-ins, or benchmarks invalidate affected insights.
+- **Gate:** sparse or contradictory data produces an honest request for context; valid evidence produces a traceable card; athlete corrections change later output. Rules reviewed with a qualified endurance coach before wider release.
+
+## Increment 4: pilot and optional AI
+
+- Pilot with 6–10 athletes (cyclists, swimmers, triathletes) using their own exports. Observe their real weekly review and record misunderstandings.
+- **Optional "Explain this":** only after deterministic insights work. It receives approved observations and allowed actions only (no raw files, GPS, or identity), requires explicit opt-in, has a bounded output schema, and validates every number and action ID. It falls back to the deterministic text. The model never calculates statistics, diagnoses, or changes a plan.
+- **Later experiment:** predicting reported effort for a repeated workout from pre-workout features only, using a chronological split, regularized regression vs a median baseline, MAE, and interval coverage checks. Kept experimental, and never treated as a causal optimizer.
+
+## Customer validation (alongside every increment)
+
+Ask athletes to show their actual weekly review. Tasks: import and verify a week's volume; find a comparable workout and explain the difference; read a suggestion and identify its evidence and limits; correct missing context and see the interpretation change. Track time to first trustworthy chart, benchmark setup success, incorrect-observation reports, and repeat weekly use. No targets until a pilot exists.

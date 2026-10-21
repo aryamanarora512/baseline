@@ -1,0 +1,161 @@
+# Baseline
+
+A multisport training journal for iPhone: bring your cycling, running, swimming, and strength training together, and compare the sessions you repeat across training blocks with the evidence visible.
+
+*Baseline is a working title. This is an early prototype: there are no users, interviews, or results yet.*
+
+## Status
+
+| Area | State |
+| --- | --- |
+| Account: sign up, log in, log out, password reset, delete account | Working, tested |
+| Profile: name, time zone, units, goal (editable) | Working, tested |
+| Sport selection: 2 × 2 cards, main + additional sports, powerlifting emphasis | Working, tested |
+| Data export (JSON): account, profile, activities, file provenance | Working, tested |
+| FIT import (rides, runs, pool/open-water swims, multisport) with preview and duplicate checks | Working, tested **with synthetic files only**; real device exports not yet tried |
+| Manual rides, runs, swims; edit and delete | Working, tested |
+| Progress: weekly cycling/running/swim/triathlon charts, evidence per week, table view | Working, tested |
+| Analyze: Compare and Weekly review | Explained, but not built yet (Increments 2–3) |
+| Strength logging, FTP history, benchmarks, check-ins | Not built yet; see [docs/ROADMAP.md](docs/ROADMAP.md) |
+| Garmin / Wahoo automatic sync | Unavailable: both require developer approval we don't have |
+
+Docs: [product brief](docs/PRODUCT.md) · [metric definitions](docs/METRICS.md) · [roadmap](docs/ROADMAP.md) · [decision log](docs/DECISIONS.md)
+
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph iPhone
+        UI[SwiftUI screens] --> S[Session<br/>@MainActor]
+        S --> C[APIClient]
+        S --> K[(Keychain<br/>device token)]
+    end
+    C -- "HTTPS JSON<br/>Authorization: Token …" --> API
+    subgraph Django["Django + DRF (Python)"]
+        API[accounts + training views] --> R[progress.py, sports.py<br/>pure functions]
+        API --> F[fit_import.py<br/>Garmin FIT SDK]
+        API --> DB[(PostgreSQL / SQLite)]
+        P[Password-reset web page] --> DB
+    end
+    Mail[Email link] --> P
+```
+
+- **One backend, one source of truth.** Django owns accounts, validation, and every derived value (for example, which sport views a person sees). The app displays what the server returns.
+- **Authentication:** Django's password hashing and validators, plus per-device tokens from [django-rest-knox](https://github.com/jazzband/django-rest-knox). The server stores only a hash of each token; the app keeps the token in the iOS Keychain.
+- **Analytics** are pure Python functions (`training/progress.py`) with no HTTP or database code. Every response carries its definition, unit, time zone, week start, and calculation version. See [docs/METRICS.md](docs/METRICS.md).
+- **Imports** are parsed in memory with Garmin's FIT SDK and saved in one transaction: every session in a file, or none.
+
+```
+backend/
+  config/               settings, URLs
+  accounts/             users, profiles, auth, export
+  training/             activities, FIT import, progress analytics, fixtures
+ios/                    Xcode project: Baseline (app) and BaselineTests
+  Baseline/Networking   models, API client, Keychain, session state
+  Baseline/Design       colours, type, buttons, chips, sport illustrations
+  Baseline/Screens      welcome/auth, setup, Progress, Activities, Add training, Analyze, Profile
+docs/                   product brief, metrics, roadmap, decision log
+```
+
+## Run it locally
+
+You need macOS with Xcode 26+ and Python 3.12+.
+
+**1. Backend**
+
+```bash
+cd backend
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+cp ../.env.example ../.env
+.venv/bin/python manage.py migrate
+.venv/bin/python manage.py runserver 127.0.0.1:8000
+```
+
+Leave it running. Emails, including password-reset links, print in this terminal.
+
+**Optional: invented training data to explore with.** Sign up in the app first, then:
+
+```bash
+cd backend
+.venv/bin/python manage.py make_fit_fixtures --out ../fixtures/fit
+.venv/bin/python manage.py load_synthetic_activities --email you@example.com
+```
+
+Each activity is named "Synthetic …" and noted as invented. Remove them with `--remove`. The generated `.fit` files can also be imported one at a time through the app (drag one onto the simulator to put it in Files).
+
+**2. iOS app**
+
+Open `ios/Baseline.xcodeproj` in Xcode, choose an iPhone simulator, and press **Run** (⌘R). The Debug build talks to `http://localhost:8000`, which the simulator can reach directly.
+
+Or from the terminal:
+
+```bash
+xcodebuild -project ios/Baseline.xcodeproj -scheme Baseline -destination 'platform=iOS Simulator,name=iPhone 17 Pro' build
+```
+
+**On your own iPhone:** select your team under *Signing & Capabilities* (a free Apple ID works; the app must be reinstalled every 7 days). Change the bundle identifier if Xcode reports it as taken. A phone can't reach `localhost` on your Mac: set the `BASELINE_API_BASE_URL` build setting to a deployed backend, or to your Mac's local network address with `runserver 0.0.0.0:8000` and that address in `DJANGO_ALLOWED_HOSTS`.
+
+## Tests
+
+```bash
+cd backend && .venv/bin/python manage.py test
+```
+
+62 tests, including:
+- **Accounts:** isolation, hashed tokens, per-device logout, expiry, rate limits, the reset-link lifecycle, deletion.
+- **Import:** rest and drills excluded from swim time, damaged and wrong files rejected with nothing saved, re-importing the same file adds nothing, multisport legs counted once.
+- **Progress:** week boundaries across time zones and daylight saving, missing values excluded rather than zero, elapsed time never used as moving time, weighted swim pace (100 yd/60 s + 200 yd/180 s = 1:20), pools never blended, edits and deletes moving the chart, other athletes' evidence unreachable.
+
+```bash
+xcodebuild test -project ios/Baseline.xcodeproj -scheme Baseline -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
+```
+
+12 tests pin the app–server contract, including decoding responses recorded from the real API (`BaselineTests/Fixtures`).
+
+CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs the backend suite against PostgreSQL 16 and the iOS tests on a macOS runner. It hasn't run yet; it runs on the first push.
+
+## Manual check
+
+1. **Get started** → a weak password shows Django's reasons → a valid one lands on *About you*.
+2. Fill in your profile → choose **Triathlon** (Cycling and Running show "Included with Triathlon") → add Strength → continue.
+3. **Continue to Baseline** → Progress shows Triathlon, Swimming, Cycling, … tabs with empty states.
+4. Quit and relaunch the app: you stay signed in (Keychain token).
+5. **Profile → Export my data** → saves a JSON file.
+6. **Log out** → **Log in → Forgot your password?** → open the link printed in the Django terminal → set a new password → the old password no longer works.
+7. **Add training → Import a FIT file** → pick a `.fit` file → preview (sessions, pool, pace, possible duplicates) → import. Import it again: it's recognised and nothing is added.
+8. **Progress** → change sport, range, and metric; tap **View activities** for any week to see what counted and why not. Log a ride manually, then edit and delete it, and watch the week's total change.
+9. **Profile → Delete account…** → enter your password → back at the opening screen, and the server has no trace of the account.
+
+## API
+
+All endpoints are under `/api/` and use JSON. Authenticated endpoints need `Authorization: Token <token>`.
+
+| Method | Path | Auth | Purpose |
+| --- | --- | --- | --- |
+| POST | `auth/signup/` | — | Create account → `{token, expiry, account}` |
+| POST | `auth/login/` | — | → `{token, expiry, account}` |
+| POST | `auth/logout/` | ✓ | Revoke this device's token |
+| POST | `auth/password-reset/` | — | Email a reset link (same response whether or not the account exists) |
+| GET | `account/` | ✓ | Signed-in account and profile |
+| DELETE | `account/` | ✓ | Delete account; body `{password}` |
+| GET | `account/export/` | ✓ | Download everything stored about the account |
+| GET / PATCH | `profile/` | ✓ | Read or partially update the profile |
+| GET / POST | `activities/` | ✓ | List (optional `?sport=`) or log a manual ride/run/swim |
+| GET / PATCH / PUT / DELETE | `activities/{id}/` | ✓ | Detail; correct name/notes/setting; replace a manual entry; delete |
+| POST | `imports/fit/preview/` | ✓ | Parse a `.fit` upload and show what would be saved (saves nothing) |
+| POST | `imports/fit/` | ✓ | Import a `.fit` file (409 if this exact file was already imported) |
+| GET | `progress/?sport=&metric=&range=` | ✓ | Weekly series with definitions, headline, observation, availability |
+| GET | `progress/week/?sport=&metric=&week=` | ✓ | Every activity in one week, whether it counted, and why not |
+
+Sign-up, login, and reset requests are limited to 10 per minute per IP; file uploads to 120 per hour per athlete.
+
+## Put it on GitHub
+
+```bash
+git add .
+git commit -m "Baseline: accounts, FIT import, and weekly progress charts"
+gh repo create baseline --private --source=. --push
+```
+
+`.env`, the virtualenv, the SQLite database, and Xcode build output are git-ignored. Never commit secrets or real athlete files.

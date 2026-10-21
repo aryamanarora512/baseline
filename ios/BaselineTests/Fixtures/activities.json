@@ -1,0 +1,89 @@
+{
+ "count": 2,
+ "results": [
+  {
+   "active_swim_seconds": 160.0,
+   "display": {
+    "active_swim": "2 min",
+    "distance": "250 yd",
+    "elapsed": "4 min",
+    "elevation": null,
+    "environment": "Pool",
+    "pace": "1:20 /100 yd",
+    "pace_distance": "200 yd",
+    "pool": "25 yd pool",
+    "timer": "4 min"
+   },
+   "distance_m": 228.6,
+   "elapsed_seconds": 250.0,
+   "elevation_gain_m": null,
+   "environment": "pool",
+   "id": 1,
+   "is_virtual": false,
+   "local_date": "2026-10-14",
+   "multisport_group": null,
+   "name": "Afternoon swim",
+   "notes": "",
+   "pace_distance_m": 182.88,
+   "pool_length_m": 22.86,
+   "pool_length_unit": "yd",
+   "quality_flags": [
+    "lengths_excluded_from_pace"
+   ],
+   "quality_notes": [
+    "Some lengths (drills, or lengths without timing) count toward distance but not pace."
+   ],
+   "source": "fit",
+   "source_detail": {
+    "device": "development 0",
+    "file_name": "f.fit",
+    "imported_at": "2026-10-19T03:05:36.721899Z",
+    "label": "Imported FIT file",
+    "parser_version": "fit-1"
+   },
+   "sport": "swimming",
+   "started_at": "2026-10-14T12:00:00Z",
+   "timer_seconds": 250.0
+  },
+  {
+   "active_swim_seconds": null,
+   "display": {
+    "active_swim": null,
+    "distance": "30.0 km",
+    "elapsed": "1 h 00 min",
+    "elevation": null,
+    "environment": "Outdoor",
+    "pace": null,
+    "pace_distance": null,
+    "pool": null,
+    "timer": "1 h 00 min"
+   },
+   "distance_m": 30000.0,
+   "elapsed_seconds": 3600.0,
+   "elevation_gain_m": null,
+   "environment": "outdoor",
+   "id": 2,
+   "is_virtual": false,
+   "local_date": "2026-10-14",
+   "multisport_group": null,
+   "name": "Afternoon ride",
+   "notes": "",
+   "pace_distance_m": null,
+   "pool_length_m": null,
+   "pool_length_unit": "",
+   "quality_flags": [],
+   "quality_notes": [],
+   "source": "fit",
+   "source_detail": {
+    "device": "development 0",
+    "file_name": "f.fit",
+    "imported_at": "2026-10-19T03:05:36.722457Z",
+    "label": "Imported FIT file",
+    "parser_version": "fit-1"
+   },
+   "sport": "cycling",
+   "started_at": "2026-10-14T12:00:00Z",
+   "timer_seconds": 3600.0
+  }
+ ]
+}

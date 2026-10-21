@@ -1,0 +1,356 @@
+{
+ "calculation_version": "progress-1",
+ "context": null,
+ "contexts": [],
+ "disclosures": [],
+ "filters": {},
+ "has_activities": true,
+ "headline": {
+  "change": "No sessions recorded the week before",
+  "current": {
+   "display": "No sessions recorded",
+   "label": "This week so far (in progress)"
+  },
+  "display": "1 h 04 min",
+  "label": "Training time, last complete week",
+  "period": "Oct 12\u201318"
+ },
+ "metric": {
+  "definition": "Weekly time by discipline, using each session's timer time. For pool swims the timer includes rest between sets. Transitions aren't included. Distances are never added across sports.",
+  "key": "time",
+  "kind": "stacked",
+  "label": "Training time",
+  "unit": "h"
+ },
+ "metrics": [
+  {
+   "available": true,
+   "key": "time",
+   "label": "Training time",
+   "reason": null
+  },
+  {
+   "available": true,
+   "key": "sessions",
+   "label": "Sessions",
+   "reason": null
+  }
+ ],
+ "observation": "Over the last 7 complete weeks you recorded swim 4 min, bike 1 h 00 min, run 0 s. Transitions aren't included. 6 of those weeks have no recorded sessions.",
+ "range": {
+  "end": "2026-10-25",
+  "key": "8w",
+  "start": "2026-08-31"
+ },
+ "rolling_mean_label": "4-week mean of recorded totals",
+ "sport": "triathlon",
+ "summaries": [
+  {
+   "display": "250 yd",
+   "key": "swimming",
+   "label": "Swim",
+   "missing_distance": 0,
+   "sessions": 1
+  },
+  {
+   "display": "30.0 km",
+   "key": "cycling",
+   "label": "Bike",
+   "missing_distance": 0,
+   "sessions": 1
+  },
+  {
+   "display": "No distance recorded",
+   "key": "running",
+   "label": "Run",
+   "missing_distance": 0,
+   "sessions": 0
+  }
+ ],
+ "time_zone": "UTC",
+ "week_starts_on": "monday",
+ "weeks": [
+  {
+   "activity_count": 0,
+   "display": "No sessions recorded",
+   "end": "2026-09-06",
+   "in_progress": false,
+   "included_count": 0,
+   "label": "Aug 31",
+   "notes": [],
+   "period": "Aug 31 \u2013 Sep 6",
+   "rolling_mean": 0.0,
+   "rolling_mean_display": "0 s",
+   "segments": [
+    {
+     "display": "0 s",
+     "key": "swimming",
+     "label": "Swim",
+     "value": 0.0
+    },
+    {
+     "display": "0 s",
+     "key": "cycling",
+     "label": "Bike",
+     "value": 0.0
+    },
+    {
+     "display": "0 s",
+     "key": "running",
+     "label": "Run",
+     "value": 0.0
+    }
+   ],
+   "start": "2026-08-31",
+   "status": "none_recorded",
+   "value": null
+  },
+  {
+   "activity_count": 0,
+   "display": "No sessions recorded",
+   "end": "2026-09-13",
+   "in_progress": false,
+   "included_count": 0,
+   "label": "Sep 7",
+   "notes": [],
+   "period": "Sep 7\u201313",
+   "rolling_mean": 0.0,
+   "rolling_mean_display": "0 s",
+   "segments": [
+    {
+     "display": "0 s",
+     "key": "swimming",
+     "label": "Swim",
+     "value": 0.0
+    },
+    {
+     "display": "0 s",
+     "key": "cycling",
+     "label": "Bike",
+     "value": 0.0
+    },
+    {
+     "display": "0 s",
+     "key": "running",
+     "label": "Run",
+     "value": 0.0
+    }
+   ],
+   "start": "2026-09-07",
+   "status": "none_recorded",
+   "value": null
+  },
+  {
+   "activity_count": 0,
+   "display": "No sessions recorded",
+   "end": "2026-09-20",
+   "in_progress": false,
+   "included_count": 0,
+   "label": "Sep 14",
+   "notes": [],
+   "period": "Sep 14\u201320",
+   "rolling_mean": 0.0,
+   "rolling_mean_display": "0 s",
+   "segments": [
+    {
+     "display": "0 s",
+     "key": "swimming",
+     "label": "Swim",
+     "value": 0.0
+    },
+    {
+     "display": "0 s",
+     "key": "cycling",
+     "label": "Bike",
+     "value": 0.0
+    },
+    {
+     "display": "0 s",
+     "key": "running",
+     "label": "Run",
+     "value": 0.0
+    }
+   ],
+   "start": "2026-09-14",
+   "status": "none_recorded",
+   "value": null
+  },
+  {
+   "activity_count": 0,
+   "display": "No sessions recorded",
+   "end": "2026-09-27",
+   "in_progress": false,
+   "included_count": 0,
+   "label": "Sep 21",
+   "notes": [],
+   "period": "Sep 21\u201327",
+   "rolling_mean": 0.0,
+   "rolling_mean_display": "0 s",
+   "segments": [
+    {
+     "display": "0 s",
+     "key": "swimming",
+     "label": "Swim",
+     "value": 0.0
+    },
+    {
+     "display": "0 s",
+     "key": "cycling",
+     "label": "Bike",
+     "value": 0.0
+    },
+    {
+     "display": "0 s",
+     "key": "running",
+     "label": "Run",
+     "value": 0.0
+    }
+   ],
+   "start": "2026-09-21",
+   "status": "none_recorded",
+   "value": null
+  },
+  {
+   "activity_count": 0,
+   "display": "No sessions recorded",
+   "end": "2026-10-04",
+   "in_progress": false,
+   "included_count": 0,
+   "label": "Sep 28",
+   "notes": [],
+   "period": "Sep 28 \u2013 Oct 4",
+   "rolling_mean": 0.0,
+   "rolling_mean_display": "0 s",
+   "segments": [
+    {
+     "display": "0 s",
+     "key": "swimming",
+     "label": "Swim",
+     "value": 0.0
+    },
+    {
+     "display": "0 s",
+     "key": "cycling",
+     "label": "Bike",
+     "value": 0.0
+    },
+    {
+     "display": "0 s",
+     "key": "running",
+     "label": "Run",
+     "value": 0.0
+    }
+   ],
+   "start": "2026-09-28",
+   "status": "none_recorded",
+   "value": null
+  },
+  {
+   "activity_count": 0,
+   "display": "No sessions recorded",
+   "end": "2026-10-11",
+   "in_progress": false,
+   "included_count": 0,
+   "label": "Oct 5",
+   "notes": [],
+   "period": "Oct 5\u201311",
+   "rolling_mean": 0.0,
+   "rolling_mean_display": "0 s",
+   "segments": [
+    {
+     "display": "0 s",
+     "key": "swimming",
+     "label": "Swim",
+     "value": 0.0
+    },
+    {
+     "display": "0 s",
+     "key": "cycling",
+     "label": "Bike",
+     "value": 0.0
+    },
+    {
+     "display": "0 s",
+     "key": "running",
+     "label": "Run",
+     "value": 0.0
+    }
+   ],
+   "start": "2026-10-05",
+   "status": "none_recorded",
+   "value": null
+  },
+  {
+   "activity_count": 2,
+   "display": "1 h 04 min",
+   "end": "2026-10-18",
+   "in_progress": false,
+   "included_count": 2,
+   "label": "Oct 12",
+   "notes": [],
+   "period": "Oct 12\u201318",
+   "rolling_mean": 0.2673611111111111,
+   "rolling_mean_display": "16 min",
+   "segments": [
+    {
+     "display": "4 min",
+     "key": "swimming",
+     "label": "Swim",
+     "value": 0.06944444444444445
+    },
+    {
+     "display": "1 h 00 min",
+     "key": "cycling",
+     "label": "Bike",
+     "value": 1.0
+    },
+    {
+     "display": "0 s",
+     "key": "running",
+     "label": "Run",
+     "value": 0.0
+    }
+   ],
+   "start": "2026-10-12",
+   "status": "recorded",
+   "value": 1.0694444444444444
+  },
+  {
+   "activity_count": 0,
+   "display": "No sessions recorded",
+   "end": "2026-10-25",
+   "in_progress": true,
+   "included_count": 0,
+   "label": "Oct 19",
+   "notes": [
+    "Week in progress."
+   ],
+   "period": "Oct 19\u201325",
+   "rolling_mean": null,
+   "rolling_mean_display": null,
+   "segments": [
+    {
+     "display": "0 s",
+     "key": "swimming",
+     "label": "Swim",
+     "value": 0.0
+    },
+    {
+     "display": "0 s",
+     "key": "cycling",
+     "label": "Bike",
+     "value": 0.0
+    },
+    {
+     "display": "0 s",
+     "key": "running",
+     "label": "Run",
+     "value": 0.0
+    }
+   ],
+   "start": "2026-10-19",
+   "status": "none_recorded",
+   "value": null
+  }
+ ]
+}

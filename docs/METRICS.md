@@ -1,0 +1,58 @@
+# Metric definitions
+
+Calculation version **progress-1**. Every number on the Progress screen comes from `backend/training/progress.py`; the app only displays it. Each API response includes the definition text, unit, time zone, week start, and calculation version, so a number can always be traced to this document.
+
+## Storage conventions
+
+| Rule | Detail |
+| --- | --- |
+| Instants | Timezone-aware UTC (`started_at`). |
+| Units | Metres and seconds. Converted to km/mi, yd/m, or ft only for display. |
+| Missing ≠ zero | A measurement that wasn't recorded is `NULL`. It's excluded from sums with a stated reason; it never counts as 0. A recorded 0 is a real value. |
+| Three durations | **Elapsed**: start to finish, including stops. **Timer** (moving): time the device timer ran, excluding auto-pause; in pool swims it keeps running during rest. **Active swim**: time spent swimming eligible lengths, excluding rest and drills. None is ever substituted for another. |
+| Unknown context | Indoor/outdoor, pool/open water, and pool length are `""`/`NULL` when the file doesn't say. Unknown is never treated as a match. |
+
+## Weeks
+
+- An activity belongs to the week containing its **local start date** in the athlete's time zone (Profile → Time zone). It is never split across weeks. A ride starting at 23:30 on a Sunday belongs to that Sunday's week even if it ends on Monday.
+- Weeks start on **Monday** by default (Profile → Weeks start on).
+- Daylight-saving changes are handled by converting each instant with the IANA zone; a 23-hour or 25-hour day is still one day.
+- The **current week is in progress**. It's drawn lighter, excluded from the rolling mean, and never compared with a full week. The headline compares the **last complete week** with the one before it.
+- A week with no activities is **"No … recorded"**, not a confirmed rest week. Baseline doesn't know whether imports are complete.
+
+## Volume metrics (cycling, running, swimming)
+
+| Metric | Definition | Excluded (with reason shown) |
+| --- | --- | --- |
+| Distance | Sum of recorded distance. Cycling/running include indoor and virtual distance unless "Include indoor" is turned off. Swimming includes drill lengths and open water. | Activities without a recorded distance |
+| Time | Sum of **timer** time. | Activities with only elapsed time |
+| Elevation | Sum of recorded elevation gain. | Activities without elevation |
+| Sessions | Count of activities. | — |
+| Active time (swim) | Sum of active swim seconds. | Swims without per-length timing |
+
+**4-week mean** (optional overlay): the mean of the four most recent **complete** weekly totals ending at that week. Weeks with nothing recorded count as 0 *recorded*; a week whose activities all lack the measurement makes the mean unavailable. It smooths the view. It is not a target or a safe-load rule.
+
+## Swim active pace
+
+```
+pace per 100 = Σ active swim seconds / Σ distance swum in those seconds (in the display unit) × 100
+```
+
+- Swims are combined by **total time and distance**, never by averaging each swim's pace. Example: 100 yd in 60 s and 200 yd in 180 s → 240 / 300 × 100 = **80 s = 1:20 /100 yd** (not 1:15, the unweighted mean). This is a unit test.
+- Only **one pool setup** at a time (e.g. "25 yd pool"); the screen offers the others separately. Open water is never blended with pool pace.
+- From a FIT file: active time = sum of `active` lengths' timer time, excluding lengths marked as drills. `idle` lengths (rest) are excluded. Pace distance = eligible lengths × pool length.
+- Manual swim: pace is available only if the athlete enters "swimming time (excluding rest)". Session time including rest is never used as active time.
+- The observation states how much of the distance swum was used for pace.
+- Lower is faster, but a faster mixed-session pace isn't by itself evidence of better fitness.
+
+## Triathlon
+
+- **Training time** stacks swim, bike, and run **timer** time per week, with each discipline's exact value. For pool swims, timer time includes rest between sets; this is disclosed in the definition.
+- A multisport file becomes one activity per leg, sharing a group ID. **There is no parent activity**, so legs can't be double-counted.
+- **Transitions** are stored and listed but never counted as training. The number of transitions in range is disclosed.
+- Distances are shown per discipline in their own units and never added together.
+- Strength isn't part of the triathlon series.
+
+## Not yet calculated
+
+FTP history, best-effort power, saved benchmarks, strength sets, running routes, and weekly review observations. See [ROADMAP.md](ROADMAP.md). Nothing on the Progress screen estimates any of these.
