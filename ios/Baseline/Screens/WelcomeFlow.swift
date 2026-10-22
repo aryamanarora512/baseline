@@ -65,9 +65,9 @@ struct WelcomeView: View {
             }
         }
         .scrollBounceBehavior(.basedOnSize)
+        .softTopEdge()
         .pageBackground()
         .toolbar(.hidden, for: .navigationBar)
-        .statusBarBackdrop()
     }
 }
 
@@ -92,6 +92,7 @@ struct AuthPage<Content: View>: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .scrollDismissesKeyboard(.interactively)
+        .softTopEdge()
         .pageBackground()
         .navigationBarTitleDisplayMode(.inline)
     }

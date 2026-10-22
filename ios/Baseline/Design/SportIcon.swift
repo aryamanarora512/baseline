@@ -95,5 +95,5 @@ struct SportIcon: View {
     }
     .padding()
     .foregroundStyle(.ink)
-    .background(.paper)
+    .background(AppBackground())
 }

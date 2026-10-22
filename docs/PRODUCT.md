@@ -81,19 +81,24 @@ Qualitative: after using Compare, can the person explain *why* two sessions were
 
 ## Visual tokens
 
+*Revised 21 October 2026 from the athlete's design reference. Every value was sampled from that image; the background was fitted to it by least squares (mean error about 3/255 per channel).*
+
 | Token | Value | Use |
 | --- | --- | --- |
-| paper | `#FAF9F5` | Page background |
-| surface | `#FFFEFB` | Cards |
-| surfaceSunk | `#F3F1EA` | Selected states, notes |
-| rule | `#E4E1DA` | Dividers |
-| ink | `#141413` | Text and icons (17.5:1 on paper) |
-| inkMuted | `#5C5A54` | Secondary text (6.6:1) |
-| inkFaint | `#8A877F` | Input borders and decoration only (3.4:1) |
-| sage / rust / slate | `#4F6652` / `#9A4A2E` / `#44515F` | Restrained chart and state accents (≥ 5.8:1) |
+| Background | Vertical gradient `#D3362E` → `#432627` (18%) → `#17282E` (32%) → `#1C323A` (48%) → `#153240` (68%) → `#236B86`, plus a rust glow `#DE6028` at (23%, 18%) with radius 0.62 × width, a teal glow `#48B7E2` at 37% at (109%, 79%) with radius 0.75 × width, and fine film grain | Every screen, sheets, and the password-reset web page |
+| ink | `#FFFBF4` | Text and icons |
+| inkMuted / inkFaint | ink at 80% / 55% | Secondary text / input borders |
+| cream / onCream | `#F9EEE2` / `#141413` | Selected chips, primary buttons, and their text |
+| chipBorder | ink at 75% | Unselected chips |
+| surface / cardBorder | white 8% / white 40% | Translucent cards |
+| chartLine | `#F28A35` | Line, line-following fill (55% → 0 over about 90 pt), selected point |
+| chartPoint | `#143D63` | Centre of unselected points |
+| Gridlines | white 22% dashed (horizontal), white 16% solid (vertical) | Charts |
+| danger / info | `#FFA98C` / `#9CCFE6` | Errors and destructive actions / notes |
+| Tab bar | `#1E4F63` capsule, white 16% selected pill | Bottom navigation |
 | Type | Baskerville (ships with iOS) | Scaled with Dynamic Type |
 
-No gradients, no dark dashboard, no neon. Results are never conveyed by colour alone: errors say "Error:", selected cards show a heavier border and a "MAIN" label.
+Results are never conveyed by colour alone: errors say "Error:", selected cards show a heavier border and a "MAIN" label, and the selected chart point is larger and labelled with its value.
 
 ## Screen map (iOS)
 

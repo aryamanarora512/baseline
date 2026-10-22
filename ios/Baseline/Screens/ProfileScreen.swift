@@ -3,13 +3,14 @@ import UniformTypeIdentifiers
 
 struct ProfileScreen: View {
     @Environment(Session.self) private var session
+    @Environment(MeasurementStore.self) private var measurements
     @State private var editing: EditDestination?
     @State private var export: ExportFile?
     @State private var exportProblem: String?
     @State private var exporting = false
     @State private var confirmingDelete = false
 
-    enum EditDestination: Hashable { case profile, sports, sources }
+    enum EditDestination: Hashable { case profile, sports, measurements, sources }
 
     var body: some View {
         if let account = session.account {
@@ -38,6 +39,15 @@ struct ProfileScreen: View {
                         DetailRow(label: "Strength", value: "Powerlifting emphasis")
                     }
                     NavigationLink("Change sports", value: EditDestination.sports).buttonStyle(.secondary)
+                }
+
+                ProfileSection(title: "Measurements") {
+                    if let saved = measurements.current {
+                        MeasurementRows(saved: saved, profile: profile)
+                    }
+                    Text("Stored only on this iPhone. Never sent to Baseline's servers or shared.")
+                        .font(Typeface.callout).foregroundStyle(.inkMuted)
+                    NavigationLink("Edit measurements", value: EditDestination.measurements).buttonStyle(.secondary)
                 }
 
                 ProfileSection(title: "Connections") {
@@ -70,6 +80,11 @@ struct ProfileScreen: View {
                     EditPage(title: "Sports") { done in
                         SportPickerView(profile: profile, submitLabel: "Save", onSaved: done)
                     }
+                case .measurements:
+                    EditPage(title: "Measurements") { done in
+                        MeasurementsForm(submitLabel: "Save", onSaved: done)
+                        DeleteMeasurementsButton()
+                    }
                 case .sources:
                     Page { DataSourcesView() }
                         .navigationTitle("Add training")
@@ -82,11 +97,23 @@ struct ProfileScreen: View {
         }
     }
 
+    /// The server's export plus the measurements kept only on this iPhone, so the
+    /// athlete's own copy is complete. The measurements never go to the server.
+    private func withDeviceMeasurements(_ serverExport: Data) -> Data {
+        guard var json = (try? JSONSerialization.jsonObject(with: serverExport)) as? [String: Any],
+              let local = measurements.exportObject() else { return serverExport }
+        json["device_only_measurements"] = [
+            "note": "Stored only on this iPhone; never sent to Baseline's servers.",
+            "measurements": local,
+        ]
+        return (try? JSONSerialization.data(withJSONObject: json, options: [.prettyPrinted, .sortedKeys])) ?? serverExport
+    }
+
     private func prepareExport() async {
         exporting = true
         exportProblem = nil
         do {
-            export = ExportFile(data: try await session.exportData())
+            export = ExportFile(data: withDeviceMeasurements(try await session.exportData()))
         } catch {
             exportProblem = (error as? APIError ?? .unreachable).errorDescription
         }
@@ -144,6 +171,7 @@ private struct EditPage<Content: View>: View {
 
 private struct DeleteAccountSheet: View {
     @Environment(Session.self) private var session
+    @Environment(MeasurementStore.self) private var measurements
     @Environment(\.dismiss) private var dismiss
     @State private var password = ""
     @State private var problem: APIError?
@@ -175,7 +203,9 @@ private struct DeleteAccountSheet: View {
         busy = true
         problem = nil
         do {
+            let email = session.account?.email
             try await session.deleteAccount(password: password)
+            if let email { try? measurements.delete(accountEmail: email) }
         } catch {
             problem = error as? APIError ?? .unreachable
             busy = false
@@ -196,5 +226,53 @@ struct ExportFile: FileDocument {
 
     func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
         FileWrapper(regularFileWithContents: data)
+    }
+}
+
+/// The saved measurements, shown in the athlete's units.
+private struct MeasurementRows: View {
+    let saved: BodyMeasurements
+    let profile: Profile
+
+    private var imperial: Bool { profile.distanceUnit == .mi }
+
+    var body: some View {
+        DetailRow(label: "Height", value: length(saved.heightCm, wholeFeet: true))
+        DetailRow(label: "Weight", value: profile.weightUnit == .lb
+            ? "\(MeasurementDraft.text(saved.weightKg / MeasurementDraft.kgPerPound)) lb"
+            : "\(MeasurementDraft.text(saved.weightKg)) kg")
+        DetailRow(label: "Born", value: String(saved.birthYear))
+        DetailRow(label: "Resting heart rate", value: saved.restingHeartRate.known.map { "\($0) bpm" } ?? "Not sure")
+        DetailRow(label: "Inseam", value: saved.inseamCm.known.map { length($0, wholeFeet: false) } ?? "Not sure")
+        if let bike = saved.bike {
+            DetailRow(label: "Bike", value: bike.type.label)
+            DetailRow(label: "Crank length", value: bike.crankLengthMm.known.map { "\(MeasurementDraft.text($0)) mm" } ?? "Not sure")
+        }
+    }
+
+    private func length(_ cm: Double, wholeFeet: Bool) -> String {
+        guard imperial else { return "\(MeasurementDraft.text(cm)) cm" }
+        let inches = cm / MeasurementDraft.cmPerInch
+        if wholeFeet {
+            let rounded = inches.rounded()
+            return "\(Int(rounded) / 12) ft \(Int(rounded) % 12) in"
+        }
+        return "\(MeasurementDraft.text(inches)) in"
+    }
+}
+
+/// Removes the measurements from this iPhone. The app then asks for them again.
+private struct DeleteMeasurementsButton: View {
+    @Environment(MeasurementStore.self) private var measurements
+    @State private var confirming = false
+
+    var body: some View {
+        Button("Delete measurements from this iPhone…") { confirming = true }
+            .buttonStyle(.destructive)
+            .confirmationDialog("Delete your measurements?", isPresented: $confirming, titleVisibility: .visible) {
+                Button("Delete", role: .destructive) { try? measurements.delete() }
+            } message: {
+                Text("They're removed from this iPhone. Baseline will ask for them again before you continue.")
+            }
     }
 }

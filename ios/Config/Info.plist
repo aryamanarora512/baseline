@@ -11,9 +11,9 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
-	<!-- The visual identity is a warm off-white page; dark mode is not designed yet. -->
+	<!-- The visual identity is a dark gradient (see Design/Background.swift); there is no light theme. -->
 	<key>UIUserInterfaceStyle</key>
-	<string>Light</string>
+	<string>Dark</string>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>

@@ -54,7 +54,7 @@ struct LabeledField<Field: View>: View {
                 .background(.surface, in: .rect(cornerRadius: Metrics.radius))
                 .overlay(
                     RoundedRectangle(cornerRadius: Metrics.radius)
-                        .stroke(errors.isEmpty ? Color.inkFaint : Color.rust, lineWidth: errors.isEmpty ? 1 : 2)
+                        .stroke(errors.isEmpty ? Color.inkFaint : Color.danger, lineWidth: errors.isEmpty ? 1 : 2)
                 )
                 .accessibilityLabel(label)
                 .accessibilityHint(([hint].compactMap { $0 } + errors.map { "Error: \($0)" }).joined(separator: " "))
@@ -71,7 +71,7 @@ struct FieldError: View {
     var body: some View {
         Text("\(Text("Error: ").bold())\(text)")
             .font(Typeface.callout)
-            .foregroundStyle(.rust)
+            .foregroundStyle(.danger)
             .fixedSize(horizontal: false, vertical: true)
     }
 }
@@ -85,7 +85,7 @@ struct FormAlert: View {
     var body: some View {
         if let message, !message.isEmpty {
             HStack(spacing: 0) {
-                Rectangle().fill(tone == .error ? Color.rust : Color.slate).frame(width: 3)
+                Rectangle().fill(tone == .error ? Color.danger : Color.info).frame(width: 3)
                 Text(message)
                     .font(Typeface.callout)
                     .padding(.horizontal, Spacing.l)
@@ -116,9 +116,10 @@ struct ChoiceGroup<Value: Hashable>: View {
                     Button { selection = option.0 } label: {
                         Text(option.1)
                             .font(Typeface.body)
-                            .foregroundStyle(selected ? Color.paper : Color.ink)
+                            .foregroundStyle(selected ? Color.onCream : Color.ink)
+                            .padding(.horizontal, Spacing.m)
                             .frame(minWidth: 104, minHeight: Metrics.touch)
-                            .background(selected ? Color.ink : Color.surface)
+                            .background(selected ? Color.cream : Color.surface)
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("\(label): \(option.1)")
@@ -171,25 +172,18 @@ struct EmptyStateCard<Actions: View>: View {
                 .fixedSize(horizontal: false, vertical: true)
             actions().padding(.top, Spacing.s)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(Spacing.xl)
-        .background(.surface, in: .rect(cornerRadius: Metrics.radius))
-        .overlay(RoundedRectangle(cornerRadius: Metrics.radius).stroke(.rule, lineWidth: 1))
+        .card()
     }
 }
 
 extension View {
-    /// The warm page background behind scrolling content.
-    func pageBackground() -> some View {
-        background(Color.paper.ignoresSafeArea())
-    }
-
-    /// For screens without a navigation bar: keeps scrolled content from showing
-    /// through behind the status bar by painting a paper strip there.
-    func statusBarBackdrop() -> some View {
-        overlay(alignment: .top) {
-            Color.paper.ignoresSafeArea(edges: .top).frame(height: 0)
-        }
+    /// Translucent card: the style of the selected-week panel.
+    func card(padding: CGFloat = Spacing.xl) -> some View {
+        self
+            .padding(padding)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(.surface, in: .rect(cornerRadius: Metrics.cardRadius))
+            .overlay(RoundedRectangle(cornerRadius: Metrics.cardRadius).stroke(.cardBorder, lineWidth: 1))
     }
 }
 
@@ -241,13 +235,14 @@ struct Chip: View {
         Button(action: action) {
             Text(title)
                 .font(Typeface.callout)
-                .foregroundStyle(selected ? Color.paper : (dimmed ? Color.inkMuted : Color.ink))
+                .foregroundStyle(selected ? Color.onCream : (dimmed ? Color.inkMuted : Color.ink))
                 .padding(.horizontal, Spacing.m)
                 .frame(minHeight: 40)
-                .background(selected ? Color.ink : Color.surface, in: .rect(cornerRadius: Metrics.radius))
+                .background(selected ? Color.cream : Color.clear, in: .rect(cornerRadius: Metrics.radius))
                 .overlay(
                     RoundedRectangle(cornerRadius: Metrics.radius)
-                        .stroke(selected ? Color.ink : Color.inkFaint, style: StrokeStyle(lineWidth: 1, dash: dimmed ? [3, 3] : []))
+                        .stroke(selected ? Color.cream : (dimmed ? Color.inkFaint : Color.chipBorder),
+                                style: StrokeStyle(lineWidth: 1, dash: dimmed ? [3, 3] : []))
                 )
         }
         .buttonStyle(.plain)

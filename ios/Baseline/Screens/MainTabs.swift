@@ -1,51 +1,177 @@
 import SwiftUI
 
-struct MainTabView: View {
-    var body: some View {
-        TabView {
-            NavigationStack { ProgressScreen() }
-                .tabItem { Label("Progress", systemImage: "chart.bar") }
-            NavigationStack { ActivitiesScreen() }
-                .tabItem { Label("Activities", systemImage: "list.bullet") }
-            NavigationStack { AnalyzeScreen() }
-                .tabItem { Label("Analyze", systemImage: "square.split.2x1") }
-            NavigationStack { ProfileScreen() }
-                .tabItem { Label("Profile", systemImage: "person.crop.circle") }
+enum MainTab: String, CaseIterable, Identifiable {
+    case progress, activities, analyze, profile
+
+    var id: String { rawValue }
+    var title: String { rawValue.capitalized }
+    var symbol: String {
+        switch self {
+        case .progress: "chart.bar.fill"
+        case .activities: "list.bullet"
+        case .analyze: "rectangle.split.2x1.fill"
+        case .profile: "person.crop.circle.fill"
         }
     }
 }
 
-/// Scrolling page with the standard margins and background. Root tabs pass a
-/// title, drawn large in the page itself instead of in a navigation bar.
-struct Page<Content: View>: View {
+/// The four main tabs. The system tab bar is hidden and replaced by
+/// `BaselineTabBar`, because iOS 26's glass bar tints itself from the content
+/// behind it and can't be set to the reference's dark capsule.
+struct MainTabView: View {
+    @State private var selection = MainTab.progress
+
+    var body: some View {
+        TabView(selection: $selection) {
+            NavigationStack { ProgressScreen() }.tabRoot(.progress)
+            NavigationStack { ActivitiesScreen() }.tabRoot(.activities)
+            NavigationStack { AnalyzeScreen() }.tabRoot(.analyze)
+            NavigationStack { ProfileScreen() }.tabRoot(.profile)
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            BaselineTabBar(selection: $selection)
+        }
+        .ignoresSafeArea(.keyboard, edges: .bottom)  // the bar stays put instead of riding up on the keyboard
+    }
+}
+
+private extension View {
+    func tabRoot(_ tab: MainTab) -> some View {
+        tag(tab).toolbar(.hidden, for: .tabBar)
+    }
+}
+
+/// A floating dark capsule with a soft pill behind the selected tab, measured from the design reference.
+struct BaselineTabBar: View {
+    @Binding var selection: MainTab
+    @Namespace private var pill
+
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(MainTab.allCases) { tab in
+                let selected = tab == selection
+                Button {
+                    withAnimation(.snappy(duration: 0.25)) { selection = tab }
+                } label: {
+                    VStack(spacing: 3) {
+                        Image(systemName: tab.symbol)
+                            .font(.system(size: 22, weight: .medium))
+                            .frame(height: 26)
+                        Text(tab.title)
+                            .font(.system(size: 12, weight: .medium))
+                    }
+                    .foregroundStyle(Color(hex: 0xFEFCF7))
+                    .frame(maxWidth: .infinity, minHeight: 56)
+                    .background {
+                        if selected {
+                            Capsule().fill(Color.white.opacity(0.16)).matchedGeometryEffect(id: "pill", in: pill)
+                        }
+                    }
+                    .contentShape(.capsule)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(tab.title)
+                .accessibilityAddTraits(selected ? [.isSelected] : [])
+            }
+        }
+        .padding(5)
+        .background {
+            // Blurred glass under a dark teal tint, so content scrolling behind stays unreadable.
+            Capsule().fill(.ultraThinMaterial)
+            Capsule().fill(Color(hex: 0x1E4F63).opacity(0.88))
+        }
+        .overlay(Capsule().stroke(Color.white.opacity(0.14), lineWidth: 1))
+        .shadow(color: .black.opacity(0.25), radius: 12, y: 4)
+        .padding(.horizontal, 15)
+        .padding(.bottom, -11)  // sits 23 pt above the screen edge, as in the reference
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("Tabs")
+    }
+}
+
+/// Scrolling page with the standard margins and background.
+///
+/// Root tabs pass a title (and optionally an accessory such as the sport tabs).
+/// The title stays pinned at the top while content scrolls underneath it,
+/// progressively blurring as it approaches the top edge. The eyebrow line
+/// ("Welcome, …") collapses as you scroll, leaving a compact header.
+struct Page<Content: View, Accessory: View>: View {
     var title: String?
     var eyebrow: String?
     @ViewBuilder let content: () -> Content
+    @ViewBuilder let accessory: () -> Accessory
+
+    @State private var scrolled: CGFloat = 0
+    @State private var headerFrame: CGRect?
+    @ScaledMetric(relativeTo: .callout) private var eyebrowHeight: CGFloat = 22
+
+    init(title: String? = nil, eyebrow: String? = nil,
+         @ViewBuilder content: @escaping () -> Content,
+         @ViewBuilder accessory: @escaping () -> Accessory) {
+        self.title = title
+        self.eyebrow = eyebrow
+        self.content = content
+        self.accessory = accessory
+    }
 
     var body: some View {
         if let title {
-            scroll {
-                VStack(alignment: .leading, spacing: Spacing.xs) {
-                    if let eyebrow { Text(eyebrow).font(Typeface.callout).foregroundStyle(.inkMuted) }
-                    Text(title).font(Typeface.title).accessibilityAddTraits(.isHeader)
-                }
-                content()
+            ScrollView {
+                BlurStack(spacing: Spacing.xl, content: content)
+                    .padding(.horizontal, Spacing.l)
+                    .padding(.top, Spacing.l)
+                    .padding(.bottom, Spacing.l)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
+            .environment(\.scrollBlurZone, headerFrame.map(ScrollBlurZone.init(header:)))
+            .pinnedHeader {
+                header(title)
+                    .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .global) }) { headerFrame = $0 }
+            }
+            .trackScrollOffset($scrolled)
+            .pageBackground()
             .toolbar(.hidden, for: .navigationBar)
-            .statusBarBackdrop()
         } else {
-            scroll(content)
+            ScrollView {
+                VStack(alignment: .leading, spacing: Spacing.xl, content: content)
+                    .padding(.horizontal, Spacing.l)
+                    .padding(.top, Spacing.m)
+                    .padding(.bottom, Spacing.l)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .softTopEdge()
+            .pageBackground()
         }
     }
 
-    private func scroll(@ViewBuilder _ inner: () -> some View) -> some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.xl, content: inner)
-                .padding(.horizontal, Spacing.l)
-                .padding(.vertical, Spacing.l)
-                .frame(maxWidth: .infinity, alignment: .leading)
+    private func header(_ title: String) -> some View {
+        // 1 at rest, 0 once the content has scrolled past the eyebrow.
+        let expanded = max(0, min(1, 1 - scrolled / eyebrowHeight))
+        return VStack(alignment: .leading, spacing: 0) {
+            if let eyebrow {
+                Text(eyebrow)
+                    .font(Typeface.callout)
+                    .lineLimit(1)
+                    .frame(height: eyebrowHeight * expanded, alignment: .bottom)
+                    .opacity(expanded)
+                    .clipped()
+                    .padding(.bottom, Spacing.xs * expanded)
+                    .accessibilityHidden(expanded == 0)
+            }
+            Text(title).font(Typeface.title).accessibilityAddTraits(.isHeader)
+            accessory()
+                .padding(.top, Accessory.self == EmptyView.self ? 0 : Spacing.l)
         }
-        .pageBackground()
+        .padding(.horizontal, Spacing.l)
+        .padding(.top, Spacing.m)
+        .padding(.bottom, Spacing.xs)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+extension Page where Accessory == EmptyView {
+    init(title: String? = nil, eyebrow: String? = nil, @ViewBuilder content: @escaping () -> Content) {
+        self.init(title: title, eyebrow: eyebrow, content: content, accessory: { EmptyView() })
     }
 }
 
@@ -89,9 +215,6 @@ struct ProgressScreen: View {
         let current = selected.flatMap { views.contains($0) ? $0 : nil } ?? views.first ?? .running
 
         Page(title: "Progress", eyebrow: profile.map { "Welcome, \($0.displayName)" }) {
-            if views.count > 1 {
-                SportTabs(views: views, current: current) { selected = $0 }
-            }
             if current == .strength {
                 EmptyStateCard(
                     sport: .strength,
@@ -100,6 +223,10 @@ struct ProgressScreen: View {
                 ) { AddTrainingButton() }
             } else {
                 ProgressPanel(sport: current).id(current)
+            }
+        } accessory: {
+            if views.count > 1 {
+                SportTabs(views: views, current: current) { selected = $0 }
             }
         }
     }
@@ -122,11 +249,11 @@ private struct SportTabs: View {
                             SportIcon(sport: view, size: 22)
                             Text(view.label)
                         }
-                        .foregroundStyle(isCurrent ? Color.ink : Color.inkMuted)
+                        .foregroundStyle(.ink)
                         .padding(.horizontal, Spacing.m)
-                        .frame(minHeight: 44)
+                        .frame(minHeight: 48)
                         .overlay(alignment: .bottom) {
-                            Rectangle().fill(isCurrent ? Color.ink : Color.clear).frame(height: 2)
+                            Rectangle().fill(isCurrent ? Color.ink : Color.clear).frame(height: 2.5)
                         }
                     }
                     .buttonStyle(.plain)

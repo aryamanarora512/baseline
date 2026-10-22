@@ -151,7 +151,7 @@ private struct SportCard: View {
         Button(action: action) {
             // The square takes the column's width; the content sits centred inside it.
             Rectangle()
-                .fill(selected ? Color.surfaceSunk : Color.surface)
+                .fill(selected ? Color.surfaceRaised : Color.surface)
                 .aspectRatio(1, contentMode: .fit)
                 .overlay {
                     VStack(spacing: Spacing.m) {

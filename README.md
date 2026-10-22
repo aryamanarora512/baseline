@@ -15,6 +15,7 @@ A multisport training journal for iPhone: bring your cycling, running, swimming,
 | FIT import (rides, runs, pool/open-water swims, multisport) with preview and duplicate checks | Working, tested **with synthetic files only**; real device exports not yet tried |
 | Manual rides, runs, swims; edit and delete | Working, tested |
 | Progress: weekly cycling/running/swim/triathlon charts, evidence per week, table view | Working, tested |
+| Body measurements (height, weight, birth year, resting HR, inseam, bike, crank): **stored only on the iPhone**, never sent to the server | Working, tested |
 | Analyze: Compare and Weekly review | Explained, but not built yet (Increments 2–3) |
 | Strength logging, FTP history, benchmarks, check-ins | Not built yet; see [docs/ROADMAP.md](docs/ROADMAP.md) |
 | Garmin / Wahoo automatic sync | Unavailable: both require developer approval we don't have |
@@ -111,7 +112,7 @@ cd backend && .venv/bin/python manage.py test
 xcodebuild test -project ios/Baseline.xcodeproj -scheme Baseline -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
 ```
 
-12 tests pin the app–server contract, including decoding responses recorded from the real API (`BaselineTests/Fixtures`).
+22 tests pin the app–server contract (including decoding responses recorded from the real API in `BaselineTests/Fixtures`), plus measurement validation, unit conversion, "Not sure" handling, per-account files, and backup exclusion.
 
 CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs the backend suite against PostgreSQL 16 and the iOS tests on a macOS runner. It hasn't run yet; it runs on the first push.
 

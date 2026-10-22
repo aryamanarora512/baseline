@@ -4,6 +4,34 @@ Each entry records what we chose, why, and what would make us change it. Newest 
 
 ---
 
+### 026 · Body measurements stay on the device
+**Chose (athlete's requirement, 21 Oct 2026):** height, weight, birth year, resting heart rate, inseam, bike type, and crank length are stored in one JSON file per account under Application Support. The file is encrypted with Data Protection `.complete` (unreadable while locked), excluded from iCloud and computer backups, and named by a SHA-256 of the email. Nothing is sent to the API; the server log was checked after saving. The app's own data export adds them as `device_only_measurements`; deleting the account or tapping "Delete measurements" removes the file.
+**Why:** the athlete wants these used only by Baseline's own models, never shared. Keeping them off the server makes that true by construction, rather than by policy.
+**Design choices:** birth year instead of age, so age stays right over time. Every question is required, but "Not sure" is an explicit answer stored as `not_sure`, never filled with a typical value, so models can tell unknown from known. Bike questions appear only for cycling or triathlon athletes. A launch gate asks for measurements on any device that doesn't have them, and setup has a fourth step.
+**Consequences to plan for:** (1) Measurements don't follow the athlete to a new phone; they're asked again. (2) Any analysis that uses them must run **on the device**: the Python analytics on the server can't see them. When the improvement algorithm is designed, either it runs in Swift on the phone, or the athlete explicitly consents to sending specific values. That's a product decision to make before building it. (3) Resting heart rate is health data: present it as context, never as a diagnosis.
+
+### 025 · Progressive blur under a pinned header
+**Chose:** root tabs pin their title (and Progress's sport tabs) in a `safeAreaBar`. Content scrolling under it is blurred by a two-pass Gaussian Metal shader (`ProgressiveBlur.metal`) whose radius rises from 0 at the header's bottom edge to 16 pt about 20 pt above it, then fades out before the title. "Welcome, …" collapses as you scroll.
+**Why:** iOS 26's built-in soft scroll edge only applies its blur in a short band at the top of the screen. The design asks for content to visibly melt into the header. The shader runs per content element (`BlurStack`), so each blurred layer stays small. Elements containing UIKit-backed controls (text fields, menus, spinners) can't go through a shader, so they get a uniform blur chosen from their midpoint (`.scrollBlur(.uniform)`).
+**Elsewhere:** screens without a pinned header (setup, measurements, sign-in) use a gradient strip behind the status bar plus the system soft edge; pushed screens use the system blur under a transparent navigation bar. iOS 17 falls back to fading.
+
+### 024 · Custom tab bar instead of the system one
+**Chose:** the system `TabView` keeps each tab's navigation state, but its bar is hidden and replaced by `BaselineTabBar`: a floating `#1E4F63` capsule over blur, with a white 16% pill behind the selected tab.
+**Why:** iOS 26's Liquid Glass bar tints itself from the content behind it. Over the teal gradient it rendered bright cyan (`#257C9C` against the reference's `#1E4F63`), and its colour can't be set.
+**Cost:** selection and accessibility traits are implemented by hand (tested with labels and the `isSelected` trait). It doesn't automatically pick up future system tab bar features.
+
+### 023 · Weekly chart is a connected line, not bars
+**Chose (athlete's design decision, 21 Oct 2026):** straight segments between weekly values with hollow navy-centred points, a dashed line and labelled filled point for the selected week, and an orange fill under the line.
+**Honesty rules kept:** segments are straight (no smoothing that invents values between weeks). The line **breaks** at weeks with nothing recorded instead of bridging them or dropping to zero. The week in progress is a faded, unconnected point, so a partial week can't read as a decline. The fill is drawn only for volume metrics; pace has no meaningful zero, so it gets no fill and its axis fits the data.
+**How the fill works:** Swift Charts' area gradient spans the whole chart, but the reference fades with distance below the line. So the fill is drawn in a `Canvas` behind the chart as 2-pt bands that follow the line, clipped to the area under it.
+
+### 022 · Dark gradient identity, fitted to the reference
+**Chose:** a dark, warm-to-teal gradient with warm-white Baskerville, replacing the off-white page. The app is forced into dark appearance so system controls, keyboards, and sheets match.
+**Why:** the athlete supplied a reference design and asked for exact colours. Rather than eyeballing, the colours were sampled from the image and the gradient parameters were fitted by least squares (mean error about 3/255). Every colour lives in `Design/Theme.swift` and `Design/Background.swift`.
+**Revisit:** a light theme would need its own palette; contrast of secondary text over the brightest orange area should be checked with real users.
+
+---
+
 ### 021 · Synthetic fixtures are real FIT binaries, clearly labelled as invented
 **Chose:** `make_fit_fixtures` writes files with Garmin's own encoder (device "development", names `synthetic-…`). `load_synthetic_activities` imports them into one account through the normal save path, naming each "Synthetic …" with a note; `--remove` deletes them.
 **Why:** it exercises the real parser end to end without committing anyone's private training files. The labels stop invented sessions from being mistaken for real ones.
@@ -53,7 +81,7 @@ Each entry records what we chose, why, and what would make us change it. Newest 
 **Why:** UIKit's large navigation title didn't render with the custom Baskerville appearance on iOS 26 (space was reserved, no text drawn). An in-page title gives full typographic control and matches the editorial design. A paper strip behind the status bar stops scrolled content from showing through.
 **Revisit:** if we adopt a design that relies on the system large-title collapse behaviour.
 
-### 011 · Light appearance only (for now)
+### 011 · Light appearance only (for now) — *superseded by 022*
 **Chose:** `UIUserInterfaceStyle = Light`.
 **Why:** the required identity is a warm off-white page. A dark palette needs its own contrast work.
 **Revisit:** a dark theme is a real accessibility and comfort feature; plan it once the core screens settle.

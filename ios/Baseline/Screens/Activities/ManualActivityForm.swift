@@ -222,7 +222,7 @@ struct DurationField: View {
                 .frame(width: 72, height: Metrics.touch)
                 .background(.surface, in: .rect(cornerRadius: Metrics.radius))
                 .overlay(RoundedRectangle(cornerRadius: Metrics.radius)
-                    .stroke(errors.isEmpty ? Color.inkFaint : Color.rust, lineWidth: errors.isEmpty ? 1 : 2))
+                    .stroke(errors.isEmpty ? Color.inkFaint : Color.danger, lineWidth: errors.isEmpty ? 1 : 2))
                 .accessibilityLabel("\(label), \(spoken)")
             Text(unit).foregroundStyle(.inkMuted).accessibilityHidden(true)
         }

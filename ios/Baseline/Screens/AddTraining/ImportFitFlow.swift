@@ -139,7 +139,7 @@ private struct PreviewRow: View {
             ForEach(item.qualityNotes, id: \.self) { Text($0).font(Typeface.callout).foregroundStyle(.inkMuted) }
             ForEach(item.possibleDuplicates, id: \.id) { dup in
                 Text("Possible duplicate: “\(dup.name)” on \(dup.localDate) (\(dup.source.lowercased())). Both will be kept; delete one afterwards if they're the same session.")
-                    .font(Typeface.callout).foregroundStyle(.rust).fixedSize(horizontal: false, vertical: true)
+                    .font(Typeface.callout).foregroundStyle(.danger).fixedSize(horizontal: false, vertical: true)
             }
         }
         .padding(.vertical, Spacing.m)

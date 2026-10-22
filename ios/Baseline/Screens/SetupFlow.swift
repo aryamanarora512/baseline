@@ -9,7 +9,8 @@ struct SetupFlow: View {
         let stack: [SetupStep] = switch step {
         case .profile: []
         case .sports: [.sports]
-        case .data: [.sports, .data]
+        case .measurements: [.sports, .measurements]
+        case .data: [.sports, .measurements, .data]
         }
         _path = State(initialValue: stack)
     }
@@ -20,7 +21,8 @@ struct SetupFlow: View {
                 .navigationDestination(for: SetupStep.self) { step in
                     switch step {
                     case .profile: SetupProfileStep { path.append(.sports) }
-                    case .sports: SetupSportsStep { path.append(.data) }
+                    case .sports: SetupSportsStep { path.append(.measurements) }
+                    case .measurements: SetupMeasurementsStep { path.append(.data) }
                     case .data: SetupDataStep()
                     }
                 }
@@ -41,11 +43,11 @@ private struct SetupPage<Content: View>: View {
                 HStack(alignment: .firstTextBaseline) {
                     Wordmark()
                     Spacer()
-                    Text("Step \(step) of 3").font(Typeface.callout).foregroundStyle(.inkMuted)
+                    Text("Step \(step) of 4").font(Typeface.callout).foregroundStyle(.inkMuted)
                 }
                 .padding(.bottom, Spacing.l)
                 HStack(spacing: Spacing.xs) {
-                    ForEach(1...3, id: \.self) { n in
+                    ForEach(1...4, id: \.self) { n in
                         Rectangle().fill(n <= step ? Color.ink : Color.rule).frame(height: 3)
                     }
                 }
@@ -60,17 +62,10 @@ private struct SetupPage<Content: View>: View {
             .padding(Spacing.l)
         }
         .scrollDismissesKeyboard(.interactively)
+        .softTopEdge()
         .pageBackground()
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(showsBackButton ? .automatic : .hidden, for: .navigationBar)
-        .modifier(StatusBarBackdropIf(active: !showsBackButton))
-    }
-}
-
-private struct StatusBarBackdropIf: ViewModifier {
-    let active: Bool
-    func body(content: Content) -> some View {
-        if active { content.statusBarBackdrop() } else { content }
     }
 }
 
@@ -100,13 +95,24 @@ private struct SetupSportsStep: View {
     }
 }
 
+private struct SetupMeasurementsStep: View {
+    let next: () -> Void
+
+    var body: some View {
+        SetupPage(step: 3, title: "Your measurements",
+                  intro: "These personalise Baseline's analysis. Answer “Not sure” where you don't know; you can change them later in Profile.") {
+            MeasurementsForm(submitLabel: "Continue", onSaved: next)
+        }
+    }
+}
+
 private struct SetupDataStep: View {
     @Environment(Session.self) private var session
     @State private var problem: String?
     @State private var busy = false
 
     var body: some View {
-        SetupPage(step: 3, title: "Bring in your training", intro: "You don't need a device account to use Baseline. Here's what's available today.") {
+        SetupPage(step: 4, title: "Bring in your training", intro: "You don't need a device account to use Baseline. Here's what's available today.") {
             VStack(alignment: .leading, spacing: Spacing.xl) {
                 DataSourcesView()
                 FormAlert(message: problem)

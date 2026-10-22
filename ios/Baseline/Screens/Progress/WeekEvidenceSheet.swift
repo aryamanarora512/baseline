@@ -70,7 +70,7 @@ private struct EvidenceRow: View {
                 Text(item.name)
                 Text(item.localDate).font(Typeface.caption).foregroundStyle(.inkMuted)
                 if let reason = item.reason {
-                    Text("Not counted: \(reason)").font(Typeface.callout).foregroundStyle(.rust)
+                    Text("Not counted: \(reason)").font(Typeface.callout).foregroundStyle(.danger)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }

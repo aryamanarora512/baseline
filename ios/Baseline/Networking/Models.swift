@@ -93,7 +93,8 @@ struct ProfileChanges: Encodable, Sendable {
 }
 
 enum SetupStep: Hashable, Sendable {
-    case profile, sports, data
+    /// `measurements` is stored on this device only; the server never reports it as pending.
+    case profile, sports, measurements, data
 }
 
 extension Profile {

@@ -18,10 +18,7 @@ struct DataSourcesView: View {
             }
             .font(Typeface.callout)
             .fixedSize(horizontal: false, vertical: true)
-            .padding(Spacing.l)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(.surface, in: .rect(cornerRadius: Metrics.radius))
-            .overlay(RoundedRectangle(cornerRadius: Metrics.radius).stroke(.rule, lineWidth: 1))
+            .card(padding: Spacing.l)
 
             VStack(alignment: .leading, spacing: 0) {
                 Eyebrow("From your devices").padding(.bottom, Spacing.s)

@@ -33,7 +33,7 @@ struct ProgressPanel: View {
     private static let ranges = [("8w", "8 wk"), ("12w", "12 wk"), ("6m", "6 mo"), ("1y", "1 yr")]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.xl) {
+        BlurStack(spacing: Spacing.xl) {
             if let series, series.hasActivities {
                 panel(series)
             } else if let series, !series.hasActivities {
@@ -42,9 +42,10 @@ struct ProgressPanel: View {
                 FormAlert(message: problem)
                 Button("Try again") { Task { await load() } }.buttonStyle(.secondary)
             } else {
-                ProgressView("Loading your training").frame(maxWidth: .infinity, minHeight: 200)
+                ProgressView("Loading your training").frame(maxWidth: .infinity, minHeight: 200).scrollBlur(.uniform)
             }
         }
+        .scrollBlur(.handledInside)
         .task(id: LoadKey(query: query, dataVersion: session.dataVersion)) { await load() }
         .sheet(item: Binding(get: { evidenceWeek.map(IdentifiedString.init) }, set: { evidenceWeek = $0?.value })) { week in
             WeekEvidenceSheet(query: query, start: week.value)
@@ -77,7 +78,7 @@ struct ProgressPanel: View {
                     .accessibilityLabel("Show \(label)")
             }
             Spacer(minLength: 0)
-            if loading { ProgressView().accessibilityLabel("Updating") }
+            if loading { Text("Updating…").font(Typeface.caption).foregroundStyle(.inkMuted) }
         }
 
         HeadlineView(headline: series.headline)
@@ -86,10 +87,7 @@ struct ProgressPanel: View {
         if let option, !option.available {
             Text(option.reason ?? "This measurement isn't available for these activities.")
                 .foregroundStyle(.inkMuted)
-                .padding(Spacing.l)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(.surface, in: .rect(cornerRadius: Metrics.radius))
-                .overlay(RoundedRectangle(cornerRadius: Metrics.radius).stroke(.rule, lineWidth: 1))
+                .card(padding: Spacing.l)
         } else {
             WeeklyChart(series: series, showMean: showMean, pinnedWeek: $pinnedWeek)
             if let week = series.weeks.first(where: { $0.start == pinnedWeek }) {
@@ -173,6 +171,7 @@ struct ProgressPanel: View {
             Toggle(isOn: $showTable) { Text("Show weeks as a table") }.toggleStyle(CheckboxToggleStyle())
         }
         .font(Typeface.callout)
+        .scrollBlur(.uniform)
     }
 }
 
@@ -193,26 +192,100 @@ private struct HeadlineView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
             Text(headline.label).font(Typeface.callout).foregroundStyle(.inkMuted)
-            Text(headline.display).font(Typeface.title).monospacedDigit()
-            Text(headline.period).font(Typeface.callout)
+            Text(headline.display).font(Typeface.figure).monospacedDigit()
+            Text(headline.period).font(Typeface.body)
             if let change = headline.change {
-                Text(change).font(Typeface.callout).foregroundStyle(.inkMuted).monospacedDigit()
+                Text(change).font(Typeface.body).monospacedDigit()
             }
             if let current = headline.current {
-                Text("\(current.label): \(current.display)").font(Typeface.callout).foregroundStyle(.inkMuted).monospacedDigit()
+                Text("\(current.label): \(current.display)").font(Typeface.callout).monospacedDigit()
             }
         }
         .accessibilityElement(children: .combine)
     }
 }
 
+/// Weekly values as a connected line with an area fill, in the style of the design
+/// reference. Straight segments only (no smoothing), and the line breaks at any
+/// week with nothing recorded, so it never draws a value that wasn't measured.
+/// The week in progress is a faded, unconnected point so a partial week can't
+/// read as a drop.
 private struct WeeklyChart: View {
     let series: ProgressSeries
     let showMean: Bool
     @Binding var pinnedWeek: String?
     @State private var touched: String?
 
-    private static let disciplineColors: KeyValuePairs<String, Color> = ["Swim": .slate, "Bike": .sage, "Run": .rust]
+    private struct Point: Identifiable {
+        let week: ProgressWeek
+        let value: Double
+        let run: Int
+        var id: String { week.start }
+    }
+
+    private var isPace: Bool { series.metric.kind == "pace" }
+
+    /// Complete weeks with a value, numbered into runs separated by weeks without one.
+    private var points: [Point] {
+        var run = 0
+        var out: [Point] = []
+        var lastHadValue = false
+        for week in series.weeks where !week.inProgress {
+            if let value = week.value {
+                out.append(Point(week: week, value: value, run: run))
+                lastHadValue = true
+            } else {
+                if lastHadValue { run += 1 }
+                lastHadValue = false
+            }
+        }
+        return out
+    }
+
+    private var inProgressPoint: (week: ProgressWeek, value: Double)? {
+        guard let week = series.weeks.last, week.inProgress, let value = week.value else { return nil }
+        return (week, value)
+    }
+
+    /// Height of the chart's plot area in points (the 205-point frame minus x-axis labels).
+    private static let plotHeight: Double = 184
+    /// Space above a point that its value label occupies, in points.
+    private static let labelClearance: Double = 34
+
+    /// A rounded step for the y-axis: 1, 2, 2.5, or 5 times a power of ten.
+    private var yStep: Double? {
+        guard !isPace, let top = (points.map(\.value) + [inProgressPoint?.value ?? 0]).max(), top > 0 else { return nil }
+        let raw = top * 1.35 / 3
+        let magnitude = pow(10, floor(log10(raw)))
+        return [1, 2, 2.5, 5, 10].map { $0 * magnitude }.first { $0 >= raw } ?? raw
+    }
+
+    private var yDomain: ClosedRange<Double> {
+        let values = points.map(\.value) + [inProgressPoint?.value].compactMap { $0 }
+        guard let low = values.min(), let high = values.max() else { return 0...1 }
+        if let step = yStep {
+            return 0...(ceil(high * 1.35 / step) * step)
+        }
+        // Pace: fit the observations with some room above for the value label.
+        let pad = max((high - low) * 0.25, 3)
+        return (low - pad)...(high + pad * 2)
+    }
+
+    private var yTicks: AxisMarkValues {
+        if let step = yStep { return .stride(by: step) }
+        return .automatic
+    }
+
+    /// The parts of the selected week's dashed line that don't cross its label:
+    /// from zero up to the point, and from above the label to the top.
+    private func markerSegments(for value: Double) -> [ClosedRange<Double>] {
+        guard let step = yStep, let top = (points.map(\.value) + [inProgressPoint?.value ?? 0]).max() else { return [] }
+        let maximum = ceil(top * 1.35 / step) * step
+        let gap = maximum * Self.labelClearance / Self.plotHeight
+        var segments = [0...value]
+        if value + gap < maximum { segments.append((value + gap)...maximum) }
+        return segments
+    }
 
     private var tickWeeks: [String] {
         let step = max(1, Int((Double(series.weeks.count) / 5).rounded(.up)))
@@ -220,144 +293,246 @@ private struct WeeklyChart: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.s) {
+        VStack(alignment: .leading, spacing: Spacing.m) {
             chart
-                .chartXSelection(value: $touched)
-                .onChange(of: touched) { _, week in if let week { pinnedWeek = week } }
-                .chartXAxis {
-                    AxisMarks(values: tickWeeks) { value in
-                        AxisValueLabel {
-                            if let start = value.as(String.self), let week = series.weeks.first(where: { $0.start == start }) {
-                                Text(week.label).font(Typeface.caption)
-                            }
-                        }
-                    }
-                }
-                .chartYAxis {
-                    AxisMarks(position: .leading) { value in
-                        AxisGridLine().foregroundStyle(Color.rule)
-                        AxisValueLabel {
-                            if let number = value.as(Double.self) {
-                                Text(axisLabel(number)).font(Typeface.caption).monospacedDigit()
-                            }
-                        }
-                    }
-                }
-                // Every week in the range stays on the axis, including weeks with nothing
-                // recorded, so the spacing between bars is real time.
-                .chartXScale(domain: series.weeks.map(\.start))
-                .frame(height: 220)
+                .frame(height: 205)
                 .accessibilityLabel("\(series.metric.label) by week, \(series.metric.unit)")
-
             legend
         }
     }
 
-    @ViewBuilder
     private var chart: some View {
-        if series.metric.kind == "stacked" {
-            Chart {
-                ForEach(series.weeks) { week in
-                    ForEach(week.segments, id: \.key) { segment in
-                        BarMark(x: .value("Week", week.start), y: .value(series.metric.unit, segment.value ?? 0))
-                            .foregroundStyle(by: .value("Discipline", segment.label))
-                            .opacity(week.inProgress ? 0.4 : 1)
-                            .accessibilityLabel("\(week.period), \(segment.label)")
-                            .accessibilityValue(segment.display)
-                    }
-                    meanMark(week)
-                    pinMark(week)
+        Chart {
+            ForEach(points) { point in
+                LineMark(
+                    x: .value("Week", point.week.start),
+                    y: .value(series.metric.unit, point.value),
+                    series: .value("Run", "line-\(point.run)")
+                )
+                .interpolationMethod(.linear)
+                .foregroundStyle(Color.chartLine)
+                .lineStyle(StrokeStyle(lineWidth: 1.8, lineCap: .round, lineJoin: .round))
+                .accessibilityHidden(true)
+            }
+
+            if showMean {
+                ForEach(series.weeks.filter { $0.rollingMean != nil }) { week in
+                    LineMark(
+                        x: .value("Week", week.start),
+                        y: .value("Mean", week.rollingMean ?? 0),
+                        series: .value("Run", "mean")
+                    )
+                    .interpolationMethod(.linear)
+                    .foregroundStyle(Color.ink.opacity(0.7))
+                    .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
+                    .accessibilityLabel("\(week.period), 4-week mean")
+                    .accessibilityValue(week.rollingMeanDisplay ?? "")
                 }
             }
-            .chartForegroundStyleScale(Self.disciplineColors)
-            .chartLegend(.hidden)
-        } else {
-            Chart {
-                ForEach(series.weeks) { week in
-                    if let value = week.value {
-                        if series.metric.kind == "pace" {
-                            PointMark(x: .value("Week", week.start), y: .value("Pace", value))
-                                .symbolSize(80)
-                                .foregroundStyle(week.inProgress ? Color.slate.opacity(0.4) : Color.slate)
-                                .accessibilityLabel(week.period)
-                                .accessibilityValue(week.display + (week.inProgress ? ", week in progress" : ""))
-                        } else {
-                            BarMark(x: .value("Week", week.start), y: .value(series.metric.unit, value))
-                                .foregroundStyle(week.inProgress ? Color.slate.opacity(0.4) : Color.slate)
-                                .accessibilityLabel(week.period)
-                                .accessibilityValue(week.display + (week.inProgress ? ", week in progress" : ""))
+
+            // Dashed line through the selected week, broken where its value label sits
+            // (as in the design reference), so it never runs through the text.
+            if let selected = points.first(where: { $0.week.start == pinnedWeek }) {
+                ForEach(Array(markerSegments(for: selected.value).enumerated()), id: \.offset) { _, segment in
+                    RuleMark(x: .value("Week", selected.week.start),
+                             yStart: .value("From", segment.lowerBound), yEnd: .value("To", segment.upperBound))
+                        .foregroundStyle(Color.ink.opacity(0.75))
+                        .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
+                        .accessibilityHidden(true)
+                }
+            }
+
+            ForEach(points) { point in
+                let isSelected = point.week.start == pinnedWeek
+                PointMark(x: .value("Week", point.week.start), y: .value(series.metric.unit, point.value))
+                    .symbol { PointSymbol(selected: isSelected) }
+                    .annotation(position: .top, spacing: 6, overflowResolution: .init(x: .fit(to: .chart), y: .disabled)) {
+                        if isSelected {
+                            Text(point.week.display).font(Typeface.callout).foregroundStyle(.ink).monospacedDigit()
                         }
                     }
-                    meanMark(week)
-                    pinMark(week)
+                    .accessibilityLabel(point.week.period)
+                    .accessibilityValue(point.week.display)
+            }
+
+            if let current = inProgressPoint {
+                PointMark(x: .value("Week", current.week.start), y: .value(series.metric.unit, current.value))
+                    .symbol { InProgressSymbol() }
+                    .accessibilityLabel(current.week.period)
+                    .accessibilityValue("\(current.week.display), week in progress")
+            }
+        }
+        // Every week in the range stays on the axis, including weeks with nothing
+        // recorded, so the spacing between points is real time.
+        .chartXScale(domain: series.weeks.map(\.start))
+        // Volume starts at zero and tops out at a round number with room for the value
+        // label; pace has no meaningful zero, so its axis fits the data.
+        .chartYScale(domain: yDomain)
+        .chartXSelection(value: $touched)
+        .onChange(of: touched) { _, week in
+            if let week, points.contains(where: { $0.week.start == week }) { pinnedWeek = week }
+        }
+        .chartXAxis {
+            AxisMarks(values: tickWeeks) { value in
+                AxisGridLine(centered: true, stroke: StrokeStyle(lineWidth: 1)).foregroundStyle(Color.ink.opacity(0.16))
+                AxisValueLabel(centered: true) {
+                    if let start = value.as(String.self), let week = series.weeks.first(where: { $0.start == start }) {
+                        Text(week.label).font(Typeface.axis).foregroundStyle(.ink).fixedSize()
+                    }
                 }
             }
-            // Pace has no meaningful zero, so the axis fits the observations.
-            .chartYScale(domain: .automatic(includesZero: series.metric.kind != "pace"))
+        }
+        .chartYAxis {
+            AxisMarks(position: .leading, values: yTicks) { value in
+                AxisGridLine(stroke: StrokeStyle(lineWidth: 1, dash: [3, 2.5])).foregroundStyle(Color.ink.opacity(0.22))
+                AxisValueLabel {
+                    if let number = value.as(Double.self) {
+                        Text(axisLabel(number)).font(Typeface.axis).foregroundStyle(.ink).monospacedDigit()
+                    }
+                }
+            }
+        }
+        .chartPlotStyle { plot in
+            plot.overlay(alignment: .bottom) {
+                if !isPace { Rectangle().fill(Color.ink.opacity(0.25)).frame(height: 1) }
+            }
+        }
+        .chartBackground { proxy in
+            if !isPace { LineGlow(proxy: proxy, runs: runs) }
         }
     }
 
-    @ChartContentBuilder
-    private func meanMark(_ week: ProgressWeek) -> some ChartContent {
-        if showMean, let mean = week.rollingMean {
-            LineMark(x: .value("Week", week.start), y: .value("Mean", mean), series: .value("Line", "mean"))
-                .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [5, 3]))
-                .foregroundStyle(Color.ink)
-                .accessibilityLabel("\(week.period), 4-week mean")
-                .accessibilityValue(week.rollingMeanDisplay ?? "")
-        }
-    }
-
-    @ChartContentBuilder
-    private func pinMark(_ week: ProgressWeek) -> some ChartContent {
-        if week.start == pinnedWeek {
-            // A thin dashed line marks the selected week; shading is reserved for "in progress".
-            RuleMark(x: .value("Week", week.start))
-                .foregroundStyle(Color.ink.opacity(0.6))
-                .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
-                .accessibilityHidden(true)
-        }
+    /// Plot positions of each connected run of points.
+    private var runs: [[(x: String, y: Double)]] {
+        Dictionary(grouping: points, by: \.run).sorted { $0.key < $1.key }.map { $0.value.map { ($0.week.start, $0.value) } }
     }
 
     private var legend: some View {
-        FlowLayout(spacing: Spacing.m) {
-            if series.metric.kind == "stacked" {
-                ForEach(Array(Self.disciplineColors), id: \.key) { label, color in
-                    HStack(spacing: Spacing.xs) {
-                        Rectangle().fill(color).frame(width: 12, height: 12)
-                        Text(label)
-                    }
+        FlowLayout(spacing: Spacing.l) {
+            HStack(spacing: Spacing.s) {
+                LegendLine()
+                Text("Weekly \(series.metric.label.lowercased())")
+            }
+            if inProgressPoint != nil {
+                HStack(spacing: Spacing.s) {
+                    InProgressSymbol()
+                    Text("Week in progress")
                 }
             }
-            HStack(spacing: Spacing.xs) {
-                Rectangle().fill(Color.slate.opacity(0.4)).frame(width: 12, height: 12)
-                Text("Lighter: week in progress")
-            }
-            HStack(spacing: Spacing.xs) {
-                Rectangle().stroke(style: StrokeStyle(lineWidth: 1, dash: [3, 3])).frame(width: 1, height: 12)
-                Text("Dashed line: selected week")
-            }
-            if showMean, series.metric.kind != "pace" {
-                HStack(spacing: Spacing.xs) {
-                    Rectangle().fill(Color.ink).frame(width: 14, height: 1.5)
-                    Text("Dashed: \(series.rollingMeanLabel ?? "")")
+            if showMean, !isPace, let label = series.rollingMeanLabel {
+                HStack(spacing: Spacing.s) {
+                    Rectangle().stroke(style: StrokeStyle(lineWidth: 1.5, dash: [5, 4])).frame(width: 28, height: 0)
+                        .foregroundStyle(Color.ink.opacity(0.7))
+                    Text(label.prefix(1).uppercased() + label.dropFirst())
                 }
             }
-            if series.metric.kind == "pace" {
+            if isPace {
                 Text("Lower is faster")
             }
         }
-        .font(Typeface.caption)
-        .foregroundStyle(.inkMuted)
+        .font(Typeface.callout)
+        .foregroundStyle(.ink)
         .accessibilityElement(children: .combine)
     }
 
     private func axisLabel(_ number: Double) -> String {
-        if series.metric.kind == "pace" {
+        if isPace {
             let total = Int(number.rounded())
             return String(format: "%d:%02d", total / 60, total % 60)
         }
         return number.formatted(.number.precision(.fractionLength(0...1)))
+    }
+}
+
+/// The orange fill under the line. It fades with distance *below the line* (not
+/// across the whole chart), fitted to the design reference: about 55% opacity at
+/// the line, gone roughly 90 points below. Drawn as thin bands that follow the
+/// line's shape and are clipped to the area between the line and zero.
+private struct LineGlow: View {
+    let proxy: ChartProxy
+    let runs: [[(x: String, y: Double)]]
+
+    private static let reach: CGFloat = 90
+    private static let step: CGFloat = 2
+
+    var body: some View {
+        GeometryReader { geometry in
+            if let plotFrame = proxy.plotFrame {
+                let origin = geometry[plotFrame].origin
+                Canvas { context, _ in
+                    guard let zero = proxy.position(forY: 0.0) else { return }
+                    let baseline = origin.y + zero
+                    for run in runs {
+                        let line = run.compactMap { point -> CGPoint? in
+                            guard let x = proxy.position(forX: point.x), let y = proxy.position(forY: point.y) else { return nil }
+                            return CGPoint(x: origin.x + x, y: origin.y + y)
+                        }
+                        guard line.count >= 2, let first = line.first, let last = line.last else { continue }
+                        // addLines starts a new sub-path, so the whole outline goes in one call.
+                        var area = Path()
+                        area.addLines([CGPoint(x: first.x, y: baseline)] + line + [CGPoint(x: last.x, y: baseline)])
+                        area.closeSubpath()
+                        context.drawLayer { layer in
+                            layer.clip(to: area)
+                            var offset: CGFloat = 0
+                            while offset < Self.reach {
+                                // One closed strip: the line shifted down by `offset`, back along the
+                                // line shifted by `offset + step`.
+                                let top = line.map { CGPoint(x: $0.x, y: $0.y + offset) }
+                                let bottom = line.reversed().map { CGPoint(x: $0.x, y: $0.y + offset + Self.step) }
+                                var band = Path()
+                                band.addLines(top + bottom)
+                                band.closeSubpath()
+                                let opacity = 0.55 * pow(1 - (offset + Self.step / 2) / Self.reach, 1.4)
+                                layer.fill(band, with: .color(Color.chartLine.opacity(opacity)))
+                                offset += Self.step
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+/// Hollow navy-centred point; the selected week becomes a filled orange point with a glow.
+private struct PointSymbol: View {
+    let selected: Bool
+
+    var body: some View {
+        if selected {
+            ZStack {
+                Circle().fill(Color.chartLine.opacity(0.3)).frame(width: 24, height: 24).blur(radius: 0.6)
+                Circle().fill(Color.chartLine).frame(width: 13, height: 13)
+            }
+        } else {
+            Circle()
+                .fill(Color.chartPoint)
+                .frame(width: 9.5, height: 9.5)
+                .overlay(Circle().stroke(Color.chartLine, lineWidth: 1.7))
+        }
+    }
+}
+
+private struct InProgressSymbol: View {
+    var body: some View {
+        Circle()
+            .stroke(Color.chartLine.opacity(0.7), style: StrokeStyle(lineWidth: 1.5, dash: [2.5, 2]))
+            .frame(width: 9.5, height: 9.5)
+    }
+}
+
+/// The legend's line-with-point swatch.
+private struct LegendLine: View {
+    var body: some View {
+        ZStack {
+            Rectangle().fill(Color.chartLine).frame(width: 34, height: 1.8)
+            Circle()
+                .fill(Color.chartPoint)
+                .frame(width: 9.5, height: 9.5)
+                .overlay(Circle().stroke(Color.chartLine, lineWidth: 1.7))
+        }
     }
 }
 
@@ -385,18 +560,15 @@ private struct SelectedWeekCard: View {
                 .font(Typeface.callout)
             }
             if let mean = week.rollingMeanDisplay, let label = series.rollingMeanLabel {
-                Text("\(label): \(mean)").font(Typeface.callout).foregroundStyle(.inkMuted)
+                Text("\(label): \(mean)").font(Typeface.callout)
             }
-            ForEach(week.notes, id: \.self) { Text($0).font(Typeface.callout).foregroundStyle(.inkMuted) }
+            ForEach(week.notes, id: \.self) { Text($0).font(Typeface.callout) }
             if week.activityCount > 0 {
                 Button("View activities (\(week.activityCount))", action: viewActivities)
                     .buttonStyle(.quiet)
             }
         }
-        .padding(Spacing.l)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.surface, in: .rect(cornerRadius: Metrics.radius))
-        .overlay(RoundedRectangle(cornerRadius: Metrics.radius).stroke(.rule, lineWidth: 1))
+        .card()
         .accessibilityElement(children: .contain)
     }
 }
@@ -453,7 +625,7 @@ private struct WeekTable: View {
     let open: (String) -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
+        BlurStack(spacing: 0) {
             ForEach(series.weeks.reversed()) { week in
                 Button { open(week.start) } label: {
                     HStack(alignment: .firstTextBaseline) {
@@ -474,6 +646,7 @@ private struct WeekTable: View {
                 .overlay(alignment: .bottom) { Rule() }
             }
         }
+        .scrollBlur(.handledInside)
     }
 }
 
