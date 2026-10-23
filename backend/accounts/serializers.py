@@ -59,6 +59,7 @@ class ProfileSerializer(serializers.ModelSerializer):
             "swim_unit",
             "week_start",
             "goal",
+            "threshold_hr",
             "primary_sport",
             "additional_sports",
             "powerlifting_emphasis",
@@ -71,6 +72,11 @@ class ProfileSerializer(serializers.ModelSerializer):
 
     def validate_goal(self, value):
         return value.strip()
+
+    def validate_threshold_hr(self, value):
+        if value is not None and not 100 <= value <= 220:
+            raise serializers.ValidationError("Enter a threshold heart rate between 100 and 220 bpm.")
+        return value
 
     def validate(self, attrs):
         primary = attrs.get("primary_sport", self.instance.primary_sport if self.instance else "")

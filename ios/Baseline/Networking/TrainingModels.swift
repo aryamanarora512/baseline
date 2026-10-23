@@ -45,6 +45,7 @@ struct Activity: Decodable, Identifiable, Equatable, Sendable {
     var sourceDetail: SourceDetail
     var multisportGroup: String?
     var display: ActivityDisplay
+    var hasSamples: Bool?
 
     var isManual: Bool { source == "manual" }
     var sportView: SportView? { SportView(rawValue: sport) }

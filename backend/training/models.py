@@ -84,6 +84,9 @@ class Activity(models.Model):
 
     # Short machine-readable notes about what is missing or excluded, e.g. "no_length_data".
     quality_flags = models.JSONField(default=list, blank=True)
+    # FTP-independent ride summary (power, heart rate, cadence, histograms) computed at
+    # import by ride_analysis.summarise; None when no samples were recorded.
+    analysis_summary = models.JSONField(null=True, blank=True)
     notes = models.TextField(blank=True, max_length=2000)
 
     source = models.CharField(max_length=8, choices=Source.choices)
@@ -105,3 +108,82 @@ class Activity(models.Model):
     @staticmethod
     def new_group() -> uuid.UUID:
         return uuid.uuid4()
+
+
+class ActivityStream(models.Model):
+    """Recorded samples for one activity, stored as arrays in a single row rather
+    than one database row per sample (a 2-hour ride is about 7,000 samples)."""
+
+    MAX_SAMPLES = 86_400  # 24 hours at 1 Hz
+
+    activity = models.OneToOneField(Activity, on_delete=models.CASCADE, related_name="stream")
+    # Seconds since the activity started, one per sample; spacing can be irregular.
+    offsets = models.JSONField()
+    # One value per sample, None where the sensor recorded nothing. The whole
+    # channel is None when the file had no such sensor.
+    power = models.JSONField(null=True, blank=True)
+    heart_rate = models.JSONField(null=True, blank=True)
+    cadence = models.JSONField(null=True, blank=True)
+
+    def __str__(self):
+        return f"Samples for {self.activity}"
+
+
+class FtpRecord(models.Model):
+    """A dated functional threshold power the athlete entered. Never inferred."""
+
+    class Source(models.TextChoices):
+        ENTERED = "entered", "Entered by you"
+        TEST = "test", "From a test you did"
+
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="ftp_records")
+    watts = models.PositiveSmallIntegerField()
+    effective_date = models.DateField()
+    source = models.CharField(max_length=8, choices=Source.choices, default=Source.ENTERED)
+    note = models.CharField(max_length=140, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-effective_date", "-created_at"]
+
+    def __str__(self):
+        return f"{self.watts} W from {self.effective_date}"
+
+
+class Recommendation(models.Model):
+    """Every suggestion the planning engine made, what it was based on, and how
+    the athlete responded. This log is the training data for any future model."""
+
+    class Response(models.TextChoices):
+        NONE = "", "No response"
+        ACCEPTED = "accepted", "Added to schedule"
+        DISMISSED = "dismissed", "Dismissed"
+
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="recommendations")
+    created_at = models.DateTimeField(auto_now_add=True)
+    for_date = models.DateField()
+    engine_version = models.CharField(max_length=16)
+    rule_id = models.CharField(max_length=40)
+    workout_key = models.CharField(max_length=40)
+    alternatives = models.JSONField(default=list)
+    # The facts the rule used: recent sessions with their categories and intensities.
+    evidence = models.JSONField(default=list)
+    inputs_digest = models.CharField(max_length=64)
+    response = models.CharField(max_length=10, choices=Response.choices, blank=True, default="")
+    chosen_workout_key = models.CharField(max_length=40, blank=True)
+    responded_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        constraints = [models.UniqueConstraint(fields=["owner", "inputs_digest"], name="one_recommendation_per_state")]
+
+
+class PlannedWorkout(models.Model):
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="planned_workouts")
+    date = models.DateField()
+    workout_key = models.CharField(max_length=40)
+    recommendation = models.ForeignKey(Recommendation, on_delete=models.SET_NULL, null=True, blank=True, related_name="planned")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["date", "created_at"]

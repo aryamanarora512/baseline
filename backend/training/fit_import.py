@@ -11,7 +11,8 @@ from datetime import datetime, timedelta
 
 from garmin_fit_sdk import Decoder, Stream
 
-PARSER_VERSION = "fit-1"
+PARSER_VERSION = "fit-2"  # fit-2: per-second records (power, heart rate, cadence)
+MAX_SAMPLES = 86_400
 MAX_FIT_BYTES = 10 * 1024 * 1024  # long 1 Hz rides are a few MB
 
 SPORTS = {"cycling": "cycling", "running": "running", "swimming": "swimming", "transition": "transition"}
@@ -40,6 +41,12 @@ class ParsedSession:
     active_swim_seconds: float | None = None
     pace_distance_m: float | None = None
     quality_flags: list[str] = field(default_factory=list)
+    # Per-second records within this session: offsets from start, and channels
+    # (None when the file has no such sensor; None entries where a sample is missing).
+    offsets: list[float] = field(default_factory=list)
+    power: list | None = None
+    heart_rate: list | None = None
+    cadence: list | None = None
 
 
 @dataclass
@@ -77,6 +84,7 @@ def parse_fit(data: bytes) -> ParsedFile:
         raise FitImportError("This FIT file has no activity sessions in it.")
 
     lengths = messages.get("length_mesgs") or []
+    records = [r for r in messages.get("record_mesgs") or [] if isinstance(r.get("timestamp"), datetime)]
     sessions: list[ParsedSession] = []
     skipped: list[str] = []
     for index, raw in enumerate(raw_sessions):
@@ -88,7 +96,9 @@ def parse_fit(data: bytes) -> ParsedFile:
         if not isinstance(started_at, datetime):
             skipped.append(f"Session {index + 1} has no start time.")
             continue
-        sessions.append(_session(index, sport, raw, started_at, lengths))
+        session = _session(index, sport, raw, started_at, lengths)
+        _attach_records(session, records)
+        sessions.append(session)
 
     if not sessions:
         raise FitImportError(" ".join(skipped) or "This FIT file has no supported sessions.")
@@ -137,6 +147,24 @@ def _session(index: int, sport: str, raw: dict, started_at: datetime, lengths: l
     if sport == "swimming":
         _summarise_swim(session, raw, lengths)
     return session
+
+
+def _attach_records(session: ParsedSession, records: list[dict]) -> None:
+    """Samples recorded during this session, as offsets from its start. In a
+    multisport file each leg gets only its own records."""
+    if session.sport == "transition":
+        return
+    end = session.started_at + timedelta(seconds=(session.elapsed_seconds or 0) + 1)
+    own = [r for r in records if session.started_at <= r["timestamp"] < end]
+    if len(own) > MAX_SAMPLES:
+        session.quality_flags.append("samples_truncated")
+        own = own[:MAX_SAMPLES]
+    if not own:
+        return
+    session.offsets = [(r["timestamp"] - session.started_at).total_seconds() for r in own]
+    for channel in ("power", "heart_rate", "cadence"):
+        values = [_number(r.get(channel)) for r in own]
+        setattr(session, channel, values if any(v is not None for v in values) else None)
 
 
 def _summarise_swim(session: ParsedSession, raw: dict, lengths: list[dict]) -> None:

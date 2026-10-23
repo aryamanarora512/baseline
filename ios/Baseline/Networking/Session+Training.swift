@@ -54,3 +54,55 @@ extension Session {
         return try await authorized { try await api.get("/api/progress/week/", query: items) }
     }
 }
+
+/// Ride analysis, training zones, the next-workout recommendation, and the schedule.
+extension Session {
+    func analysis(activityID: Int) async throws -> RideAnalysis {
+        try await authorized { try await api.get("/api/activities/\(activityID)/analysis/") }
+    }
+
+    func analysableRides() async throws -> ActivityList {
+        try await authorized { try await api.get("/api/activities/", query: ["sport": "cycling", "analysis": "1"]) }
+    }
+
+    func ftpState() async throws -> FtpState {
+        try await authorized { try await api.get("/api/ftp/") }
+    }
+
+    func saveFtp(_ input: FtpInput) async throws -> FtpValue {
+        let saved: FtpValue = try await authorized { try await api.send("POST", "/api/ftp/", body: input) }
+        trainingDataChanged()
+        return saved
+    }
+
+    func deleteFtp(id: Int) async throws {
+        try await authorized { try await api.sendWithoutResponse("DELETE", "/api/ftp/\(id)/") }
+        trainingDataChanged()
+    }
+
+    func nextWorkout() async throws -> NextWorkoutState {
+        try await authorized { try await api.get("/api/next-workout/") }
+    }
+
+    func workout(key: String, ftp: Int?) async throws -> Workout {
+        try await authorized { try await api.get("/api/workouts/\(key)/", query: ftp.map { ["ftp": String($0)] } ?? [:]) }
+    }
+
+    func schedule(_ input: PlanInput) async throws -> ScheduledWorkout {
+        let planned: ScheduledWorkout = try await authorized { try await api.send("POST", "/api/schedule/", body: input) }
+        trainingDataChanged()
+        return planned
+    }
+
+    func unschedule(id: Int) async throws {
+        try await authorized { try await api.sendWithoutResponse("DELETE", "/api/schedule/\(id)/") }
+        trainingDataChanged()
+    }
+
+    func dismiss(recommendationID: Int) async throws {
+        try await authorized {
+            try await api.sendWithoutResponse("POST", "/api/recommendations/\(recommendationID)/response/", body: ["response": "dismissed"])
+        }
+        trainingDataChanged()
+    }
+}

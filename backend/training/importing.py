@@ -4,8 +4,9 @@ import hashlib
 
 from django.db import transaction
 
+from . import ride_analysis
 from .fit_import import PARSER_VERSION, ParsedFile
-from .models import Activity, ImportedFile
+from .models import Activity, ActivityStream, ImportedFile
 from .serializers import SPORT_NOUNS
 
 
@@ -28,8 +29,10 @@ def save_import(user, file_name: str, data: bytes, parsed: ParsedFile, settings,
             content_hash=content_hash(data), size_bytes=len(data), device=parsed.device,
             file_created_at=parsed.file_created_at, parser_version=PARSER_VERSION,
         )
-        return [
-            Activity.objects.create(
+        activities = []
+        for s in parsed.sessions:
+            has_samples = bool(s.offsets) and any(c is not None for c in (s.power, s.heart_rate, s.cadence))
+            activity = Activity.objects.create(
                 owner=user, source=Activity.Source.FIT, source_file=record, multisport_group=group,
                 name=f"{name_prefix}{default_name(s.sport, s.started_at, settings)}", notes=notes,
                 sport=s.sport, started_at=s.started_at,
@@ -38,6 +41,10 @@ def save_import(user, file_name: str, data: bytes, parsed: ParsedFile, settings,
                 pool_length_m=s.pool_length_m, pool_length_unit=s.pool_length_unit,
                 active_swim_seconds=s.active_swim_seconds, pace_distance_m=s.pace_distance_m,
                 quality_flags=s.quality_flags,
+                analysis_summary=ride_analysis.summarise(s.offsets, s.power, s.heart_rate, s.cadence) if has_samples else None,
             )
-            for s in parsed.sessions
-        ]
+            if has_samples:
+                ActivityStream.objects.create(activity=activity, offsets=s.offsets, power=s.power,
+                                              heart_rate=s.heart_rate, cadence=s.cadence)
+            activities.append(activity)
+        return activities

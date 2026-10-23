@@ -53,6 +53,8 @@ struct Profile: Codable, Equatable, Sendable {
     var swimUnit: SwimUnit
     var weekStart: WeekStart
     var goal: String
+    /// Heart rate the athlete can hold for about an hour; anchors heart-rate zones.
+    var thresholdHr: Int?
     /// Empty until the person chooses a main sport.
     var primarySport: String
     var additionalSports: [Sport]
@@ -86,6 +88,7 @@ struct ProfileChanges: Encodable, Sendable {
     var swimUnit: SwimUnit?
     var weekStart: WeekStart?
     var goal: String?
+    var thresholdHr: Int?
     var primarySport: Sport?
     var additionalSports: [Sport]?
     var powerliftingEmphasis: Bool?

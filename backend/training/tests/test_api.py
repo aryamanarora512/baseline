@@ -222,7 +222,7 @@ class IsolationTests(APITestCase):
         upload(self.client, single("ride", last_week_at(2), 90, 42.5), name="alice-ride.fit")
         upload(self.bob_client, single("run", last_week_at(3), 40, 8.0), name="bob-run.fit")
         export = self.client.get("/api/account/export/").json()
-        self.assertEqual(export["format_version"], 2)
+        self.assertEqual(export["format_version"], 3)
         self.assertEqual(sorted(a["name"] for a in export["activities"]), ["Afternoon ride", "Alice's ride"])
         self.assertEqual([f["file_name"] for f in export["imported_files"]], ["alice-ride.fit"])
         self.assertNotIn("bob-run.fit", json.dumps(export))

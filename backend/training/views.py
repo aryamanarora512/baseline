@@ -55,6 +55,8 @@ class ActivityListView(APIView):
         activities = Activity.objects.filter(owner=request.user).select_related("source_file")
         if sport := request.query_params.get("sport"):
             activities = activities.filter(sport__in=progress.SPORT_ACTIVITIES.get(sport, [sport]))
+        if request.query_params.get("analysis") == "1":
+            activities = activities.filter(analysis_summary__isnull=False)
         return Response({
             "count": activities.count(),
             "results": ActivitySerializer(activities[:200], many=True, context={"settings": settings}).data,

@@ -44,6 +44,7 @@ class ActivitySerializer(serializers.ModelSerializer):
     display = serializers.SerializerMethodField()
     quality_notes = serializers.SerializerMethodField()
     source_detail = serializers.SerializerMethodField()
+    has_samples = serializers.SerializerMethodField()
 
     class Meta:
         model = Activity
@@ -52,7 +53,7 @@ class ActivitySerializer(serializers.ModelSerializer):
             "elapsed_seconds", "timer_seconds", "distance_m", "elevation_gain_m",
             "environment", "is_virtual", "pool_length_m", "pool_length_unit",
             "active_swim_seconds", "pace_distance_m", "quality_flags", "quality_notes",
-            "notes", "source", "source_detail", "multisport_group", "display",
+            "notes", "source", "source_detail", "multisport_group", "display", "has_samples",
         ]
         read_only_fields = fields
 
@@ -67,6 +68,9 @@ class ActivitySerializer(serializers.ModelSerializer):
 
     def get_quality_notes(self, obj):
         return [QUALITY_NOTES[f] for f in obj.quality_flags if f in QUALITY_NOTES]
+
+    def get_has_samples(self, obj):
+        return obj.analysis_summary is not None
 
     def get_source_detail(self, obj):
         if obj.source_file is None:

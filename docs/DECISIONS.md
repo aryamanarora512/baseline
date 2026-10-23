@@ -4,6 +4,27 @@ Each entry records what we chose, why, and what would make us change it. Newest 
 
 ---
 
+### 030 · Planning heuristics are versioned rules, logged for a future model
+**Chose:** a deterministic rule engine (`next-1`) with seven named rules, each returning a workout, two alternatives, a plain-language reason, the rides it used, data support, and limits. Every situation is logged once (`Recommendation`, unique per input digest) with the athlete's response, and the log is exported.
+**Why:** there's no labelled data to train a classifier on, and a model trained on nothing is a less transparent rule set. Rules can be explained in an interview and checked by a coach; the log turns use into training data. See docs/NEXT_WORKOUT_ENGINE.md.
+**Revisit:** once there are several months of logged decisions with check-in outcomes, a model can predict effort or completion to inform (not replace) the rules.
+
+### 029 · FTP and threshold heart rate live on the server
+**Chose:** FTP as a dated history (`FtpRecord`: watts, effective date, entered/test) and threshold heart rate on the profile, both on the server.
+**Why:** they anchor zones, intensity, and load, which are computed server-side. They're training settings rather than the body measurements the athlete asked to keep on the phone (decision 026). The engine uses neither body measurements nor resting heart rate.
+**Revisit:** if the athlete wants these on-device too, analytics needing them must move to the phone.
+
+### 028 · Samples as arrays in one row; FTP-independent summary at import
+**Chose:** `ActivityStream` holds `offsets`, `power`, `heart_rate`, and `cadence` arrays (one row per activity, ≈ 7,000 samples per 2 h). `Activity.analysis_summary` holds FTP-independent values: averages, weighted power, peaks, decoupling, and 1-W / 1-bpm histograms.
+**Why:** no millions of per-sample rows, and a histogram lets zone times be recomputed exactly for any FTP without rereading samples. The recommender reads only summaries; charts read the stream. Changing a formula bumps `CALCULATION_VERSION`, and `recompute_ride_summaries` rebuilds every summary from the stored samples.
+**Revisit:** if ride files get long (12 h+) or numerous, move streams to compressed blobs or object storage.
+
+### 027 · A dropout is held for at most 5 seconds
+**Chose:** the same 5-second allowance for a missing record and for a record without a value; after 5 s the value is missing. Pauses longer than 5 s split the ride.
+**Why:** power meters routinely drop single samples. Treating each as a hole made most 20-minute bests unavailable on realistic data (found while generating fixtures), while 5 s is too short to invent effort. Tests cover both sides of the limit.
+
+---
+
 ### 026 · Body measurements stay on the device
 **Chose (athlete's requirement, 21 Oct 2026):** height, weight, birth year, resting heart rate, inseam, bike type, and crank length are stored in one JSON file per account under Application Support. The file is encrypted with Data Protection `.complete` (unreadable while locked), excluded from iCloud and computer backups, and named by a SHA-256 of the email. Nothing is sent to the API; the server log was checked after saving. The app's own data export adds them as `device_only_measurements`; deleting the account or tapping "Delete measurements" removes the file.
 **Why:** the athlete wants these used only by Baseline's own models, never shared. Keeping them off the server makes that true by construction, rather than by policy.

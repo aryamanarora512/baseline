@@ -53,6 +53,33 @@ pace per 100 = Σ active swim seconds / Σ distance swum in those seconds (in th
 - Distances are shown per discipline in their own units and never added together.
 - Strength isn't part of the triathlon series.
 
+## Ride analysis (calculation ride-2)
+
+Computed from per-second FIT records (`training/ride_analysis.py`). Samples are stored as arrays in one row per activity (`ActivityStream`); an FTP-independent summary is stored with the activity at import.
+
+| Rule | Detail |
+| --- | --- |
+| Pauses | A gap of more than 5 s between samples starts a new segment. Nothing is bridged across a pause, no rolling window spans one, and paused time isn't counted. |
+| Dropouts | A missing second (no record, or a record without the value) takes the last known value for at most 5 s; after that it's missing. |
+| Missing ≠ zero | Missing values are excluded. A recorded 0 W (coasting) is a real zero and counts toward averages. |
+
+| Metric | Definition |
+| --- | --- |
+| Average power | Mean over recorded seconds with power, including 0 W. |
+| Weighted power | (mean of (30-s rolling average)⁴)^¼, over windows within one segment with no missing seconds. |
+| Intensity | Weighted power ÷ FTP on the ride's date. |
+| Training load | Hours with power × intensity² × 100 (one hour at FTP = 100). |
+| Best recorded power | Highest average over 5 s / 1 / 5 / 20 min of continuous recording. A 20-min best is **not** FTP. |
+| Power zones | Fractions of FTP: Z1 < 56%, Z2 56–75%, Z3 76–90%, Z4 91–105%, Z5 106–120%, Z6 121–150%, Z7 > 150%. Computed from a 1-W histogram, so exact for any FTP. |
+| Heart-rate zones | Fractions of threshold HR: Z1 < 69%, Z2 69–83%, Z3 84–94%, Z4 95–105%, Z5 ≥ 106%. |
+| Power per heartbeat | Weighted power ÷ average heart rate. Compare only between similar rides. |
+| Aerobic decoupling | Change in (power ÷ heart rate) from the first half to the second half of the time where both are recorded. Reported only with ≥ 40 min of both, and only for steady rides (weighted ÷ average power ≤ 1.05). Descriptive, never a diagnosis. |
+| Cadence | Average while pedalling (cadence > 0). |
+
+In-app labels avoid third-party trademarks; the formulas follow the published Coggan conventions.
+
+FTP is a dated history the athlete enters. Each ride uses the FTP in effect on its local date. If the ride predates every record, the earliest FTP is used and the screen says so. Baseline never infers FTP from rides.
+
 ## Not yet calculated
 
-FTP history, best-effort power, saved benchmarks, strength sets, running routes, and weekly review observations. See [ROADMAP.md](ROADMAP.md). Nothing on the Progress screen estimates any of these.
+Saved benchmarks, strength sets, running routes, weekly training-load trends, and weekly review observations. See [ROADMAP.md](ROADMAP.md). Nothing on the Progress screen estimates any of these.

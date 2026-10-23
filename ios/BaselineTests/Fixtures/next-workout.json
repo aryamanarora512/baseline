@@ -1,0 +1,758 @@
+{
+ "engine_version": "next-1",
+ "ftp": {
+  "effective_date": "2026-08-23",
+  "id": 1,
+  "note": "",
+  "source": "entered",
+  "source_label": "Entered by you",
+  "watts": 250
+ },
+ "recommendation": {
+  "alternatives": [
+   {
+    "category": "endurance",
+    "duration": "1 h 00 min",
+    "ftp": 250,
+    "key": "endurance_60",
+    "library_version": "workouts-1",
+    "name": "Endurance 60",
+    "outline": [
+     "Warm-up: 10 min at 50\u219265%",
+     "Steady endurance: 45 min at 68%",
+     "Cool-down: 5 min at 50%"
+    ],
+    "planned_intensity": 0.66,
+    "planned_load": 43,
+    "purpose": "Builds aerobic base at a pace you could hold while talking. Easy enough to recover from quickly.",
+    "seconds": 3600,
+    "steps": [
+     {
+      "description": "Warm-up: 10 min at 50\u219265% FTP (125\u2192162 W)",
+      "end_pct": 65.0,
+      "label": "Warm-up",
+      "seconds": 600,
+      "start_pct": 50.0,
+      "start_s": 0,
+      "watts": "125\u2013162 W",
+      "zone": 2
+     },
+     {
+      "description": "Steady endurance: 45 min at 68% FTP (170 W)",
+      "end_pct": 68.0,
+      "label": "Steady endurance",
+      "seconds": 2700,
+      "start_pct": 68.0,
+      "start_s": 600,
+      "watts": "170 W",
+      "zone": 2
+     },
+     {
+      "description": "Cool-down: 5 min at 50% FTP (125 W)",
+      "end_pct": 50.0,
+      "label": "Cool-down",
+      "seconds": 300,
+      "start_pct": 50.0,
+      "start_s": 3300,
+      "watts": "125 W",
+      "zone": 1
+     }
+    ],
+    "summary": "An hour of steady, conversational riding.",
+    "why": "A slightly different easy option."
+   },
+   {
+    "category": "rest",
+    "key": "rest",
+    "name": "Rest day",
+    "purpose": "Recovery happens when you rest.",
+    "seconds": 0,
+    "summary": "No training today.",
+    "why": "A full rest day is also a good choice."
+   }
+  ],
+  "evidence": [
+   {
+    "activity_id": 122,
+    "basis": "power",
+    "category": "threshold",
+    "category_label": "Threshold",
+    "date": "2026-10-22",
+    "detail": "27 min at or above 91% of FTP, intensity 0.86",
+    "duration": "55 min",
+    "intensity": "0.86",
+    "name": "Synthetic Afternoon ride"
+   },
+   {
+    "activity_id": 119,
+    "basis": "power",
+    "category": "endurance",
+    "category_label": "Endurance",
+    "date": "2026-10-18",
+    "detail": "intensity 0.71",
+    "duration": "1 h 20 min",
+    "intensity": "0.71",
+    "name": "Synthetic Morning ride"
+   },
+   {
+    "activity_id": 112,
+    "basis": "power",
+    "category": "threshold",
+    "category_label": "Threshold",
+    "date": "2026-10-15",
+    "detail": "28 min at or above 91% of FTP, intensity 0.86",
+    "duration": "55 min",
+    "intensity": "0.86",
+    "name": "Synthetic Evening ride"
+   },
+   {
+    "activity_id": 113,
+    "basis": "power",
+    "category": "endurance",
+    "category_label": "Endurance",
+    "date": "2026-10-13",
+    "detail": "intensity 0.65",
+    "duration": "1 h 30 min",
+    "intensity": "0.65",
+    "name": "Synthetic Morning ride"
+   }
+  ],
+  "headline": "Your last ride, Synthetic Afternoon ride today, was a threshold session (27 min at or above 91% of FTP, intensity 0.86).",
+  "id": 2,
+  "limits": [
+   "Baseline doesn't yet know how you feel, how you slept, your goal event, or a coach's plan. If you're tired, sore or unwell, choose the easier option or rest.",
+   "Pain or illness needs a qualified professional, not a training app.",
+   "Only rides are considered so far; recent runs and swims aren't part of this decision yet.",
+   "These rules are product heuristics and haven't yet been reviewed by a coach."
+  ],
+  "reasons": [
+   "Hard sessions are usually followed by an easier day so you can absorb them and be ready for the next one.",
+   "An easy ride keeps you moving; your next hard session is better a day or two away."
+  ],
+  "response": null,
+  "rule": {
+   "id": "after-hard-session",
+   "name": "Recover after a hard session",
+   "version": "next-1"
+  },
+  "support": {
+   "detail": "6 rides with a known intensity in the last 21 days (sufficient: 6 or more; limited: 3\u20135; insufficient: fewer than 3).",
+   "level": "sufficient"
+  },
+  "workout": {
+   "category": "recovery",
+   "duration": "30 min",
+   "ftp": 250,
+   "key": "recovery_30",
+   "library_version": "workouts-1",
+   "name": "Recovery spin",
+   "outline": [
+    "Easy spin: 30 min at 50%"
+   ],
+   "planned_intensity": 0.5,
+   "planned_load": 12,
+   "purpose": "Keeps you moving without adding fatigue. Spin lightly; the point is to feel better afterwards, not to train hard.",
+   "seconds": 1800,
+   "steps": [
+    {
+     "description": "Easy spin: 30 min at 50% FTP (125 W)",
+     "end_pct": 50.0,
+     "label": "Easy spin",
+     "seconds": 1800,
+     "start_pct": 50.0,
+     "start_s": 0,
+     "watts": "125 W",
+     "zone": 1
+    }
+   ],
+   "summary": "30 minutes of very easy pedalling."
+  }
+ },
+ "scheduled": [
+  {
+   "date": "2026-10-23",
+   "from_recommendation": true,
+   "id": 1,
+   "when": "Tomorrow",
+   "workout": {
+    "category": "vo2max",
+    "duration": "58 min",
+    "ftp": 250,
+    "key": "forty_twenty",
+    "library_version": "workouts-1",
+    "name": "40/20 efforts",
+    "outline": [
+     "Warm-up: 6 min at 50\u219270%",
+     "Warm-up: 3 min at 75%",
+     "Warm-up: 3 min at 90%",
+     "Settle: 4 min at 55%",
+     "8 \u00d7 (40 s at 120%, 20 s at 50%)",
+     "Recover between sets: 6 min at 55%",
+     "8 \u00d7 (40 s at 120%, 20 s at 50%)",
+     "Recover between sets: 6 min at 55%",
+     "8 \u00d7 (40 s at 120%, 20 s at 50%)",
+     "Cool-down: 6 min at 60\u219245%"
+    ],
+    "planned_intensity": 0.85,
+    "planned_load": 71,
+    "purpose": "Short repeats just above maximal aerobic power. Splitting the work into 40 seconds on and 20 off lets you accumulate more time at high intensity than one continuous effort would.",
+    "seconds": 3480,
+    "steps": [
+     {
+      "description": "Warm-up: 6 min at 50\u219270% FTP (125\u2192175 W)",
+      "end_pct": 70.0,
+      "label": "Warm-up",
+      "seconds": 360,
+      "start_pct": 50.0,
+      "start_s": 0,
+      "watts": "125\u2013175 W",
+      "zone": 2
+     },
+     {
+      "description": "Warm-up: 3 min at 75% FTP (188 W)",
+      "end_pct": 75.0,
+      "label": "Warm-up",
+      "seconds": 180,
+      "start_pct": 75.0,
+      "start_s": 360,
+      "watts": "188 W",
+      "zone": 2
+     },
+     {
+      "description": "Warm-up: 3 min at 90% FTP (225 W)",
+      "end_pct": 90.0,
+      "label": "Warm-up",
+      "seconds": 180,
+      "start_pct": 90.0,
+      "start_s": 540,
+      "watts": "225 W",
+      "zone": 3
+     },
+     {
+      "description": "Settle: 4 min at 55% FTP (138 W)",
+      "end_pct": 55.0,
+      "label": "Settle",
+      "seconds": 240,
+      "start_pct": 55.0,
+      "start_s": 720,
+      "watts": "138 W",
+      "zone": 1
+     },
+     {
+      "description": "40 s on: 40 s at 120% FTP (300 W)",
+      "end_pct": 120.0,
+      "label": "40 s on",
+      "seconds": 40,
+      "start_pct": 120.0,
+      "start_s": 960,
+      "watts": "300 W",
+      "zone": 5
+     },
+     {
+      "description": "20 s off: 20 s at 50% FTP (125 W)",
+      "end_pct": 50.0,
+      "label": "20 s off",
+      "seconds": 20,
+      "start_pct": 50.0,
+      "start_s": 1000,
+      "watts": "125 W",
+      "zone": 1
+     },
+     {
+      "description": "40 s on: 40 s at 120% FTP (300 W)",
+      "end_pct": 120.0,
+      "label": "40 s on",
+      "seconds": 40,
+      "start_pct": 120.0,
+      "start_s": 1020,
+      "watts": "300 W",
+      "zone": 5
+     },
+     {
+      "description": "20 s off: 20 s at 50% FTP (125 W)",
+      "end_pct": 50.0,
+      "label": "20 s off",
+      "seconds": 20,
+      "start_pct": 50.0,
+      "start_s": 1060,
+      "watts": "125 W",
+      "zone": 1
+     },
+     {
+      "description": "40 s on: 40 s at 120% FTP (300 W)",
+      "end_pct": 120.0,
+      "label": "40 s on",
+      "seconds": 40,
+      "start_pct": 120.0,
+      "start_s": 1080,
+      "watts": "300 W",
+      "zone": 5
+     },
+     {
+      "description": "20 s off: 20 s at 50% FTP (125 W)",
+      "end_pct": 50.0,
+      "label": "20 s off",
+      "seconds": 20,
+      "start_pct": 50.0,
+      "start_s": 1120,
+      "watts": "125 W",
+      "zone": 1
+     },
+     {
+      "description": "40 s on: 40 s at 120% FTP (300 W)",
+      "end_pct": 120.0,
+      "label": "40 s on",
+      "seconds": 40,
+      "start_pct": 120.0,
+      "start_s": 1140,
+      "watts": "300 W",
+      "zone": 5
+     },
+     {
+      "description": "20 s off: 20 s at 50% FTP (125 W)",
+      "end_pct": 50.0,
+      "label": "20 s off",
+      "seconds": 20,
+      "start_pct": 50.0,
+      "start_s": 1180,
+      "watts": "125 W",
+      "zone": 1
+     },
+     {
+      "description": "40 s on: 40 s at 120% FTP (300 W)",
+      "end_pct": 120.0,
+      "label": "40 s on",
+      "seconds": 40,
+      "start_pct": 120.0,
+      "start_s": 1200,
+      "watts": "300 W",
+      "zone": 5
+     },
+     {
+      "description": "20 s off: 20 s at 50% FTP (125 W)",
+      "end_pct": 50.0,
+      "label": "20 s off",
+      "seconds": 20,
+      "start_pct": 50.0,
+      "start_s": 1240,
+      "watts": "125 W",
+      "zone": 1
+     },
+     {
+      "description": "40 s on: 40 s at 120% FTP (300 W)",
+      "end_pct": 120.0,
+      "label": "40 s on",
+      "seconds": 40,
+      "start_pct": 120.0,
+      "start_s": 1260,
+      "watts": "300 W",
+      "zone": 5
+     },
+     {
+      "description": "20 s off: 20 s at 50% FTP (125 W)",
+      "end_pct": 50.0,
+      "label": "20 s off",
+      "seconds": 20,
+      "start_pct": 50.0,
+      "start_s": 1300,
+      "watts": "125 W",
+      "zone": 1
+     },
+     {
+      "description": "40 s on: 40 s at 120% FTP (300 W)",
+      "end_pct": 120.0,
+      "label": "40 s on",
+      "seconds": 40,
+      "start_pct": 120.0,
+      "start_s": 1320,
+      "watts": "300 W",
+      "zone": 5
+     },
+     {
+      "description": "20 s off: 20 s at 50% FTP (125 W)",
+      "end_pct": 50.0,
+      "label": "20 s off",
+      "seconds": 20,
+      "start_pct": 50.0,
+      "start_s": 1360,
+      "watts": "125 W",
+      "zone": 1
+     },
+     {
+      "description": "40 s on: 40 s at 120% FTP (300 W)",
+      "end_pct": 120.0,
+      "label": "40 s on",
+      "seconds": 40,
+      "start_pct": 120.0,
+      "start_s": 1380,
+      "watts": "300 W",
+      "zone": 5
+     },
+     {
+      "description": "20 s off: 20 s at 50% FTP (125 W)",
+      "end_pct": 50.0,
+      "label": "20 s off",
+      "seconds": 20,
+      "start_pct": 50.0,
+      "start_s": 1420,
+      "watts": "125 W",
+      "zone": 1
+     },
+     {
+      "description": "Recover between sets: 6 min at 55% FTP (138 W)",
+      "end_pct": 55.0,
+      "label": "Recover between sets",
+      "seconds": 360,
+      "start_pct": 55.0,
+      "start_s": 1440,
+      "watts": "138 W",
+      "zone": 1
+     },
+     {
+      "description": "40 s on: 40 s at 120% FTP (300 W)",
+      "end_pct": 120.0,
+      "label": "40 s on",
+      "seconds": 40,
+      "start_pct": 120.0,
+      "start_s": 1800,
+      "watts": "300 W",
+      "zone": 5
+     },
+     {
+      "description": "20 s off: 20 s at 50% FTP (125 W)",
+      "end_pct": 50.0,
+      "label": "20 s off",
+      "seconds": 20,
+      "start_pct": 50.0,
+      "start_s": 1840,
+      "watts": "125 W",
+      "zone": 1
+     },
+     {
+      "description": "40 s on: 40 s at 120% FTP (300 W)",
+      "end_pct": 120.0,
+      "label": "40 s on",
+      "seconds": 40,
+      "start_pct": 120.0,
+      "start_s": 1860,
+      "watts": "300 W",
+      "zone": 5
+     },
+     {
+      "description": "20 s off: 20 s at 50% FTP (125 W)",
+      "end_pct": 50.0,
+      "label": "20 s off",
+      "seconds": 20,
+      "start_pct": 50.0,
+      "start_s": 1900,
+      "watts": "125 W",
+      "zone": 1
+     },
+     {
+      "description": "40 s on: 40 s at 120% FTP (300 W)",
+      "end_pct": 120.0,
+      "label": "40 s on",
+      "seconds": 40,
+      "start_pct": 120.0,
+      "start_s": 1920,
+      "watts": "300 W",
+      "zone": 5
+     },
+     {
+      "description": "20 s off: 20 s at 50% FTP (125 W)",
+      "end_pct": 50.0,
+      "label": "20 s off",
+      "seconds": 20,
+      "start_pct": 50.0,
+      "start_s": 1960,
+      "watts": "125 W",
+      "zone": 1
+     },
+     {
+      "description": "40 s on: 40 s at 120% FTP (300 W)",
+      "end_pct": 120.0,
+      "label": "40 s on",
+      "seconds": 40,
+      "start_pct": 120.0,
+      "start_s": 1980,
+      "watts": "300 W",
+      "zone": 5
+     },
+     {
+      "description": "20 s off: 20 s at 50% FTP (125 W)",
+      "end_pct": 50.0,
+      "label": "20 s off",
+      "seconds": 20,
+      "start_pct": 50.0,
+      "start_s": 2020,
+      "watts": "125 W",
+      "zone": 1
+     },
+     {
+      "description": "40 s on: 40 s at 120% FTP (300 W)",
+      "end_pct": 120.0,
+      "label": "40 s on",
+      "seconds": 40,
+      "start_pct": 120.0,
+      "start_s": 2040,
+      "watts": "300 W",
+      "zone": 5
+     },
+     {
+      "description": "20 s off: 20 s at 50% FTP (125 W)",
+      "end_pct": 50.0,
+      "label": "20 s off",
+      "seconds": 20,
+      "start_pct": 50.0,
+      "start_s": 2080,
+      "watts": "125 W",
+      "zone": 1
+     },
+     {
+      "description": "40 s on: 40 s at 120% FTP (300 W)",
+      "end_pct": 120.0,
+      "label": "40 s on",
+      "seconds": 40,
+      "start_pct": 120.0,
+      "start_s": 2100,
+      "watts": "300 W",
+      "zone": 5
+     },
+     {
+      "description": "20 s off: 20 s at 50% FTP (125 W)",
+      "end_pct": 50.0,
+      "label": "20 s off",
+      "seconds": 20,
+      "start_pct": 50.0,
+      "start_s": 2140,
+      "watts": "125 W",
+      "zone": 1
+     },
+     {
+      "description": "40 s on: 40 s at 120% FTP (300 W)",
+      "end_pct": 120.0,
+      "label": "40 s on",
+      "seconds": 40,
+      "start_pct": 120.0,
+      "start_s": 2160,
+      "watts": "300 W",
+      "zone": 5
+     },
+     {
+      "description": "20 s off: 20 s at 50% FTP (125 W)",
+      "end_pct": 50.0,
+      "label": "20 s off",
+      "seconds": 20,
+      "start_pct": 50.0,
+      "start_s": 2200,
+      "watts": "125 W",
+      "zone": 1
+     },
+     {
+      "description": "40 s on: 40 s at 120% FTP (300 W)",
+      "end_pct": 120.0,
+      "label": "40 s on",
+      "seconds": 40,
+      "start_pct": 120.0,
+      "start_s": 2220,
+      "watts": "300 W",
+      "zone": 5
+     },
+     {
+      "description": "20 s off: 20 s at 50% FTP (125 W)",
+      "end_pct": 50.0,
+      "label": "20 s off",
+      "seconds": 20,
+      "start_pct": 50.0,
+      "start_s": 2260,
+      "watts": "125 W",
+      "zone": 1
+     },
+     {
+      "description": "Recover between sets: 6 min at 55% FTP (138 W)",
+      "end_pct": 55.0,
+      "label": "Recover between sets",
+      "seconds": 360,
+      "start_pct": 55.0,
+      "start_s": 2280,
+      "watts": "138 W",
+      "zone": 1
+     },
+     {
+      "description": "40 s on: 40 s at 120% FTP (300 W)",
+      "end_pct": 120.0,
+      "label": "40 s on",
+      "seconds": 40,
+      "start_pct": 120.0,
+      "start_s": 2640,
+      "watts": "300 W",
+      "zone": 5
+     },
+     {
+      "description": "20 s off: 20 s at 50% FTP (125 W)",
+      "end_pct": 50.0,
+      "label": "20 s off",
+      "seconds": 20,
+      "start_pct": 50.0,
+      "start_s": 2680,
+      "watts": "125 W",
+      "zone": 1
+     },
+     {
+      "description": "40 s on: 40 s at 120% FTP (300 W)",
+      "end_pct": 120.0,
+      "label": "40 s on",
+      "seconds": 40,
+      "start_pct": 120.0,
+      "start_s": 2700,
+      "watts": "300 W",
+      "zone": 5
+     },
+     {
+      "description": "20 s off: 20 s at 50% FTP (125 W)",
+      "end_pct": 50.0,
+      "label": "20 s off",
+      "seconds": 20,
+      "start_pct": 50.0,
+      "start_s": 2740,
+      "watts": "125 W",
+      "zone": 1
+     },
+     {
+      "description": "40 s on: 40 s at 120% FTP (300 W)",
+      "end_pct": 120.0,
+      "label": "40 s on",
+      "seconds": 40,
+      "start_pct": 120.0,
+      "start_s": 2760,
+      "watts": "300 W",
+      "zone": 5
+     },
+     {
+      "description": "20 s off: 20 s at 50% FTP (125 W)",
+      "end_pct": 50.0,
+      "label": "20 s off",
+      "seconds": 20,
+      "start_pct": 50.0,
+      "start_s": 2800,
+      "watts": "125 W",
+      "zone": 1
+     },
+     {
+      "description": "40 s on: 40 s at 120% FTP (300 W)",
+      "end_pct": 120.0,
+      "label": "40 s on",
+      "seconds": 40,
+      "start_pct": 120.0,
+      "start_s": 2820,
+      "watts": "300 W",
+      "zone": 5
+     },
+     {
+      "description": "20 s off: 20 s at 50% FTP (125 W)",
+      "end_pct": 50.0,
+      "label": "20 s off",
+      "seconds": 20,
+      "start_pct": 50.0,
+      "start_s": 2860,
+      "watts": "125 W",
+      "zone": 1
+     },
+     {
+      "description": "40 s on: 40 s at 120% FTP (300 W)",
+      "end_pct": 120.0,
+      "label": "40 s on",
+      "seconds": 40,
+      "start_pct": 120.0,
+      "start_s": 2880,
+      "watts": "300 W",
+      "zone": 5
+     },
+     {
+      "description": "20 s off: 20 s at 50% FTP (125 W)",
+      "end_pct": 50.0,
+      "label": "20 s off",
+      "seconds": 20,
+      "start_pct": 50.0,
+      "start_s": 2920,
+      "watts": "125 W",
+      "zone": 1
+     },
+     {
+      "description": "40 s on: 40 s at 120% FTP (300 W)",
+      "end_pct": 120.0,
+      "label": "40 s on",
+      "seconds": 40,
+      "start_pct": 120.0,
+      "start_s": 2940,
+      "watts": "300 W",
+      "zone": 5
+     },
+     {
+      "description": "20 s off: 20 s at 50% FTP (125 W)",
+      "end_pct": 50.0,
+      "label": "20 s off",
+      "seconds": 20,
+      "start_pct": 50.0,
+      "start_s": 2980,
+      "watts": "125 W",
+      "zone": 1
+     },
+     {
+      "description": "40 s on: 40 s at 120% FTP (300 W)",
+      "end_pct": 120.0,
+      "label": "40 s on",
+      "seconds": 40,
+      "start_pct": 120.0,
+      "start_s": 3000,
+      "watts": "300 W",
+      "zone": 5
+     },
+     {
+      "description": "20 s off: 20 s at 50% FTP (125 W)",
+      "end_pct": 50.0,
+      "label": "20 s off",
+      "seconds": 20,
+      "start_pct": 50.0,
+      "start_s": 3040,
+      "watts": "125 W",
+      "zone": 1
+     },
+     {
+      "description": "40 s on: 40 s at 120% FTP (300 W)",
+      "end_pct": 120.0,
+      "label": "40 s on",
+      "seconds": 40,
+      "start_pct": 120.0,
+      "start_s": 3060,
+      "watts": "300 W",
+      "zone": 5
+     },
+     {
+      "description": "20 s off: 20 s at 50% FTP (125 W)",
+      "end_pct": 50.0,
+      "label": "20 s off",
+      "seconds": 20,
+      "start_pct": 50.0,
+      "start_s": 3100,
+      "watts": "125 W",
+      "zone": 1
+     },
+     {
+      "description": "Cool-down: 6 min at 60\u219245% FTP (150\u2192112 W)",
+      "end_pct": 45.0,
+      "label": "Cool-down",
+      "seconds": 360,
+      "start_pct": 60.0,
+      "start_s": 3120,
+      "watts": "150\u2013112 W",
+      "zone": 1
+     }
+    ],
+    "summary": "Three sets of eight 40-second efforts with 20-second recoveries."
+   }
+  }
+ ],
+ "status": "ready",
+ "today": "2026-10-22"
+}

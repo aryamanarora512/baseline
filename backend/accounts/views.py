@@ -178,7 +178,7 @@ class AccountExportView(APIView):
         activities = request.user.activities.select_related("source_file").order_by("started_at")
         payload = {
             "format": "baseline-export",
-            "format_version": 2,
+            "format_version": 3,
             "exported_at": timezone.now(),
             "units_note": "Raw values are metres and seconds; 'display' fields use your profile's units.",
             "account": {"email": request.user.email, "date_joined": request.user.date_joined},
@@ -186,6 +186,13 @@ class AccountExportView(APIView):
             "activities": ActivitySerializer(activities, many=True, context={"settings": settings_for(request.user)}).data,
             "imported_files": list(request.user.imported_files.order_by("imported_at").values(
                 "file_name", "file_format", "content_hash", "size_bytes", "device", "parser_version", "imported_at")),
+            "ftp_history": list(request.user.ftp_records.order_by("effective_date").values(
+                "watts", "effective_date", "source", "note", "created_at")),
+            "schedule": list(request.user.planned_workouts.order_by("date").values("date", "workout_key", "created_at")),
+            # The planning engine's suggestions and your responses: the raw material for training your own model.
+            "recommendations": list(request.user.recommendations.order_by("created_at").values(
+                "created_at", "for_date", "engine_version", "rule_id", "workout_key", "alternatives", "evidence",
+                "response", "chosen_workout_key", "responded_at")),
         }
         response = Response(payload)
         response["Content-Disposition"] = 'attachment; filename="baseline-export.json"'

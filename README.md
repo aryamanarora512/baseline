@@ -16,11 +16,14 @@ A multisport training journal for iPhone: bring your cycling, running, swimming,
 | Manual rides, runs, swims; edit and delete | Working, tested |
 | Progress: weekly cycling/running/swim/triathlon charts, evidence per week, table view | Working, tested |
 | Body measurements (height, weight, birth year, resting HR, inseam, bike, crank): **stored only on the iPhone**, never sent to the server | Working, tested |
+| Ride analysis from FIT samples: power and heart-rate charts, zones, weighted power, intensity, load, best efforts, decoupling | Working, tested **with synthetic files only** |
+| FTP history and threshold heart rate | Working, tested |
+| Next workout: rule-based suggestion with explanation, evidence, alternatives, scheduling, and a decision log | Working, tested; rules not yet reviewed by a coach |
 | Analyze: Compare and Weekly review | Explained, but not built yet (Increments 2–3) |
 | Strength logging, FTP history, benchmarks, check-ins | Not built yet; see [docs/ROADMAP.md](docs/ROADMAP.md) |
 | Garmin / Wahoo automatic sync | Unavailable: both require developer approval we don't have |
 
-Docs: [product brief](docs/PRODUCT.md) · [metric definitions](docs/METRICS.md) · [roadmap](docs/ROADMAP.md) · [decision log](docs/DECISIONS.md)
+Docs: [product brief](docs/PRODUCT.md) · [metric definitions](docs/METRICS.md) · [next-workout engine](docs/NEXT_WORKOUT_ENGINE.md) · [roadmap](docs/ROADMAP.md) · [decision log](docs/DECISIONS.md)
 
 ## Architecture
 
@@ -103,16 +106,18 @@ xcodebuild -project ios/Baseline.xcodeproj -scheme Baseline -destination 'platfo
 cd backend && .venv/bin/python manage.py test
 ```
 
-62 tests, including:
+99 tests, including:
 - **Accounts:** isolation, hashed tokens, per-device logout, expiry, rate limits, the reset-link lifecycle, deletion.
 - **Import:** rest and drills excluded from swim time, damaged and wrong files rejected with nothing saved, re-importing the same file adds nothing, multisport legs counted once.
+- **Ride analysis:** pauses never bridged, 5-second dropout limit, missing vs zero, time-weighted averages, weighted power and load against hand calculations, zones for any FTP, decoupling withheld for intervals.
+- **Next workout:** every rule as a scenario (including a threshold ride yesterday → an easy ride today), the decision log written once per situation, accepted/dismissed responses, isolation between athletes.
 - **Progress:** week boundaries across time zones and daylight saving, missing values excluded rather than zero, elapsed time never used as moving time, weighted swim pace (100 yd/60 s + 200 yd/180 s = 1:20), pools never blended, edits and deletes moving the chart, other athletes' evidence unreachable.
 
 ```bash
 xcodebuild test -project ios/Baseline.xcodeproj -scheme Baseline -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
 ```
 
-22 tests pin the app–server contract (including decoding responses recorded from the real API in `BaselineTests/Fixtures`), plus measurement validation, unit conversion, "Not sure" handling, per-account files, and backup exclusion.
+25 tests pin the app–server contract (including decoding responses recorded from the real API in `BaselineTests/Fixtures`), plus measurement validation, unit conversion, "Not sure" handling, per-account files, and backup exclusion.
 
 CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs the backend suite against PostgreSQL 16 and the iOS tests on a macOS runner. It hasn't run yet; it runs on the first push.
 
@@ -148,6 +153,14 @@ All endpoints are under `/api/` and use JSON. Authenticated endpoints need `Auth
 | POST | `imports/fit/` | ✓ | Import a `.fit` file (409 if this exact file was already imported) |
 | GET | `progress/?sport=&metric=&range=` | ✓ | Weekly series with definitions, headline, observation, availability |
 | GET | `progress/week/?sport=&metric=&week=` | ✓ | Every activity in one week, whether it counted, and why not |
+| GET | `activities/{id}/analysis/` | ✓ | Power/heart-rate charts, metrics, zones, classification, limits |
+| GET / POST | `ftp/` | ✓ | FTP history; add a dated FTP |
+| DELETE | `ftp/{id}/` | ✓ | Remove an FTP record |
+| GET | `next-workout/` | ✓ | Suggested workout, why, evidence, limits, alternatives, schedule |
+| POST | `recommendations/{id}/response/` | ✓ | Record "Not this one" |
+| GET | `workouts/{key}/?ftp=` | ✓ | A library workout with watts for a given FTP |
+| GET / POST | `schedule/` | ✓ | Upcoming planned workouts; add one (optionally from a suggestion) |
+| DELETE | `schedule/{id}/` | ✓ | Remove a planned workout |
 
 Sign-up, login, and reset requests are limited to 10 per minute per IP; file uploads to 120 per hour per athlete.
 

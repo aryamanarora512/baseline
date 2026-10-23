@@ -113,6 +113,9 @@ struct ActivityDetailView: View {
                 ForEach(activity.qualityNotes, id: \.self) { note in
                     Text(note).font(Typeface.callout).foregroundStyle(.inkMuted).fixedSize(horizontal: false, vertical: true)
                 }
+                if activity.analysable {
+                    RideAnalysisSection(activityID: activity.id)
+                }
                 if activity.multisportGroup != nil {
                     Text("Part of a multisport file. Each leg is counted once; transitions aren't counted as training.")
                         .font(Typeface.callout).foregroundStyle(.inkMuted)

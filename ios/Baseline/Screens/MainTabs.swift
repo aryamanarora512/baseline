@@ -208,6 +208,7 @@ struct AddTrainingButton: View {
 struct ProgressScreen: View {
     @Environment(Session.self) private var session
     @State private var selected: SportView?
+    @Namespace private var transitions
 
     var body: some View {
         let profile = session.account?.profile
@@ -215,6 +216,7 @@ struct ProgressScreen: View {
         let current = selected.flatMap { views.contains($0) ? $0 : nil } ?? views.first ?? .running
 
         Page(title: "Progress", eyebrow: profile.map { "Welcome, \($0.displayName)" }) {
+            NextWorkoutWidget(namespace: transitions)
             if current == .strength {
                 EmptyStateCard(
                     sport: .strength,
@@ -229,6 +231,13 @@ struct ProgressScreen: View {
                 SportTabs(views: views, current: current) { selected = $0 }
             }
         }
+        .navigationDestination(for: PlanRoute.self) { route in
+            switch route {
+            case .nextWorkout: NextWorkoutView().zoomDestination(id: "next-workout", in: transitions)
+            case .trainingZones: TrainingZonesView().zoomDestination(id: "next-workout", in: transitions)
+            }
+        }
+        .navigationDestination(for: Int.self) { ActivityDetailView(activityID: $0) }
     }
 }
 
@@ -276,7 +285,7 @@ private struct SportTabs: View {
 
 /// Analysis lives here: comparisons between training blocks, and (later) the weekly review.
 struct AnalyzeScreen: View {
-    @State private var section = "compare"
+    @State private var section = "rides"
 
     private let steps = [
         ("Choose a benchmark", "A session you repeat on purpose, such as 3 × 8 minutes on the trainer, a swim set of 8 × 100, or a running route."),
@@ -286,8 +295,10 @@ struct AnalyzeScreen: View {
 
     var body: some View {
         Page(title: "Analyze") {
-            ChoiceGroup(label: "Section", selection: $section, options: [("compare", "Compare"), ("review", "Weekly review")])
-            if section == "compare" {
+            ChoiceGroup(label: "Section", selection: $section, options: [("rides", "Rides"), ("compare", "Compare"), ("review", "Review")])
+            if section == "rides" {
+                RidesAnalysisSection()
+            } else if section == "compare" {
                 Text("See what changed between two training blocks in a session you repeat.").foregroundStyle(.inkMuted)
                 numbered(steps)
                 EmptyStateCard(
@@ -324,4 +335,73 @@ struct AnalyzeScreen: View {
             }
         }
     }
+}
+
+/// Analyze → Rides: training zones and the rides with recorded samples.
+private struct RidesAnalysisSection: View {
+    @Environment(Session.self) private var session
+    @State private var rides: [Activity]?
+    @State private var ftp: FtpState?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.xl) {
+            NavigationLink(value: PlanRoute.trainingZones) {
+                VStack(alignment: .leading, spacing: Spacing.s) {
+                    HStack {
+                        Text("Training zones").font(Typeface.headline)
+                        Spacer()
+                        Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.inkMuted)
+                    }
+                    HStack(spacing: Spacing.xl) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("FTP").font(Typeface.caption).foregroundStyle(.inkMuted)
+                            Text(ftp?.current.map { "\($0.watts) W" } ?? "Not set").font(Typeface.title2).monospacedDigit()
+                        }
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Threshold heart rate").font(Typeface.caption).foregroundStyle(.inkMuted)
+                            Text(session.account?.profile.thresholdHr.map { "\($0) bpm" } ?? "Not set").font(Typeface.title2).monospacedDigit()
+                        }
+                    }
+                }
+                .card(padding: Spacing.l)
+                .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+
+            VStack(alignment: .leading, spacing: 0) {
+                Eyebrow("Rides with power or heart rate").padding(.bottom, Spacing.s)
+                Rule()
+                if let rides {
+                    if rides.isEmpty {
+                        Text("Import a .fit file from a ride with a power meter or heart-rate strap to see its analysis here.")
+                            .font(Typeface.callout).foregroundStyle(.inkMuted).padding(.vertical, Spacing.m)
+                    }
+                    ForEach(rides) { ride in
+                        NavigationLink(value: AnalysisRoute(activity: ride)) { ActivityRow(activity: ride) }
+                            .buttonStyle(.plain)
+                            .overlay(alignment: .bottom) { Rule() }
+                    }
+                } else {
+                    ProgressView().frame(maxWidth: .infinity, minHeight: 80)
+                }
+            }
+        }
+        .scrollBlur(.handledInside)
+        .navigationDestination(for: AnalysisRoute.self) { RideAnalysisScreen(activity: $0.activity) }
+        .navigationDestination(for: PlanRoute.self) { _ in TrainingZonesView() }
+        .navigationDestination(for: Int.self) { ActivityDetailView(activityID: $0) }
+        .task(id: session.dataVersion) {
+            async let list = try? session.analysableRides()
+            async let zones = try? session.ftpState()
+            rides = await list?.results ?? []
+            ftp = await zones
+        }
+    }
+}
+
+struct AnalysisRoute: Hashable {
+    let activity: Activity
+
+    static func == (a: AnalysisRoute, b: AnalysisRoute) -> Bool { a.activity.id == b.activity.id }
+    func hash(into hasher: inout Hasher) { hasher.combine(activity.id) }
 }

@@ -8,6 +8,12 @@ Cycling distance/time/elevation/sessions, running likewise, swimming distance/ac
 
 **Gate status:** met for synthetic FIT files and manual entries. **Not yet met for real device exports.** The gate requires one real cycling export and one real swim export to import and reconcile with the source app's numbers.
 
+## Analytics and next workout *(built, 22 Oct 2026; requested by the athlete ahead of Increment 2)*
+
+Per-second power, heart rate, and cadence from FIT files; ride analysis (charts, zones, weighted power, intensity, load, best efforts, power per heartbeat, decoupling); FTP history and threshold heart rate; a rule-based next-workout engine with explanations, alternatives, and a recommendation log; a seven-workout library; and a simple schedule. See [NEXT_WORKOUT_ENGINE.md](NEXT_WORKOUT_ENGINE.md).
+
+**Not yet:** schedule-conflict review (a hard workout scheduled the day after a hard ride isn't flagged), runs and swims in the decision, weekly load trend on Progress, goals text/voice input, and any trained model.
+
 ## Increment 2: correctness and benchmarks
 
 - **FTP history:** dated records (date, effective date, watts, source, method). Actual points only; an optional step line labelled "FTP setting" with its last-updated date. Never inferred from average power or relabelled best 20-minute power.

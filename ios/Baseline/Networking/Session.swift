@@ -70,6 +70,21 @@ final class Session {
         account?.profile = profile
     }
 
+    /// Sets or clears the threshold heart rate. Always sends the field (null clears it).
+    func setThresholdHeartRate(_ bpm: Int?) async throws {
+        struct Change: Encodable {
+            let thresholdHr: Int?
+            enum CodingKeys: String, CodingKey { case thresholdHr }
+            func encode(to encoder: Encoder) throws {
+                var container = encoder.container(keyedBy: CodingKeys.self)
+                try container.encode(thresholdHr, forKey: .thresholdHr)
+            }
+        }
+        let profile: Profile = try await authorized { try await api.send("PATCH", "/api/profile/", body: Change(thresholdHr: bpm)) }
+        account?.profile = profile
+        trainingDataChanged()
+    }
+
     func exportData() async throws -> Data {
         try await authorized { try await api.data("/api/account/export/") }
     }
