@@ -1,0 +1,287 @@
+{
+ "exercise": {
+  "key": "squat",
+  "name": "Squat (barbell)",
+  "primary": [
+   "Quadriceps",
+   "Glutes"
+  ],
+  "secondary": [
+   "Hamstrings",
+   "Lower back"
+  ],
+  "equipment": "barbell",
+  "bodyweight": false,
+  "how_to_log": "Log the total weight: the bar plus all plates."
+ },
+ "metric": {
+  "key": "e1rm",
+  "label": "Estimated 1RM",
+  "kind": "weight",
+  "definition": "The heaviest single you could probably lift, estimated from each set of 10 or fewer reps with Epley's formula: weight × (1 + reps ÷ 30). Each session shows its best set's estimate. It's an estimate, not a tested max.",
+  "unit": "lb"
+ },
+ "metrics": [
+  {
+   "key": "e1rm",
+   "label": "Estimated 1RM",
+   "available": true,
+   "reason": null
+  },
+  {
+   "key": "heaviest",
+   "label": "Heaviest weight",
+   "available": true,
+   "reason": null
+  },
+  {
+   "key": "volume",
+   "label": "Volume",
+   "available": true,
+   "reason": null
+  }
+ ],
+ "range": "3m",
+ "range_label": "last 3 months",
+ "ranges": [
+  {
+   "key": "1m",
+   "label": "last month"
+  },
+  {
+   "key": "3m",
+   "label": "last 3 months"
+  },
+  {
+   "key": "6m",
+   "label": "last 6 months"
+  },
+  {
+   "key": "1y",
+   "label": "last year"
+  },
+  {
+   "key": "all",
+   "label": "all time"
+  }
+ ],
+ "has_sessions": true,
+ "headline": {
+  "label": "Estimated 1RM",
+  "display": "225.5 lb",
+  "date": "Oct 23",
+  "change": "Up 29.2 lb from Sep 4",
+  "best": "Best in the last 3 months: 225.5 lb on Oct 23"
+ },
+ "points": [
+  {
+   "activity_id": 123,
+   "date": "2026-09-04",
+   "label": "Sep 4",
+   "name": "Evening lift",
+   "value": 196.33,
+   "display": "196.3 lb",
+   "missing_reason": null,
+   "sets": [
+    "155 lb × 8",
+    "155 lb × 8"
+   ]
+  },
+  {
+   "activity_id": 124,
+   "date": "2026-09-11",
+   "label": "Sep 11",
+   "name": "Evening lift",
+   "value": 198.0,
+   "display": "198 lb",
+   "missing_reason": null,
+   "sets": [
+    "165 lb × 6",
+    "165 lb × 6"
+   ]
+  },
+  {
+   "activity_id": 125,
+   "date": "2026-09-18",
+   "label": "Sep 18",
+   "name": "Evening lift",
+   "value": 204.17,
+   "display": "204.2 lb",
+   "missing_reason": null,
+   "sets": [
+    "175 lb × 5",
+    "175 lb × 5"
+   ]
+  },
+  {
+   "activity_id": 126,
+   "date": "2026-09-25",
+   "label": "Sep 25",
+   "name": "Evening lift",
+   "value": 210.0,
+   "display": "210 lb",
+   "missing_reason": null,
+   "sets": [
+    "175 lb × 6"
+   ]
+  },
+  {
+   "activity_id": 127,
+   "date": "2026-10-02",
+   "label": "Oct 2",
+   "name": "Evening lift",
+   "value": 215.83,
+   "display": "215.8 lb",
+   "missing_reason": null,
+   "sets": [
+    "185 lb × 5",
+    "185 lb × 4"
+   ]
+  },
+  {
+   "activity_id": 128,
+   "date": "2026-10-09",
+   "label": "Oct 9",
+   "name": "Evening lift",
+   "value": 221.67,
+   "display": "221.7 lb",
+   "missing_reason": null,
+   "sets": [
+    "190 lb × 5"
+   ]
+  },
+  {
+   "activity_id": 129,
+   "date": "2026-10-16",
+   "label": "Oct 16",
+   "name": "Evening lift",
+   "value": 222.0,
+   "display": "222 lb",
+   "missing_reason": null,
+   "sets": [
+    "195 lb × 4",
+    "185 lb × 6"
+   ]
+  },
+  {
+   "activity_id": 130,
+   "date": "2026-10-23",
+   "label": "Oct 23",
+   "name": "Evening lift",
+   "value": 225.5,
+   "display": "225.5 lb",
+   "missing_reason": null,
+   "sets": [
+    "205 lb × 3",
+    "185 lb × 6"
+   ]
+  }
+ ],
+ "history": [
+  {
+   "activity_id": 130,
+   "date": "2026-10-23",
+   "label": "Oct 23",
+   "name": "Evening lift",
+   "value": 225.5,
+   "display": "225.5 lb",
+   "missing_reason": null,
+   "sets": [
+    "205 lb × 3",
+    "185 lb × 6"
+   ]
+  },
+  {
+   "activity_id": 129,
+   "date": "2026-10-16",
+   "label": "Oct 16",
+   "name": "Evening lift",
+   "value": 222.0,
+   "display": "222 lb",
+   "missing_reason": null,
+   "sets": [
+    "195 lb × 4",
+    "185 lb × 6"
+   ]
+  },
+  {
+   "activity_id": 128,
+   "date": "2026-10-09",
+   "label": "Oct 9",
+   "name": "Evening lift",
+   "value": 221.67,
+   "display": "221.7 lb",
+   "missing_reason": null,
+   "sets": [
+    "190 lb × 5"
+   ]
+  },
+  {
+   "activity_id": 127,
+   "date": "2026-10-02",
+   "label": "Oct 2",
+   "name": "Evening lift",
+   "value": 215.83,
+   "display": "215.8 lb",
+   "missing_reason": null,
+   "sets": [
+    "185 lb × 5",
+    "185 lb × 4"
+   ]
+  },
+  {
+   "activity_id": 126,
+   "date": "2026-09-25",
+   "label": "Sep 25",
+   "name": "Evening lift",
+   "value": 210.0,
+   "display": "210 lb",
+   "missing_reason": null,
+   "sets": [
+    "175 lb × 6"
+   ]
+  },
+  {
+   "activity_id": 125,
+   "date": "2026-09-18",
+   "label": "Sep 18",
+   "name": "Evening lift",
+   "value": 204.17,
+   "display": "204.2 lb",
+   "missing_reason": null,
+   "sets": [
+    "175 lb × 5",
+    "175 lb × 5"
+   ]
+  },
+  {
+   "activity_id": 124,
+   "date": "2026-09-11",
+   "label": "Sep 11",
+   "name": "Evening lift",
+   "value": 198.0,
+   "display": "198 lb",
+   "missing_reason": null,
+   "sets": [
+    "165 lb × 6",
+    "165 lb × 6"
+   ]
+  },
+  {
+   "activity_id": 123,
+   "date": "2026-09-04",
+   "label": "Sep 4",
+   "name": "Evening lift",
+   "value": 196.33,
+   "display": "196.3 lb",
+   "missing_reason": null,
+   "sets": [
+    "155 lb × 8",
+    "155 lb × 8"
+   ]
+  }
+ ],
+ "disclosures": [],
+ "calculation_version": "strength-1",
+ "library_version": "exercises-1"
+}

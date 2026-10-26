@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import views, views_planning
+from . import views, views_planning, views_strength
 
 urlpatterns = [
     path("activities/", views.ActivityListView.as_view()),
@@ -17,4 +17,9 @@ urlpatterns = [
     path("recommendations/<int:pk>/response/", views_planning.RecommendationResponseView.as_view()),
     path("schedule/", views_planning.ScheduleView.as_view()),
     path("schedule/<int:pk>/", views_planning.ScheduleDetailView.as_view()),
+    path("strength/exercises/", views_strength.ExerciseCatalogView.as_view()),
+    path("strength/sessions/", views_strength.StrengthSessionListView.as_view()),
+    path("strength/sessions/<int:pk>/", views_strength.StrengthSessionDetailView.as_view()),
+    path("strength/progress/", views_strength.StrengthProgressView.as_view()),
+    path("strength/progress/<str:key>/", views_strength.ExerciseProgressView.as_view()),
 ]

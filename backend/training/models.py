@@ -44,6 +44,8 @@ class Activity(models.Model):
         CYCLING = "cycling", "Cycling"
         RUNNING = "running", "Running"
         SWIMMING = "swimming", "Swimming"
+        # A gym session; its sets are StrengthSet rows. Distance and durations stay empty.
+        STRENGTH = "strength", "Weightlifting"
         # The gap between legs of a multisport file. Never counted as training.
         TRANSITION = "transition", "Transition"
 
@@ -127,6 +129,28 @@ class ActivityStream(models.Model):
 
     def __str__(self):
         return f"Samples for {self.activity}"
+
+
+class StrengthSet(models.Model):
+    """One set in a weightlifting session: an exercise, a weight, and repetitions."""
+
+    MAX_PER_SESSION = 100
+
+    activity = models.ForeignKey(Activity, on_delete=models.CASCADE, related_name="sets")
+    position = models.PositiveSmallIntegerField()  # order within the session, from 0
+    exercise = models.CharField(max_length=40)  # a key in training/exercises.py
+    # Kilograms. For a dumbbell exercise, one dumbbell; for a bodyweight exercise,
+    # the load added to the body, where 0 means body weight alone.
+    weight_kg = models.FloatField()
+    reps = models.PositiveSmallIntegerField()
+
+    class Meta:
+        ordering = ["activity", "position"]
+        constraints = [models.UniqueConstraint(fields=["activity", "position"], name="one_set_per_position")]
+        indexes = [models.Index(fields=["exercise"])]
+
+    def __str__(self):
+        return f"{self.exercise}: {self.weight_kg:g} kg × {self.reps}"
 
 
 class FtpRecord(models.Model):

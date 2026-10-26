@@ -1,7 +1,8 @@
 from rest_framework import serializers
 
-from . import units
-from .models import Activity
+from . import strength, units
+from .exercises import EXERCISES
+from .models import Activity, StrengthSet
 from .progress import Settings, local_date, pool_context
 
 QUALITY_NOTES = {
@@ -9,7 +10,7 @@ QUALITY_NOTES = {
     "lengths_excluded_from_pace": "Some lengths (drills, or lengths without timing) count toward distance but not pace.",
     "elapsed_time_only": "Only elapsed time was recorded. It isn't used as moving time.",
 }
-SPORT_NOUNS = {"cycling": "ride", "running": "run", "swimming": "swim", "transition": "transition"}
+SPORT_NOUNS = {"cycling": "ride", "running": "run", "swimming": "swim", "strength": "lift", "transition": "transition"}
 ENVIRONMENTS_BY_SPORT = {
     "cycling": {"", "indoor", "outdoor"},
     "running": {"", "indoor", "outdoor"},
@@ -39,12 +40,35 @@ def activity_display(activity: Activity, settings: Settings) -> dict:
     }
 
 
+def strength_detail(activity: Activity, weight_unit: str) -> dict | None:
+    """A weightlifting session's sets, grouped by exercise in the order they were done."""
+    if activity.sport != Activity.Sport.STRENGTH:
+        return None
+    groups: list[dict] = []
+    for logged in activity.sets.all():  # ordered by position; prefetched by list views
+        exercise = EXERCISES.get(logged.exercise)
+        if not groups or groups[-1]["key"] != logged.exercise:
+            groups.append({"key": logged.exercise, "name": exercise.name if exercise else logged.exercise, "sets": []})
+        label = (strength.set_label(strength.LoggedSet(logged.weight_kg, logged.reps), exercise, weight_unit)
+                 if exercise else f"{strength.format_weight(logged.weight_kg, weight_unit)} × {logged.reps}")
+        groups[-1]["sets"].append({"weight_kg": logged.weight_kg, "reps": logged.reps, "display": label})
+    count = sum(len(g["sets"]) for g in groups)
+    exercises = len({g["key"] for g in groups})
+    return {
+        "exercises": groups,
+        "set_count": count,
+        "summary": f"{exercises} exercise{'s' if exercises != 1 else ''} · {count} set{'s' if count != 1 else ''}",
+        "weight_unit": weight_unit,
+    }
+
+
 class ActivitySerializer(serializers.ModelSerializer):
     local_date = serializers.SerializerMethodField()
     display = serializers.SerializerMethodField()
     quality_notes = serializers.SerializerMethodField()
     source_detail = serializers.SerializerMethodField()
     has_samples = serializers.SerializerMethodField()
+    strength = serializers.SerializerMethodField()
 
     class Meta:
         model = Activity
@@ -53,7 +77,7 @@ class ActivitySerializer(serializers.ModelSerializer):
             "elapsed_seconds", "timer_seconds", "distance_m", "elevation_gain_m",
             "environment", "is_virtual", "pool_length_m", "pool_length_unit",
             "active_swim_seconds", "pace_distance_m", "quality_flags", "quality_notes",
-            "notes", "source", "source_detail", "multisport_group", "display", "has_samples",
+            "notes", "source", "source_detail", "multisport_group", "display", "has_samples", "strength",
         ]
         read_only_fields = fields
 
@@ -71,6 +95,9 @@ class ActivitySerializer(serializers.ModelSerializer):
 
     def get_has_samples(self, obj):
         return obj.analysis_summary is not None
+
+    def get_strength(self, obj):
+        return strength_detail(obj, self._settings().weight_unit)
 
     def get_source_detail(self, obj):
         if obj.source_file is None:
@@ -173,3 +200,53 @@ class ManualActivitySerializer(serializers.Serializer):
         if name := (d.get("name") or "").strip():
             fields["name"] = name
         return fields
+
+
+class StrengthSetInput(serializers.Serializer):
+    exercise = serializers.ChoiceField(choices=list(EXERCISES), error_messages={"invalid_choice": "That exercise isn't in the catalog."})
+    weight = serializers.FloatField(min_value=0, max_value=2000)
+    reps = serializers.IntegerField(min_value=1, max_value=100)
+
+
+class StrengthSessionSerializer(serializers.Serializer):
+    """A weightlifting session typed in by the athlete. Weights arrive in the
+    athlete's unit and are stored in kilograms."""
+
+    MAX_KG = 600  # above any recorded lift; catches unit mix-ups
+
+    started_at = serializers.DateTimeField()
+    name = serializers.CharField(max_length=120, required=False, allow_blank=True)
+    notes = serializers.CharField(max_length=2000, required=False, allow_blank=True)
+    weight_unit = serializers.ChoiceField(choices=["kg", "lb"])
+    sets = serializers.ListField(child=StrengthSetInput(), min_length=1, max_length=StrengthSet.MAX_PER_SESSION,
+                                 error_messages={"min_length": "Add at least one set.",
+                                                 "max_length": f"A session can have at most {StrengthSet.MAX_PER_SESSION} sets."})
+
+    def validate(self, attrs):
+        problems = []
+        for number, entry in enumerate(attrs["sets"], start=1):
+            exercise = EXERCISES[entry["exercise"]]
+            kg = strength.to_kg(entry["weight"], attrs["weight_unit"])
+            if not exercise.bodyweight and kg <= 0:
+                problems.append(f"Set {number} ({exercise.name}) needs a weight above 0.")
+            elif kg > self.MAX_KG:
+                problems.append(f"Set {number} ({exercise.name}) is heavier than any recorded lift. Check the unit.")
+        if problems:
+            raise serializers.ValidationError({"sets": problems})
+        return attrs
+
+    def save_to(self, activity: Activity) -> Activity:
+        """Fill `activity` (new or existing) from the validated data and replace its sets."""
+        d = self.validated_data
+        activity.started_at = d["started_at"]
+        activity.notes = d.get("notes", "")
+        if name := (d.get("name") or "").strip():
+            activity.name = name
+        activity.save()
+        activity.sets.all().delete()
+        StrengthSet.objects.bulk_create([
+            StrengthSet(activity=activity, position=position, exercise=entry["exercise"],
+                        weight_kg=strength.to_kg(entry["weight"], d["weight_unit"]), reps=entry["reps"])
+            for position, entry in enumerate(d["sets"])
+        ])
+        return activity

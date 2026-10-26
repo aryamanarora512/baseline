@@ -447,21 +447,20 @@ private struct WeeklyChart: View {
 /// The orange fill under the line. It fades with distance *below the line* (not
 /// across the whole chart), fitted to the design reference: about 55% opacity at
 /// the line, gone roughly 90 points below. Drawn as thin bands that follow the
-/// line's shape and are clipped to the area between the line and zero.
-private struct LineGlow: View {
+/// line's shape and are clipped to the area between the line and the plot's bottom.
+struct LineGlow<X: Plottable>: View {
     let proxy: ChartProxy
-    let runs: [[(x: String, y: Double)]]
+    let runs: [[(x: X, y: Double)]]
 
-    private static let reach: CGFloat = 90
-    private static let step: CGFloat = 2
+    private static var reach: CGFloat { 90 }
+    private static var step: CGFloat { 2 }
 
     var body: some View {
         GeometryReader { geometry in
             if let plotFrame = proxy.plotFrame {
                 let origin = geometry[plotFrame].origin
+                let baseline = geometry[plotFrame].maxY
                 Canvas { context, _ in
-                    guard let zero = proxy.position(forY: 0.0) else { return }
-                    let baseline = origin.y + zero
                     for run in runs {
                         let line = run.compactMap { point -> CGPoint? in
                             guard let x = proxy.position(forX: point.x), let y = proxy.position(forY: point.y) else { return nil }
@@ -497,7 +496,7 @@ private struct LineGlow: View {
 }
 
 /// Hollow navy-centred point; the selected week becomes a filled orange point with a glow.
-private struct PointSymbol: View {
+struct PointSymbol: View {
     let selected: Bool
 
     var body: some View {

@@ -188,6 +188,11 @@ extension View {
 }
 
 /// Lays children out left to right, wrapping onto new lines as needed (used for metric chips).
+///
+/// Sizing and placement wrap by the same rule against the same proposed width. If
+/// placement wrapped against its bounds instead, which can be a fraction of a point
+/// narrower than the width sizing reported, the last chip on a row could drop onto
+/// a line sizing never reserved and overlap whatever follows.
 struct FlowLayout: Layout {
     var spacing: CGFloat = Spacing.s
 
@@ -196,7 +201,7 @@ struct FlowLayout: Layout {
         var x: CGFloat = 0, y: CGFloat = 0, rowHeight: CGFloat = 0, widest: CGFloat = 0
         for view in subviews {
             let size = view.sizeThatFits(.unspecified)
-            if x > 0 && x + size.width > width {
+            if wraps(x: x, adding: size.width, within: width) {
                 y += rowHeight + spacing
                 x = 0
                 rowHeight = 0
@@ -209,18 +214,23 @@ struct FlowLayout: Layout {
     }
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        var x = bounds.minX, y = bounds.minY, rowHeight: CGFloat = 0
+        let width = proposal.width ?? bounds.width
+        var x: CGFloat = 0, y = bounds.minY, rowHeight: CGFloat = 0
         for view in subviews {
             let size = view.sizeThatFits(.unspecified)
-            if x > bounds.minX && x + size.width > bounds.maxX {
+            if wraps(x: x, adding: size.width, within: width) {
                 y += rowHeight + spacing
-                x = bounds.minX
+                x = 0
                 rowHeight = 0
             }
-            view.place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(size))
+            view.place(at: CGPoint(x: bounds.minX + x, y: y), proposal: ProposedViewSize(size))
             x += size.width + spacing
             rowHeight = max(rowHeight, size.height)
         }
+    }
+
+    private func wraps(x: CGFloat, adding itemWidth: CGFloat, within width: CGFloat) -> Bool {
+        x > 0 && x + itemWidth > width
     }
 }
 

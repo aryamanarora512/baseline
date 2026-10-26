@@ -4,6 +4,31 @@ Each entry records what we chose, why, and what would make us change it. Newest 
 
 ---
 
+### 035 · Logging lifts with a + chooser and a detented dial
+**Chose (athlete's request, 26 Oct 2026):** a round **+** at the top right of Progress opens "What did you do?". Weightlifting opens a multi-select exercise picker; selection order becomes session order. Next, a sheet with two ruler dials appears: weight in the profile's unit (2.5 lb / 0.5 kg steps), and reps (1–50). Each snaps to a step with a selection haptic. "Add set" keeps the dial open with the same numbers for the next set. Every set can be reopened on the dial, edited, or deleted. Every existing "Add training" button opens the same chooser.
+**Why:** typing numbers between sets is slow with sweaty hands; a dial that starts from last time's set means most sets are one tap. The dial also has −/+ buttons and works as a VoiceOver adjustable control (swipe up/down), so it doesn't depend on fine dragging.
+**Revisit:** a rest timer, warm-up and RPE marks, and custom exercises.
+
+### 034 · Estimated 1RM by Epley, only up to 10 reps; none for bodyweight moves
+**Chose:** each session's best Epley estimate (weight × (1 + reps ÷ 30)) from sets of 10 or fewer reps, as the default metric for loaded exercises. Heaviest weight and volume are alternatives. Bodyweight exercises default to most reps and never get an estimated max.
+**Why:** a set of 5 at 185 lb and a set of 3 at 200 lb can't be compared on weight alone; an estimate puts them on one scale. Rep-max formulas drift as reps rise, so long sets are excluded, and the session says why instead of showing 0. A bodyweight max needs body weight, which by the athlete's rule stays on the phone. Labels say "estimated" and "not a tested max".
+**Revisit:** if the athlete logs tested singles, show them as their own series.
+
+### 033 · A weightlifting session is an Activity with ordered set rows
+**Chose:** `Activity(sport="strength")` with `StrengthSet` rows (position, exercise key, kilograms, reps). The exercise catalog is a versioned Python module (`training/exercises.py`, `exercises-1`) that says what each exercise's weight means: bar plus plates, one dumbbell, or load added to body weight. Exercise names carry the equipment ("Shoulder press (dumbbell)").
+**Why:** sessions then appear in Activities, delete with their sets, and are in the data export, with no new plumbing. Sets as rows (not a JSON blob) make per-exercise queries simple. Distance and durations stay empty rather than invented. Naming the equipment prevents "135 lb" meaning two different loads for the same exercise.
+**Revisit:** custom exercises need a per-athlete exercise table; lifting isn't yet part of weekly totals or the next-workout engine.
+
+### 032 · The phone build talks to the Mac by its Bonjour name, with DEBUG off
+**Chose:** Debug builds for a physical iPhone use `http://$(BASELINE_DEV_HOST):8000`, where `BASELINE_DEV_HOST` is the Mac's `.local` name. The simulator keeps `localhost`, and Release builds use `BASELINE_PRODUCTION_API_URL`. `scripts/serve-lan.sh` serves the same SQLite database through gunicorn with DEBUG off, a persistent local secret key, and the Mac's name in `ALLOWED_HOSTS`. The app declares why it needs local-network access.
+**Why:** a `.local` name survives the Mac's IP address changing between networks. ATS already allows `.local` over HTTP (`NSAllowsLocalNetworking`), so no general HTTP exception is needed. Running `runserver` on `0.0.0.0` with DEBUG on would show tracebacks, including local variables, to anyone on a shared network.
+**Revisit:** once the API is deployed, the phone should use the HTTPS server for daily use and keep the LAN mode for development.
+
+### 031 · Deployment as one container behind the platform's HTTPS proxy
+**Chose:** a provider-neutral `Dockerfile` (gunicorn, non-root), a start script (migrate, cache table, collectstatic), WhiteNoise for static files, a `/healthz` middleware that answers before the host check and HTTPS redirect, a database-backed cache so rate limits are shared across gunicorn workers, and HTTPS settings switched on by environment variables (`DJANGO_BEHIND_PROXY`, `DJANGO_SECURE_SSL_REDIRECT`, `DJANGO_HSTS_SECONDS`, `DJANGO_NUM_PROXIES`).
+**Why:** any host that runs containers and offers managed PostgreSQL works, so the choice of provider (and its cost) stays open. The database cache avoids adding Redis just for a few rate-limit counters. HTTPS settings are opt-in, because they depend on how the platform's proxy behaves, and a wrong `NUM_PROXIES` either lets clients spoof their address or puts every user in one rate limit.
+**Revisit:** add Redis if caching grows beyond rate limits, and move migrations to a release step when running more than one instance.
+
 ### 030 · Planning heuristics are versioned rules, logged for a future model
 **Chose:** a deterministic rule engine (`next-1`) with seven named rules, each returning a workout, two alternatives, a plain-language reason, the rides it used, data support, and limits. Every situation is logged once (`Recommendation`, unique per input digest) with the athlete's response, and the log is exported.
 **Why:** there's no labelled data to train a classifier on, and a model trained on nothing is a less transparent rule set. Rules can be explained in an interview and checked by a coach; the log turns use into training data. See docs/NEXT_WORKOUT_ENGINE.md.
@@ -161,7 +186,7 @@ Each entry records what we chose, why, and what would make us change it. Newest 
 
 ## Known limitations
 
-- Rate limiting uses Django's in-process cache, so limits are per process. Production with several workers needs a shared cache such as Redis.
+- Locally (DEBUG on), rate limits use the in-process cache, so they reset when the server restarts. Deployed, they use the database cache (decision 031).
 - Email is printed to the server console. No real email is sent until SMTP settings are configured.
+- The API isn't deployed yet: it runs only on the development Mac. See docs/DEPLOYMENT.md.
 - The Garmin and Wahoo help links in the app couldn't be fetched automatically (both sites block bots). Check them by hand before a pilot.
-- The CI workflow is written but hasn't run yet; it runs on the first push to GitHub.

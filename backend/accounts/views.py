@@ -175,12 +175,12 @@ class AccountExportView(APIView):
         from training.serializers import ActivitySerializer  # training depends on accounts, not the reverse
         from training.views import settings_for
 
-        activities = request.user.activities.select_related("source_file").order_by("started_at")
+        activities = request.user.activities.select_related("source_file").prefetch_related("sets").order_by("started_at")
         payload = {
             "format": "baseline-export",
-            "format_version": 3,
+            "format_version": 4,
             "exported_at": timezone.now(),
-            "units_note": "Raw values are metres and seconds; 'display' fields use your profile's units.",
+            "units_note": "Raw values are metres, seconds, and kilograms; 'display' fields use your profile's units.",
             "account": {"email": request.user.email, "date_joined": request.user.date_joined},
             "profile": ProfileSerializer(Profile.for_user(request.user)).data,
             "activities": ActivitySerializer(activities, many=True, context={"settings": settings_for(request.user)}).data,

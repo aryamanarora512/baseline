@@ -394,6 +394,13 @@ enum DateText {
         return String(format: "%04d-%02d-%02d", c.year!, c.month!, c.day!)
     }
 
+    /// Noon on a YYYY-MM-DD day in this device's calendar, for plotting on a date axis.
+    static func day(_ text: String) -> Date? {
+        let parts = text.split(separator: "-").compactMap { Int($0) }
+        guard parts.count == 3 else { return nil }
+        return Calendar.current.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2], hour: 12))
+    }
+
     /// A date the person picked, as the calendar day they saw (their local calendar).
     static func string(from date: Date) -> String {
         let c = Calendar.current.dateComponents([.year, .month, .day], from: date)

@@ -6,7 +6,9 @@ struct ActivitiesScreen: View {
     @State private var list: ActivityList?
     @State private var problem: String?
 
-    private static let filters: [(String?, String)] = [(nil, "All"), ("cycling", "Rides"), ("running", "Runs"), ("swimming", "Swims")]
+    private static let filters: [(String?, String)] = [
+        (nil, "All"), ("cycling", "Rides"), ("running", "Runs"), ("swimming", "Swims"), ("strength", "Lifts"),
+    ]
 
     var body: some View {
         Page(title: "Activities") {
@@ -46,6 +48,7 @@ struct ActivitiesScreen: View {
             }
         }
         .navigationDestination(for: Int.self) { ActivityDetailView(activityID: $0) }
+        .navigationDestination(for: ExerciseRoute.self) { ExerciseProgressView(key: $0.key) }
         .task(id: "\(sport ?? "all")-\(session.dataVersion)") {
             do {
                 list = try await session.activities(sport: sport)
@@ -75,7 +78,8 @@ struct ActivityRow: View {
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 2) {
-                Text(activity.display.distance ?? activity.display.timer ?? "—").monospacedDigit()
+                Text(activity.strength.map { "\($0.setCount) set\($0.setCount == 1 ? "" : "s")" }
+                     ?? activity.display.distance ?? activity.display.timer ?? "—").monospacedDigit()
                 Text(activity.isManual ? "Manual" : "FIT").font(Typeface.caption).foregroundStyle(.inkMuted)
             }
         }
@@ -86,6 +90,9 @@ struct ActivityRow: View {
 
     private var subtitle: String {
         var parts = [activity.localDate]
+        if let strength = activity.strength {
+            parts.append(strength.exercises.map(\.name).joined(separator: ", "))
+        }
         if activity.sport == "transition" { parts.append("not counted as training") }
         if activity.environment == "indoor" { parts.append(activity.isVirtual ? "indoor, virtual" : "indoor") }
         if let pool = activity.display.pool { parts.append(pool) }
@@ -109,7 +116,11 @@ struct ActivityDetailView: View {
         Page {
             if let activity {
                 header(activity)
-                measurements(activity)
+                if let strength = activity.strength {
+                    StrengthSetsList(detail: strength)
+                } else {
+                    measurements(activity)
+                }
                 ForEach(activity.qualityNotes, id: \.self) { note in
                     Text(note).font(Typeface.callout).foregroundStyle(.inkMuted).fixedSize(horizontal: false, vertical: true)
                 }
@@ -144,7 +155,9 @@ struct ActivityDetailView: View {
         .sheet(isPresented: $editing) {
             if let activity {
                 NavigationStack {
-                    if activity.isManual {
+                    if activity.strength != nil {
+                        StrengthLogFlow(existing: activity) { editing = false }
+                    } else if activity.isManual {
                         ManualActivityForm(existing: activity) { editing = false }
                     } else {
                         MetadataForm(activity: activity) { editing = false }
@@ -233,6 +246,44 @@ struct ActivityDetailView: View {
             }
             if let imported = activity.sourceDetail.importedAt {
                 Text("Imported \(imported.formatted(date: .abbreviated, time: .shortened))").font(Typeface.callout).foregroundStyle(.inkMuted)
+            }
+        }
+    }
+}
+
+/// A weightlifting session's sets, grouped by exercise.
+private struct StrengthSetsList: View {
+    let detail: StrengthDetail
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.l) {
+            Text(detail.summary).foregroundStyle(.inkMuted)
+            ForEach(Array(detail.exercises.enumerated()), id: \.offset) { _, group in
+                VStack(alignment: .leading, spacing: 0) {
+                    NavigationLink(value: ExerciseRoute(key: group.key)) {
+                        HStack {
+                            Text(group.name).font(Typeface.headline)
+                            Spacer()
+                            Text("Progress").font(Typeface.callout).foregroundStyle(.inkMuted)
+                            Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.inkMuted)
+                        }
+                        .padding(.bottom, Spacing.s)
+                        .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityHint("Opens this exercise's progress")
+                    Rule()
+                    ForEach(Array(group.sets.enumerated()), id: \.offset) { index, set in
+                        HStack {
+                            Text("Set \(index + 1)").foregroundStyle(.inkMuted)
+                            Spacer()
+                            Text(set.display).monospacedDigit()
+                        }
+                        .padding(.vertical, Spacing.s)
+                        .overlay(alignment: .bottom) { Rule() }
+                        .accessibilityElement(children: .combine)
+                    }
+                }
             }
         }
     }

@@ -19,3 +19,6 @@ xcuserdata/
 
 # Generated synthetic FIT files (python manage.py make_fit_fixtures)
 fixtures/fit/
+
+# Local-only secret created by backend/scripts/serve-lan.sh
+backend/.lan-secret-key

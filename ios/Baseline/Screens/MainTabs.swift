@@ -95,11 +95,13 @@ struct BaselineTabBar: View {
 /// The title stays pinned at the top while content scrolls underneath it,
 /// progressively blurring as it approaches the top edge. The eyebrow line
 /// ("Welcome, …") collapses as you scroll, leaving a compact header.
-struct Page<Content: View, Accessory: View>: View {
+struct Page<Content: View, Accessory: View, Trailing: View>: View {
     var title: String?
     var eyebrow: String?
     @ViewBuilder let content: () -> Content
     @ViewBuilder let accessory: () -> Accessory
+    /// A control at the title's trailing edge, such as the + on Progress.
+    @ViewBuilder let trailing: () -> Trailing
 
     @State private var scrolled: CGFloat = 0
     @State private var headerFrame: CGRect?
@@ -107,11 +109,13 @@ struct Page<Content: View, Accessory: View>: View {
 
     init(title: String? = nil, eyebrow: String? = nil,
          @ViewBuilder content: @escaping () -> Content,
-         @ViewBuilder accessory: @escaping () -> Accessory) {
+         @ViewBuilder accessory: @escaping () -> Accessory,
+         @ViewBuilder trailing: @escaping () -> Trailing) {
         self.title = title
         self.eyebrow = eyebrow
         self.content = content
         self.accessory = accessory
+        self.trailing = trailing
     }
 
     var body: some View {
@@ -148,17 +152,23 @@ struct Page<Content: View, Accessory: View>: View {
         // 1 at rest, 0 once the content has scrolled past the eyebrow.
         let expanded = max(0, min(1, 1 - scrolled / eyebrowHeight))
         return VStack(alignment: .leading, spacing: 0) {
-            if let eyebrow {
-                Text(eyebrow)
-                    .font(Typeface.callout)
-                    .lineLimit(1)
-                    .frame(height: eyebrowHeight * expanded, alignment: .bottom)
-                    .opacity(expanded)
-                    .clipped()
-                    .padding(.bottom, Spacing.xs * expanded)
-                    .accessibilityHidden(expanded == 0)
+            HStack(alignment: .bottom, spacing: Spacing.m) {
+                VStack(alignment: .leading, spacing: 0) {
+                    if let eyebrow {
+                        Text(eyebrow)
+                            .font(Typeface.callout)
+                            .lineLimit(1)
+                            .frame(height: eyebrowHeight * expanded, alignment: .bottom)
+                            .opacity(expanded)
+                            .clipped()
+                            .padding(.bottom, Spacing.xs * expanded)
+                            .accessibilityHidden(expanded == 0)
+                    }
+                    Text(title).font(Typeface.title).accessibilityAddTraits(.isHeader)
+                }
+                Spacer(minLength: 0)
+                trailing()
             }
-            Text(title).font(Typeface.title).accessibilityAddTraits(.isHeader)
             accessory()
                 .padding(.top, Accessory.self == EmptyView.self ? 0 : Spacing.l)
         }
@@ -169,9 +179,17 @@ struct Page<Content: View, Accessory: View>: View {
     }
 }
 
-extension Page where Accessory == EmptyView {
+extension Page where Trailing == EmptyView {
+    init(title: String? = nil, eyebrow: String? = nil,
+         @ViewBuilder content: @escaping () -> Content,
+         @ViewBuilder accessory: @escaping () -> Accessory) {
+        self.init(title: title, eyebrow: eyebrow, content: content, accessory: accessory, trailing: { EmptyView() })
+    }
+}
+
+extension Page where Accessory == EmptyView, Trailing == EmptyView {
     init(title: String? = nil, eyebrow: String? = nil, @ViewBuilder content: @escaping () -> Content) {
-        self.init(title: title, eyebrow: eyebrow, content: content, accessory: { EmptyView() })
+        self.init(title: title, eyebrow: eyebrow, content: content, accessory: { EmptyView() }, trailing: { EmptyView() })
     }
 }
 
@@ -189,19 +207,7 @@ struct AddTrainingButton: View {
                 Button("Add training") { showing = true }.buttonStyle(.secondary)
             }
         }
-            .sheet(isPresented: $showing) {
-                NavigationStack {
-                    Page {
-                        Text("Import an exported file or log a session yourself.").foregroundStyle(.inkMuted)
-                        DataSourcesView()
-                    }
-                    .navigationTitle("Add training")
-                    .navigationBarTitleDisplayMode(.inline)
-                    .toolbar {
-                        ToolbarItem(placement: .confirmationAction) { Button("Done") { showing = false } }
-                    }
-                }
-            }
+            .sheet(isPresented: $showing) { AddTrainingSheet { showing = false } }
     }
 }
 
@@ -218,11 +224,7 @@ struct ProgressScreen: View {
         Page(title: "Progress", eyebrow: profile.map { "Welcome, \($0.displayName)" }) {
             NextWorkoutWidget(namespace: transitions)
             if current == .strength {
-                EmptyStateCard(
-                    sport: .strength,
-                    title: "Strength logging isn't available yet",
-                    message: "Sets, reps, and weight by exercise are coming in the next update. Rides, runs, and swims can be added now."
-                ) { AddTrainingButton() }
+                StrengthProgressPanel()
             } else {
                 ProgressPanel(sport: current).id(current)
             }
@@ -230,6 +232,8 @@ struct ProgressScreen: View {
             if views.count > 1 {
                 SportTabs(views: views, current: current) { selected = $0 }
             }
+        } trailing: {
+            AddTrainingPlusButton()
         }
         .navigationDestination(for: PlanRoute.self) { route in
             switch route {
@@ -238,6 +242,7 @@ struct ProgressScreen: View {
             }
         }
         .navigationDestination(for: Int.self) { ActivityDetailView(activityID: $0) }
+        .navigationDestination(for: ExerciseRoute.self) { ExerciseProgressView(key: $0.key) }
     }
 }
 

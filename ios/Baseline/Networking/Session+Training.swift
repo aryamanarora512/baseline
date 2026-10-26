@@ -106,3 +106,32 @@ extension Session {
         trainingDataChanged()
     }
 }
+
+/// Weightlifting: the exercise catalog, logging sessions, and progress per exercise.
+extension Session {
+    func exerciseCatalog() async throws -> ExerciseCatalog {
+        try await authorized { try await api.get("/api/strength/exercises/") }
+    }
+
+    func logStrength(_ input: StrengthSessionInput) async throws -> Activity {
+        let created: Activity = try await authorized { try await api.send("POST", "/api/strength/sessions/", body: input) }
+        trainingDataChanged()
+        return created
+    }
+
+    func replaceStrength(id: Int, with input: StrengthSessionInput) async throws -> Activity {
+        let updated: Activity = try await authorized { try await api.send("PUT", "/api/strength/sessions/\(id)/", body: input) }
+        trainingDataChanged()
+        return updated
+    }
+
+    func strengthOverview() async throws -> StrengthOverview {
+        try await authorized { try await api.get("/api/strength/progress/") }
+    }
+
+    func exerciseProgress(key: String, metric: String?, range: String) async throws -> ExerciseProgress {
+        var query = ["range": range]
+        if let metric { query["metric"] = metric }
+        return try await authorized { try await api.get("/api/strength/progress/\(key)/", query: query) }
+    }
+}

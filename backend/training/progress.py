@@ -47,6 +47,7 @@ class Settings:
     week_start: int  # 0 = Monday, 6 = Sunday
     distance_unit: str  # km or mi
     swim_unit: str  # yd or m
+    weight_unit: str = "kg"  # kg or lb
 
     @classmethod
     def from_profile(cls, profile) -> "Settings":
@@ -55,6 +56,7 @@ class Settings:
             week_start=0 if profile.week_start == "monday" else 6,
             distance_unit=profile.distance_unit,
             swim_unit=profile.swim_unit,
+            weight_unit=profile.weight_unit,
         )
 
 

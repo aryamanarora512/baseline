@@ -46,6 +46,8 @@ struct Activity: Decodable, Identifiable, Equatable, Sendable {
     var multisportGroup: String?
     var display: ActivityDisplay
     var hasSamples: Bool?
+    /// Sets by exercise; only weightlifting sessions have them.
+    var strength: StrengthDetail?
 
     var isManual: Bool { source == "manual" }
     var sportView: SportView? { SportView(rawValue: sport) }

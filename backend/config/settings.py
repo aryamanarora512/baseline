@@ -58,7 +58,10 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    "config.health.HealthCheckMiddleware",  # first: skips the HTTPS redirect and host check
     "django.middleware.security.SecurityMiddleware",
+    # Serves the admin's and reset page's static files without a separate web server.
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -116,12 +119,26 @@ REST_KNOX = {
 }
 
 # Browser sessions are used only by the Django admin and the password-reset web page.
+# Cookies are HTTPS-only unless DEBUG is on; DJANGO_SECURE_COOKIES=0 is only for
+# serving to a phone over plain HTTP on a local network (scripts/serve-lan.sh).
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
-SESSION_COOKIE_SECURE = not DEBUG
-CSRF_COOKIE_SECURE = not DEBUG
+SESSION_COOKIE_SECURE = env_bool("DJANGO_SECURE_COOKIES", not DEBUG)
+CSRF_COOKIE_SECURE = SESSION_COOKIE_SECURE
 
 PASSWORD_RESET_TIMEOUT = 60 * 60 * 3  # reset links expire after three hours
+
+
+# HTTPS in deployed environments. Hosting platforms terminate TLS at a proxy and
+# forward the original scheme in X-Forwarded-Proto; trust that header only when
+# DJANGO_BEHIND_PROXY=1, because a client could otherwise set it themselves.
+if env_bool("DJANGO_BEHIND_PROXY", False):
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+SECURE_SSL_REDIRECT = env_bool("DJANGO_SECURE_SSL_REDIRECT", False)
+# Start small (e.g. 3600) and raise to 31536000 once HTTPS is confirmed working:
+# browsers remember HSTS and refuse plain HTTP for that long.
+SECURE_HSTS_SECONDS = int(os.environ.get("DJANGO_HSTS_SECONDS", "0"))
+SECURE_HSTS_INCLUDE_SUBDOMAINS = env_bool("DJANGO_HSTS_INCLUDE_SUBDOMAINS", False)
 
 
 REST_FRAMEWORK = {
@@ -130,6 +147,9 @@ REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
     "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
+    # Behind a proxy every request arrives from the proxy's address, so rate limits
+    # need the client address from X-Forwarded-For. Set to the number of proxies.
+    "NUM_PROXIES": int(os.environ["DJANGO_NUM_PROXIES"]) if os.environ.get("DJANGO_NUM_PROXIES") else None,
     # Only views that declare a throttle_scope are limited.
     "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.ScopedRateThrottle"],
     "DEFAULT_THROTTLE_RATES": {
@@ -158,6 +178,26 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    # Hashed, compressed copies made by collectstatic. Locally (DEBUG) files are served as-is.
+    "staticfiles": {
+        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"
+        if DEBUG
+        else "whitenoise.storage.CompressedManifestStaticFilesStorage"
+    },
+}
+
+# Rate limits are counted in the cache. Several server processes must share one
+# count, so outside DEBUG the cache lives in the database (created by
+# `manage.py createcachetable`, which scripts/start.sh runs; tests create it themselves).
+CACHES = {
+    "default": (
+        {"BACKEND": "django.core.cache.backends.db.DatabaseCache", "LOCATION": "django_cache"}
+        if env_bool("DJANGO_DATABASE_CACHE", not DEBUG)
+        else {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}
+    )
+}
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 

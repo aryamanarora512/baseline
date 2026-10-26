@@ -1,0 +1,177 @@
+{
+ "exercises": [
+  {
+   "exercise": {
+    "key": "squat",
+    "name": "Squat (barbell)",
+    "primary": [
+     "Quadriceps",
+     "Glutes"
+    ],
+    "secondary": [
+     "Hamstrings",
+     "Lower back"
+    ],
+    "equipment": "barbell",
+    "bodyweight": false,
+    "how_to_log": "Log the total weight: the bar plus all plates."
+   },
+   "metric": {
+    "key": "e1rm",
+    "label": "Estimated 1RM"
+   },
+   "latest": "225.5 lb",
+   "latest_date": "Oct 23",
+   "last_session": "Oct 23",
+   "last_sets": [
+    "205 lb × 3",
+    "185 lb × 6"
+   ],
+   "sessions": 8,
+   "sparkline": [
+    196.33,
+    198.0,
+    204.17,
+    210.0,
+    215.83,
+    221.67,
+    222.0,
+    225.5
+   ]
+  },
+  {
+   "exercise": {
+    "key": "nordic_curl",
+    "name": "Nordic curl",
+    "primary": [
+     "Hamstrings"
+    ],
+    "secondary": [
+     "Glutes",
+     "Calves"
+    ],
+    "equipment": "bodyweight",
+    "bodyweight": true,
+    "how_to_log": "Log only added weight. 0 means body weight alone."
+   },
+   "metric": {
+    "key": "most_reps",
+    "label": "Most reps"
+   },
+   "latest": "7 reps",
+   "latest_date": "Oct 23",
+   "last_session": "Oct 23",
+   "last_sets": [
+    "Body weight × 7"
+   ],
+   "sessions": 4,
+   "sparkline": [
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "exercise": {
+    "key": "row",
+    "name": "Row (barbell)",
+    "primary": [
+     "Upper back",
+     "Lats"
+    ],
+    "secondary": [
+     "Biceps",
+     "Lower back"
+    ],
+    "equipment": "barbell",
+    "bodyweight": false,
+    "how_to_log": "Log the total weight: the bar plus all plates."
+   },
+   "metric": {
+    "key": "e1rm",
+    "label": "Estimated 1RM"
+   },
+   "latest": "180 lb",
+   "latest_date": "Oct 23",
+   "last_session": "Oct 23",
+   "last_sets": [
+    "135 lb × 10"
+   ],
+   "sessions": 4,
+   "sparkline": [
+    153.33,
+    158.33,
+    171.0,
+    180.0
+   ]
+  },
+  {
+   "exercise": {
+    "key": "pull_up",
+    "name": "Pull-up",
+    "primary": [
+     "Lats",
+     "Upper back"
+    ],
+    "secondary": [
+     "Biceps",
+     "Forearms"
+    ],
+    "equipment": "bodyweight",
+    "bodyweight": true,
+    "how_to_log": "Log only added weight, such as a belt or vest. 0 means body weight alone."
+   },
+   "metric": {
+    "key": "most_reps",
+    "label": "Most reps"
+   },
+   "latest": "10 reps",
+   "latest_date": "Oct 2",
+   "last_session": "Oct 16",
+   "last_sets": [
+    "+15 lb × 5"
+   ],
+   "sessions": 4,
+   "sparkline": [
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "exercise": {
+    "key": "shoulder_press",
+    "name": "Shoulder press (dumbbell)",
+    "primary": [
+     "Shoulders"
+    ],
+    "secondary": [
+     "Triceps",
+     "Upper chest"
+    ],
+    "equipment": "dumbbell",
+    "bodyweight": false,
+    "how_to_log": "Log the weight of one dumbbell."
+   },
+   "metric": {
+    "key": "e1rm",
+    "label": "Estimated 1RM"
+   },
+   "latest": "54 lb",
+   "latest_date": "Oct 16",
+   "last_session": "Oct 16",
+   "last_sets": [
+    "45 lb × 6"
+   ],
+   "sessions": 3,
+   "sparkline": [
+    46.67,
+    50.67,
+    54.0
+   ]
+  }
+ ],
+ "weight_unit": "lb",
+ "calculation_version": "strength-1"
+}

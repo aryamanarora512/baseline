@@ -5,6 +5,10 @@
 	<!-- Backend address, set per build configuration by BASELINE_API_BASE_URL. -->
 	<key>BaselineAPIBaseURL</key>
 	<string>$(BASELINE_API_BASE_URL)</string>
+	<!-- Shown once on a real iPhone, when a development build connects to the Baseline
+	     server running on your Mac over Wi-Fi. Production builds use HTTPS on the internet. -->
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>During development, Baseline connects to the Baseline server running on your Mac over your Wi-Fi network.</string>
 	<!-- Allows plain HTTP only to local addresses such as the Django dev server. -->
 	<key>NSAppTransportSecurity</key>
 	<dict>

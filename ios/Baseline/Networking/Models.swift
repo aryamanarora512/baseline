@@ -21,7 +21,7 @@ enum SportView: String, Codable, Identifiable, Sendable {
         switch self {
         case .cycling: "Cycling"
         case .running: "Running"
-        case .strength: "Strength"
+        case .strength: "Weightlifting"
         case .swimming: "Swimming"
         case .triathlon: "Triathlon"
         }

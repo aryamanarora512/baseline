@@ -8,6 +8,7 @@ import SwiftUI
 struct DataSourcesView: View {
     @State private var importing = false
     @State private var logging = false
+    @State private var lifting = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.xl) {
@@ -46,13 +47,16 @@ struct DataSourcesView: View {
                 SourceRow(name: "Log manually",
                           description: "Enter a ride, run, or swim yourself.",
                           action: ("Log an activity", { logging = true }))
+                SourceRow(name: "Log weightlifting",
+                          description: "Pick your exercises, then dial in each set's weight and reps.",
+                          action: ("Log a session", { lifting = true }))
             }
 
             VStack(alignment: .leading, spacing: 0) {
                 Eyebrow("Coming later").padding(.bottom, Spacing.s)
                 Rule()
-                SourceRow(name: "Strength sets and CSV logs",
-                          description: "Exercises, sets, reps, and weight, typed in or from Baseline's CSV format.",
+                SourceRow(name: "Weightlifting from a spreadsheet",
+                          description: "Past sessions in Baseline's CSV format, instead of typing them in.",
                           status: "Not available yet")
                 SourceRow(name: "Try sample data",
                           description: "Explore with example sessions that are labeled and kept separate from your own.",
@@ -64,6 +68,9 @@ struct DataSourcesView: View {
         }
         .sheet(isPresented: $logging) {
             NavigationStack { ManualActivityForm { logging = false } }
+        }
+        .sheet(isPresented: $lifting) {
+            NavigationStack { StrengthLogFlow { lifting = false } }
         }
     }
 }

@@ -5,6 +5,8 @@ import SwiftUI
 struct ManualActivityForm: View {
     @Environment(Session.self) private var session
     var existing: Activity?
+    /// Preselects the sport and hides the choice (when it was picked on the + sheet).
+    var initialSport: String?
     let done: () -> Void
 
     @State private var sport = "cycling"
@@ -27,12 +29,13 @@ struct ManualActivityForm: View {
     private var profile: Profile? { session.account?.profile }
     private var isSwim: Bool { sport == "swimming" }
     private var elevationUnit: String { profile?.distanceUnit == .mi ? "ft" : "m" }
+    private static let titles = ["cycling": "Log a ride", "running": "Log a run", "swimming": "Log a swim"]
     private static let metresPer: [String: Double] = ["km": 1000, "mi": 1609.344, "m": 1, "yd": 0.9144, "ft": 0.3048]
 
     var body: some View {
         Page {
             FormAlert(message: problem?.errorDescription)
-            if existing == nil {
+            if existing == nil && initialSport == nil {
                 ChoiceGroup(label: "Sport", selection: $sport, options: [("cycling", "Ride"), ("running", "Run"), ("swimming", "Swim")])
                     .onChange(of: sport) { _, _ in applyUnitDefaults() }
             }
@@ -79,7 +82,7 @@ struct ManualActivityForm: View {
             Button(busy ? "Saving…" : "Save") { Task { await save() } }.buttonStyle(.primary).disabled(busy)
         }
         .scrollDismissesKeyboard(.interactively)
-        .navigationTitle(existing == nil ? "Log an activity" : "Edit activity")
+        .navigationTitle(existing != nil ? "Edit activity" : Self.titles[initialSport ?? ""] ?? "Log an activity")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel", action: done) } }
         .onAppear(perform: loadOnce)
@@ -97,6 +100,7 @@ struct ManualActivityForm: View {
         guard !loaded else { return }
         loaded = true
         guard let a = existing else {
+            if let initialSport { sport = initialSport }
             applyUnitDefaults()
             return
         }

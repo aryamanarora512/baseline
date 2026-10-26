@@ -1,0 +1,170 @@
+{
+ "library_version": "exercises-1",
+ "weight_unit": "lb",
+ "exercises": [
+  {
+   "key": "squat",
+   "name": "Squat (barbell)",
+   "primary": [
+    "Quadriceps",
+    "Glutes"
+   ],
+   "secondary": [
+    "Hamstrings",
+    "Lower back"
+   ],
+   "equipment": "barbell",
+   "bodyweight": false,
+   "how_to_log": "Log the total weight: the bar plus all plates.",
+   "last": {
+    "date": "2026-10-23",
+    "label": "Oct 23",
+    "sets": [
+     {
+      "weight": 205.0,
+      "reps": 3,
+      "display": "205 lb × 3"
+     },
+     {
+      "weight": 185.0,
+      "reps": 6,
+      "display": "185 lb × 6"
+     }
+    ]
+   }
+  },
+  {
+   "key": "pull_up",
+   "name": "Pull-up",
+   "primary": [
+    "Lats",
+    "Upper back"
+   ],
+   "secondary": [
+    "Biceps",
+    "Forearms"
+   ],
+   "equipment": "bodyweight",
+   "bodyweight": true,
+   "how_to_log": "Log only added weight, such as a belt or vest. 0 means body weight alone.",
+   "last": {
+    "date": "2026-10-16",
+    "label": "Oct 16",
+    "sets": [
+     {
+      "weight": 15.0,
+      "reps": 5,
+      "display": "+15 lb × 5"
+     }
+    ]
+   }
+  },
+  {
+   "key": "nordic_curl",
+   "name": "Nordic curl",
+   "primary": [
+    "Hamstrings"
+   ],
+   "secondary": [
+    "Glutes",
+    "Calves"
+   ],
+   "equipment": "bodyweight",
+   "bodyweight": true,
+   "how_to_log": "Log only added weight. 0 means body weight alone.",
+   "last": {
+    "date": "2026-10-23",
+    "label": "Oct 23",
+    "sets": [
+     {
+      "weight": 0.0,
+      "reps": 7,
+      "display": "Body weight × 7"
+     }
+    ]
+   }
+  },
+  {
+   "key": "shoulder_press",
+   "name": "Shoulder press (dumbbell)",
+   "primary": [
+    "Shoulders"
+   ],
+   "secondary": [
+    "Triceps",
+    "Upper chest"
+   ],
+   "equipment": "dumbbell",
+   "bodyweight": false,
+   "how_to_log": "Log the weight of one dumbbell.",
+   "last": {
+    "date": "2026-10-16",
+    "label": "Oct 16",
+    "sets": [
+     {
+      "weight": 45.0,
+      "reps": 6,
+      "display": "45 lb × 6"
+     }
+    ]
+   }
+  },
+  {
+   "key": "row",
+   "name": "Row (barbell)",
+   "primary": [
+    "Upper back",
+    "Lats"
+   ],
+   "secondary": [
+    "Biceps",
+    "Lower back"
+   ],
+   "equipment": "barbell",
+   "bodyweight": false,
+   "how_to_log": "Log the total weight: the bar plus all plates.",
+   "last": {
+    "date": "2026-10-23",
+    "label": "Oct 23",
+    "sets": [
+     {
+      "weight": 135.0,
+      "reps": 10,
+      "display": "135 lb × 10"
+     }
+    ]
+   }
+  },
+  {
+   "key": "bench_press",
+   "name": "Bench press (barbell)",
+   "primary": [
+    "Chest"
+   ],
+   "secondary": [
+    "Shoulders",
+    "Triceps"
+   ],
+   "equipment": "barbell",
+   "bodyweight": false,
+   "how_to_log": "Log the total weight: the bar plus all plates.",
+   "last": null
+  },
+  {
+   "key": "romanian_deadlift",
+   "name": "Romanian deadlift (barbell)",
+   "primary": [
+    "Hamstrings",
+    "Glutes"
+   ],
+   "secondary": [
+    "Lower back",
+    "Forearms"
+   ],
+   "equipment": "barbell",
+   "bodyweight": false,
+   "how_to_log": "Log the total weight: the bar plus all plates.",
+   "last": null
+  }
+ ]
+}

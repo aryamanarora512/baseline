@@ -52,7 +52,7 @@ def possible_duplicates(user, sport: str, started_at: datetime, settings, exclud
 class ActivityListView(APIView):
     def get(self, request):
         settings = settings_for(request.user)
-        activities = Activity.objects.filter(owner=request.user).select_related("source_file")
+        activities = Activity.objects.filter(owner=request.user).select_related("source_file").prefetch_related("sets")
         if sport := request.query_params.get("sport"):
             activities = activities.filter(sport__in=progress.SPORT_ACTIVITIES.get(sport, [sport]))
         if request.query_params.get("analysis") == "1":
@@ -74,7 +74,7 @@ class ActivityListView(APIView):
 
 class ActivityDetailView(APIView):
     def _get(self, request, pk) -> Activity:
-        return get_object_or_404(Activity.objects.select_related("source_file"), pk=pk, owner=request.user)
+        return get_object_or_404(Activity.objects.select_related("source_file").prefetch_related("sets"), pk=pk, owner=request.user)
 
     def get(self, request, pk):
         return Response(ActivitySerializer(self._get(request, pk), context={"settings": settings_for(request.user)}).data)
@@ -90,6 +90,9 @@ class ActivityDetailView(APIView):
     def put(self, request, pk):
         """Replace every value of a manually logged activity. Imported measurements stay as recorded."""
         activity = self._get(request, pk)
+        if activity.sport == Activity.Sport.STRENGTH:
+            return Response({"detail": "Edit a weightlifting session's sets with PUT /api/strength/sessions/{id}/."},
+                            status=status.HTTP_400_BAD_REQUEST)
         if activity.source != Activity.Source.MANUAL:
             return Response({"detail": "Measurements from an imported file can't be edited. You can change its name, notes, or setting."},
                             status=status.HTTP_400_BAD_REQUEST)

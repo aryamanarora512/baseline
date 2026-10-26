@@ -80,6 +80,29 @@ In-app labels avoid third-party trademarks; the formulas follow the published Co
 
 FTP is a dated history the athlete enters. Each ride uses the FTP in effect on its local date. If the ride predates every record, the earliest FTP is used and the screen says so. Baseline never infers FTP from rides.
 
+## Weightlifting (calculation strength-1, exercises-1)
+
+Computed in `training/strength.py` from the sets the athlete logs: an exercise, a weight, and reps per set. Weights are stored in kilograms and shown in the profile's weight unit. Each chart point is **one session of one exercise**, placed on that session's local date. Exercises are never combined.
+
+| Rule | Detail |
+| --- | --- |
+| What a weight means | Barbell: the bar plus all plates. Dumbbell: **one** dumbbell (charts say "per dumbbell"). Bodyweight exercises (pull-up, Nordic curl): only the **added** load, where 0 means body weight alone. |
+| Missing ≠ zero | A session without a value for the chosen metric (e.g. every set above 10 reps, for the estimated max) is listed with the reason and left out of the line. It is never drawn as 0. |
+| Steps | The dial moves in 2.5 lb or 0.5 kg steps. Stored values round-trip exactly (135 lb is stored as 61.235 kg and shown as 135 lb). |
+
+| Metric | Definition | Exercises |
+| --- | --- | --- |
+| Estimated 1RM (default) | Best set's estimate with Epley's formula, weight × (1 + reps ÷ 30); a single is the weight itself. Only sets of **10 or fewer reps**. An estimate, not a tested max. | Barbell, dumbbell |
+| Heaviest weight | Heaviest weight in any set, regardless of reps. | Barbell, dumbbell |
+| Volume | Σ weight × reps over the session's sets. Rises with more sets as well as heavier ones. | Barbell, dumbbell |
+| Most reps (default) | Most repetitions in one set **at body weight alone**. Sets with added weight are left out (not comparable); a session with only weighted sets has no value and says why. | Bodyweight |
+| Total reps | Σ reps over the session's sets. | Bodyweight |
+| Heaviest added weight | Most load added to the body in any set; unavailable if none was added. | Bodyweight |
+
+Bodyweight exercises have **no estimated max**, because it would need body weight, which stays on the phone (decision 026).
+
+**Headline:** the latest session's value and date. The change compares the first and latest sessions *in the chosen range* that have a value. "Best in the range" is the highest of those. With one session, neither is shown.
+
 ## Not yet calculated
 
-Saved benchmarks, strength sets, running routes, weekly training-load trends, and weekly review observations. See [ROADMAP.md](ROADMAP.md). Nothing on the Progress screen estimates any of these.
+Saved benchmarks, running routes, weekly training-load trends (including lifting in weekly totals), and weekly review observations. See [ROADMAP.md](ROADMAP.md). Nothing on the Progress screen estimates any of these.

@@ -1,0 +1,169 @@
+{
+ "count": 2,
+ "results": [
+  {
+   "id": 130,
+   "sport": "strength",
+   "name": "Evening lift",
+   "started_at": "2026-10-23T22:00:00Z",
+   "local_date": "2026-10-23",
+   "elapsed_seconds": null,
+   "timer_seconds": null,
+   "distance_m": null,
+   "elevation_gain_m": null,
+   "environment": "",
+   "is_virtual": false,
+   "pool_length_m": null,
+   "pool_length_unit": "",
+   "active_swim_seconds": null,
+   "pace_distance_m": null,
+   "quality_flags": [],
+   "quality_notes": [],
+   "notes": "Test data",
+   "source": "manual",
+   "source_detail": {
+    "label": "Logged manually"
+   },
+   "multisport_group": null,
+   "display": {
+    "distance": null,
+    "timer": null,
+    "elapsed": null,
+    "elevation": null,
+    "active_swim": null,
+    "pace_distance": null,
+    "pace": null,
+    "pool": null,
+    "environment": "Unknown"
+   },
+   "has_samples": false,
+   "strength": {
+    "exercises": [
+     {
+      "key": "squat",
+      "name": "Squat (barbell)",
+      "sets": [
+       {
+        "weight_kg": 92.98643585,
+        "reps": 3,
+        "display": "205 lb × 3"
+       },
+       {
+        "weight_kg": 83.91458845000001,
+        "reps": 6,
+        "display": "185 lb × 6"
+       }
+      ]
+     },
+     {
+      "key": "row",
+      "name": "Row (barbell)",
+      "sets": [
+       {
+        "weight_kg": 61.23496995,
+        "reps": 10,
+        "display": "135 lb × 10"
+       }
+      ]
+     },
+     {
+      "key": "nordic_curl",
+      "name": "Nordic curl",
+      "sets": [
+       {
+        "weight_kg": 0.0,
+        "reps": 7,
+        "display": "Body weight × 7"
+       }
+      ]
+     }
+    ],
+    "set_count": 4,
+    "summary": "3 exercises · 4 sets",
+    "weight_unit": "lb"
+   }
+  },
+  {
+   "id": 129,
+   "sport": "strength",
+   "name": "Evening lift",
+   "started_at": "2026-10-16T22:00:00Z",
+   "local_date": "2026-10-16",
+   "elapsed_seconds": null,
+   "timer_seconds": null,
+   "distance_m": null,
+   "elevation_gain_m": null,
+   "environment": "",
+   "is_virtual": false,
+   "pool_length_m": null,
+   "pool_length_unit": "",
+   "active_swim_seconds": null,
+   "pace_distance_m": null,
+   "quality_flags": [],
+   "quality_notes": [],
+   "notes": "Test data",
+   "source": "manual",
+   "source_detail": {
+    "label": "Logged manually"
+   },
+   "multisport_group": null,
+   "display": {
+    "distance": null,
+    "timer": null,
+    "elapsed": null,
+    "elevation": null,
+    "active_swim": null,
+    "pace_distance": null,
+    "pace": null,
+    "pool": null,
+    "environment": "Unknown"
+   },
+   "has_samples": false,
+   "strength": {
+    "exercises": [
+     {
+      "key": "squat",
+      "name": "Squat (barbell)",
+      "sets": [
+       {
+        "weight_kg": 88.45051215000001,
+        "reps": 4,
+        "display": "195 lb × 4"
+       },
+       {
+        "weight_kg": 83.91458845000001,
+        "reps": 6,
+        "display": "185 lb × 6"
+       }
+      ]
+     },
+     {
+      "key": "shoulder_press",
+      "name": "Shoulder press (dumbbell)",
+      "sets": [
+       {
+        "weight_kg": 20.41165665,
+        "reps": 6,
+        "display": "45 lb × 6"
+       }
+      ]
+     },
+     {
+      "key": "pull_up",
+      "name": "Pull-up",
+      "sets": [
+       {
+        "weight_kg": 6.80388555,
+        "reps": 5,
+        "display": "+15 lb × 5"
+       }
+      ]
+     }
+    ],
+    "set_count": 4,
+    "summary": "3 exercises · 4 sets",
+    "weight_unit": "lb"
+   }
+  }
+ ]
+}

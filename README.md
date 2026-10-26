@@ -19,11 +19,13 @@ A multisport training journal for iPhone: bring your cycling, running, swimming,
 | Ride analysis from FIT samples: power and heart-rate charts, zones, weighted power, intensity, load, best efforts, decoupling | Working, tested **with synthetic files only** |
 | FTP history and threshold heart rate | Working, tested |
 | Next workout: rule-based suggestion with explanation, evidence, alternatives, scheduling, and a decision log | Working, tested; rules not yet reviewed by a coach |
+| Weightlifting: **+** → choose activity → pick exercises (7 in the catalog) → weight and reps on a detented dial; per-exercise charts (estimated 1RM, heaviest weight, volume; reps for bodyweight moves) and history | Working, tested |
 | Analyze: Compare and Weekly review | Explained, but not built yet (Increments 2–3) |
-| Strength logging, FTP history, benchmarks, check-ins | Not built yet; see [docs/ROADMAP.md](docs/ROADMAP.md) |
+| Benchmarks, check-ins, custom exercises, lifting CSV import | Not built yet; see [docs/ROADMAP.md](docs/ROADMAP.md) |
 | Garmin / Wahoo automatic sync | Unavailable: both require developer approval we don't have |
+| Deployment: Docker image, gunicorn, HTTPS settings, health check | Ready and checked locally; **not deployed** (runs only on the development Mac) |
 
-Docs: [product brief](docs/PRODUCT.md) · [metric definitions](docs/METRICS.md) · [next-workout engine](docs/NEXT_WORKOUT_ENGINE.md) · [roadmap](docs/ROADMAP.md) · [decision log](docs/DECISIONS.md)
+Docs: [product brief](docs/PRODUCT.md) · [metric definitions](docs/METRICS.md) · [next-workout engine](docs/NEXT_WORKOUT_ENGINE.md) · [roadmap](docs/ROADMAP.md) · [iPhone and deployment](docs/DEPLOYMENT.md) · [decision log](docs/DECISIONS.md)
 
 ## Architecture
 
@@ -98,7 +100,7 @@ Or from the terminal:
 xcodebuild -project ios/Baseline.xcodeproj -scheme Baseline -destination 'platform=iOS Simulator,name=iPhone 17 Pro' build
 ```
 
-**On your own iPhone:** select your team under *Signing & Capabilities* (a free Apple ID works; the app must be reinstalled every 7 days). Change the bundle identifier if Xcode reports it as taken. A phone can't reach `localhost` on your Mac: set the `BASELINE_API_BASE_URL` build setting to a deployed backend, or to your Mac's local network address with `runserver 0.0.0.0:8000` and that address in `DJANGO_ALLOWED_HOSTS`.
+**On your own iPhone:** run `backend/scripts/serve-lan.sh` instead of `runserver`, connect the phone, enable Developer Mode, and press Run in Xcode with the phone selected. The Debug build reaches the Mac at `http://<Mac name>.local:8000`. Step-by-step instructions, including the network caveats, are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Tests
 
@@ -106,20 +108,22 @@ xcodebuild -project ios/Baseline.xcodeproj -scheme Baseline -destination 'platfo
 cd backend && .venv/bin/python manage.py test
 ```
 
-99 tests, including:
+135 tests, including:
 - **Accounts:** isolation, hashed tokens, per-device logout, expiry, rate limits, the reset-link lifecycle, deletion.
 - **Import:** rest and drills excluded from swim time, damaged and wrong files rejected with nothing saved, re-importing the same file adds nothing, multisport legs counted once.
 - **Ride analysis:** pauses never bridged, 5-second dropout limit, missing vs zero, time-weighted averages, weighted power and load against hand calculations, zones for any FTP, decoupling withheld for intervals.
 - **Next workout:** every rule as a scenario (including a threshold ride yesterday → an easy ride today), the decision log written once per situation, accepted/dismissed responses, isolation between athletes.
+- **Weightlifting:** Epley estimate against hand calculations, no estimate above 10 reps or for bodyweight moves, missing values disclosed rather than zero, pounds round-tripping exactly, barbell sets needing a weight, unit mix-ups rejected, sets replaced and deleted with their session, other athletes' sets unreachable.
+- **Deployment:** the health check answers platform probes over HTTP with an internal host, while every other URL still gets the host check and HTTPS redirect.
 - **Progress:** week boundaries across time zones and daylight saving, missing values excluded rather than zero, elapsed time never used as moving time, weighted swim pace (100 yd/60 s + 200 yd/180 s = 1:20), pools never blended, edits and deletes moving the chart, other athletes' evidence unreachable.
 
 ```bash
 xcodebuild test -project ios/Baseline.xcodeproj -scheme Baseline -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
 ```
 
-25 tests pin the app–server contract (including decoding responses recorded from the real API in `BaselineTests/Fixtures`), plus measurement validation, unit conversion, "Not sure" handling, per-account files, and backup exclusion.
+34 tests pin the app–server contract (including decoding responses recorded from the real API in `BaselineTests/Fixtures`), plus measurement validation, unit conversion, "Not sure" handling, per-account files, backup exclusion, and the dial's snapping and set suggestions.
 
-CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs the backend suite against PostgreSQL 16 and the iOS tests on a macOS runner. It hasn't run yet; it runs on the first push.
+CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs the backend suite against PostgreSQL 16 and the iOS tests on a macOS runner on every push.
 
 ## Manual check
 
@@ -131,7 +135,8 @@ CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs the backend suite
 6. **Log out** → **Log in → Forgot your password?** → open the link printed in the Django terminal → set a new password → the old password no longer works.
 7. **Add training → Import a FIT file** → pick a `.fit` file → preview (sessions, pool, pace, possible duplicates) → import. Import it again: it's recognised and nothing is added.
 8. **Progress** → change sport, range, and metric; tap **View activities** for any week to see what counted and why not. Log a ride manually, then edit and delete it, and watch the week's total change.
-9. **Profile → Delete account…** → enter your password → back at the opening screen, and the server has no trace of the account.
+9. **+** (top right of Progress) → **Weightlifting** → pick Squat and Pull-up → the dial opens: drag to a weight and reps → **Add set** twice → **Done** → save. **Progress → Weightlifting** shows both exercises; open Squat for its chart, switch metric and range, and tap a session to see its sets.
+10. **Profile → Delete account…** → enter your password → back at the opening screen, and the server has no trace of the account.
 
 ## API
 
@@ -161,6 +166,11 @@ All endpoints are under `/api/` and use JSON. Authenticated endpoints need `Auth
 | GET | `workouts/{key}/?ftp=` | ✓ | A library workout with watts for a given FTP |
 | GET / POST | `schedule/` | ✓ | Upcoming planned workouts; add one (optionally from a suggestion) |
 | DELETE | `schedule/{id}/` | ✓ | Remove a planned workout |
+| GET | `strength/exercises/` | ✓ | Exercise catalog, with your last session of each (to prefill the dial) |
+| POST | `strength/sessions/` | ✓ | Log a weightlifting session: `{started_at, weight_unit, sets: [{exercise, weight, reps}]}` |
+| PUT | `strength/sessions/{id}/` | ✓ | Replace a session's date, name, notes, and every set (delete it with `DELETE activities/{id}/`) |
+| GET | `strength/progress/` | ✓ | Every exercise you've logged: latest value, last sets, sparkline |
+| GET | `strength/progress/{exercise}/?metric=&range=` | ✓ | One exercise per session: headline, chart points, history, definitions |
 
 Sign-up, login, and reset requests are limited to 10 per minute per IP; file uploads to 120 per hour per athlete.
 

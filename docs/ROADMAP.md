@@ -14,6 +14,12 @@ Per-second power, heart rate, and cadence from FIT files; ride analysis (charts,
 
 **Not yet:** schedule-conflict review (a hard workout scheduled the day after a hard ride isn't flagged), runs and swims in the decision, weekly load trend on Progress, goals text/voice input, and any trained model.
 
+## Weightlifting *(built, 26 Oct 2026; requested by the athlete)*
+
+A **+** on Progress opens an activity chooser. Weightlifting leads to a catalog of 7 exercises (squat, pull-up, Nordic curl, dumbbell shoulder press, barbell row, bench press, Romanian deadlift) and a weight-and-reps dial for each set. Progress → Weightlifting lists every logged exercise. Each one has a chart per session (estimated 1RM, heaviest weight, volume; most reps, total reps, and added weight for bodyweight moves), a range, and a history. See [METRICS.md](METRICS.md#weightlifting-calculation-strength-1-exercises-1).
+
+**Not yet:** custom exercises, warm-up/RPE marks, a rest timer, rep-specific bests (best 5-rep weight), lifting in weekly totals and in the next-workout engine, and CSV import.
+
 ## Increment 2: correctness and benchmarks
 
 - **FTP history:** dated records (date, effective date, watts, source, method). Actual points only; an optional step line labelled "FTP setting" with its last-updated date. Never inferred from average power or relabelled best 20-minute power.
