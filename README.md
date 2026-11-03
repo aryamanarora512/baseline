@@ -1,8 +1,8 @@
 # Baseline
 
-A multisport training journal for iPhone: bring your cycling, running, swimming, and strength training together, and compare the sessions you repeat across training blocks with the evidence visible.
+Baseline is an AI native multisport training journal for recreational athletes. It is designed to bring cycling, running, swimming, and strength training together, and compare the sessions you repeat across training blocks with the evidence visible. Its goal is to make progress clear and suggest new training methodologies to break training plateaus. 
 
-*Baseline is a working title. This is an early prototype: there are no users, interviews, or results yet.*
+Building the backend with claude code. Using Django's ORM for the database structure. Using React for the web profile and Swift for the iOS app. 
 
 ## Status
 
