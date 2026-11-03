@@ -1,0 +1,685 @@
+{
+ "range": "1y",
+ "ranges": [
+  {
+   "key": "12w",
+   "label": "12 weeks"
+  },
+  {
+   "key": "6m",
+   "label": "6 months"
+  },
+  {
+   "key": "1y",
+   "label": "1 year"
+  }
+ ],
+ "weeks": [
+  {
+   "start": "2025-11-03",
+   "label": "Nov 3",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 0,
+    "cycling": 151,
+    "running": 101
+   }
+  },
+  {
+   "start": "2025-11-10",
+   "label": "Nov 10",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 27,
+    "cycling": 165,
+    "running": 38
+   }
+  },
+  {
+   "start": "2025-11-17",
+   "label": "Nov 17",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 0,
+    "cycling": 181,
+    "running": 110
+   }
+  },
+  {
+   "start": "2025-11-24",
+   "label": "Nov 24",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 27,
+    "cycling": 81,
+    "running": 97
+   }
+  },
+  {
+   "start": "2025-12-01",
+   "label": "Dec 1",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 27,
+    "cycling": 211,
+    "running": 126
+   }
+  },
+  {
+   "start": "2025-12-08",
+   "label": "Dec 8",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 0,
+    "cycling": 225,
+    "running": 107
+   }
+  },
+  {
+   "start": "2025-12-15",
+   "label": "Dec 15",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 27,
+    "cycling": 151,
+    "running": 101
+   }
+  },
+  {
+   "start": "2025-12-22",
+   "label": "Dec 22",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 27,
+    "cycling": 0,
+    "running": 87
+   }
+  },
+  {
+   "start": "2025-12-29",
+   "label": "Dec 29",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 26,
+    "cycling": 181,
+    "running": 114
+   }
+  },
+  {
+   "start": "2026-01-05",
+   "label": "Jan 5",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 28,
+    "cycling": 195,
+    "running": 80
+   }
+  },
+  {
+   "start": "2026-01-12",
+   "label": "Jan 12",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 27,
+    "cycling": 61,
+    "running": 102
+   }
+  },
+  {
+   "start": "2026-01-19",
+   "label": "Jan 19",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 26,
+    "cycling": 159,
+    "running": 35
+   }
+  },
+  {
+   "start": "2026-01-26",
+   "label": "Jan 26",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 0,
+    "cycling": 145,
+    "running": 107
+   }
+  },
+  {
+   "start": "2026-02-02",
+   "label": "Feb 2",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 26,
+    "cycling": 154,
+    "running": 123
+   }
+  },
+  {
+   "start": "2026-02-09",
+   "label": "Feb 9",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 0,
+    "cycling": 175,
+    "running": 119
+   }
+  },
+  {
+   "start": "2026-02-16",
+   "label": "Feb 16",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 0,
+    "cycling": 141,
+    "running": 38
+   }
+  },
+  {
+   "start": "2026-02-23",
+   "label": "Feb 23",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 27,
+    "cycling": 205,
+    "running": 114
+   }
+  },
+  {
+   "start": "2026-03-02",
+   "label": "Mar 2",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 26,
+    "cycling": 214,
+    "running": 108
+   }
+  },
+  {
+   "start": "2026-03-09",
+   "label": "Mar 9",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 25,
+    "cycling": 55,
+    "running": 120
+   }
+  },
+  {
+   "start": "2026-03-16",
+   "label": "Mar 16",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 26,
+    "cycling": 123,
+    "running": 104
+   }
+  },
+  {
+   "start": "2026-03-23",
+   "label": "Mar 23",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 26,
+    "cycling": 120,
+    "running": 109
+   }
+  },
+  {
+   "start": "2026-03-30",
+   "label": "Mar 30",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 26,
+    "cycling": 49,
+    "running": 46
+   }
+  },
+  {
+   "start": "2026-04-06",
+   "label": "Apr 6",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 25,
+    "cycling": 205,
+    "running": 120
+   }
+  },
+  {
+   "start": "2026-04-13",
+   "label": "Apr 13",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 26,
+    "cycling": 159,
+    "running": 52
+   }
+  },
+  {
+   "start": "2026-04-20",
+   "label": "Apr 20",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 25,
+    "cycling": 223,
+    "running": 60
+   }
+  },
+  {
+   "start": "2026-04-27",
+   "label": "Apr 27",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 25,
+    "cycling": 160,
+    "running": 37
+   }
+  },
+  {
+   "start": "2026-05-04",
+   "label": "May 4",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 26,
+    "cycling": 244,
+    "running": 62
+   }
+  },
+  {
+   "start": "2026-05-11",
+   "label": "May 11",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 25,
+    "cycling": 141,
+    "running": 88
+   }
+  },
+  {
+   "start": "2026-05-18",
+   "label": "May 18",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 28,
+    "cycling": 120,
+    "running": 81
+   }
+  },
+  {
+   "start": "2026-05-25",
+   "label": "May 25",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 25,
+    "cycling": 214,
+    "running": 42
+   }
+  },
+  {
+   "start": "2026-06-01",
+   "label": "Jun 1",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 25,
+    "cycling": 223,
+    "running": 62
+   }
+  },
+  {
+   "start": "2026-06-08",
+   "label": "Jun 8",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 0,
+    "cycling": 0,
+    "running": 0
+   }
+  },
+  {
+   "start": "2026-06-15",
+   "label": "Jun 15",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 0,
+    "cycling": 0,
+    "running": 0
+   }
+  },
+  {
+   "start": "2026-06-22",
+   "label": "Jun 22",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 25,
+    "cycling": 268,
+    "running": 62
+   }
+  },
+  {
+   "start": "2026-06-29",
+   "label": "Jun 29",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 24,
+    "cycling": 280,
+    "running": 25
+   }
+  },
+  {
+   "start": "2026-07-06",
+   "label": "Jul 6",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 26,
+    "cycling": 99,
+    "running": 91
+   }
+  },
+  {
+   "start": "2026-07-13",
+   "label": "Jul 13",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 25,
+    "cycling": 148,
+    "running": 43
+   }
+  },
+  {
+   "start": "2026-07-20",
+   "label": "Jul 20",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 53,
+    "cycling": 120,
+    "running": 160
+   }
+  },
+  {
+   "start": "2026-07-27",
+   "label": "Jul 27",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 25,
+    "cycling": 169,
+    "running": 35
+   }
+  },
+  {
+   "start": "2026-08-03",
+   "label": "Aug 3",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 24,
+    "cycling": 141,
+    "running": 95
+   }
+  },
+  {
+   "start": "2026-08-10",
+   "label": "Aug 10",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 0,
+    "cycling": 172,
+    "running": 104
+   }
+  },
+  {
+   "start": "2026-08-17",
+   "label": "Aug 17",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 24,
+    "cycling": 124,
+    "running": 102
+   }
+  },
+  {
+   "start": "2026-08-24",
+   "label": "Aug 24",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 24,
+    "cycling": 128,
+    "running": 48
+   }
+  },
+  {
+   "start": "2026-08-31",
+   "label": "Aug 31",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 0,
+    "cycling": 107,
+    "running": 96
+   }
+  },
+  {
+   "start": "2026-09-07",
+   "label": "Sep 7",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 24,
+    "cycling": 0,
+    "running": 129
+   }
+  },
+  {
+   "start": "2026-09-14",
+   "label": "Sep 14",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 24,
+    "cycling": 161,
+    "running": 95
+   }
+  },
+  {
+   "start": "2026-09-21",
+   "label": "Sep 21",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 24,
+    "cycling": 172,
+    "running": 126
+   }
+  },
+  {
+   "start": "2026-09-28",
+   "label": "Sep 28",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 23,
+    "cycling": 74,
+    "running": 140
+   }
+  },
+  {
+   "start": "2026-10-05",
+   "label": "Oct 5",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 24,
+    "cycling": 68,
+    "running": 141
+   }
+  },
+  {
+   "start": "2026-10-12",
+   "label": "Oct 12",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 24,
+    "cycling": 139,
+    "running": 90
+   }
+  },
+  {
+   "start": "2026-10-19",
+   "label": "Oct 19",
+   "in_progress": false,
+   "minutes": {
+    "swimming": 25,
+    "cycling": 90,
+    "running": 156
+   }
+  },
+  {
+   "start": "2026-10-26",
+   "label": "Oct 26",
+   "in_progress": true,
+   "minutes": {
+    "swimming": 0,
+    "cycling": 136,
+    "running": 33
+   }
+  }
+ ],
+ "shares": [
+  {
+   "sport": "swimming",
+   "label": "Swim",
+   "minutes": 1072,
+   "hours_display": "17 h 52 min",
+   "share": 0.083
+  },
+  {
+   "sport": "cycling",
+   "label": "Bike",
+   "minutes": 7427,
+   "hours_display": "123 h 47 min",
+   "share": 0.573
+  },
+  {
+   "sport": "running",
+   "label": "Run",
+   "minutes": 4461,
+   "hours_display": "74 h 21 min",
+   "share": 0.344
+  }
+ ],
+ "bricks": [
+  {
+   "date": "2026-07-25",
+   "label": "Jul 25",
+   "ride_activity_id": 334,
+   "run_activity_id": 336,
+   "bike": {
+    "weighted_power": 202,
+    "heart_rate": 152,
+    "duration": "1 h 05 min"
+   },
+   "transition": "1 min",
+   "run": {
+    "pace": "4:36 /km",
+    "heart_rate": 165,
+    "duration": "46 min"
+   }
+  },
+  {
+   "date": "2026-07-05",
+   "label": "Jul 5",
+   "ride_activity_id": 319,
+   "run_activity_id": 320,
+   "bike": {
+    "weighted_power": 148,
+    "heart_rate": 133,
+    "duration": "1 h 15 min"
+   },
+   "transition": "4 min",
+   "run": {
+    "pace": "4:52 /km",
+    "heart_rate": 150,
+    "duration": "25 min"
+   }
+  },
+  {
+   "date": "2026-06-28",
+   "label": "Jun 28",
+   "ride_activity_id": 314,
+   "run_activity_id": 315,
+   "bike": {
+    "weighted_power": 152,
+    "heart_rate": 135,
+    "duration": "1 h 15 min"
+   },
+   "transition": "4 min",
+   "run": {
+    "pace": "4:59 /km",
+    "heart_rate": 150,
+    "duration": "25 min"
+   }
+  },
+  {
+   "date": "2026-06-07",
+   "label": "Jun 7",
+   "ride_activity_id": 308,
+   "run_activity_id": 309,
+   "bike": {
+    "weighted_power": 143,
+    "heart_rate": 132,
+    "duration": "1 h 15 min"
+   },
+   "transition": "4 min",
+   "run": {
+    "pace": "4:58 /km",
+    "heart_rate": 150,
+    "duration": "25 min"
+   }
+  },
+  {
+   "date": "2026-05-23",
+   "label": "May 23",
+   "ride_activity_id": 297,
+   "run_activity_id": 299,
+   "bike": {
+    "weighted_power": 196,
+    "heart_rate": 152,
+    "duration": "1 h 05 min"
+   },
+   "transition": "1 min",
+   "run": {
+    "pace": "4:36 /km",
+    "heart_rate": 165,
+    "duration": "46 min"
+   }
+  },
+  {
+   "date": "2026-05-10",
+   "label": "May 10",
+   "ride_activity_id": 286,
+   "run_activity_id": 287,
+   "bike": {
+    "weighted_power": 145,
+    "heart_rate": 134,
+    "duration": "1 h 15 min"
+   },
+   "transition": "4 min",
+   "run": {
+    "pace": "4:59 /km",
+    "heart_rate": 150,
+    "duration": "25 min"
+   }
+  },
+  {
+   "date": "2026-04-26",
+   "label": "Apr 26",
+   "ride_activity_id": 276,
+   "run_activity_id": 277,
+   "bike": {
+    "weighted_power": 147,
+    "heart_rate": 135,
+    "duration": "1 h 15 min"
+   },
+   "transition": "4 min",
+   "run": {
+    "pace": "5:02 /km",
+    "heart_rate": 150,
+    "duration": "25 min"
+   }
+  }
+ ],
+ "definition": "Weekly timer time per discipline, stacked. Pool swims include rest between sets, because the watch timer keeps running. Transitions aren't counted.",
+ "calculation_version": "triathlon-1"
+}

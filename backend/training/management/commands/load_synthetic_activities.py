@@ -20,7 +20,7 @@ from training.models import Activity, ImportedFile
 from training.progress import Settings
 
 PREFIX = "Synthetic "
-NOTE = "Invented test data from make_fit_fixtures. Not a real workout."
+NOTE = "Invented test data from make_fit_fixtures. Not a real workout."  # also used by load_synthetic_year
 
 
 class Command(BaseCommand):
@@ -38,9 +38,9 @@ class Command(BaseCommand):
             raise CommandError(f"No account uses {email}. Sign up in the app first.")
 
         if remove:
-            files = ImportedFile.objects.filter(owner=user, activities__notes=NOTE).distinct()
             count = Activity.objects.filter(owner=user, notes=NOTE).count()
-            files.delete()
+            ImportedFile.objects.filter(owner=user, activities__notes=NOTE).distinct().delete()
+            Activity.objects.filter(owner=user, notes=NOTE).delete()  # synthetic lifting has no file
             self.stdout.write(f"Removed {count} synthetic activities.")
             return
 

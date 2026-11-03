@@ -514,11 +514,12 @@ struct PointSymbol: View {
     }
 }
 
+/// The week in progress: a small solid dot, unconnected to the line.
 private struct InProgressSymbol: View {
     var body: some View {
         Circle()
-            .stroke(Color.chartLine.opacity(0.7), style: StrokeStyle(lineWidth: 1.5, dash: [2.5, 2]))
-            .frame(width: 9.5, height: 9.5)
+            .fill(Color.chartLine)
+            .frame(width: 6, height: 6)
     }
 }
 

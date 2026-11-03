@@ -1,0 +1,1416 @@
+{
+ "first_day": "2026-09-07",
+ "today": "2026-10-30",
+ "week_start": "monday",
+ "window_weeks": 8,
+ "days": [
+  {
+   "date": "2026-09-07",
+   "label": "Mon Sep 7",
+   "sessions": 1,
+   "points": 27,
+   "minutes": 0,
+   "shade": 0.241,
+   "level": 1,
+   "items": [
+    {
+     "activity_id": 451,
+     "sport": "strength",
+     "name": "Synthetic Morning lift",
+     "minutes": null,
+     "points": 27,
+     "base_points": 27,
+     "weight": 1.0,
+     "basis": "sets",
+     "intensity": "strength",
+     "intensity_label": "Strength",
+     "intensity_rank": null,
+     "detail": "9 sets × 3 points"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-08",
+   "label": "Tue Sep 8",
+   "sessions": 0,
+   "points": 0,
+   "minutes": 0,
+   "shade": 0.0,
+   "level": 0,
+   "items": []
+  },
+  {
+   "date": "2026-09-09",
+   "label": "Wed Sep 9",
+   "sessions": 1,
+   "points": 82,
+   "minutes": 49,
+   "shade": 0.555,
+   "level": 2,
+   "items": [
+    {
+     "activity_id": 363,
+     "sport": "running",
+     "name": "Synthetic Morning run",
+     "minutes": 49,
+     "points": 82,
+     "base_points": 55,
+     "weight": 1.5,
+     "basis": "heart rate",
+     "intensity": "sweet_spot",
+     "intensity_label": "Tempo",
+     "intensity_rank": 3,
+     "detail": "average heart rate 85% of threshold"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-10",
+   "label": "Thu Sep 10",
+   "sessions": 1,
+   "points": 36,
+   "minutes": 24,
+   "shade": 0.299,
+   "level": 1,
+   "items": [
+    {
+     "activity_id": 364,
+     "sport": "swimming",
+     "name": "Synthetic Night swim",
+     "minutes": 24,
+     "points": 36,
+     "base_points": 18,
+     "weight": 2.0,
+     "basis": "assumed",
+     "intensity": "unknown",
+     "intensity_label": "Not measured",
+     "intensity_rank": null,
+     "detail": "no power or heart rate recorded, so an endurance effort is assumed"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-11",
+   "label": "Fri Sep 11",
+   "sessions": 2,
+   "points": 48,
+   "minutes": 0,
+   "shade": 0.371,
+   "level": 2,
+   "items": [
+    {
+     "activity_id": 452,
+     "sport": "strength",
+     "name": "Synthetic Morning lift",
+     "minutes": null,
+     "points": 36,
+     "base_points": 36,
+     "weight": 1.0,
+     "basis": "sets",
+     "intensity": "strength",
+     "intensity_label": "Strength",
+     "intensity_rank": null,
+     "detail": "12 sets × 3 points"
+    },
+    {
+     "activity_id": 124,
+     "sport": "strength",
+     "name": "Evening lift",
+     "minutes": null,
+     "points": 12,
+     "base_points": 12,
+     "weight": 1.0,
+     "basis": "sets",
+     "intensity": "strength",
+     "intensity_label": "Strength",
+     "intensity_rank": null,
+     "detail": "4 sets × 3 points"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-12",
+   "label": "Sat Sep 12",
+   "sessions": 0,
+   "points": 0,
+   "minutes": 0,
+   "shade": 0.0,
+   "level": 0,
+   "items": []
+  },
+  {
+   "date": "2026-09-13",
+   "label": "Sun Sep 13",
+   "sessions": 1,
+   "points": 139,
+   "minutes": 80,
+   "shade": 0.824,
+   "level": 3,
+   "items": [
+    {
+     "activity_id": 365,
+     "sport": "running",
+     "name": "Synthetic Morning run",
+     "minutes": 80,
+     "points": 139,
+     "base_points": 92,
+     "weight": 1.5,
+     "basis": "heart rate",
+     "intensity": "sweet_spot",
+     "intensity_label": "Tempo",
+     "intensity_rank": 3,
+     "detail": "average heart rate 88% of threshold"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-14",
+   "label": "Mon Sep 14",
+   "sessions": 1,
+   "points": 27,
+   "minutes": 0,
+   "shade": 0.241,
+   "level": 1,
+   "items": [
+    {
+     "activity_id": 453,
+     "sport": "strength",
+     "name": "Synthetic Morning lift",
+     "minutes": null,
+     "points": 27,
+     "base_points": 27,
+     "weight": 1.0,
+     "basis": "sets",
+     "intensity": "strength",
+     "intensity_label": "Strength",
+     "intensity_rank": null,
+     "detail": "9 sets × 3 points"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-15",
+   "label": "Tue Sep 15",
+   "sessions": 1,
+   "points": 42,
+   "minutes": 60,
+   "shade": 0.336,
+   "level": 2,
+   "items": [
+    {
+     "activity_id": 366,
+     "sport": "cycling",
+     "name": "Synthetic Evening ride",
+     "minutes": 60,
+     "points": 42,
+     "base_points": 42,
+     "weight": 1.0,
+     "basis": "power",
+     "intensity": "endurance",
+     "intensity_label": "Endurance",
+     "intensity_rank": 2,
+     "detail": "intensity 0.65"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-16",
+   "label": "Wed Sep 16",
+   "sessions": 1,
+   "points": 56,
+   "minutes": 35,
+   "shade": 0.417,
+   "level": 2,
+   "items": [
+    {
+     "activity_id": 367,
+     "sport": "running",
+     "name": "Synthetic Morning run",
+     "minutes": 35,
+     "points": 56,
+     "base_points": 37,
+     "weight": 1.5,
+     "basis": "heart rate",
+     "intensity": "sweet_spot",
+     "intensity_label": "Tempo",
+     "intensity_rank": 3,
+     "detail": "average heart rate 84% of threshold"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-17",
+   "label": "Thu Sep 17",
+   "sessions": 1,
+   "points": 36,
+   "minutes": 24,
+   "shade": 0.299,
+   "level": 1,
+   "items": [
+    {
+     "activity_id": 368,
+     "sport": "swimming",
+     "name": "Synthetic Night swim",
+     "minutes": 24,
+     "points": 36,
+     "base_points": 18,
+     "weight": 2.0,
+     "basis": "assumed",
+     "intensity": "unknown",
+     "intensity_label": "Not measured",
+     "intensity_rank": null,
+     "detail": "no power or heart rate recorded, so an endurance effort is assumed"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-18",
+   "label": "Fri Sep 18",
+   "sessions": 2,
+   "points": 48,
+   "minutes": 0,
+   "shade": 0.371,
+   "level": 2,
+   "items": [
+    {
+     "activity_id": 454,
+     "sport": "strength",
+     "name": "Synthetic Morning lift",
+     "minutes": null,
+     "points": 36,
+     "base_points": 36,
+     "weight": 1.0,
+     "basis": "sets",
+     "intensity": "strength",
+     "intensity_label": "Strength",
+     "intensity_rank": null,
+     "detail": "12 sets × 3 points"
+    },
+    {
+     "activity_id": 125,
+     "sport": "strength",
+     "name": "Evening lift",
+     "minutes": null,
+     "points": 12,
+     "base_points": 12,
+     "weight": 1.0,
+     "basis": "sets",
+     "intensity": "strength",
+     "intensity_label": "Strength",
+     "intensity_rank": null,
+     "detail": "4 sets × 3 points"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-19",
+   "label": "Sat Sep 19",
+   "sessions": 1,
+   "points": 75,
+   "minutes": 101,
+   "shade": 0.519,
+   "level": 2,
+   "items": [
+    {
+     "activity_id": 369,
+     "sport": "cycling",
+     "name": "Synthetic Morning ride",
+     "minutes": 101,
+     "points": 75,
+     "base_points": 75,
+     "weight": 1.0,
+     "basis": "power",
+     "intensity": "endurance",
+     "intensity_label": "Endurance",
+     "intensity_rank": 2,
+     "detail": "intensity 0.67"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-20",
+   "label": "Sun Sep 20",
+   "sessions": 1,
+   "points": 104,
+   "minutes": 60,
+   "shade": 0.663,
+   "level": 3,
+   "items": [
+    {
+     "activity_id": 370,
+     "sport": "running",
+     "name": "Synthetic Morning run",
+     "minutes": 60,
+     "points": 104,
+     "base_points": 69,
+     "weight": 1.5,
+     "basis": "heart rate",
+     "intensity": "sweet_spot",
+     "intensity_label": "Tempo",
+     "intensity_rank": 3,
+     "detail": "average heart rate 88% of threshold"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-21",
+   "label": "Mon Sep 21",
+   "sessions": 1,
+   "points": 27,
+   "minutes": 0,
+   "shade": 0.241,
+   "level": 1,
+   "items": [
+    {
+     "activity_id": 455,
+     "sport": "strength",
+     "name": "Synthetic Morning lift",
+     "minutes": null,
+     "points": 27,
+     "base_points": 27,
+     "weight": 1.0,
+     "basis": "sets",
+     "intensity": "strength",
+     "intensity_label": "Strength",
+     "intensity_rank": null,
+     "detail": "9 sets × 3 points"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-22",
+   "label": "Tue Sep 22",
+   "sessions": 2,
+   "points": 110,
+   "minutes": 120,
+   "shade": 0.691,
+   "level": 3,
+   "items": [
+    {
+     "activity_id": 138,
+     "sport": "running",
+     "name": "Morning run",
+     "minutes": 60,
+     "points": 68,
+     "base_points": 45,
+     "weight": 1.5,
+     "basis": "assumed",
+     "intensity": "unknown",
+     "intensity_label": "Not measured",
+     "intensity_rank": null,
+     "detail": "no power or heart rate recorded, so an endurance effort is assumed"
+    },
+    {
+     "activity_id": 371,
+     "sport": "cycling",
+     "name": "Synthetic Evening ride",
+     "minutes": 60,
+     "points": 42,
+     "base_points": 42,
+     "weight": 1.0,
+     "basis": "power",
+     "intensity": "endurance",
+     "intensity_label": "Endurance",
+     "intensity_rank": 2,
+     "detail": "intensity 0.65"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-23",
+   "label": "Wed Sep 23",
+   "sessions": 0,
+   "points": 0,
+   "minutes": 0,
+   "shade": 0.0,
+   "level": 0,
+   "items": []
+  },
+  {
+   "date": "2026-09-24",
+   "label": "Thu Sep 24",
+   "sessions": 1,
+   "points": 36,
+   "minutes": 24,
+   "shade": 0.299,
+   "level": 1,
+   "items": [
+    {
+     "activity_id": 372,
+     "sport": "swimming",
+     "name": "Synthetic Night swim",
+     "minutes": 24,
+     "points": 36,
+     "base_points": 18,
+     "weight": 2.0,
+     "basis": "assumed",
+     "intensity": "unknown",
+     "intensity_label": "Not measured",
+     "intensity_rank": null,
+     "detail": "no power or heart rate recorded, so an endurance effort is assumed"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-25",
+   "label": "Fri Sep 25",
+   "sessions": 2,
+   "points": 48,
+   "minutes": 0,
+   "shade": 0.371,
+   "level": 2,
+   "items": [
+    {
+     "activity_id": 456,
+     "sport": "strength",
+     "name": "Synthetic Morning lift",
+     "minutes": null,
+     "points": 36,
+     "base_points": 36,
+     "weight": 1.0,
+     "basis": "sets",
+     "intensity": "strength",
+     "intensity_label": "Strength",
+     "intensity_rank": null,
+     "detail": "12 sets × 3 points"
+    },
+    {
+     "activity_id": 126,
+     "sport": "strength",
+     "name": "Evening lift",
+     "minutes": null,
+     "points": 12,
+     "base_points": 12,
+     "weight": 1.0,
+     "basis": "sets",
+     "intensity": "strength",
+     "intensity_label": "Strength",
+     "intensity_rank": null,
+     "detail": "4 sets × 3 points"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-26",
+   "label": "Sat Sep 26",
+   "sessions": 1,
+   "points": 70,
+   "minutes": 112,
+   "shade": 0.492,
+   "level": 2,
+   "items": [
+    {
+     "activity_id": 373,
+     "sport": "cycling",
+     "name": "Synthetic Morning ride",
+     "minutes": 112,
+     "points": 70,
+     "base_points": 70,
+     "weight": 1.0,
+     "basis": "power",
+     "intensity": "endurance",
+     "intensity_label": "Endurance",
+     "intensity_rank": 2,
+     "detail": "intensity 0.61"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-27",
+   "label": "Sun Sep 27",
+   "sessions": 1,
+   "points": 113,
+   "minutes": 65,
+   "shade": 0.705,
+   "level": 3,
+   "items": [
+    {
+     "activity_id": 374,
+     "sport": "running",
+     "name": "Synthetic Morning run",
+     "minutes": 65,
+     "points": 113,
+     "base_points": 75,
+     "weight": 1.5,
+     "basis": "heart rate",
+     "intensity": "sweet_spot",
+     "intensity_label": "Tempo",
+     "intensity_rank": 3,
+     "detail": "average heart rate 89% of threshold"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-28",
+   "label": "Mon Sep 28",
+   "sessions": 0,
+   "points": 0,
+   "minutes": 0,
+   "shade": 0.0,
+   "level": 0,
+   "items": []
+  },
+  {
+   "date": "2026-09-29",
+   "label": "Tue Sep 29",
+   "sessions": 1,
+   "points": 56,
+   "minutes": 50,
+   "shade": 0.417,
+   "level": 2,
+   "items": [
+    {
+     "activity_id": 137,
+     "sport": "running",
+     "name": "Morning run",
+     "minutes": 50,
+     "points": 56,
+     "base_points": 37,
+     "weight": 1.5,
+     "basis": "assumed",
+     "intensity": "unknown",
+     "intensity_label": "Not measured",
+     "intensity_rank": null,
+     "detail": "no power or heart rate recorded, so an endurance effort is assumed"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-30",
+   "label": "Wed Sep 30",
+   "sessions": 1,
+   "points": 70,
+   "minutes": 41,
+   "shade": 0.492,
+   "level": 2,
+   "items": [
+    {
+     "activity_id": 375,
+     "sport": "running",
+     "name": "Synthetic Morning run",
+     "minutes": 41,
+     "points": 70,
+     "base_points": 47,
+     "weight": 1.5,
+     "basis": "heart rate",
+     "intensity": "sweet_spot",
+     "intensity_label": "Tempo",
+     "intensity_rank": 3,
+     "detail": "average heart rate 87% of threshold"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-01",
+   "label": "Thu Oct 1",
+   "sessions": 1,
+   "points": 34,
+   "minutes": 23,
+   "shade": 0.287,
+   "level": 1,
+   "items": [
+    {
+     "activity_id": 376,
+     "sport": "swimming",
+     "name": "Synthetic Night swim",
+     "minutes": 23,
+     "points": 34,
+     "base_points": 17,
+     "weight": 2.0,
+     "basis": "assumed",
+     "intensity": "unknown",
+     "intensity_label": "Not measured",
+     "intensity_rank": null,
+     "detail": "no power or heart rate recorded, so an endurance effort is assumed"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-02",
+   "label": "Fri Oct 2",
+   "sessions": 2,
+   "points": 48,
+   "minutes": 0,
+   "shade": 0.371,
+   "level": 2,
+   "items": [
+    {
+     "activity_id": 457,
+     "sport": "strength",
+     "name": "Synthetic Morning lift",
+     "minutes": null,
+     "points": 36,
+     "base_points": 36,
+     "weight": 1.0,
+     "basis": "sets",
+     "intensity": "strength",
+     "intensity_label": "Strength",
+     "intensity_rank": null,
+     "detail": "12 sets × 3 points"
+    },
+    {
+     "activity_id": 127,
+     "sport": "strength",
+     "name": "Evening lift",
+     "minutes": null,
+     "points": 12,
+     "base_points": 12,
+     "weight": 1.0,
+     "basis": "sets",
+     "intensity": "strength",
+     "intensity_label": "Strength",
+     "intensity_rank": null,
+     "detail": "4 sets × 3 points"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-03",
+   "label": "Sat Oct 3",
+   "sessions": 1,
+   "points": 46,
+   "minutes": 74,
+   "shade": 0.359,
+   "level": 2,
+   "items": [
+    {
+     "activity_id": 377,
+     "sport": "cycling",
+     "name": "Synthetic Morning ride",
+     "minutes": 74,
+     "points": 46,
+     "base_points": 46,
+     "weight": 1.0,
+     "basis": "power",
+     "intensity": "endurance",
+     "intensity_label": "Endurance",
+     "intensity_rank": 2,
+     "detail": "intensity 0.61"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-04",
+   "label": "Sun Oct 4",
+   "sessions": 1,
+   "points": 85,
+   "minutes": 49,
+   "shade": 0.57,
+   "level": 2,
+   "items": [
+    {
+     "activity_id": 378,
+     "sport": "running",
+     "name": "Synthetic Morning run",
+     "minutes": 49,
+     "points": 85,
+     "base_points": 56,
+     "weight": 1.5,
+     "basis": "heart rate",
+     "intensity": "sweet_spot",
+     "intensity_label": "Tempo",
+     "intensity_rank": 3,
+     "detail": "average heart rate 88% of threshold"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-05",
+   "label": "Mon Oct 5",
+   "sessions": 1,
+   "points": 27,
+   "minutes": 0,
+   "shade": 0.241,
+   "level": 1,
+   "items": [
+    {
+     "activity_id": 458,
+     "sport": "strength",
+     "name": "Synthetic Morning lift",
+     "minutes": null,
+     "points": 27,
+     "base_points": 27,
+     "weight": 1.0,
+     "basis": "sets",
+     "intensity": "strength",
+     "intensity_label": "Strength",
+     "intensity_rank": null,
+     "detail": "9 sets × 3 points"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-06",
+   "label": "Tue Oct 6",
+   "sessions": 1,
+   "points": 74,
+   "minutes": 66,
+   "shade": 0.513,
+   "level": 2,
+   "items": [
+    {
+     "activity_id": 136,
+     "sport": "running",
+     "name": "Morning run",
+     "minutes": 66,
+     "points": 74,
+     "base_points": 50,
+     "weight": 1.5,
+     "basis": "assumed",
+     "intensity": "unknown",
+     "intensity_label": "Not measured",
+     "intensity_rank": null,
+     "detail": "no power or heart rate recorded, so an endurance effort is assumed"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-07",
+   "label": "Wed Oct 7",
+   "sessions": 0,
+   "points": 0,
+   "minutes": 0,
+   "shade": 0.0,
+   "level": 0,
+   "items": []
+  },
+  {
+   "date": "2026-10-08",
+   "label": "Thu Oct 8",
+   "sessions": 1,
+   "points": 36,
+   "minutes": 24,
+   "shade": 0.299,
+   "level": 1,
+   "items": [
+    {
+     "activity_id": 379,
+     "sport": "swimming",
+     "name": "Synthetic Night swim",
+     "minutes": 24,
+     "points": 36,
+     "base_points": 18,
+     "weight": 2.0,
+     "basis": "assumed",
+     "intensity": "unknown",
+     "intensity_label": "Not measured",
+     "intensity_rank": null,
+     "detail": "no power or heart rate recorded, so an endurance effort is assumed"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-09",
+   "label": "Fri Oct 9",
+   "sessions": 2,
+   "points": 45,
+   "minutes": 0,
+   "shade": 0.354,
+   "level": 2,
+   "items": [
+    {
+     "activity_id": 459,
+     "sport": "strength",
+     "name": "Synthetic Morning lift",
+     "minutes": null,
+     "points": 36,
+     "base_points": 36,
+     "weight": 1.0,
+     "basis": "sets",
+     "intensity": "strength",
+     "intensity_label": "Strength",
+     "intensity_rank": null,
+     "detail": "12 sets × 3 points"
+    },
+    {
+     "activity_id": 128,
+     "sport": "strength",
+     "name": "Evening lift",
+     "minutes": null,
+     "points": 9,
+     "base_points": 9,
+     "weight": 1.0,
+     "basis": "sets",
+     "intensity": "strength",
+     "intensity_label": "Strength",
+     "intensity_rank": null,
+     "detail": "3 sets × 3 points"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-10",
+   "label": "Sat Oct 10",
+   "sessions": 1,
+   "points": 54,
+   "minutes": 68,
+   "shade": 0.405,
+   "level": 2,
+   "items": [
+    {
+     "activity_id": 380,
+     "sport": "cycling",
+     "name": "Synthetic Morning ride",
+     "minutes": 68,
+     "points": 54,
+     "base_points": 54,
+     "weight": 1.0,
+     "basis": "power",
+     "intensity": "endurance",
+     "intensity_label": "Endurance",
+     "intensity_rank": 2,
+     "detail": "intensity 0.69"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-11",
+   "label": "Sun Oct 11",
+   "sessions": 1,
+   "points": 130,
+   "minutes": 75,
+   "shade": 0.783,
+   "level": 3,
+   "items": [
+    {
+     "activity_id": 381,
+     "sport": "running",
+     "name": "Synthetic Morning run",
+     "minutes": 75,
+     "points": 130,
+     "base_points": 87,
+     "weight": 1.5,
+     "basis": "heart rate",
+     "intensity": "sweet_spot",
+     "intensity_label": "Tempo",
+     "intensity_rank": 3,
+     "detail": "average heart rate 88% of threshold"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-12",
+   "label": "Mon Oct 12",
+   "sessions": 1,
+   "points": 27,
+   "minutes": 0,
+   "shade": 0.241,
+   "level": 1,
+   "items": [
+    {
+     "activity_id": 460,
+     "sport": "strength",
+     "name": "Synthetic Morning lift",
+     "minutes": null,
+     "points": 27,
+     "base_points": 27,
+     "weight": 1.0,
+     "basis": "sets",
+     "intensity": "strength",
+     "intensity_label": "Strength",
+     "intensity_rank": null,
+     "detail": "9 sets × 3 points"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-13",
+   "label": "Tue Oct 13",
+   "sessions": 2,
+   "points": 92,
+   "minutes": 104,
+   "shade": 0.604,
+   "level": 3,
+   "items": [
+    {
+     "activity_id": 135,
+     "sport": "running",
+     "name": "Morning run",
+     "minutes": 44,
+     "points": 50,
+     "base_points": 33,
+     "weight": 1.5,
+     "basis": "assumed",
+     "intensity": "unknown",
+     "intensity_label": "Not measured",
+     "intensity_rank": null,
+     "detail": "no power or heart rate recorded, so an endurance effort is assumed"
+    },
+    {
+     "activity_id": 382,
+     "sport": "cycling",
+     "name": "Synthetic Evening ride",
+     "minutes": 60,
+     "points": 42,
+     "base_points": 42,
+     "weight": 1.0,
+     "basis": "power",
+     "intensity": "endurance",
+     "intensity_label": "Endurance",
+     "intensity_rank": 2,
+     "detail": "intensity 0.65"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-14",
+   "label": "Wed Oct 14",
+   "sessions": 1,
+   "points": 79,
+   "minutes": 46,
+   "shade": 0.539,
+   "level": 2,
+   "items": [
+    {
+     "activity_id": 383,
+     "sport": "running",
+     "name": "Synthetic Morning run",
+     "minutes": 46,
+     "points": 79,
+     "base_points": 53,
+     "weight": 1.5,
+     "basis": "heart rate",
+     "intensity": "sweet_spot",
+     "intensity_label": "Tempo",
+     "intensity_rank": 3,
+     "detail": "average heart rate 87% of threshold"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-15",
+   "label": "Thu Oct 15",
+   "sessions": 1,
+   "points": 36,
+   "minutes": 24,
+   "shade": 0.299,
+   "level": 1,
+   "items": [
+    {
+     "activity_id": 384,
+     "sport": "swimming",
+     "name": "Synthetic Night swim",
+     "minutes": 24,
+     "points": 36,
+     "base_points": 18,
+     "weight": 2.0,
+     "basis": "assumed",
+     "intensity": "unknown",
+     "intensity_label": "Not measured",
+     "intensity_rank": null,
+     "detail": "no power or heart rate recorded, so an endurance effort is assumed"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-16",
+   "label": "Fri Oct 16",
+   "sessions": 2,
+   "points": 48,
+   "minutes": 0,
+   "shade": 0.371,
+   "level": 2,
+   "items": [
+    {
+     "activity_id": 461,
+     "sport": "strength",
+     "name": "Synthetic Morning lift",
+     "minutes": null,
+     "points": 36,
+     "base_points": 36,
+     "weight": 1.0,
+     "basis": "sets",
+     "intensity": "strength",
+     "intensity_label": "Strength",
+     "intensity_rank": null,
+     "detail": "12 sets × 3 points"
+    },
+    {
+     "activity_id": 129,
+     "sport": "strength",
+     "name": "Evening lift",
+     "minutes": null,
+     "points": 12,
+     "base_points": 12,
+     "weight": 1.0,
+     "basis": "sets",
+     "intensity": "strength",
+     "intensity_label": "Strength",
+     "intensity_rank": null,
+     "detail": "4 sets × 3 points"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-17",
+   "label": "Sat Oct 17",
+   "sessions": 1,
+   "points": 53,
+   "minutes": 79,
+   "shade": 0.4,
+   "level": 2,
+   "items": [
+    {
+     "activity_id": 385,
+     "sport": "cycling",
+     "name": "Synthetic Morning ride",
+     "minutes": 79,
+     "points": 53,
+     "base_points": 53,
+     "weight": 1.0,
+     "basis": "power",
+     "intensity": "endurance",
+     "intensity_label": "Endurance",
+     "intensity_rank": 2,
+     "detail": "intensity 0.63"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-18",
+   "label": "Sun Oct 18",
+   "sessions": 0,
+   "points": 0,
+   "minutes": 0,
+   "shade": 0.0,
+   "level": 0,
+   "items": []
+  },
+  {
+   "date": "2026-10-19",
+   "label": "Mon Oct 19",
+   "sessions": 0,
+   "points": 0,
+   "minutes": 0,
+   "shade": 0.0,
+   "level": 0,
+   "items": []
+  },
+  {
+   "date": "2026-10-20",
+   "label": "Tue Oct 20",
+   "sessions": 1,
+   "points": 62,
+   "minutes": 55,
+   "shade": 0.45,
+   "level": 2,
+   "items": [
+    {
+     "activity_id": 134,
+     "sport": "running",
+     "name": "Morning run",
+     "minutes": 55,
+     "points": 62,
+     "base_points": 41,
+     "weight": 1.5,
+     "basis": "assumed",
+     "intensity": "unknown",
+     "intensity_label": "Not measured",
+     "intensity_rank": null,
+     "detail": "no power or heart rate recorded, so an endurance effort is assumed"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-21",
+   "label": "Wed Oct 21",
+   "sessions": 1,
+   "points": 70,
+   "minutes": 41,
+   "shade": 0.492,
+   "level": 2,
+   "items": [
+    {
+     "activity_id": 386,
+     "sport": "running",
+     "name": "Synthetic Morning run",
+     "minutes": 41,
+     "points": 70,
+     "base_points": 47,
+     "weight": 1.5,
+     "basis": "heart rate",
+     "intensity": "sweet_spot",
+     "intensity_label": "Tempo",
+     "intensity_rank": 3,
+     "detail": "average heart rate 87% of threshold"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-22",
+   "label": "Thu Oct 22",
+   "sessions": 1,
+   "points": 37,
+   "minutes": 25,
+   "shade": 0.305,
+   "level": 1,
+   "items": [
+    {
+     "activity_id": 387,
+     "sport": "swimming",
+     "name": "Synthetic Night swim",
+     "minutes": 25,
+     "points": 37,
+     "base_points": 19,
+     "weight": 2.0,
+     "basis": "assumed",
+     "intensity": "unknown",
+     "intensity_label": "Not measured",
+     "intensity_rank": null,
+     "detail": "no power or heart rate recorded, so an endurance effort is assumed"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-23",
+   "label": "Fri Oct 23",
+   "sessions": 2,
+   "points": 48,
+   "minutes": 0,
+   "shade": 0.371,
+   "level": 2,
+   "items": [
+    {
+     "activity_id": 462,
+     "sport": "strength",
+     "name": "Synthetic Morning lift",
+     "minutes": null,
+     "points": 36,
+     "base_points": 36,
+     "weight": 1.0,
+     "basis": "sets",
+     "intensity": "strength",
+     "intensity_label": "Strength",
+     "intensity_rank": null,
+     "detail": "12 sets × 3 points"
+    },
+    {
+     "activity_id": 130,
+     "sport": "strength",
+     "name": "Evening lift",
+     "minutes": null,
+     "points": 12,
+     "base_points": 12,
+     "weight": 1.0,
+     "basis": "sets",
+     "intensity": "strength",
+     "intensity_label": "Strength",
+     "intensity_rank": null,
+     "detail": "4 sets × 3 points"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-24",
+   "label": "Sat Oct 24",
+   "sessions": 1,
+   "points": 55,
+   "minutes": 90,
+   "shade": 0.411,
+   "level": 2,
+   "items": [
+    {
+     "activity_id": 388,
+     "sport": "cycling",
+     "name": "Synthetic Morning ride",
+     "minutes": 90,
+     "points": 55,
+     "base_points": 55,
+     "weight": 1.0,
+     "basis": "power",
+     "intensity": "endurance",
+     "intensity_label": "Endurance",
+     "intensity_rank": 2,
+     "detail": "intensity 0.60"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-25",
+   "label": "Sun Oct 25",
+   "sessions": 1,
+   "points": 104,
+   "minutes": 60,
+   "shade": 0.663,
+   "level": 3,
+   "items": [
+    {
+     "activity_id": 389,
+     "sport": "running",
+     "name": "Synthetic Morning run",
+     "minutes": 60,
+     "points": 104,
+     "base_points": 69,
+     "weight": 1.5,
+     "basis": "heart rate",
+     "intensity": "sweet_spot",
+     "intensity_label": "Tempo",
+     "intensity_rank": 3,
+     "detail": "average heart rate 90% of threshold"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-26",
+   "label": "Mon Oct 26",
+   "sessions": 2,
+   "points": 36,
+   "minutes": 0,
+   "shade": 0.299,
+   "level": 1,
+   "items": [
+    {
+     "activity_id": 463,
+     "sport": "strength",
+     "name": "Synthetic Morning lift",
+     "minutes": null,
+     "points": 27,
+     "base_points": 27,
+     "weight": 1.0,
+     "basis": "sets",
+     "intensity": "strength",
+     "intensity_label": "Strength",
+     "intensity_rank": null,
+     "detail": "9 sets × 3 points"
+    },
+    {
+     "activity_id": 131,
+     "sport": "strength",
+     "name": "Night lift",
+     "minutes": null,
+     "points": 9,
+     "base_points": 9,
+     "weight": 1.0,
+     "basis": "sets",
+     "intensity": "strength",
+     "intensity_label": "Strength",
+     "intensity_rank": null,
+     "detail": "3 sets × 3 points"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-27",
+   "label": "Tue Oct 27",
+   "sessions": 2,
+   "points": 139,
+   "minutes": 169,
+   "shade": 0.824,
+   "level": 3,
+   "items": [
+    {
+     "activity_id": 132,
+     "sport": "cycling",
+     "name": "Night ride",
+     "minutes": 136,
+     "points": 102,
+     "base_points": 102,
+     "weight": 1.0,
+     "basis": "assumed",
+     "intensity": "unknown",
+     "intensity_label": "Not measured",
+     "intensity_rank": null,
+     "detail": "no power or heart rate recorded, so an endurance effort is assumed"
+    },
+    {
+     "activity_id": 133,
+     "sport": "running",
+     "name": "Morning run",
+     "minutes": 33,
+     "points": 37,
+     "base_points": 25,
+     "weight": 1.5,
+     "basis": "assumed",
+     "intensity": "unknown",
+     "intensity_label": "Not measured",
+     "intensity_rank": null,
+     "detail": "no power or heart rate recorded, so an endurance effort is assumed"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-28",
+   "label": "Wed Oct 28",
+   "sessions": 0,
+   "points": 0,
+   "minutes": 0,
+   "shade": 0.0,
+   "level": 0,
+   "items": []
+  },
+  {
+   "date": "2026-10-29",
+   "label": "Thu Oct 29",
+   "sessions": 0,
+   "points": 0,
+   "minutes": 0,
+   "shade": 0.0,
+   "level": 0,
+   "items": []
+  },
+  {
+   "date": "2026-10-30",
+   "label": "Fri Oct 30",
+   "sessions": 0,
+   "points": 0,
+   "minutes": 0,
+   "shade": 0.0,
+   "level": 0,
+   "items": []
+  }
+ ],
+ "summary": {
+  "sessions": 55,
+  "active_days": 44,
+  "points": 2715,
+  "hours": 32,
+  "last_week_hours": 4.5,
+  "last_week_label": "Oct 19–Oct 25",
+  "this_week_points": 175,
+  "usual_week_points": 363,
+  "current_streak_weeks": 19,
+  "longest_streak_weeks": 31,
+  "hardest_day": {
+   "date": "2026-09-13",
+   "label": "Sun Sep 13",
+   "points": 139
+  },
+  "by_sport": [
+   {
+    "sport": "running",
+    "label": "Run",
+    "points": 1379,
+    "share": 0.508
+   },
+   {
+    "sport": "cycling",
+    "label": "Ride",
+    "points": 581,
+    "share": 0.214
+   },
+   {
+    "sport": "strength",
+    "label": "Lift",
+    "points": 504,
+    "share": 0.186
+   },
+   {
+    "sport": "swimming",
+    "label": "Swim",
+    "points": 251,
+    "share": 0.092
+   }
+  ],
+  "assumed_sessions": 14
+ },
+ "scale": {
+  "cap": 180,
+  "levels": [
+   40,
+   90,
+   150
+  ]
+ },
+ "definition": "Each square is a day; brighter means more training. Effort points combine time and intensity: rides with power use hours × intensity² × 100 (an hour at FTP = 100), sessions with heart rate use time in each heart-rate zone, and lifting counts 3 points per set. Swimming counts double and running 1.5×, because an hour of each is harder than an hour of riding. A day adds up all its sessions.",
+ "calculation_version": "calendar-3, effort-1"
+}

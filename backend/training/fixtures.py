@@ -78,6 +78,24 @@ class FitBuilder:
             extra["total_ascent"] = ascent_m
         return self._session(start, "running", sub_sport, minutes * 60, minutes * 60, **extra)
 
+    def recorded_run(self, start, minutes, km, *, avg_hr, ascent_m=None, seed=0):
+        """A run with 1 Hz heart-rate records that settle around `avg_hr` after a
+        few minutes' warm-up, as a chest strap or watch would record them."""
+        rng = random.Random(seed)
+        seconds = round(minutes * 60)
+        hr = 95.0
+        t = start
+        for i in range(seconds):
+            target = avg_hr + 4 * (i / seconds - 0.5)  # a little drift over the run
+            hr += (target - hr) / 45
+            self.records.append({"mesg_num": _MESG["record"], "timestamp": t,
+                                 "heart_rate": max(60, min(205, round(hr + rng.gauss(0, 1.2))))})
+            t += timedelta(seconds=1)
+        extra = {"total_distance": km * 1000}
+        if ascent_m is not None:
+            extra["total_ascent"] = ascent_m
+        return self._session(start, "running", "road", seconds, seconds, **extra)
+
     def transition(self, start, seconds):
         return self._session(start, "transition", "generic", seconds, seconds)
 

@@ -29,6 +29,9 @@ struct StrengthProgressPanel: View {
                         NavigationLink(value: ExerciseRoute(key: summary.id)) { ExerciseSummaryCard(summary: summary) }
                             .buttonStyle(.plain)
                     }
+                    if !overview.recentRecords.isEmpty {
+                        RecordTimeline(title: "Recent records", events: overview.recentRecords, showsExercise: true)
+                    }
                     LogStrengthButton(style: .secondary).padding(.top, Spacing.s)
                 }
             } else if let problem {
@@ -220,7 +223,16 @@ struct ExerciseProgressView: View {
                      ?? "This measurement isn't available for these sessions.")
                     .foregroundStyle(.inkMuted).card(padding: Spacing.l)
             } else {
-                ExerciseChart(progress: progress, selected: $selected)
+                DatedLineChart(
+                    points: plotted.compactMap { point in
+                        guard let value = point.value, let day = point.day else { return nil }
+                        return DatedPoint(id: point.activityId, day: day, value: value, display: point.display ?? "", label: point.label)
+                    },
+                    unit: progress.metric.unit,
+                    allowsNegativeFloor: progress.metric.kind == "weight",
+                    selected: $selected
+                )
+                .accessibilityLabel("\(progress.metric.label) by session, \(progress.metric.unit)")
                 if let point = progress.points.first(where: { $0.activityId == selected }) {
                     SelectedSessionCard(point: point)
                 }
@@ -239,6 +251,12 @@ struct ExerciseProgressView: View {
             }
             ForEach(progress.disclosures, id: \.self) {
                 Text($0).font(Typeface.callout).foregroundStyle(.inkMuted).fixedSize(horizontal: false, vertical: true)
+            }
+            if let records = progress.repRecords {
+                RepRecordTable(records: records)
+            }
+            if !progress.records.isEmpty {
+                RecordTimeline(title: "Record timeline", events: progress.records, showsExercise: false)
             }
             history(progress)
             DisclosureGroup("How this is calculated") {
@@ -326,6 +344,72 @@ struct ExerciseProgressView: View {
     }
 }
 
+/// The heaviest weight actually lifted for at least 1, 3, 5, 8, and 10 reps.
+/// Recorded lifts only, so it never mixes estimates with what was lifted.
+private struct RepRecordTable: View {
+    let records: [RepRecord]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Eyebrow("Rep records").padding(.bottom, Spacing.s)
+            HStack(spacing: Spacing.s) {
+                ForEach(records) { record in
+                    VStack(spacing: 2) {
+                        Text(record.label).font(Typeface.caption).foregroundStyle(.inkMuted)
+                        Text(record.weight ?? "—").font(Typeface.headline).monospacedDigit()
+                            .lineLimit(1).minimumScaleFactor(0.7)
+                        Text(record.date ?? " ").font(Typeface.caption).foregroundStyle(.inkMuted)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, Spacing.m)
+                    .background(record.weight == nil ? Color.clear : Color.surface, in: .rect(cornerRadius: 6))
+                    .overlay(RoundedRectangle(cornerRadius: 6).stroke(Color.white.opacity(record.weight == nil ? 0.12 : 0), lineWidth: 1))
+                    .accessibilityElement(children: .combine)
+                }
+            }
+            Text("The heaviest weight you actually lifted for at least that many reps. Recorded lifts only, never estimated.")
+                .font(Typeface.caption).foregroundStyle(.inkMuted).padding(.top, Spacing.s)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+}
+
+/// Sessions that set a record, newest first, each opening its session.
+private struct RecordTimeline: View {
+    let title: String
+    let events: [RecordEvent]
+    let showsExercise: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Eyebrow(title).padding(.bottom, Spacing.s)
+            ForEach(Array(events.enumerated()), id: \.element.id) { index, event in
+                NavigationLink(value: event.activityId) {
+                    HStack(alignment: .top, spacing: Spacing.m) {
+                        VStack(spacing: 0) {
+                            Image(systemName: "trophy.fill").font(.system(size: 12)).foregroundStyle(Color.chartLine)
+                                .frame(width: 24, height: 24)
+                                .background(Color.chartLine.opacity(0.14), in: .circle)
+                            if index < events.count - 1 {
+                                Rectangle().fill(Color.white.opacity(0.12)).frame(width: 1).frame(maxHeight: .infinity)
+                            }
+                        }
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(showsExercise ? "\(event.exercise): \(event.record)" : event.record).font(Typeface.headline)
+                            Text("\(event.label) · \(event.detail)").font(Typeface.caption).foregroundStyle(.inkMuted)
+                        }
+                        .padding(.bottom, Spacing.m)
+                        Spacer(minLength: 0)
+                    }
+                    .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .accessibilityElement(children: .combine)
+            }
+        }
+    }
+}
+
 private struct SelectedSessionCard: View {
     let point: ExercisePoint
 
@@ -357,117 +441,6 @@ private struct SelectedSessionCard: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
-    }
-}
-
-/// One point per session on a real date axis, so the spacing between points is
-/// the real time between sessions. Straight segments only; a session without a
-/// value is left out of the line rather than drawn as zero.
-private struct ExerciseChart: View {
-    let progress: ExerciseProgress
-    @Binding var selected: Int?
-    @State private var touched: Date?
-
-    private static let axisDate: DateFormatter = {
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.dateFormat = "MMM d"
-        return formatter
-    }()
-
-    private struct Point: Identifiable {
-        let id: Int
-        let day: Date
-        let value: Double
-        let display: String
-        let label: String
-    }
-
-    private var points: [Point] {
-        progress.points.compactMap { point in
-            guard let value = point.value, let day = point.day else { return nil }
-            return Point(id: point.activityId, day: day, value: value, display: point.display ?? "", label: point.label)
-        }
-    }
-
-    private var yDomain: ClosedRange<Double> {
-        let values = points.map(\.value)
-        guard let low = values.min(), let high = values.max() else { return 0...1 }
-        let pad = max((high - low) * 0.25, max(abs(high) * 0.04, 1))
-        let floor = progress.metric.kind == "weight" ? low - pad : max(0, low - pad)
-        return floor...(high + pad * 2.2)  // room above for the selected value's label
-    }
-
-    private var xDomain: ClosedRange<Date> {
-        guard let first = points.first?.day, let last = points.last?.day else { return Date()...Date() }
-        let span = max(last.timeIntervalSince(first), 14 * 86_400)
-        // Room on each side so a date label under the first or last session isn't cut off.
-        let margin = max(span * 0.08, 4 * 86_400)
-        return first.addingTimeInterval(-margin)...last.addingTimeInterval(margin)
-    }
-
-    var body: some View {
-        Chart {
-            ForEach(points) { point in
-                LineMark(x: .value("Date", point.day), y: .value(progress.metric.unit, point.value))
-                    .interpolationMethod(.linear)
-                    .foregroundStyle(Color.chartLine)
-                    .lineStyle(StrokeStyle(lineWidth: 1.8, lineCap: .round, lineJoin: .round))
-                    .accessibilityHidden(true)
-            }
-            if let current = points.first(where: { $0.id == selected }) {
-                RuleMark(x: .value("Date", current.day), yStart: .value("From", yDomain.lowerBound), yEnd: .value("To", current.value))
-                    .foregroundStyle(Color.ink.opacity(0.75))
-                    .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
-                    .accessibilityHidden(true)
-            }
-            ForEach(points) { point in
-                let isSelected = point.id == selected
-                PointMark(x: .value("Date", point.day), y: .value(progress.metric.unit, point.value))
-                    .symbol { PointSymbol(selected: isSelected) }
-                    .annotation(position: .top, spacing: 6, overflowResolution: .init(x: .fit(to: .chart), y: .disabled)) {
-                        if isSelected {
-                            Text(point.display).font(Typeface.callout).foregroundStyle(.ink).monospacedDigit()
-                        }
-                    }
-                    .accessibilityLabel(point.label)
-                    .accessibilityValue(point.display)
-            }
-        }
-        .chartXScale(domain: xDomain)
-        .chartYScale(domain: yDomain)
-        .chartXSelection(value: $touched)
-        .onChange(of: touched) { _, date in
-            guard let date else { return }
-            selected = points.min { abs($0.day.timeIntervalSince(date)) < abs($1.day.timeIntervalSince(date)) }?.id
-        }
-        .chartXAxis {
-            AxisMarks(values: .automatic(desiredCount: 4)) { value in
-                AxisGridLine(stroke: StrokeStyle(lineWidth: 1)).foregroundStyle(Color.ink.opacity(0.16))
-                AxisValueLabel {
-                    if let date = value.as(Date.self) {
-                        // Same "Oct 23" style as every date the server formats.
-                        Text(Self.axisDate.string(from: date)).font(Typeface.axis).foregroundStyle(.ink).fixedSize()
-                    }
-                }
-            }
-        }
-        .chartYAxis {
-            AxisMarks(position: .leading, values: .automatic(desiredCount: 4)) { value in
-                AxisGridLine(stroke: StrokeStyle(lineWidth: 1, dash: [3, 2.5])).foregroundStyle(Color.ink.opacity(0.22))
-                AxisValueLabel {
-                    if let number = value.as(Double.self) {
-                        Text(number.formatted(.number.precision(.fractionLength(0)))).font(Typeface.axis).foregroundStyle(.ink)
-                    }
-                }
-            }
-        }
-        .chartBackground { proxy in
-            LineGlow(proxy: proxy, runs: [points.map { (x: $0.day, y: $0.value) }])
-        }
-        .frame(height: 220)
-        .sensoryFeedback(.selection, trigger: selected)
-        .accessibilityLabel("\(progress.metric.label) by session, \(progress.metric.unit)")
     }
 }
 

@@ -88,6 +88,7 @@ struct StrengthDetail: Decodable, Equatable, Sendable {
 
 struct StrengthOverview: Decodable, Sendable {
     var exercises: [ExerciseSummary]
+    var recentRecords: [RecordEvent]
     var weightUnit: WeightUnit
     var calculationVersion: String
 }
@@ -143,6 +144,9 @@ struct ExerciseProgress: Decodable, Sendable {
     var headline: Headline?
     var points: [ExercisePoint]
     var history: [ExercisePoint]
+    /// Heaviest recorded lift for at least N reps; nil for bodyweight exercises.
+    var repRecords: [RepRecord]?
+    var records: [RecordEvent]
     var disclosures: [String]
     var calculationVersion: String
     var libraryVersion: String

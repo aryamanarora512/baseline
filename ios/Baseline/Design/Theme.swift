@@ -37,45 +37,86 @@ extension ShapeStyle where Self == Color {
     /// Outline of unselected chips.
     static var chipBorder: Color { Color(hex: 0xFFFBF4).opacity(0.75) }
     /// Chart line, area, and selected point.
-    static var chartLine: Color { Color(hex: 0xF28A35) }
+    static var chartLine: Color { Color(hex: 0xE58B75) }  // soft coral
     /// Centre of unselected chart points.
     static var chartPoint: Color { Color(hex: 0x143D63) }
     /// Errors and destructive actions (light coral, readable on the dark gradient).
     static var danger: Color { Color(hex: 0xFFA98C) }
     /// Informational notes.
     static var info: Color { Color(hex: 0x9CCFE6) }
+    /// Blue action buttons (the arrows on Training zones), sampled from the design.
+    static var action: Color { Color(hex: 0x509DC9) }
 }
 
-/// Baskerville ships with iOS. Each size scales with the person's Dynamic Type setting.
+/// One colour per sport, everywhere a sport is colour-coded (the constellation,
+/// triathlon balance). Chosen to stay distinct on the slate background; colour is
+/// never the only cue, so every use also has a label.
+enum SportColor {
+    static func of(_ sport: String?) -> Color {
+        switch sport {
+        case "cycling": Color(hex: 0xE58B75)   // coral, the chart colour
+        case "running": Color(hex: 0x6FD3A7)   // mint
+        case "swimming": Color(hex: 0x6CB4E6)  // sky
+        case "strength": Color(hex: 0xC3A2F2)  // lavender
+        default: Color.ink.opacity(0.5)
+        }
+    }
+
+    static func label(_ sport: String) -> String {
+        switch sport {
+        case "cycling": "Ride"
+        case "running": "Run"
+        case "swimming": "Swim"
+        case "strength": "Lift"
+        default: sport.capitalized
+        }
+    }
+}
+
+/// Inter, bundled in Design/Fonts (SIL Open Font License). It's one variable font,
+/// so `.weight()` picks any weight. Each size scales with Dynamic Type. Inter is
+/// larger than Baskerville at the same point size (a much taller x-height), so
+/// these sizes run a little smaller than the old ones.
 enum Typeface {
-    static let family = "Baskerville"
-    static let display = Font.custom(family, size: 44, relativeTo: .largeTitle)
-    static let title = Font.custom(family, size: 30, relativeTo: .title)
+    static let family = "Inter"
+    static let display = Font.custom(family, size: 40, relativeTo: .largeTitle).weight(.medium)
+    static let title = Font.custom(family, size: 28, relativeTo: .title).weight(.medium)
     /// The large headline number on Progress.
-    static let figure = Font.custom(family, size: 32, relativeTo: .title)
-    static let title2 = Font.custom(family, size: 22, relativeTo: .title2)
-    static let headline = Font.custom(family, size: 17, relativeTo: .headline).bold()
-    static let body = Font.custom(family, size: 17, relativeTo: .body)
-    static let lead = Font.custom(family, size: 20, relativeTo: .title3)
-    static let callout = Font.custom(family, size: 15, relativeTo: .callout)
-    static let label = Font.custom(family, size: 15, relativeTo: .callout).bold()
-    static let caption = Font.custom(family, size: 13, relativeTo: .caption)
-    static let axis = Font.custom(family, size: 14, relativeTo: .caption)
+    static let figure = Font.custom(family, size: 30, relativeTo: .title).weight(.medium)
+    static let title2 = Font.custom(family, size: 20, relativeTo: .title2).weight(.medium)
+    static let headline = Font.custom(family, size: 16, relativeTo: .headline).weight(.semibold)
+    static let body = Font.custom(family, size: 16, relativeTo: .body)
+    static let lead = Font.custom(family, size: 18, relativeTo: .title3)
+    static let callout = Font.custom(family, size: 14, relativeTo: .callout)
+    static let label = Font.custom(family, size: 14, relativeTo: .callout).weight(.semibold)
+    static let caption = Font.custom(family, size: 12, relativeTo: .caption)
+    static let axis = Font.custom(family, size: 12, relativeTo: .caption)
+    /// Tab bar labels.
+    static let tab = Font.custom(family, size: 12, relativeTo: .caption2).weight(.medium)
+
+    /// A UIKit Inter at a weight; the variable font has no separate file per weight.
+    static func uiFont(size: CGFloat, weight: UIFont.Weight) -> UIFont {
+        let descriptor = UIFontDescriptor(fontAttributes: [
+            .family: family,
+            .traits: [UIFontDescriptor.TraitKey.weight: weight],
+        ])
+        return UIFont(descriptor: descriptor, size: size)
+    }
 
     /// Navigation and tab bars are UIKit underneath, so they're styled through appearance proxies.
     @MainActor
     static func applyToSystemBars() {
         let ink = UIColor(Color.ink)
-        // Transparent over the gradient at rest; the system blur appears once content scrolls under it.
+        // Transparent over the background at rest; the system blur appears once content scrolls under it.
         let atRest = UINavigationBarAppearance()
         atRest.configureWithTransparentBackground()
         let scrolled = UINavigationBarAppearance()
         scrolled.configureWithDefaultBackground()
+        let large = uiFont(size: 32, weight: .medium)
+        let inline = uiFont(size: 16, weight: .semibold)
         for appearance in [atRest, scrolled] {
-            if let large = UIFont(name: family, size: 34), let inline = UIFont(name: "\(family)-SemiBold", size: 17) {
-                appearance.largeTitleTextAttributes = [.font: UIFontMetrics(forTextStyle: .largeTitle).scaledFont(for: large), .foregroundColor: ink]
-                appearance.titleTextAttributes = [.font: UIFontMetrics(forTextStyle: .headline).scaledFont(for: inline), .foregroundColor: ink]
-            }
+            appearance.largeTitleTextAttributes = [.font: UIFontMetrics(forTextStyle: .largeTitle).scaledFont(for: large), .foregroundColor: ink]
+            appearance.titleTextAttributes = [.font: UIFontMetrics(forTextStyle: .headline).scaledFont(for: inline), .foregroundColor: ink]
         }
         // iOS 26 blurs content progressively under a transparent bar (the soft scroll
         // edge effect), so the bar stays transparent; earlier versions get a blurred bar.
@@ -85,9 +126,7 @@ enum Typeface {
         UINavigationBar.appearance().compactAppearance = underContent
         UINavigationBar.appearance().scrollEdgeAppearance = atRest
 
-        if let tabFont = UIFont(name: family, size: 11) {
-            UITabBarItem.appearance().setTitleTextAttributes([.font: tabFont], for: .normal)
-        }
+        UITabBarItem.appearance().setTitleTextAttributes([.font: uiFont(size: 11, weight: .medium)], for: .normal)
     }
 }
 

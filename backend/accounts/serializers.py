@@ -60,6 +60,7 @@ class ProfileSerializer(serializers.ModelSerializer):
             "week_start",
             "goal",
             "threshold_hr",
+            "max_hr",
             "primary_sport",
             "additional_sports",
             "powerlifting_emphasis",
@@ -78,7 +79,19 @@ class ProfileSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError("Enter a threshold heart rate between 100 and 220 bpm.")
         return value
 
+    def validate_max_hr(self, value):
+        if value is not None and not 120 <= value <= 230:
+            raise serializers.ValidationError("Enter a maximum heart rate between 120 and 230 bpm.")
+        return value
+
     def validate(self, attrs):
+        threshold = attrs.get("threshold_hr", self.instance.threshold_hr if self.instance else None)
+        maximum = attrs.get("max_hr", self.instance.max_hr if self.instance else None)
+        if threshold and maximum and threshold >= maximum:
+            raise serializers.ValidationError({"threshold_hr": "Threshold heart rate has to be below your maximum."})
+        return self._validate_sports(attrs)
+
+    def _validate_sports(self, attrs):
         primary = attrs.get("primary_sport", self.instance.primary_sport if self.instance else "")
         additional = attrs.get("additional_sports", self.instance.additional_sports if self.instance else [])
         if additional and not primary:

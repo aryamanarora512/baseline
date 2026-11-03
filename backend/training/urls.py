@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import views, views_planning, views_strength
+from . import views, views_coach, views_insights, views_planning, views_strength, views_thresholds
 
 urlpatterns = [
     path("activities/", views.ActivityListView.as_view()),
@@ -22,4 +22,15 @@ urlpatterns = [
     path("strength/sessions/<int:pk>/", views_strength.StrengthSessionDetailView.as_view()),
     path("strength/progress/", views_strength.StrengthProgressView.as_view()),
     path("strength/progress/<str:key>/", views_strength.ExerciseProgressView.as_view()),
+    path("thresholds/", views_thresholds.ThresholdsView.as_view()),
+    path("thresholds/<str:metric>/", views_thresholds.ThresholdTrendsView.as_view()),
+    path("training/calendar/", views_insights.CalendarView.as_view()),
+    path("cycling/power-curve/", views_insights.PowerCurveView.as_view()),
+    path("running/explorer/", views_insights.RunningExplorerView.as_view()),
+    path("triathlon/balance/", views_insights.TriathlonBalanceView.as_view()),
+    path("blocks/compare/", views_insights.BlockCompareView.as_view()),
+    path("schedule/week/", views_coach.WeeklyScheduleView.as_view()),
+    path("next-session/", views_coach.NextSessionView.as_view()),
+    path("overview/<str:sport>/", views_coach.OverviewView.as_view()),
+    path("cycling/power-trend/", views_coach.PowerTrendView.as_view()),
 ]

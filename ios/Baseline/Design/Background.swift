@@ -1,42 +1,21 @@
 import SwiftUI
 
-/// The app's full-screen background: a warm rust glow at the top fading through
-/// dark slate into teal at the bottom, with fine film grain.
+/// The app's full-screen background: flat dark slate with fine film grain.
 ///
-/// Every value was fitted by least squares to colours sampled from the design
-/// reference (mean error about 3/255 per channel), so the stops and glow
-/// positions are measurements, not guesses.
+/// The slate is the median colour of the design reference (the same at its top,
+/// middle, and bottom), so it's a measurement, not a guess. The launch screen
+/// uses the same colour (LaunchBackground), so opening the app doesn't flash.
 struct AppBackground: View {
-    private static let base = Gradient(stops: [
-        .init(color: Color(hex: 0xD3362E), location: 0.00),
-        .init(color: Color(hex: 0x432627), location: 0.18),
-        .init(color: Color(hex: 0x17282E), location: 0.32),
-        .init(color: Color(hex: 0x1C323A), location: 0.48),
-        .init(color: Color(hex: 0x153240), location: 0.68),
-        .init(color: Color(hex: 0x236B86), location: 1.00),
-    ])
-    private static let ember = Color(hex: 0xDE6028)
-    private static let tide = Color(hex: 0x48B7E2)
+    static let slate = Color(hex: 0x333A3F)
 
     var body: some View {
-        GeometryReader { proxy in
-            let width = proxy.size.width
-            ZStack {
-                LinearGradient(gradient: Self.base, startPoint: .top, endPoint: .bottom)
-                RadialGradient(
-                    colors: [Self.ember.opacity(0.99), Self.ember.opacity(0)],
-                    center: UnitPoint(x: 0.230, y: 0.184), startRadius: 0, endRadius: width * 0.618
-                )
-                RadialGradient(
-                    colors: [Self.tide.opacity(0.37), Self.tide.opacity(0)],
-                    center: UnitPoint(x: 1.092, y: 0.790), startRadius: 0, endRadius: width * 0.749
-                )
-                Image("Grain")
-                    .resizable(resizingMode: .tile)
-                    .blendMode(.overlay)
-            }
-            .compositingGroup()
+        ZStack {
+            Self.slate
+            Image("Grain")
+                .resizable(resizingMode: .tile)
+                .blendMode(.overlay)
         }
+        .compositingGroup()
         .ignoresSafeArea()
         .accessibilityHidden(true)
     }

@@ -401,6 +401,15 @@ enum DateText {
         return Calendar.current.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2], hour: 12))
     }
 
+    /// "2026-09-01" → "Sep 1, 2026", the style the server uses for dates.
+    static func readable(_ text: String) -> String {
+        guard let date = day(text) else { return text }
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "MMM d, yyyy"
+        return formatter.string(from: date)
+    }
+
     /// A date the person picked, as the calendar day they saw (their local calendar).
     static func string(from date: Date) -> String {
         let c = Calendar.current.dateComponents([.year, .month, .day], from: date)

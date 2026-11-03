@@ -135,3 +135,66 @@ extension Session {
         return try await authorized { try await api.get("/api/strength/progress/\(key)/", query: query) }
     }
 }
+
+/// Training zones: settings, zones, and ride markers showing how each setting is moving.
+extension Session {
+    func thresholds() async throws -> ThresholdOverview {
+        try await authorized { try await api.get("/api/thresholds/") }
+    }
+
+    func thresholdTrends(_ metric: ThresholdMetric, range: String, heartRate: Int?) async throws -> ThresholdTrends {
+        var query = ["range": range]
+        if let heartRate { query["hr"] = String(heartRate) }
+        return try await authorized { try await api.get("/api/thresholds/\(metric.rawValue)/", query: query) }
+    }
+}
+
+/// The training page's visual analytics.
+extension Session {
+    func trainingCalendar() async throws -> TrainingCalendar {
+        try await authorized { try await api.get("/api/training/calendar/") }
+    }
+
+    func powerCurve(range: String, compare: String) async throws -> PowerCurve {
+        try await authorized { try await api.get("/api/cycling/power-curve/", query: ["range": range, "compare": compare]) }
+    }
+
+    func runningExplorer(range: String) async throws -> RunningExplorer {
+        try await authorized { try await api.get("/api/running/explorer/", query: ["range": range]) }
+    }
+
+    func triathlonBalance(range: String) async throws -> TriathlonBalance {
+        try await authorized { try await api.get("/api/triathlon/balance/", query: ["range": range]) }
+    }
+
+    func compareBlocks(a: ClosedRange<Date>, b: ClosedRange<Date>) async throws -> BlockComparison {
+        let query = ["a_start": DateText.string(from: a.lowerBound), "a_end": DateText.string(from: a.upperBound),
+                     "b_start": DateText.string(from: b.lowerBound), "b_end": DateText.string(from: b.upperBound)]
+        return try await authorized { try await api.get("/api/blocks/compare/", query: query) }
+    }
+}
+
+/// The weekly schedule, the next session, the overview, and the cycling power trend.
+extension Session {
+    func weeklySchedule() async throws -> WeeklySchedule {
+        try await authorized { try await api.get("/api/schedule/week/") }
+    }
+
+    func saveWeeklySchedule(_ input: WeeklyScheduleInput) async throws -> WeeklySchedule {
+        let saved: WeeklySchedule = try await authorized { try await api.send("PUT", "/api/schedule/week/", body: input) }
+        trainingDataChanged()
+        return saved
+    }
+
+    func nextSession() async throws -> NextSessionState {
+        try await authorized { try await api.get("/api/next-session/") }
+    }
+
+    func overview(sport: String) async throws -> SportOverview {
+        try await authorized { try await api.get("/api/overview/\(sport)/") }
+    }
+
+    func powerTrend(range: String) async throws -> PowerTrend {
+        try await authorized { try await api.get("/api/cycling/power-trend/", query: ["range": range]) }
+    }
+}

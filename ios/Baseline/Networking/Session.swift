@@ -72,15 +72,28 @@ final class Session {
 
     /// Sets or clears the threshold heart rate. Always sends the field (null clears it).
     func setThresholdHeartRate(_ bpm: Int?) async throws {
+        try await setHeartRate(.thresholdHr, to: bpm)
+    }
+
+    /// Sets threshold or maximum heart rate; nil clears it (sent as an explicit null).
+    func setHeartRate(_ metric: ThresholdMetric, to bpm: Int?) async throws {
         struct Change: Encodable {
-            let thresholdHr: Int?
-            enum CodingKeys: String, CodingKey { case thresholdHr }
+            let key: String
+            let bpm: Int?
+            struct Key: CodingKey {
+                var stringValue: String
+                var intValue: Int? { nil }
+                init(stringValue: String) { self.stringValue = stringValue }
+                init?(intValue: Int) { nil }
+            }
             func encode(to encoder: Encoder) throws {
-                var container = encoder.container(keyedBy: CodingKeys.self)
-                try container.encode(thresholdHr, forKey: .thresholdHr)
+                var container = encoder.container(keyedBy: Key.self)
+                try container.encode(bpm, forKey: Key(stringValue: key))
             }
         }
-        let profile: Profile = try await authorized { try await api.send("PATCH", "/api/profile/", body: Change(thresholdHr: bpm)) }
+        // camelCase here; the API client converts keys to the server's snake_case.
+        let key = metric == .maxHr ? "maxHr" : "thresholdHr"
+        let profile: Profile = try await authorized { try await api.send("PATCH", "/api/profile/", body: Change(key: key, bpm: bpm)) }
         account?.profile = profile
         trainingDataChanged()
     }

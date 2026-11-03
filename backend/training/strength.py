@@ -258,10 +258,79 @@ def build_exercise_progress(
         "headline": headline,
         "points": points,
         "history": list(reversed(points)),
+        "rep_records": rep_records(exercise, ordered, unit),
+        "records": record_timeline(exercise, ordered, unit),
         "disclosures": disclosures,
         "calculation_version": CALCULATION_VERSION,
         "library_version": LIBRARY_VERSION,
     }
+
+
+# Rep records -------------------------------------------------------------
+
+REP_TARGETS = (1, 3, 5, 8, 10)
+TIMELINE_LENGTH = 12
+
+
+def rep_records(exercise: Exercise, sessions: list[ExerciseSession], unit: str) -> list[dict] | None:
+    """The heaviest weight actually lifted for at least N reps, for each N in
+    REP_TARGETS. Recorded lifts only: nothing here is estimated. None for
+    bodyweight exercises, whose records are rep counts (see record_timeline)."""
+    if exercise.bodyweight:
+        return None
+    out = []
+    for target in REP_TARGETS:
+        best: tuple[float, ExerciseSession, LoggedSet] | None = None
+        for session in sorted(sessions, key=lambda s: s.started_at):
+            for logged in session.sets:
+                if logged.reps >= target and logged.weight_kg > 0 and (best is None or logged.weight_kg > best[0]):
+                    best = (logged.weight_kg, session, logged)
+        out.append({
+            "reps": target,
+            "label": f"{target} rep{'s' if target != 1 else ''}",
+            "weight": format_weight(best[0], unit) if best else None,
+            "date": _short_date(best[1].local_date) if best else None,
+            "activity_id": best[1].activity_id if best else None,
+            "set": set_label(best[2], exercise, unit) if best else None,
+        })
+    return out
+
+
+def record_timeline(exercise: Exercise, sessions: list[ExerciseSession], unit: str) -> list[dict]:
+    """Every session that set a record, newest first: a heavier weight for one of
+    the rep targets, or (bodyweight exercises) more reps at body weight alone."""
+    events = []
+    best: dict[int, float] = {}
+    most_reps = 0
+    for session in sorted(sessions, key=lambda s: s.started_at):
+        if exercise.bodyweight:
+            reps = max((s.reps for s in session.sets if s.weight_kg == 0), default=0)
+            if reps > most_reps:
+                events.append(_event(session, exercise, f"{reps} reps at body weight",
+                                     f"was {most_reps}" if most_reps else "first record"))
+                most_reps = reps
+            continue
+        improved = []
+        for target in REP_TARGETS:
+            heaviest = max((s.weight_kg for s in session.sets if s.reps >= target and s.weight_kg > 0), default=None)
+            if heaviest is not None and heaviest > best.get(target, 0):
+                improved.append((target, heaviest, best.get(target)))
+                best[target] = heaviest
+        if improved:
+            # One event per session, naming the highest rep count that improved.
+            target, weight, previous = max(improved, key=lambda item: item[0])
+            others = len(improved) - 1
+            detail = f"was {format_weight(previous, unit)}" if previous else "first record"
+            if others:
+                detail += f"; {others} more rep record{'s' if others > 1 else ''} that day"
+            events.append(_event(session, exercise, f"{format_weight(weight, unit)} for {target} rep{'s' if target > 1 else ''}", detail))
+    return list(reversed(events))[:TIMELINE_LENGTH]
+
+
+def _event(session: ExerciseSession, exercise: Exercise, record: str, detail: str) -> dict:
+    return {"date": session.local_date.isoformat(), "label": _short_date(session.local_date),
+            "activity_id": session.activity_id, "exercise": exercise.name, "exercise_key": exercise.key,
+            "record": record, "detail": detail}
 
 
 def _best_line(latest_is_best: bool, best: dict, range_key: str) -> str:
@@ -301,7 +370,12 @@ def build_overview(sessions_by_exercise: dict[str, list[ExerciseSession]], unit:
             "_sort": last.started_at,
         })
     rows.sort(key=lambda row: row.pop("_sort"), reverse=True)
-    return {"exercises": rows, "weight_unit": unit, "calculation_version": CALCULATION_VERSION}
+    recent = sorted(
+        (event for key, sessions in sessions_by_exercise.items() if key in EXERCISES
+         for event in record_timeline(EXERCISES[key], sessions, unit)),
+        key=lambda event: event["date"], reverse=True,
+    )[:8]
+    return {"exercises": rows, "recent_records": recent, "weight_unit": unit, "calculation_version": CALCULATION_VERSION}
 
 
 def exercise_info(exercise: Exercise) -> dict:

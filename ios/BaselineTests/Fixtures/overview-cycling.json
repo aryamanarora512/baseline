@@ -1,0 +1,9 @@
+{
+ "sport": "cycling",
+ "sentences": [
+  "Your rides averaged 150 W over the last 4 weeks, about the same as the 4 before.",
+  "Next ride (tomorrow morning): long and steady in zone 2, as planned."
+ ],
+ "basis": "Written by Baseline's rules from your last 8 weeks.",
+ "calculation_version": "overview-1"
+}

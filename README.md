@@ -16,10 +16,11 @@ A multisport training journal for iPhone: bring your cycling, running, swimming,
 | Manual rides, runs, swims; edit and delete | Working, tested |
 | Progress: weekly cycling/running/swim/triathlon charts, evidence per week, table view | Working, tested |
 | Body measurements (height, weight, birth year, resting HR, inseam, bike, crank): **stored only on the iPhone**, never sent to the server | Working, tested |
-| Ride analysis from FIT samples: power and heart-rate charts, zones, weighted power, intensity, load, best efforts, decoupling | Working, tested **with synthetic files only** |
-| FTP history and threshold heart rate | Working, tested |
+| Ride analysis from FIT samples: power and heart-rate charts, zones, weighted power, intensity, load, best efforts, decoupling | Working, tested; **one real ride** (Wahoo ELEMNT RIVAL) reconciled with the device's own numbers, see [ROADMAP](docs/ROADMAP.md) |
+| Training zones: FTP, threshold and maximal heart rate, each with a chart of ride markers (best 20/5-min power, power at a heart rate, Zone 2 power, peak heart rates), a suggestion you can accept, and the zones they produce | Working, tested **with synthetic rides only** |
 | Next workout: rule-based suggestion with explanation, evidence, alternatives, scheduling, and a decision log | Working, tested; rules not yet reviewed by a coach |
 | Weightlifting: **+** → choose activity → pick exercises (7 in the catalog) → weight and reps on a detented dial; per-exercise charts (estimated 1RM, heaviest weight, volume; reps for bodyweight moves) and history | Working, tested |
+| Main page "Your training": an 8-week training calendar (14 × 4, contributions-style, one blue scale by **effort points**: time × intensity × sport weight), streaks, a block time machine (any two periods side by side), and per-sport analysis: cycling power curve with a 5 s / 1 min / 5 min / 20 min fingerprint, running pace-vs-heart-rate explorer, weightlifting rep records and record timeline, triathlon discipline balance with brick workouts | Working, tested **with a synthetic year** (`manage.py load_synthetic_year`) |
 | Analyze: Compare and Weekly review | Explained, but not built yet (Increments 2–3) |
 | Benchmarks, check-ins, custom exercises, lifting CSV import | Not built yet; see [docs/ROADMAP.md](docs/ROADMAP.md) |
 | Garmin / Wahoo automatic sync | Unavailable: both require developer approval we don't have |
@@ -108,11 +109,15 @@ xcodebuild -project ios/Baseline.xcodeproj -scheme Baseline -destination 'platfo
 cd backend && .venv/bin/python manage.py test
 ```
 
-135 tests, including:
+195 tests, including:
 - **Accounts:** isolation, hashed tokens, per-device logout, expiry, rate limits, the reset-link lifecycle, deletion.
 - **Import:** rest and drills excluded from swim time, damaged and wrong files rejected with nothing saved, re-importing the same file adds nothing, multisport legs counted once.
 - **Ride analysis:** pauses never bridged, 5-second dropout limit, missing vs zero, time-weighted averages, weighted power and load against hand calculations, zones for any FTP, decoupling withheld for intervals.
 - **Next workout:** every rule as a scenario (including a threshold ride yesterday → an easy ride today), the decision log written once per situation, accepted/dismissed responses, isolation between athletes.
+- **Schedule and overview:** sessions ordered by time of day, done sessions skipped, plan-aware advice (planned intervals swapped for recovery after two hard days, a long ride kept), sentences no longer than 20 words, weight-unit-aware lifting advice, FTP projection shown only for a believable rising trend.
+- **Effort points:** the athlete's examples in order (2 h recovery < 2 h zone 2 < 1.5 h VO2max), swimming counting as much as twice the riding at the same effort, power preferred over heart rate, honest fallback when neither exists, lifting by sets, days adding up sessions, hardest first.
+- **Training page:** the power curve never bridges a stop and matches per-ride peaks, fingerprint verdicts and their sentence, constellation levels (lifting counts without an invented duration) and streaks that survive until the week ends, running pace combined by time and distance within one heart-rate band, brick detection, block changes (faster pace counts as positive, unequal blocks compared per week), rep records from recorded lifts only.
+- **Training zones:** power at a heart rate needs 5 minutes near it, Zone 2 power uses the threshold heart rate, a heart-rate spike isn't a maximum, zero heart rate is missing, suggestions use only recent rides, zone boundaries against hand calculations, threshold below maximum.
 - **Weightlifting:** Epley estimate against hand calculations, no estimate above 10 reps or for bodyweight moves, missing values disclosed rather than zero, pounds round-tripping exactly, barbell sets needing a weight, unit mix-ups rejected, sets replaced and deleted with their session, other athletes' sets unreachable.
 - **Deployment:** the health check answers platform probes over HTTP with an internal host, while every other URL still gets the host check and HTTPS redirect.
 - **Progress:** week boundaries across time zones and daylight saving, missing values excluded rather than zero, elapsed time never used as moving time, weighted swim pace (100 yd/60 s + 200 yd/180 s = 1:20), pools never blended, edits and deletes moving the chart, other athletes' evidence unreachable.
@@ -121,7 +126,7 @@ cd backend && .venv/bin/python manage.py test
 xcodebuild test -project ios/Baseline.xcodeproj -scheme Baseline -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
 ```
 
-34 tests pin the app–server contract (including decoding responses recorded from the real API in `BaselineTests/Fixtures`), plus measurement validation, unit conversion, "Not sure" handling, per-account files, backup exclusion, and the dial's snapping and set suggestions.
+47 tests pin the app–server contract (including decoding responses recorded from the real API in `BaselineTests/Fixtures`), plus measurement validation, unit conversion, "Not sure" handling, per-account files, backup exclusion, and the dial's snapping and set suggestions.
 
 CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs the backend suite against PostgreSQL 16 and the iOS tests on a macOS runner on every push.
 
@@ -161,6 +166,17 @@ All endpoints are under `/api/` and use JSON. Authenticated endpoints need `Auth
 | GET | `activities/{id}/analysis/` | ✓ | Power/heart-rate charts, metrics, zones, classification, limits |
 | GET / POST | `ftp/` | ✓ | FTP history; add a dated FTP |
 | DELETE | `ftp/{id}/` | ✓ | Remove an FTP record |
+| GET | `training/calendar/` | ✓ | Every day of the last year: sessions, minutes, level 0–4, main sport; streaks |
+| GET | `cycling/power-curve/?range=&compare=previous\|records` | ✓ | Best power for 1 s–4 h, the fingerprint, and which ride set each point |
+| GET | `running/explorer/?range=` | ✓ | Each run's moving pace and average heart rate; same-effort comparison |
+| GET | `triathlon/balance/?range=` | ✓ | Weekly swim/bike/run minutes, the split, and brick workouts |
+| GET | `blocks/compare/?a_start=&a_end=&b_start=&b_end=` | ✓ | Two periods side by side per sport, best efforts, and the sessions behind them |
+| GET / PUT | `schedule/week/` | ✓ | The usual week; PUT replaces it |
+| GET | `next-session/` | ✓ | The next scheduled session, with advice adjusted to recent training |
+| GET | `overview/{sport}/` | ✓ | Two short sentences: the last 4 weeks, and what to do next |
+| GET | `cycling/power-trend/?range=` | ✓ | Average power per ride, current FTP, and a projection |
+| GET | `thresholds/` | ✓ | FTP, threshold and maximal heart rate, and the zones they produce |
+| GET | `thresholds/{ftp\|threshold_hr\|max_hr}/?range=&hr=` | ✓ | Ride markers over time, the setting's history, and a suggestion from recent rides |
 | GET | `next-workout/` | ✓ | Suggested workout, why, evidence, limits, alternatives, schedule |
 | POST | `recommendations/{id}/response/` | ✓ | Record "Not this one" |
 | GET | `workouts/{key}/?ftp=` | ✓ | A library workout with watts for a given FTP |

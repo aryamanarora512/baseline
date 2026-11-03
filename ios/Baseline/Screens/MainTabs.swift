@@ -58,7 +58,7 @@ struct BaselineTabBar: View {
                             .font(.system(size: 22, weight: .medium))
                             .frame(height: 26)
                         Text(tab.title)
-                            .font(.system(size: 12, weight: .medium))
+                            .font(Typeface.tab)
                     }
                     .foregroundStyle(Color(hex: 0xFEFCF7))
                     .frame(maxWidth: .infinity, minHeight: 56)
@@ -104,6 +104,11 @@ struct Page<Content: View, Accessory: View, Trailing: View>: View {
     @ViewBuilder let trailing: () -> Trailing
 
     @State private var scrolled: CGFloat = 0
+    /// Whether the eyebrow ("Welcome, …") is hidden. It flips in one step, with a
+    /// gap between the collapse and expand points: collapsing shortens the header,
+    /// which moves the measured scroll position, and a continuous collapse fed back
+    /// into itself forever (an infinite layout loop that froze the app).
+    @State private var collapsed = false
     @State private var headerFrame: CGRect?
     @ScaledMetric(relativeTo: .callout) private var eyebrowHeight: CGFloat = 22
 
@@ -133,6 +138,13 @@ struct Page<Content: View, Accessory: View, Trailing: View>: View {
                     .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .global) }) { headerFrame = $0 }
             }
             .trackScrollOffset($scrolled)
+            .onChange(of: scrolled) { _, offset in
+                if !collapsed && offset > eyebrowHeight + 16 {
+                    withAnimation(.snappy(duration: 0.22)) { collapsed = true }
+                } else if collapsed && offset < 4 {
+                    withAnimation(.snappy(duration: 0.22)) { collapsed = false }
+                }
+            }
             .pageBackground()
             .toolbar(.hidden, for: .navigationBar)
         } else {
@@ -149,8 +161,7 @@ struct Page<Content: View, Accessory: View, Trailing: View>: View {
     }
 
     private func header(_ title: String) -> some View {
-        // 1 at rest, 0 once the content has scrolled past the eyebrow.
-        let expanded = max(0, min(1, 1 - scrolled / eyebrowHeight))
+        let expanded: CGFloat = collapsed ? 0 : 1
         return VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .bottom, spacing: Spacing.m) {
                 VStack(alignment: .leading, spacing: 0) {
@@ -187,6 +198,14 @@ extension Page where Trailing == EmptyView {
     }
 }
 
+extension Page where Accessory == EmptyView {
+    init(title: String? = nil, eyebrow: String? = nil,
+         @ViewBuilder content: @escaping () -> Content,
+         @ViewBuilder trailing: @escaping () -> Trailing) {
+        self.init(title: title, eyebrow: eyebrow, content: content, accessory: { EmptyView() }, trailing: trailing)
+    }
+}
+
 extension Page where Accessory == EmptyView, Trailing == EmptyView {
     init(title: String? = nil, eyebrow: String? = nil, @ViewBuilder content: @escaping () -> Content) {
         self.init(title: title, eyebrow: eyebrow, content: content, accessory: { EmptyView() }, trailing: { EmptyView() })
@@ -211,38 +230,84 @@ struct AddTrainingButton: View {
     }
 }
 
+enum TrainingRoute: Hashable {
+    case blocks
+}
+
+/// The main page: the year of training at a glance, a way to compare training
+/// blocks, and progress by sport, each sport with its own visual analysis.
 struct ProgressScreen: View {
     @Environment(Session.self) private var session
     @State private var selected: SportView?
-    @Namespace private var transitions
-
     var body: some View {
         let profile = session.account?.profile
         let views = profile?.views ?? []
         let current = selected.flatMap { views.contains($0) ? $0 : nil } ?? views.first ?? .running
 
-        Page(title: "Progress", eyebrow: profile.map { "Welcome, \($0.displayName)" }) {
-            NextWorkoutWidget(namespace: transitions)
-            if current == .strength {
-                StrengthProgressPanel()
-            } else {
-                ProgressPanel(sport: current).id(current)
-            }
-        } accessory: {
+        Page(title: "Your training", eyebrow: profile.map { "Welcome, \($0.displayName)" }) {
+            TrainingConstellation()
+                .scrollBlur(.handledInside)
+            NavigationLink(value: TrainingRoute.blocks) { BluePill(title: "Compare training blocks") }
+                .buttonStyle(.plain)
+                .accessibilityHint("This month against the last, or any two periods")
+            NextSessionCard()
+
+            Text("Progress").font(Typeface.title).accessibilityAddTraits(.isHeader)
+                .padding(.top, Spacing.s)
             if views.count > 1 {
                 SportTabs(views: views, current: current) { selected = $0 }
+                    .scrollBlur(.uniform)
             }
+            SportProgress(sport: current).id(current)
         } trailing: {
             AddTrainingPlusButton()
         }
         .navigationDestination(for: PlanRoute.self) { route in
             switch route {
-            case .nextWorkout: NextWorkoutView().zoomDestination(id: "next-workout", in: transitions)
-            case .trainingZones: TrainingZonesView().zoomDestination(id: "next-workout", in: transitions)
+            case .nextWorkout: NextWorkoutView()
+            case .trainingZones: TrainingZonesView()
             }
         }
+        .navigationDestination(for: TrainingRoute.self) { _ in BlockCompareView() }
+        .navigationDestination(for: ScheduleRoute.self) { _ in WeeklyScheduleEditor() }
         .navigationDestination(for: Int.self) { ActivityDetailView(activityID: $0) }
         .navigationDestination(for: ExerciseRoute.self) { ExerciseProgressView(key: $0.key) }
+    }
+}
+
+/// One sport's progress: its signature analysis first, then weekly volume.
+private struct SportProgress: View {
+    let sport: SportView
+
+    var body: some View {
+        BlurStack(spacing: Spacing.xxl) {
+            OverviewCard(sport: sport.rawValue)
+            switch sport {
+            case .cycling:
+                PowerTrendSection().scrollBlur(.handledInside)
+                PowerCurveSection().scrollBlur(.handledInside)
+                weekly
+            case .running:
+                RunningExplorerSection().scrollBlur(.handledInside)
+                weekly
+            case .triathlon:
+                TriathlonBalanceSection().scrollBlur(.handledInside)
+                weekly
+            case .swimming:
+                weekly
+            case .strength:
+                StrengthProgressPanel()
+            }
+        }
+        .scrollBlur(.handledInside)
+    }
+
+    private var weekly: some View {
+        BlurStack(spacing: Spacing.l) {
+            Text("Weekly volume").font(Typeface.title2).accessibilityAddTraits(.isHeader)
+            ProgressPanel(sport: sport)
+        }
+        .scrollBlur(.handledInside)
     }
 }
 
@@ -346,32 +411,10 @@ struct AnalyzeScreen: View {
 private struct RidesAnalysisSection: View {
     @Environment(Session.self) private var session
     @State private var rides: [Activity]?
-    @State private var ftp: FtpState?
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.xl) {
-            NavigationLink(value: PlanRoute.trainingZones) {
-                VStack(alignment: .leading, spacing: Spacing.s) {
-                    HStack {
-                        Text("Training zones").font(Typeface.headline)
-                        Spacer()
-                        Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.inkMuted)
-                    }
-                    HStack(spacing: Spacing.xl) {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("FTP").font(Typeface.caption).foregroundStyle(.inkMuted)
-                            Text(ftp?.current.map { "\($0.watts) W" } ?? "Not set").font(Typeface.title2).monospacedDigit()
-                        }
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Threshold heart rate").font(Typeface.caption).foregroundStyle(.inkMuted)
-                            Text(session.account?.profile.thresholdHr.map { "\($0) bpm" } ?? "Not set").font(Typeface.title2).monospacedDigit()
-                        }
-                    }
-                }
-                .card(padding: Spacing.l)
-                .contentShape(.rect)
-            }
-            .buttonStyle(.plain)
+            TrainingZonesCard()
 
             VStack(alignment: .leading, spacing: 0) {
                 Eyebrow("Rides with power or heart rate").padding(.bottom, Spacing.s)
@@ -396,10 +439,7 @@ private struct RidesAnalysisSection: View {
         .navigationDestination(for: PlanRoute.self) { _ in TrainingZonesView() }
         .navigationDestination(for: Int.self) { ActivityDetailView(activityID: $0) }
         .task(id: session.dataVersion) {
-            async let list = try? session.analysableRides()
-            async let zones = try? session.ftpState()
-            rides = await list?.results ?? []
-            ftp = await zones
+            rides = (try? await session.analysableRides())?.results ?? []
         }
     }
 }

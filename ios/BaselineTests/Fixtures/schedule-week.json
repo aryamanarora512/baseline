@@ -1,0 +1,138 @@
+{
+ "days": [
+  {
+   "weekday": 0,
+   "name": "Monday",
+   "sessions": [
+    {
+     "sport": "strength",
+     "focus": "strength",
+     "focus_label": "Strength",
+     "minutes": 60,
+     "time_of_day": "midday",
+     "title": "Strength session"
+    }
+   ]
+  },
+  {
+   "weekday": 1,
+   "name": "Tuesday",
+   "sessions": [
+    {
+     "sport": "cycling",
+     "focus": "intervals",
+     "focus_label": "Intervals",
+     "minutes": 60,
+     "time_of_day": "evening",
+     "title": "Intervals ride"
+    }
+   ]
+  },
+  {
+   "weekday": 2,
+   "name": "Wednesday",
+   "sessions": [
+    {
+     "sport": "running",
+     "focus": "easy",
+     "focus_label": "Easy",
+     "minutes": 45,
+     "time_of_day": "midday",
+     "title": "Easy run"
+    }
+   ]
+  },
+  {
+   "weekday": 3,
+   "name": "Thursday",
+   "sessions": [
+    {
+     "sport": "swimming",
+     "focus": "technique",
+     "focus_label": "Technique",
+     "minutes": 45,
+     "time_of_day": "morning",
+     "title": "Technique swim"
+    }
+   ]
+  },
+  {
+   "weekday": 4,
+   "name": "Friday",
+   "sessions": [
+    {
+     "sport": "strength",
+     "focus": "strength",
+     "focus_label": "Strength",
+     "minutes": 60,
+     "time_of_day": "midday",
+     "title": "Strength session"
+    }
+   ]
+  },
+  {
+   "weekday": 5,
+   "name": "Saturday",
+   "sessions": [
+    {
+     "sport": "cycling",
+     "focus": "long",
+     "focus_label": "Long",
+     "minutes": 150,
+     "time_of_day": "morning",
+     "title": "Long ride"
+    }
+   ]
+  },
+  {
+   "weekday": 6,
+   "name": "Sunday",
+   "sessions": [
+    {
+     "sport": "running",
+     "focus": "long",
+     "focus_label": "Long",
+     "minutes": 75,
+     "time_of_day": "morning",
+     "title": "Long run"
+    }
+   ]
+  }
+ ],
+ "focuses": [
+  {
+   "key": "easy",
+   "label": "Easy"
+  },
+  {
+   "key": "endurance",
+   "label": "Endurance"
+  },
+  {
+   "key": "long",
+   "label": "Long"
+  },
+  {
+   "key": "tempo",
+   "label": "Tempo"
+  },
+  {
+   "key": "intervals",
+   "label": "Intervals"
+  },
+  {
+   "key": "technique",
+   "label": "Technique"
+  },
+  {
+   "key": "strength",
+   "label": "Strength"
+  }
+ ],
+ "sports": [
+  "cycling",
+  "running",
+  "swimming",
+  "strength"
+ ]
+}

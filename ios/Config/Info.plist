@@ -15,9 +15,14 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
-	<!-- The visual identity is a dark gradient (see Design/Background.swift); there is no light theme. -->
+	<!-- The visual identity is dark slate (see Design/Background.swift); there is no light theme. -->
 	<key>UIUserInterfaceStyle</key>
 	<string>Dark</string>
+	<!-- Inter (SIL Open Font License, Design/Fonts/Inter-OFL.txt): one variable font, every weight. -->
+	<key>UIAppFonts</key>
+	<array>
+		<string>Inter.ttf</string>
+	</array>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>

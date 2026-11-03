@@ -159,6 +159,8 @@ class FtpRecord(models.Model):
     class Source(models.TextChoices):
         ENTERED = "entered", "Entered by you"
         TEST = "test", "From a test you did"
+        # Baseline's estimate from rides, saved only when the athlete chose to use it.
+        ESTIMATE = "estimate", "Estimated from your rides"
 
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="ftp_records")
     watts = models.PositiveSmallIntegerField()
@@ -211,3 +213,43 @@ class PlannedWorkout(models.Model):
 
     class Meta:
         ordering = ["date", "created_at"]
+
+
+class WeeklySession(models.Model):
+    """One session in the athlete's usual week: a template that repeats every week.
+    The next session on the main page is read from it."""
+
+    class Weekday(models.IntegerChoices):
+        MONDAY = 0, "Monday"
+        TUESDAY = 1, "Tuesday"
+        WEDNESDAY = 2, "Wednesday"
+        THURSDAY = 3, "Thursday"
+        FRIDAY = 4, "Friday"
+        SATURDAY = 5, "Saturday"
+        SUNDAY = 6, "Sunday"
+
+    class Focus(models.TextChoices):
+        EASY = "easy", "Easy"
+        ENDURANCE = "endurance", "Endurance"
+        LONG = "long", "Long"
+        TEMPO = "tempo", "Tempo"
+        INTERVALS = "intervals", "Intervals"
+        TECHNIQUE = "technique", "Technique"
+        STRENGTH = "strength", "Strength"
+
+    class TimeOfDay(models.TextChoices):
+        ANY = "", "Any time"
+        MORNING = "morning", "Morning"
+        MIDDAY = "midday", "Midday"
+        EVENING = "evening", "Evening"
+
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="weekly_sessions")
+    weekday = models.PositiveSmallIntegerField(choices=Weekday.choices)
+    position = models.PositiveSmallIntegerField(default=0)  # order within the day
+    sport = models.CharField(max_length=16)  # cycling, running, swimming, or strength
+    focus = models.CharField(max_length=16, choices=Focus.choices)
+    minutes = models.PositiveSmallIntegerField(null=True, blank=True)
+    time_of_day = models.CharField(max_length=8, choices=TimeOfDay.choices, blank=True, default="")
+
+    class Meta:
+        ordering = ["weekday", "position"]

@@ -91,6 +91,8 @@ class Profile(models.Model):
     goal = models.CharField(max_length=140, blank=True)
     # Heart rate the athlete can hold for about an hour; anchors heart-rate zones.
     threshold_hr = models.PositiveSmallIntegerField(null=True, blank=True)
+    # Highest heart rate the athlete knows they reach. Shown as "% of max" beside the zones.
+    max_hr = models.PositiveSmallIntegerField(null=True, blank=True)
 
     primary_sport = models.CharField(max_length=16, choices=Sport.choices, blank=True)
     additional_sports = models.JSONField(default=list, blank=True)

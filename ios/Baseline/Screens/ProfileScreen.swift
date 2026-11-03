@@ -41,6 +41,10 @@ struct ProfileScreen: View {
                     NavigationLink("Change sports", value: EditDestination.sports).buttonStyle(.secondary)
                 }
 
+                ProfileSection(title: "Training zones") {
+                    TrainingZonesCard()
+                }
+
                 ProfileSection(title: "Measurements") {
                     if let saved = measurements.current {
                         MeasurementRows(saved: saved, profile: profile)
@@ -70,6 +74,7 @@ struct ProfileScreen: View {
                     Button("Delete account…") { confirmingDelete = true }.buttonStyle(.destructive)
                 }
             }
+            .navigationDestination(for: PlanRoute.self) { _ in TrainingZonesView() }
             .navigationDestination(for: EditDestination.self) { destination in
                 switch destination {
                 case .profile:

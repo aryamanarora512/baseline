@@ -1,0 +1,552 @@
+{
+ "a": {
+  "start": "2026-09-05",
+  "end": "2026-10-02",
+  "label": "Sep 5 – Oct 2, 2026",
+  "sessions": 29,
+  "activities": [
+   {
+    "activity_id": 457,
+    "date": "2026-10-02",
+    "label": "Oct 2",
+    "sport": "strength",
+    "name": "Synthetic Morning lift"
+   },
+   {
+    "activity_id": 127,
+    "date": "2026-10-02",
+    "label": "Oct 2",
+    "sport": "strength",
+    "name": "Evening lift"
+   },
+   {
+    "activity_id": 376,
+    "date": "2026-10-01",
+    "label": "Oct 1",
+    "sport": "swimming",
+    "name": "Synthetic Night swim"
+   },
+   {
+    "activity_id": 375,
+    "date": "2026-09-30",
+    "label": "Sep 30",
+    "sport": "running",
+    "name": "Synthetic Morning run"
+   },
+   {
+    "activity_id": 137,
+    "date": "2026-09-29",
+    "label": "Sep 29",
+    "sport": "running",
+    "name": "Morning run"
+   },
+   {
+    "activity_id": 374,
+    "date": "2026-09-27",
+    "label": "Sep 27",
+    "sport": "running",
+    "name": "Synthetic Morning run"
+   },
+   {
+    "activity_id": 373,
+    "date": "2026-09-26",
+    "label": "Sep 26",
+    "sport": "cycling",
+    "name": "Synthetic Morning ride"
+   },
+   {
+    "activity_id": 456,
+    "date": "2026-09-25",
+    "label": "Sep 25",
+    "sport": "strength",
+    "name": "Synthetic Morning lift"
+   },
+   {
+    "activity_id": 126,
+    "date": "2026-09-25",
+    "label": "Sep 25",
+    "sport": "strength",
+    "name": "Evening lift"
+   },
+   {
+    "activity_id": 372,
+    "date": "2026-09-24",
+    "label": "Sep 24",
+    "sport": "swimming",
+    "name": "Synthetic Night swim"
+   },
+   {
+    "activity_id": 371,
+    "date": "2026-09-22",
+    "label": "Sep 22",
+    "sport": "cycling",
+    "name": "Synthetic Evening ride"
+   },
+   {
+    "activity_id": 138,
+    "date": "2026-09-22",
+    "label": "Sep 22",
+    "sport": "running",
+    "name": "Morning run"
+   },
+   {
+    "activity_id": 455,
+    "date": "2026-09-21",
+    "label": "Sep 21",
+    "sport": "strength",
+    "name": "Synthetic Morning lift"
+   },
+   {
+    "activity_id": 370,
+    "date": "2026-09-20",
+    "label": "Sep 20",
+    "sport": "running",
+    "name": "Synthetic Morning run"
+   },
+   {
+    "activity_id": 369,
+    "date": "2026-09-19",
+    "label": "Sep 19",
+    "sport": "cycling",
+    "name": "Synthetic Morning ride"
+   },
+   {
+    "activity_id": 454,
+    "date": "2026-09-18",
+    "label": "Sep 18",
+    "sport": "strength",
+    "name": "Synthetic Morning lift"
+   },
+   {
+    "activity_id": 125,
+    "date": "2026-09-18",
+    "label": "Sep 18",
+    "sport": "strength",
+    "name": "Evening lift"
+   },
+   {
+    "activity_id": 368,
+    "date": "2026-09-17",
+    "label": "Sep 17",
+    "sport": "swimming",
+    "name": "Synthetic Night swim"
+   },
+   {
+    "activity_id": 367,
+    "date": "2026-09-16",
+    "label": "Sep 16",
+    "sport": "running",
+    "name": "Synthetic Morning run"
+   },
+   {
+    "activity_id": 366,
+    "date": "2026-09-15",
+    "label": "Sep 15",
+    "sport": "cycling",
+    "name": "Synthetic Evening ride"
+   },
+   {
+    "activity_id": 453,
+    "date": "2026-09-14",
+    "label": "Sep 14",
+    "sport": "strength",
+    "name": "Synthetic Morning lift"
+   },
+   {
+    "activity_id": 365,
+    "date": "2026-09-13",
+    "label": "Sep 13",
+    "sport": "running",
+    "name": "Synthetic Morning run"
+   },
+   {
+    "activity_id": 452,
+    "date": "2026-09-11",
+    "label": "Sep 11",
+    "sport": "strength",
+    "name": "Synthetic Morning lift"
+   },
+   {
+    "activity_id": 124,
+    "date": "2026-09-11",
+    "label": "Sep 11",
+    "sport": "strength",
+    "name": "Evening lift"
+   },
+   {
+    "activity_id": 364,
+    "date": "2026-09-10",
+    "label": "Sep 10",
+    "sport": "swimming",
+    "name": "Synthetic Night swim"
+   },
+   {
+    "activity_id": 363,
+    "date": "2026-09-09",
+    "label": "Sep 9",
+    "sport": "running",
+    "name": "Synthetic Morning run"
+   },
+   {
+    "activity_id": 451,
+    "date": "2026-09-07",
+    "label": "Sep 7",
+    "sport": "strength",
+    "name": "Synthetic Morning lift"
+   },
+   {
+    "activity_id": 362,
+    "date": "2026-09-06",
+    "label": "Sep 6",
+    "sport": "running",
+    "name": "Synthetic Morning run"
+   },
+   {
+    "activity_id": 361,
+    "date": "2026-09-05",
+    "label": "Sep 5",
+    "sport": "cycling",
+    "name": "Synthetic Morning ride"
+   }
+  ]
+ },
+ "b": {
+  "start": "2026-10-03",
+  "end": "2026-10-30",
+  "label": "Oct 3 – Oct 30, 2026",
+  "sessions": 28,
+  "activities": [
+   {
+    "activity_id": 132,
+    "date": "2026-10-27",
+    "label": "Oct 27",
+    "sport": "cycling",
+    "name": "Night ride"
+   },
+   {
+    "activity_id": 133,
+    "date": "2026-10-27",
+    "label": "Oct 27",
+    "sport": "running",
+    "name": "Morning run"
+   },
+   {
+    "activity_id": 131,
+    "date": "2026-10-26",
+    "label": "Oct 26",
+    "sport": "strength",
+    "name": "Night lift"
+   },
+   {
+    "activity_id": 463,
+    "date": "2026-10-26",
+    "label": "Oct 26",
+    "sport": "strength",
+    "name": "Synthetic Morning lift"
+   },
+   {
+    "activity_id": 389,
+    "date": "2026-10-25",
+    "label": "Oct 25",
+    "sport": "running",
+    "name": "Synthetic Morning run"
+   },
+   {
+    "activity_id": 388,
+    "date": "2026-10-24",
+    "label": "Oct 24",
+    "sport": "cycling",
+    "name": "Synthetic Morning ride"
+   },
+   {
+    "activity_id": 462,
+    "date": "2026-10-23",
+    "label": "Oct 23",
+    "sport": "strength",
+    "name": "Synthetic Morning lift"
+   },
+   {
+    "activity_id": 130,
+    "date": "2026-10-23",
+    "label": "Oct 23",
+    "sport": "strength",
+    "name": "Evening lift"
+   },
+   {
+    "activity_id": 387,
+    "date": "2026-10-22",
+    "label": "Oct 22",
+    "sport": "swimming",
+    "name": "Synthetic Night swim"
+   },
+   {
+    "activity_id": 386,
+    "date": "2026-10-21",
+    "label": "Oct 21",
+    "sport": "running",
+    "name": "Synthetic Morning run"
+   },
+   {
+    "activity_id": 134,
+    "date": "2026-10-20",
+    "label": "Oct 20",
+    "sport": "running",
+    "name": "Morning run"
+   },
+   {
+    "activity_id": 385,
+    "date": "2026-10-17",
+    "label": "Oct 17",
+    "sport": "cycling",
+    "name": "Synthetic Morning ride"
+   },
+   {
+    "activity_id": 461,
+    "date": "2026-10-16",
+    "label": "Oct 16",
+    "sport": "strength",
+    "name": "Synthetic Morning lift"
+   },
+   {
+    "activity_id": 129,
+    "date": "2026-10-16",
+    "label": "Oct 16",
+    "sport": "strength",
+    "name": "Evening lift"
+   },
+   {
+    "activity_id": 384,
+    "date": "2026-10-15",
+    "label": "Oct 15",
+    "sport": "swimming",
+    "name": "Synthetic Night swim"
+   },
+   {
+    "activity_id": 383,
+    "date": "2026-10-14",
+    "label": "Oct 14",
+    "sport": "running",
+    "name": "Synthetic Morning run"
+   },
+   {
+    "activity_id": 382,
+    "date": "2026-10-13",
+    "label": "Oct 13",
+    "sport": "cycling",
+    "name": "Synthetic Evening ride"
+   },
+   {
+    "activity_id": 135,
+    "date": "2026-10-13",
+    "label": "Oct 13",
+    "sport": "running",
+    "name": "Morning run"
+   },
+   {
+    "activity_id": 460,
+    "date": "2026-10-12",
+    "label": "Oct 12",
+    "sport": "strength",
+    "name": "Synthetic Morning lift"
+   },
+   {
+    "activity_id": 381,
+    "date": "2026-10-11",
+    "label": "Oct 11",
+    "sport": "running",
+    "name": "Synthetic Morning run"
+   },
+   {
+    "activity_id": 380,
+    "date": "2026-10-10",
+    "label": "Oct 10",
+    "sport": "cycling",
+    "name": "Synthetic Morning ride"
+   },
+   {
+    "activity_id": 459,
+    "date": "2026-10-09",
+    "label": "Oct 9",
+    "sport": "strength",
+    "name": "Synthetic Morning lift"
+   },
+   {
+    "activity_id": 128,
+    "date": "2026-10-09",
+    "label": "Oct 9",
+    "sport": "strength",
+    "name": "Evening lift"
+   },
+   {
+    "activity_id": 379,
+    "date": "2026-10-08",
+    "label": "Oct 8",
+    "sport": "swimming",
+    "name": "Synthetic Night swim"
+   },
+   {
+    "activity_id": 136,
+    "date": "2026-10-06",
+    "label": "Oct 6",
+    "sport": "running",
+    "name": "Morning run"
+   },
+   {
+    "activity_id": 458,
+    "date": "2026-10-05",
+    "label": "Oct 5",
+    "sport": "strength",
+    "name": "Synthetic Morning lift"
+   },
+   {
+    "activity_id": 378,
+    "date": "2026-10-04",
+    "label": "Oct 4",
+    "sport": "running",
+    "name": "Synthetic Morning run"
+   },
+   {
+    "activity_id": 377,
+    "date": "2026-10-03",
+    "label": "Oct 3",
+    "sport": "cycling",
+    "name": "Synthetic Morning ride"
+   }
+  ]
+ },
+ "per_week": false,
+ "sports": [
+  {
+   "sport": "cycling",
+   "label": "Cycling",
+   "rows": [
+    {
+     "label": "Sessions",
+     "a": "5",
+     "b": "6",
+     "change_percent": 20.0
+    },
+    {
+     "label": "Time",
+     "a": "6 h 20 min",
+     "b": "8 h 27 min",
+     "change_percent": 33.4
+    },
+    {
+     "label": "Distance",
+     "a": "187.6 km",
+     "b": "275.4 km",
+     "change_percent": 46.8
+    }
+   ]
+  },
+  {
+   "sport": "running",
+   "label": "Running",
+   "rows": [
+    {
+     "label": "Sessions",
+     "a": "9",
+     "b": "9",
+     "change_percent": 0.0
+    },
+    {
+     "label": "Time",
+     "a": "8 h 12 min",
+     "b": "7 h 49 min",
+     "change_percent": -4.7
+    },
+    {
+     "label": "Distance",
+     "a": "92.2 km",
+     "b": "87.6 km",
+     "change_percent": -5.0
+    },
+    {
+     "label": "Pace",
+     "a": "5:20 /km",
+     "b": "5:21 /km",
+     "change_percent": -0.4
+    }
+   ]
+  },
+  {
+   "sport": "swimming",
+   "label": "Swimming",
+   "rows": [
+    {
+     "label": "Sessions",
+     "a": "4",
+     "b": "3",
+     "change_percent": -25.0
+    },
+    {
+     "label": "Time",
+     "a": "1 h 34 min",
+     "b": "1 h 12 min",
+     "change_percent": -23.1
+    },
+    {
+     "label": "Distance",
+     "a": "6,000 yd",
+     "b": "4,500 yd",
+     "change_percent": -25.0
+    }
+   ]
+  },
+  {
+   "sport": "strength",
+   "label": "Weightlifting",
+   "rows": [
+    {
+     "label": "Sessions",
+     "a": "11",
+     "b": "10",
+     "change_percent": -9.1
+    },
+    {
+     "label": "Sets",
+     "a": "91",
+     "b": "77",
+     "change_percent": -15.4
+    }
+   ]
+  }
+ ],
+ "best_efforts": [
+  {
+   "label": "5 s",
+   "a": "803 W",
+   "a_activity_id": 369,
+   "b": "798 W",
+   "b_activity_id": 380,
+   "change_percent": -0.7
+  },
+  {
+   "label": "1 min",
+   "a": "258 W",
+   "a_activity_id": 369,
+   "b": "249 W",
+   "b_activity_id": 380,
+   "change_percent": -3.2
+  },
+  {
+   "label": "5 min",
+   "a": "170 W",
+   "a_activity_id": 369,
+   "b": "170 W",
+   "b_activity_id": 380,
+   "change_percent": -0.3
+  },
+  {
+   "label": "20 min",
+   "a": "162 W",
+   "a_activity_id": 371,
+   "b": "161 W",
+   "b_activity_id": 382,
+   "change_percent": -0.6
+  }
+ ],
+ "note": null,
+ "calculation_version": "blocks-1"
+}

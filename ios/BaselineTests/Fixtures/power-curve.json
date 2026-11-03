@@ -1,0 +1,530 @@
+{
+ "range": "3m",
+ "range_label": "last 3 months",
+ "ranges": [
+  {
+   "key": "1m",
+   "label": "last 30 days"
+  },
+  {
+   "key": "3m",
+   "label": "last 3 months"
+  },
+  {
+   "key": "1y",
+   "label": "last year"
+  },
+  {
+   "key": "all",
+   "label": "all time"
+  }
+ ],
+ "compare": "previous",
+ "comparison_label": "The 91 days before",
+ "rides_in_period": 19,
+ "points": [
+  {
+   "seconds": 1,
+   "label": "1 s",
+   "current": {
+    "watts": 903,
+    "activity_id": 358,
+    "date": "2026-08-29",
+    "label": "Aug 29",
+    "name": "Synthetic Morning ride"
+   },
+   "comparison": {
+    "watts": 883,
+    "activity_id": 307,
+    "date": "2026-06-06",
+    "label": "Jun 6",
+    "name": "Synthetic Morning ride"
+   }
+  },
+  {
+   "seconds": 2,
+   "label": "2 s",
+   "current": {
+    "watts": 860,
+    "activity_id": 358,
+    "date": "2026-08-29",
+    "label": "Aug 29",
+    "name": "Synthetic Morning ride"
+   },
+   "comparison": {
+    "watts": 859,
+    "activity_id": 307,
+    "date": "2026-06-06",
+    "label": "Jun 6",
+    "name": "Synthetic Morning ride"
+   }
+  },
+  {
+   "seconds": 3,
+   "label": "3 s",
+   "current": {
+    "watts": 865,
+    "activity_id": 358,
+    "date": "2026-08-29",
+    "label": "Aug 29",
+    "name": "Synthetic Morning ride"
+   },
+   "comparison": {
+    "watts": 845,
+    "activity_id": 328,
+    "date": "2026-07-18",
+    "label": "Jul 18",
+    "name": "Synthetic Morning ride"
+   }
+  },
+  {
+   "seconds": 5,
+   "label": "5 s",
+   "current": {
+    "watts": 844,
+    "activity_id": 358,
+    "date": "2026-08-29",
+    "label": "Aug 29",
+    "name": "Synthetic Morning ride"
+   },
+   "comparison": {
+    "watts": 831,
+    "activity_id": 328,
+    "date": "2026-07-18",
+    "label": "Jul 18",
+    "name": "Synthetic Morning ride"
+   }
+  },
+  {
+   "seconds": 10,
+   "label": "10 s",
+   "current": {
+    "watts": 801,
+    "activity_id": 345,
+    "date": "2026-08-08",
+    "label": "Aug 8",
+    "name": "Synthetic Morning ride"
+   },
+   "comparison": {
+    "watts": 816,
+    "activity_id": 328,
+    "date": "2026-07-18",
+    "label": "Jul 18",
+    "name": "Synthetic Morning ride"
+   }
+  },
+  {
+   "seconds": 15,
+   "label": "15 s",
+   "current": {
+    "watts": 585,
+    "activity_id": 345,
+    "date": "2026-08-08",
+    "label": "Aug 8",
+    "name": "Synthetic Morning ride"
+   },
+   "comparison": {
+    "watts": 597,
+    "activity_id": 328,
+    "date": "2026-07-18",
+    "label": "Jul 18",
+    "name": "Synthetic Morning ride"
+   }
+  },
+  {
+   "seconds": 20,
+   "label": "20 s",
+   "current": {
+    "watts": 476,
+    "activity_id": 345,
+    "date": "2026-08-08",
+    "label": "Aug 8",
+    "name": "Synthetic Morning ride"
+   },
+   "comparison": {
+    "watts": 487,
+    "activity_id": 328,
+    "date": "2026-07-18",
+    "label": "Jul 18",
+    "name": "Synthetic Morning ride"
+   }
+  },
+  {
+   "seconds": 30,
+   "label": "30 s",
+   "current": {
+    "watts": 368,
+    "activity_id": 345,
+    "date": "2026-08-08",
+    "label": "Aug 8",
+    "name": "Synthetic Morning ride"
+   },
+   "comparison": {
+    "watts": 376,
+    "activity_id": 328,
+    "date": "2026-07-18",
+    "label": "Jul 18",
+    "name": "Synthetic Morning ride"
+   }
+  },
+  {
+   "seconds": 45,
+   "label": "45 s",
+   "current": {
+    "watts": 295,
+    "activity_id": 345,
+    "date": "2026-08-08",
+    "label": "Aug 8",
+    "name": "Synthetic Morning ride"
+   },
+   "comparison": {
+    "watts": 302,
+    "activity_id": 328,
+    "date": "2026-07-18",
+    "label": "Jul 18",
+    "name": "Synthetic Morning ride"
+   }
+  },
+  {
+   "seconds": 60,
+   "label": "1 min",
+   "current": {
+    "watts": 259,
+    "activity_id": 345,
+    "date": "2026-08-08",
+    "label": "Aug 8",
+    "name": "Synthetic Morning ride"
+   },
+   "comparison": {
+    "watts": 281,
+    "activity_id": 338,
+    "date": "2026-07-28",
+    "label": "Jul 28",
+    "name": "Synthetic Evening ride"
+   }
+  },
+  {
+   "seconds": 90,
+   "label": "90 s",
+   "current": {
+    "watts": 223,
+    "activity_id": 345,
+    "date": "2026-08-08",
+    "label": "Aug 8",
+    "name": "Synthetic Morning ride"
+   },
+   "comparison": {
+    "watts": 278,
+    "activity_id": 338,
+    "date": "2026-07-28",
+    "label": "Jul 28",
+    "name": "Synthetic Evening ride"
+   }
+  },
+  {
+   "seconds": 120,
+   "label": "2 min",
+   "current": {
+    "watts": 204,
+    "activity_id": 345,
+    "date": "2026-08-08",
+    "label": "Aug 8",
+    "name": "Synthetic Morning ride"
+   },
+   "comparison": {
+    "watts": 278,
+    "activity_id": 338,
+    "date": "2026-07-28",
+    "label": "Jul 28",
+    "name": "Synthetic Evening ride"
+   }
+  },
+  {
+   "seconds": 180,
+   "label": "3 min",
+   "current": {
+    "watts": 186,
+    "activity_id": 358,
+    "date": "2026-08-29",
+    "label": "Aug 29",
+    "name": "Synthetic Morning ride"
+   },
+   "comparison": {
+    "watts": 277,
+    "activity_id": 338,
+    "date": "2026-07-28",
+    "label": "Jul 28",
+    "name": "Synthetic Evening ride"
+   }
+  },
+  {
+   "seconds": 300,
+   "label": "5 min",
+   "current": {
+    "watts": 172,
+    "activity_id": 345,
+    "date": "2026-08-08",
+    "label": "Aug 8",
+    "name": "Synthetic Morning ride"
+   },
+   "comparison": {
+    "watts": 236,
+    "activity_id": 329,
+    "date": "2026-07-21",
+    "label": "Jul 21",
+    "name": "Synthetic Evening ride"
+   }
+  },
+  {
+   "seconds": 420,
+   "label": "7 min",
+   "current": {
+    "watts": 167,
+    "activity_id": 358,
+    "date": "2026-08-29",
+    "label": "Aug 29",
+    "name": "Synthetic Morning ride"
+   },
+   "comparison": {
+    "watts": 235,
+    "activity_id": 329,
+    "date": "2026-07-21",
+    "label": "Jul 21",
+    "name": "Synthetic Evening ride"
+   }
+  },
+  {
+   "seconds": 600,
+   "label": "10 min",
+   "current": {
+    "watts": 165,
+    "activity_id": 347,
+    "date": "2026-08-11",
+    "label": "Aug 11",
+    "name": "Synthetic Evening ride"
+   },
+   "comparison": {
+    "watts": 235,
+    "activity_id": 329,
+    "date": "2026-07-21",
+    "label": "Jul 21",
+    "name": "Synthetic Evening ride"
+   }
+  },
+  {
+   "seconds": 900,
+   "label": "15 min",
+   "current": {
+    "watts": 165,
+    "activity_id": 347,
+    "date": "2026-08-11",
+    "label": "Aug 11",
+    "name": "Synthetic Evening ride"
+   },
+   "comparison": {
+    "watts": 234,
+    "activity_id": 329,
+    "date": "2026-07-21",
+    "label": "Jul 21",
+    "name": "Synthetic Evening ride"
+   }
+  },
+  {
+   "seconds": 1200,
+   "label": "20 min",
+   "current": {
+    "watts": 165,
+    "activity_id": 347,
+    "date": "2026-08-11",
+    "label": "Aug 11",
+    "name": "Synthetic Evening ride"
+   },
+   "comparison": {
+    "watts": 212,
+    "activity_id": 329,
+    "date": "2026-07-21",
+    "label": "Jul 21",
+    "name": "Synthetic Evening ride"
+   }
+  },
+  {
+   "seconds": 1800,
+   "label": "30 min",
+   "current": {
+    "watts": 165,
+    "activity_id": 347,
+    "date": "2026-08-11",
+    "label": "Aug 11",
+    "name": "Synthetic Evening ride"
+   },
+   "comparison": {
+    "watts": 214,
+    "activity_id": 329,
+    "date": "2026-07-21",
+    "label": "Jul 21",
+    "name": "Synthetic Evening ride"
+   }
+  },
+  {
+   "seconds": 2700,
+   "label": "45 min",
+   "current": {
+    "watts": 165,
+    "activity_id": 347,
+    "date": "2026-08-11",
+    "label": "Aug 11",
+    "name": "Synthetic Evening ride"
+   },
+   "comparison": {
+    "watts": 203,
+    "activity_id": 329,
+    "date": "2026-07-21",
+    "label": "Jul 21",
+    "name": "Synthetic Evening ride"
+   }
+  },
+  {
+   "seconds": 3600,
+   "label": "1 h",
+   "current": {
+    "watts": 157,
+    "activity_id": 347,
+    "date": "2026-08-11",
+    "label": "Aug 11",
+    "name": "Synthetic Evening ride"
+   },
+   "comparison": {
+    "watts": 202,
+    "activity_id": 334,
+    "date": "2026-07-25",
+    "label": "Jul 25",
+    "name": "Synthetic Night ride"
+   }
+  },
+  {
+   "seconds": 5400,
+   "label": "1.5 h",
+   "current": {
+    "watts": 154,
+    "activity_id": 353,
+    "date": "2026-08-22",
+    "label": "Aug 22",
+    "name": "Synthetic Morning ride"
+   },
+   "comparison": {
+    "watts": 156,
+    "activity_id": 328,
+    "date": "2026-07-18",
+    "label": "Jul 18",
+    "name": "Synthetic Morning ride"
+   }
+  },
+  {
+   "seconds": 7200,
+   "label": "2 h",
+   "current": {
+    "watts": 154,
+    "activity_id": 353,
+    "date": "2026-08-22",
+    "label": "Aug 22",
+    "name": "Synthetic Morning ride"
+   },
+   "comparison": {
+    "watts": 151,
+    "activity_id": 313,
+    "date": "2026-06-27",
+    "label": "Jun 27",
+    "name": "Synthetic Morning ride"
+   }
+  }
+ ],
+ "fingerprint": [
+  {
+   "seconds": 5,
+   "label": "5 s",
+   "phrase": "5-second",
+   "current": {
+    "watts": 844,
+    "activity_id": 358,
+    "date": "2026-08-29",
+    "label": "Aug 29",
+    "name": "Synthetic Morning ride"
+   },
+   "comparison": {
+    "watts": 831,
+    "activity_id": 328,
+    "date": "2026-07-18",
+    "label": "Jul 18",
+    "name": "Synthetic Morning ride"
+   },
+   "status": "same",
+   "change_percent": 1.6
+  },
+  {
+   "seconds": 60,
+   "label": "1 min",
+   "phrase": "1-minute",
+   "current": {
+    "watts": 259,
+    "activity_id": 345,
+    "date": "2026-08-08",
+    "label": "Aug 8",
+    "name": "Synthetic Morning ride"
+   },
+   "comparison": {
+    "watts": 281,
+    "activity_id": 338,
+    "date": "2026-07-28",
+    "label": "Jul 28",
+    "name": "Synthetic Evening ride"
+   },
+   "status": "down",
+   "change_percent": -7.8
+  },
+  {
+   "seconds": 300,
+   "label": "5 min",
+   "phrase": "5-minute",
+   "current": {
+    "watts": 172,
+    "activity_id": 345,
+    "date": "2026-08-08",
+    "label": "Aug 8",
+    "name": "Synthetic Morning ride"
+   },
+   "comparison": {
+    "watts": 236,
+    "activity_id": 329,
+    "date": "2026-07-21",
+    "label": "Jul 21",
+    "name": "Synthetic Evening ride"
+   },
+   "status": "down",
+   "change_percent": -27.0
+  },
+  {
+   "seconds": 1200,
+   "label": "20 min",
+   "phrase": "20-minute",
+   "current": {
+    "watts": 165,
+    "activity_id": 347,
+    "date": "2026-08-11",
+    "label": "Aug 11",
+    "name": "Synthetic Evening ride"
+   },
+   "comparison": {
+    "watts": 212,
+    "activity_id": 329,
+    "date": "2026-07-21",
+    "label": "Jul 21",
+    "name": "Synthetic Evening ride"
+   },
+   "status": "down",
+   "change_percent": -22.1
+  }
+ ],
+ "sentence": "Compared with the 91 days before, your 1-minute, 5-minute and 20-minute bests dropped, while your 5-second best stayed about the same.",
+ "definition": "The best average power you held for each duration, from rides with a power meter. Each point comes from one ride's continuous recording; nothing is stitched across a stop.",
+ "calculation_version": "curve-1"
+}

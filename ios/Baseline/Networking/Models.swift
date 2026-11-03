@@ -55,6 +55,8 @@ struct Profile: Codable, Equatable, Sendable {
     var goal: String
     /// Heart rate the athlete can hold for about an hour; anchors heart-rate zones.
     var thresholdHr: Int?
+    /// Highest heart rate the athlete knows they reach; shown as "% of max" beside the zones.
+    var maxHr: Int?
     /// Empty until the person chooses a main sport.
     var primarySport: String
     var additionalSports: [Sport]

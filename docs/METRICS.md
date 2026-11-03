@@ -78,7 +78,29 @@ Computed from per-second FIT records (`training/ride_analysis.py`). Samples are 
 
 In-app labels avoid third-party trademarks; the formulas follow the published Coggan conventions.
 
-FTP is a dated history the athlete enters. Each ride uses the FTP in effect on its local date. If the ride predates every record, the earliest FTP is used and the screen says so. Baseline never infers FTP from rides.
+FTP is a dated history the athlete enters. Each ride uses the FTP in effect on its local date. If the ride predates every record, the earliest FTP is used and the screen says so. Baseline never changes FTP by itself. Training zones can *suggest* one from recent rides (below), saved only if the athlete taps "Use", and labelled "Estimated from your rides".
+
+## Training zones (calculation thresholds-1)
+
+The athlete sets three anchors: FTP, threshold heart rate (LTHR), and maximal heart rate (MHR). Each one's screen shows markers measured on rides with recorded samples (`training/thresholds.py`), so the athlete can see how it's moving. A ride without enough data for a marker is counted and listed as left out, never drawn as 0. A heart rate of 0 is a dropout and treated as missing.
+
+| Marker | Definition | Shown for |
+| --- | --- | --- |
+| Best 20-minute power | Highest average over any 20 minutes of continuous power. Drawn against the FTP setting (dashed step line). | FTP |
+| Best 5-minute power | Highest average over any 5 minutes. | FTP |
+| Power at *N* bpm | Mean power over every pedalling second with heart rate within ±3 bpm of *N* (default 160, adjustable). Needs ≥ 5 minutes there. | FTP |
+| Zone 2 power | Mean power over pedalling seconds with heart rate in zone 2 (69–84% of LTHR). Needs LTHR and ≥ 10 minutes there. | FTP |
+| Highest 20-minute heart rate | Highest average heart rate over any 20 minutes. | LTHR (rides only) |
+| Highest heart rate | Highest **5-second** average, so one spike from a strap losing contact doesn't count. | MHR (rides and runs) |
+
+**Suggestions** (never applied automatically):
+- FTP: 95% of the best 20-minute power in the last 6 weeks.
+- LTHR: the highest 20-minute heart rate in the last 6 weeks.
+- MHR: the highest heart rate in the last year.
+
+Each suggestion names the ride it came from, and says when it's only valid for an all-out effort.
+
+**Zones:** heart-rate zones are fractions of LTHR (the same table every ride's analysis uses), shown in bpm, as % of threshold, and as % of max when MHR is set. Power zones are fractions of FTP. MHR isn't used by the ride analysis yet.
 
 ## Weightlifting (calculation strength-1, exercises-1)
 
@@ -102,6 +124,44 @@ Computed in `training/strength.py` from the sets the athlete logs: an exercise, 
 Bodyweight exercises have **no estimated max**, because it would need body weight, which stays on the phone (decision 026).
 
 **Headline:** the latest session's value and date. The change compares the first and latest sessions *in the chosen range* that have a value. "Best in the range" is the highest of those. With one session, neither is shown.
+
+## Training page (calendar-3, effort-1, curve-1, running-1, triathlon-1, blocks-1)
+
+| Analysis | Definition |
+| --- | --- |
+| Training calendar | The last **8 weeks** (4 rows of two weeks, each row starting on the profile's week start), one square per local day, **one colour** (blue) whose brightness is the day's **effort points** (below). Shade = (points ÷ 180)^0.75, capped at 1, with a floor so any day with a session shows. **Streak**: weeks in a row with at least one session, over all history, counted through last week until this week has one. **Last week**: timer hours in the last complete week. |
+| Power curve | For each duration from 1 s to 4 h, the highest average power over continuous recording in any ride of the period (`ride_analysis.power_curve`, stored in each ride's summary, calculation `ride-3`). Compared with the previous period of the same length, or with all-time records. The **fingerprint** reads 5 s, 1 min, 5 min, and 20 min. A change under 2% is "about the same". |
+| Running explorer | Each run's moving pace (timer time ÷ distance) and average heart rate. The comparison uses runs in the busiest 10-bpm band, earlier half against later half (at least 2 runs each), with pace combined by total time and distance. |
+| Triathlon balance | Weekly timer minutes per discipline, stacked. **Bricks**: a ride followed by a run starting within 20 minutes of the ride's end, or legs of one multisport file. |
+| Block comparison | Sessions, time, distance, running pace, and lifting sets per block. Blocks differing in length by more than half a week are compared **per week**. Pace change is positive when faster. Cycling best efforts come from each ride's power curve. |
+| Rep records | For 1, 3, 5, 8, and 10 reps, the heaviest weight actually lifted for at least that many reps. Never estimated. Bodyweight exercises have rep-count records instead. |
+
+### Effort points (effort-1)
+
+One number per session, so time and intensity across sports share a scale. A day adds up all its sessions (a morning swim plus an evening run).
+
+| Step | Rule |
+| --- | --- |
+| 1. Power + FTP | Training load: hours with power × (weighted power ÷ FTP)² × 100. Examples at FTP 250: 2 h recovery (0.55) = 61, 2 h zone 2 (0.68) = 92, 1.5 h VO2max session (0.85) = 108. |
+| 2. Heart rate + threshold HR | Time in each heart-rate zone × 25 / 45 / 70 / 95 / 125 points per hour (zones 1–5), matched to step 1 at each zone's middle. |
+| 3. Neither | Timer time × 45 per hour (an assumed endurance effort). The session says "intensity assumed", and the calendar counts these. |
+| 4. Weightlifting | 3 points per set (no duration is recorded). |
+| Sport weight | Swimming × 2, running × 1.5, cycling and weightlifting × 1, applied after steps 1–4. |
+
+Each session also gets an intensity label (Recovery, Endurance, Tempo, Threshold, VO2max) from the same classifier as the next-workout engine. One threshold heart rate is used for every sport.
+
+The weights, points per set, and assumed effort are **product choices**, versioned so they can be changed and recomputed, not physiological constants.
+
+## Schedule, next session, and overview (schedule-1, overview-1, cycling-trend-1)
+
+| Item | Rule |
+| --- | --- |
+| Weekly schedule | The athlete's usual week: per weekday, up to 4 sessions (sport, focus, minutes, time of day). |
+| Next session | The first scheduled session from now. A day runs morning, midday, unspecified, then evening. A session counts as done when a recorded activity of the same sport exists today (one activity per scheduled session). |
+| Next-session advice | Starts from the plan and changes it only when recent training calls for it. Rides: the next-workout engine's choice (a planned interval session becomes recovery after two hard days; a long or easy ride stays as planned). Runs: easy after a hard run yesterday; strides when there's been no quality in 10 days. Swims: intervals, or technique after a quiet fortnight. Lifting: add 5 lb / 2.5 kg or a rep, or start lighter after more than a week off. |
+| Overview | Two sentences per sport: the last 4 weeks against the 4 before, then the next session's advice. About 15 words each; tests fail above 20. Cycling: time-weighted average power. Running: pace in the busiest heart-rate band. Swimming: active pace in the most common pool. Lifting: records in 4 weeks. Triathlon: the share of time per discipline. Written by rules from these facts; a language model may later reword the same facts. |
+| Average power | Per ride, every recorded second with power (coasting included, pauses excluded). |
+| FTP projection | A least-squares line through each week's best 20-minute power over the last 12 weeks, at least 4 weeks with an effort, extended 6 weeks; FTP ≈ 95% of it. Not shown when the trend is flat or falling (under 0.5 W a week), or steeper than 8% in 6 weeks. A trend, not a prediction. |
 
 ## Not yet calculated
 

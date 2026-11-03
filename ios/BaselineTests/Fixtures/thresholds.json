@@ -1,0 +1,124 @@
+{
+ "ftp": {
+  "id": 2,
+  "watts": 240,
+  "effective_date": "2026-09-01",
+  "source": "entered",
+  "source_label": "Entered by you",
+  "note": ""
+ },
+ "threshold_hr": 165,
+ "max_hr": null,
+ "hr_zones": [
+  {
+   "zone": 1,
+   "label": "Recovery",
+   "lower": null,
+   "upper": 113,
+   "range": "below 114 bpm",
+   "of_threshold": "below 69% of threshold",
+   "of_max": null
+  },
+  {
+   "zone": 2,
+   "label": "Endurance",
+   "lower": 114,
+   "upper": 138,
+   "range": "114–138 bpm",
+   "of_threshold": "69–84% of threshold",
+   "of_max": null
+  },
+  {
+   "zone": 3,
+   "label": "Tempo",
+   "lower": 139,
+   "upper": 156,
+   "range": "139–156 bpm",
+   "of_threshold": "84–95% of threshold",
+   "of_max": null
+  },
+  {
+   "zone": 4,
+   "label": "Threshold",
+   "lower": 157,
+   "upper": 174,
+   "range": "157–174 bpm",
+   "of_threshold": "95–105% of threshold",
+   "of_max": null
+  },
+  {
+   "zone": 5,
+   "label": "VO2max and above",
+   "lower": 175,
+   "upper": null,
+   "range": "175+ bpm",
+   "of_threshold": "106%+ of threshold",
+   "of_max": null
+  }
+ ],
+ "power_zones": [
+  {
+   "zone": 1,
+   "label": "Active recovery",
+   "lower": null,
+   "upper": 133,
+   "range": "below 134 W",
+   "of_threshold": "below 56% of FTP",
+   "of_max": null
+  },
+  {
+   "zone": 2,
+   "label": "Endurance",
+   "lower": 134,
+   "upper": 181,
+   "range": "134–181 W",
+   "of_threshold": "56–75% of FTP",
+   "of_max": null
+  },
+  {
+   "zone": 3,
+   "label": "Tempo",
+   "lower": 182,
+   "upper": 217,
+   "range": "182–217 W",
+   "of_threshold": "76–90% of FTP",
+   "of_max": null
+  },
+  {
+   "zone": 4,
+   "label": "Threshold",
+   "lower": 218,
+   "upper": 253,
+   "range": "218–253 W",
+   "of_threshold": "91–105% of FTP",
+   "of_max": null
+  },
+  {
+   "zone": 5,
+   "label": "VO2max",
+   "lower": 254,
+   "upper": 289,
+   "range": "254–289 W",
+   "of_threshold": "106–120% of FTP",
+   "of_max": null
+  },
+  {
+   "zone": 6,
+   "label": "Anaerobic",
+   "lower": 290,
+   "upper": 361,
+   "range": "290–361 W",
+   "of_threshold": "121–150% of FTP",
+   "of_max": null
+  },
+  {
+   "zone": 7,
+   "label": "Neuromuscular",
+   "lower": 362,
+   "upper": null,
+   "range": "362+ W",
+   "of_threshold": "151%+ of FTP",
+   "of_max": null
+  }
+ ]
+}

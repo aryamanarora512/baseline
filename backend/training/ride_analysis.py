@@ -22,10 +22,13 @@ third-party trademarks; see docs/METRICS.md.
 from dataclasses import dataclass
 from math import ceil
 
-CALCULATION_VERSION = "ride-2"  # ride-2: decoupling only for steady rides (variability ≤ 1.05)
+CALCULATION_VERSION = "ride-3"  # ride-3: adds the power curve; ride-2: decoupling only for steady rides
 MAX_GAP_S = 5
 WEIGHTED_WINDOW_S = 30
 PEAK_DURATIONS_S = (5, 60, 300, 1200)
+# The power curve's durations, 1 s to 4 h, roughly evenly spaced on a log scale.
+CURVE_DURATIONS_S = (1, 2, 3, 5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 300, 420, 600, 900, 1200, 1800, 2700,
+                     3600, 5400, 7200, 10800, 14400)
 DECOUPLING_MIN_S = 40 * 60
 DECOUPLING_MAX_VARIABILITY = 1.05  # weighted ÷ average power; steady endurance rides are ~1.00–1.03
 
@@ -149,6 +152,29 @@ def peak(segments: list[Segment], seconds: int) -> float | None:
     return max(rolling_means(segments, seconds), default=None)
 
 
+def power_curve(segments: list[Segment]) -> dict[str, float]:
+    """Best average power for every duration in CURVE_DURATIONS_S (mean-maximal
+    power), each over continuous recording only. Durations longer than any
+    continuous stretch are left out rather than guessed."""
+    prefixes = []
+    for run in _runs(segments):
+        prefix = [0.0]
+        for value in run:
+            prefix.append(prefix[-1] + value)
+        prefixes.append(prefix)
+    curve = {}
+    for seconds in CURVE_DURATIONS_S:
+        best = None
+        for prefix in prefixes:
+            for start in range(len(prefix) - seconds):
+                total = prefix[start + seconds] - prefix[start]
+                if best is None or total > best:
+                    best = total
+        if best is not None:
+            curve[str(seconds)] = best / seconds
+    return curve
+
+
 def histogram(segments: list[Segment]) -> dict[int, int]:
     """Seconds spent at each whole value (1-W or 1-bpm bins), so zone times can
     be recomputed exactly for any FTP or threshold heart rate."""
@@ -241,6 +267,7 @@ def summarise(offsets: list[float], power: list | None, heart_rate: list | None,
             "variability": (weighted / avg) if weighted and avg else None,
             "work_kj": sum(values) / 1000,
             "peaks": {str(d): peak(p_seg, d) for d in PEAK_DURATIONS_S},
+            "curve": power_curve(p_seg),
             "histogram": {str(k): v for k, v in histogram(p_seg).items()},
         }
     else:

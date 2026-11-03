@@ -4,6 +4,69 @@ Each entry records what we chose, why, and what would make us change it. Newest 
 
 ---
 
+### 041 · A weekly schedule, a next session, and a two-sentence overview per sport
+**Chose (athlete's request, 30 Oct 2026):**
+- The main page's **Suggested** button gives way to a **Next session** card, read from the athlete's usual week. The week is set in a calendar-like editor: each weekday holds sessions with sport, focus, minutes, and time of day.
+- Each sport opens with a two-sentence **overview**: how the last 4 weeks went, and what the next session should be.
+- Cycling leads with **average power per ride**, then the current FTP and a projection.
+**Why:** the athlete plans by the week, so the next session should come from their plan, not appear from nowhere. Advice starts from the plan and only changes it when recent training says so, e.g. two hard days turn planned intervals into a recovery ride. The ride logic is the existing next-workout engine; the run, swim, and lift rules are new, short, and tested.
+
+The overview is written by rules from numbers Baseline already shows, so it's labelled "Overview", not "AI". This is step 2 of the coach plan: facts first, then an on-device language model may reword the same facts behind a number check.
+
+The FTP projection is shown only when the trend is believable, and is worded as a trend.
+**Also fixed:** the main page's header collapsed its "Welcome" line continuously with scroll position. That changed the header's height, which changed the measured position, which at some offsets looped forever and froze the app at 100% CPU. It now collapses in one step, with a gap between the collapse and expand points.
+**Revisit:**
+- runs and swims in the next-workout engine itself;
+- dated exceptions to the usual week (travel, races);
+- feeding the effort points into a fitness and fatigue model.
+
+### 040 · One colour, 8 weeks, and effort points
+**Chose (athlete's request, 30 Oct 2026):** the training calendar shows the last 8 weeks in one blue scale, as 4 rows of two weeks (14 squares wide), with last week's hours and the streak above it. A day's brightness is its effort points, added up over its sessions. A session's points come from:
+- training load from power (hours × intensity² × 100), else
+- time in heart-rate zones at matched points per hour, else
+- an assumed endurance effort (labelled as assumed), or
+- 3 points per lifting set.
+
+Each is then multiplied by a sport weight: swimming × 2, running × 1.5, cycling and lifting × 1. Tapping a day lists its sessions hardest first, each saying how it was scored.
+**Why:** colour by sport and brightness by minutes made a 2-hour recovery spin look like a 2-hour hard ride, and an hour in the pool look like a short ride. The power formula is the standard training-load definition, so a ride scores the same as it does everywhere else in Baseline. Heart-rate points are calibrated to it, so sessions with and without a power meter share a scale. The sport weights are the athlete's: an hour of swimming or running is more demanding than an hour of riding.
+**Revisit:**
+- separate threshold heart rates for running and cycling (running usually sits higher);
+- swim intensity from pace (CSS) once there's a swim threshold;
+- per-exercise loads for lifting;
+- making the weights editable.
+
+### 039 · A synthetic year for designing the app
+**Chose (athlete's request, 30 Oct 2026):** `manage.py load_synthetic_year` writes a year of invented training (base, build, a race season with two triathlons, an easier autumn, a two-week break, skipped sessions). Endurance sessions are genuine FIT files imported through `save_import`; lifting is logged sessions. Everything is named "Synthetic …", carries a note saying so, and `load_synthetic_activities --remove` deletes all of it.
+**Why:** the training page's charts only make sense with months of history, and the athlete wants to finish the design before adding real data. Going through the real import path means the synthetic year also exercises it.
+**Revisit:** remove it from any account before real use; never load it into a shared or production database.
+
+### 038 · The main page becomes "Your training"
+**Chose:** the first tab is restructured after the athlete's sketch. From the top:
+- a header with **Suggested →** (the next-workout explanation) and **+**;
+- the training constellation (a year of days, contributions-style), with streaks;
+- a link to the block time machine;
+- Progress by sport. Each sport leads with its own analysis: power curve and fingerprint, pace-versus-heart-rate explorer, rep records and record timeline, or discipline balance and bricks. Weekly volume follows.
+
+The Next workout card moves behind **Suggested**.
+**Why:** consistency is what motivates, and a year of squares shows it at a glance. Each sport's progress has a natural shape: duration versus power for cycling, pace at a given effort for running, rep-specific records for lifting. Every number still comes from Python on the server, names the sessions behind it, and leaves missing data out rather than drawing a zero. Records are recorded lifts only, kept apart from estimated strength.
+**Revisit:** interval-consistency views and saved running routes need lap detection and route matching first.
+
+### 037 · Training zones show ride markers and may suggest a value; the athlete decides
+**Chose (athlete's request, 28 Oct 2026):** Training zones lists FTP, LTHR, MHR, and heart-rate zones, each with a blue arrow to its own screen. Each screen shows, in order:
+- the current value;
+- a chart of ride markers, such as best 20-minute power, power at a chosen heart rate, Zone 2 power, highest 20-minute heart rate, and highest heart rate;
+- a suggestion from recent rides with its source ride;
+- the editor;
+- the zones the setting produces.
+
+MHR is a new profile field.
+**Why:** the athlete wants to see progress in the numbers behind the analysis, computed from riding data. This revises decision 029's "never estimates FTP from rides": Baseline now *suggests*, with the ride it came from and when the estimate is valid, but still never changes a setting itself. Markers are descriptive; a flat 20-minute line on endurance rides isn't lost fitness, and the definitions say so.
+**Revisit:** store markers in the ride summary if computing them per request gets slow; use MHR in analysis (e.g. a %-of-max zone option); add threshold run pace.
+
+### 036 · Inter replaces Baskerville
+**Chose:** Inter, bundled as Google Fonts' single variable font (877 KB, SIL Open Font License, license in `Design/Fonts/Inter-OFL.txt`). Every style lives in `Typeface`, so the switch was one file plus registration in Info.plist. Sizes run about 1–4 pt smaller than Baskerville's, because Inter's x-height is much taller.
+**Why:** the athlete finds it easier to read. One variable file gives every weight without a file per weight.
+
 ### 035 · Logging lifts with a + chooser and a detented dial
 **Chose (athlete's request, 26 Oct 2026):** a round **+** at the top right of Progress opens "What did you do?". Weightlifting opens a multi-select exercise picker; selection order becomes session order. Next, a sheet with two ruler dials appears: weight in the profile's unit (2.5 lb / 0.5 kg steps), and reps (1–50). Each snaps to a step with a selection haptic. "Add set" keeps the dial open with the same numbers for the next set. Every set can be reopened on the dial, edited, or deleted. Every existing "Add training" button opens the same chooser.
 **Why:** typing numbers between sets is slow with sweaty hands; a dial that starts from last time's set means most sets are one tap. The dial also has −/+ buttons and works as a VoiceOver adjustable control (swipe up/down), so it doesn't depend on fine dragging.

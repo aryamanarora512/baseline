@@ -6,7 +6,15 @@ Based on the plan of 19 October 2026. Each increment is built only after the pre
 
 Cycling distance/time/elevation/sessions, running likewise, swimming distance/active time/active pace/sessions, and stacked triathlon time. Includes date ranges, metric chips below the chart, a tap-to-inspect week card, a per-week evidence sheet, an accessible table, a 4-week mean, an indoor filter, a pool-setup selector, FIT import with preview, duplicate detection, manual rides/runs/swims, and edit/delete.
 
-**Gate status:** met for synthetic FIT files and manual entries. **Not yet met for real device exports.** The gate requires one real cycling export and one real swim export to import and reconcile with the source app's numbers.
+**Gate status:** met for synthetic FIT files and manual entries.
+
+- **Real cycling export (28 Oct 2026):** reconciled. A Wahoo ELEMNT RIVAL ride (about 3 h, power, heart rate, cadence, GPS) imported without errors. Against the device's own session summary:
+  - average, weighted (normalized), and max power, work, and average and max heart rate agree within rounding;
+  - intensity agrees exactly at the same FTP;
+  - training load is about 2% lower, because Baseline counts only seconds with recorded power, while the device uses the whole timer time.
+- **Real swim export:** not tried yet.
+
+GPS is not stored. The environment stays "unknown", because the file marks the ride as generic cycling.
 
 ## Analytics and next workout *(built, 22 Oct 2026; requested by the athlete ahead of Increment 2)*
 

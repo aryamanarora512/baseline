@@ -54,7 +54,7 @@ struct WelcomeView: View {
                     }
 
                     Spacer(minLength: Spacing.xxl)
-                    Text("Baseline organizes and explains the training you record. It doesn't give medical advice or prescribe training.")
+                    Text("Baseline organizes and explains the training you record, and suggests what to do next. It doesn't give medical advice.")
                         .font(Typeface.caption)
                         .foregroundStyle(.inkMuted)
                         .fixedSize(horizontal: false, vertical: true)

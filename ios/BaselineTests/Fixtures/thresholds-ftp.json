@@ -1,0 +1,503 @@
+{
+ "metric": "ftp",
+ "range": "6m",
+ "range_label": "last 6 months",
+ "ranges": [
+  {
+   "key": "3m",
+   "label": "last 3 months"
+  },
+  {
+   "key": "6m",
+   "label": "last 6 months"
+  },
+  {
+   "key": "1y",
+   "label": "last year"
+  },
+  {
+   "key": "all",
+   "label": "all time"
+  }
+ ],
+ "hr_target": 160,
+ "markers": [
+  {
+   "key": "best_20min",
+   "label": "Best 20-minute power",
+   "unit": "W",
+   "definition": "Highest average power over any 20 minutes of continuous recording in the ride. FTP is often estimated as 95% of an all-out 20 minutes, so this rising usually means FTP is too.",
+   "points": [
+    {
+     "activity_id": 140,
+     "date": "2026-09-08",
+     "label": "Sep 8",
+     "name": "Synthetic Morning ride",
+     "value": 168.0,
+     "display": "168 W"
+    },
+    {
+     "activity_id": 139,
+     "date": "2026-09-10",
+     "label": "Sep 10",
+     "name": "Synthetic Evening ride",
+     "value": 221.8,
+     "display": "222 W"
+    },
+    {
+     "activity_id": 144,
+     "date": "2026-09-15",
+     "label": "Sep 15",
+     "name": "Synthetic Morning ride",
+     "value": 167.5,
+     "display": "167 W"
+    },
+    {
+     "activity_id": 143,
+     "date": "2026-09-17",
+     "label": "Sep 17",
+     "name": "Synthetic Evening ride",
+     "value": 203.8,
+     "display": "204 W"
+    },
+    {
+     "activity_id": 148,
+     "date": "2026-09-22",
+     "label": "Sep 22",
+     "name": "Synthetic Morning ride",
+     "value": 167.8,
+     "display": "168 W"
+    },
+    {
+     "activity_id": 147,
+     "date": "2026-09-24",
+     "label": "Sep 24",
+     "name": "Synthetic Evening ride",
+     "value": 214.8,
+     "display": "215 W"
+    },
+    {
+     "activity_id": 152,
+     "date": "2026-09-29",
+     "label": "Sep 29",
+     "name": "Synthetic Morning ride",
+     "value": 168.1,
+     "display": "168 W"
+    },
+    {
+     "activity_id": 151,
+     "date": "2026-10-01",
+     "label": "Oct 1",
+     "name": "Synthetic Evening ride",
+     "value": 211.3,
+     "display": "211 W"
+    },
+    {
+     "activity_id": 156,
+     "date": "2026-10-06",
+     "label": "Oct 6",
+     "name": "Synthetic Morning ride",
+     "value": 167.8,
+     "display": "168 W"
+    },
+    {
+     "activity_id": 155,
+     "date": "2026-10-08",
+     "label": "Oct 8",
+     "name": "Synthetic Evening ride",
+     "value": 203.3,
+     "display": "203 W"
+    },
+    {
+     "activity_id": 160,
+     "date": "2026-10-13",
+     "label": "Oct 13",
+     "name": "Synthetic Morning ride",
+     "value": 167.2,
+     "display": "167 W"
+    },
+    {
+     "activity_id": 159,
+     "date": "2026-10-15",
+     "label": "Oct 15",
+     "name": "Synthetic Evening ride",
+     "value": 221.5,
+     "display": "222 W"
+    },
+    {
+     "activity_id": 166,
+     "date": "2026-10-18",
+     "label": "Oct 18",
+     "name": "Synthetic Morning ride",
+     "value": 177.3,
+     "display": "177 W"
+    }
+   ],
+   "summary": {
+    "latest": "177 W on Oct 18",
+    "best": "222 W on Sep 10",
+    "change": "Up 9 W from Sep 8"
+   },
+   "missing": 0,
+   "missing_reason": null
+  },
+  {
+   "key": "best_5min",
+   "label": "Best 5-minute power",
+   "unit": "W",
+   "definition": "Highest average power over any 5 minutes: your top-end aerobic power (VO2max efforts).",
+   "points": [
+    {
+     "activity_id": 140,
+     "date": "2026-09-08",
+     "label": "Sep 8",
+     "name": "Synthetic Morning ride",
+     "value": 170.5,
+     "display": "170 W"
+    },
+    {
+     "activity_id": 139,
+     "date": "2026-09-10",
+     "label": "Sep 10",
+     "name": "Synthetic Evening ride",
+     "value": 246.4,
+     "display": "246 W"
+    },
+    {
+     "activity_id": 144,
+     "date": "2026-09-15",
+     "label": "Sep 15",
+     "name": "Synthetic Morning ride",
+     "value": 169.5,
+     "display": "170 W"
+    },
+    {
+     "activity_id": 143,
+     "date": "2026-09-17",
+     "label": "Sep 17",
+     "name": "Synthetic Evening ride",
+     "value": 227.3,
+     "display": "227 W"
+    },
+    {
+     "activity_id": 148,
+     "date": "2026-09-22",
+     "label": "Sep 22",
+     "name": "Synthetic Morning ride",
+     "value": 169.6,
+     "display": "170 W"
+    },
+    {
+     "activity_id": 147,
+     "date": "2026-09-24",
+     "label": "Sep 24",
+     "name": "Synthetic Evening ride",
+     "value": 228.5,
+     "display": "228 W"
+    },
+    {
+     "activity_id": 152,
+     "date": "2026-09-29",
+     "label": "Sep 29",
+     "name": "Synthetic Morning ride",
+     "value": 169.7,
+     "display": "170 W"
+    },
+    {
+     "activity_id": 151,
+     "date": "2026-10-01",
+     "label": "Oct 1",
+     "name": "Synthetic Evening ride",
+     "value": 243.3,
+     "display": "243 W"
+    },
+    {
+     "activity_id": 156,
+     "date": "2026-10-06",
+     "label": "Oct 6",
+     "name": "Synthetic Morning ride",
+     "value": 169.6,
+     "display": "170 W"
+    },
+    {
+     "activity_id": 155,
+     "date": "2026-10-08",
+     "label": "Oct 8",
+     "name": "Synthetic Evening ride",
+     "value": 226.6,
+     "display": "227 W"
+    },
+    {
+     "activity_id": 160,
+     "date": "2026-10-13",
+     "label": "Oct 13",
+     "name": "Synthetic Morning ride",
+     "value": 169.4,
+     "display": "169 W"
+    },
+    {
+     "activity_id": 159,
+     "date": "2026-10-15",
+     "label": "Oct 15",
+     "name": "Synthetic Evening ride",
+     "value": 246.7,
+     "display": "247 W"
+    },
+    {
+     "activity_id": 166,
+     "date": "2026-10-18",
+     "label": "Oct 18",
+     "name": "Synthetic Morning ride",
+     "value": 179.6,
+     "display": "180 W"
+    }
+   ],
+   "summary": {
+    "latest": "180 W on Oct 18",
+    "best": "247 W on Oct 15",
+    "change": "Up 9 W from Sep 8"
+   },
+   "missing": 0,
+   "missing_reason": null
+  },
+  {
+   "key": "power_at_hr",
+   "label": "Power at 160 bpm",
+   "unit": "W",
+   "definition": "Average power during every second your heart rate was within 3 bpm of 160, from rides with at least 5 minutes there. More power for the same heart rate means better aerobic fitness. Heat, fatigue, and caffeine shift it too, so compare the trend, not single rides.",
+   "points": [
+    {
+     "activity_id": 139,
+     "date": "2026-09-10",
+     "label": "Sep 10",
+     "name": "Synthetic Evening ride",
+     "value": 244.1,
+     "display": "244 W"
+    },
+    {
+     "activity_id": 151,
+     "date": "2026-10-01",
+     "label": "Oct 1",
+     "name": "Synthetic Evening ride",
+     "value": 244.9,
+     "display": "245 W"
+    },
+    {
+     "activity_id": 155,
+     "date": "2026-10-08",
+     "label": "Oct 8",
+     "name": "Synthetic Evening ride",
+     "value": 224.4,
+     "display": "224 W"
+    },
+    {
+     "activity_id": 159,
+     "date": "2026-10-15",
+     "label": "Oct 15",
+     "name": "Synthetic Evening ride",
+     "value": 244.1,
+     "display": "244 W"
+    }
+   ],
+   "summary": {
+    "latest": "244 W on Oct 15",
+    "best": "245 W on Oct 1",
+    "change": "Same as on Sep 10"
+   },
+   "missing": 9,
+   "missing_reason": "Less than 5 minutes near 160 bpm with power."
+  },
+  {
+   "key": "zone2_power",
+   "label": "Zone 2 power",
+   "unit": "W",
+   "definition": "Average power while your heart rate was in zone 2 (114–138 bpm), from rides with at least 10 minutes there.",
+   "points": [
+    {
+     "activity_id": 140,
+     "date": "2026-09-08",
+     "label": "Sep 8",
+     "name": "Synthetic Morning ride",
+     "value": 163.4,
+     "display": "163 W"
+    },
+    {
+     "activity_id": 139,
+     "date": "2026-09-10",
+     "label": "Sep 10",
+     "name": "Synthetic Evening ride",
+     "value": 143.6,
+     "display": "144 W"
+    },
+    {
+     "activity_id": 144,
+     "date": "2026-09-15",
+     "label": "Sep 15",
+     "name": "Synthetic Morning ride",
+     "value": 163.3,
+     "display": "163 W"
+    },
+    {
+     "activity_id": 143,
+     "date": "2026-09-17",
+     "label": "Sep 17",
+     "name": "Synthetic Evening ride",
+     "value": 142.3,
+     "display": "142 W"
+    },
+    {
+     "activity_id": 148,
+     "date": "2026-09-22",
+     "label": "Sep 22",
+     "name": "Synthetic Morning ride",
+     "value": 163.5,
+     "display": "164 W"
+    },
+    {
+     "activity_id": 147,
+     "date": "2026-09-24",
+     "label": "Sep 24",
+     "name": "Synthetic Evening ride",
+     "value": 140.1,
+     "display": "140 W"
+    },
+    {
+     "activity_id": 152,
+     "date": "2026-09-29",
+     "label": "Sep 29",
+     "name": "Synthetic Morning ride",
+     "value": 163.5,
+     "display": "164 W"
+    },
+    {
+     "activity_id": 151,
+     "date": "2026-10-01",
+     "label": "Oct 1",
+     "name": "Synthetic Evening ride",
+     "value": 141.8,
+     "display": "142 W"
+    },
+    {
+     "activity_id": 156,
+     "date": "2026-10-06",
+     "label": "Oct 6",
+     "name": "Synthetic Morning ride",
+     "value": 163.7,
+     "display": "164 W"
+    },
+    {
+     "activity_id": 155,
+     "date": "2026-10-08",
+     "label": "Oct 8",
+     "name": "Synthetic Evening ride",
+     "value": 142.4,
+     "display": "142 W"
+    },
+    {
+     "activity_id": 160,
+     "date": "2026-10-13",
+     "label": "Oct 13",
+     "name": "Synthetic Morning ride",
+     "value": 163.5,
+     "display": "164 W"
+    },
+    {
+     "activity_id": 159,
+     "date": "2026-10-15",
+     "label": "Oct 15",
+     "name": "Synthetic Evening ride",
+     "value": 143.6,
+     "display": "144 W"
+    }
+   ],
+   "summary": {
+    "latest": "144 W on Oct 15",
+    "best": "164 W on Oct 6",
+    "change": "Down 20 W from Sep 8"
+   },
+   "missing": 1,
+   "missing_reason": "Less than 10 minutes in zone 2 with power."
+  }
+ ],
+ "rides_in_range": 13,
+ "estimate": {
+  "value": 210,
+  "display": "210 W",
+  "explanation": "95% of your best 20-minute power in the last 6 weeks (222 W, Synthetic Evening ride on Oct 15). A common field estimate. It's only as good as that effort: if it wasn't all-out, your FTP is probably higher. A test gives a better number.",
+  "comparison": "30 W below your current setting.",
+  "activity_id": 159
+ },
+ "calculation_version": "thresholds-1",
+ "current": 240,
+ "setting_history": [
+  {
+   "date": "2026-09-01",
+   "value": 240
+  }
+ ],
+ "zones": [
+  {
+   "zone": 1,
+   "label": "Active recovery",
+   "lower": null,
+   "upper": 133,
+   "range": "below 134 W",
+   "of_threshold": "below 56% of FTP",
+   "of_max": null
+  },
+  {
+   "zone": 2,
+   "label": "Endurance",
+   "lower": 134,
+   "upper": 181,
+   "range": "134–181 W",
+   "of_threshold": "56–75% of FTP",
+   "of_max": null
+  },
+  {
+   "zone": 3,
+   "label": "Tempo",
+   "lower": 182,
+   "upper": 217,
+   "range": "182–217 W",
+   "of_threshold": "76–90% of FTP",
+   "of_max": null
+  },
+  {
+   "zone": 4,
+   "label": "Threshold",
+   "lower": 218,
+   "upper": 253,
+   "range": "218–253 W",
+   "of_threshold": "91–105% of FTP",
+   "of_max": null
+  },
+  {
+   "zone": 5,
+   "label": "VO2max",
+   "lower": 254,
+   "upper": 289,
+   "range": "254–289 W",
+   "of_threshold": "106–120% of FTP",
+   "of_max": null
+  },
+  {
+   "zone": 6,
+   "label": "Anaerobic",
+   "lower": 290,
+   "upper": 361,
+   "range": "290–361 W",
+   "of_threshold": "121–150% of FTP",
+   "of_max": null
+  },
+  {
+   "zone": 7,
+   "label": "Neuromuscular",
+   "lower": 362,
+   "upper": null,
+   "range": "362+ W",
+   "of_threshold": "151%+ of FTP",
+   "of_max": null
+  }
+ ]
+}
