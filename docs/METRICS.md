@@ -53,7 +53,7 @@ pace per 100 = Σ active swim seconds / Σ distance swum in those seconds (in th
 - Distances are shown per discipline in their own units and never added together.
 - Strength isn't part of the triathlon series.
 
-## Ride analysis (calculation ride-2)
+## Ride analysis (calculation ride-4)
 
 Computed from per-second FIT records (`training/ride_analysis.py`). Samples are stored as arrays in one row per activity (`ActivityStream`); an FTP-independent summary is stored with the activity at import.
 
@@ -94,7 +94,7 @@ The athlete sets three anchors: FTP, threshold heart rate (LTHR), and maximal he
 | Highest heart rate | Highest **5-second** average, so one spike from a strap losing contact doesn't count. | MHR (rides and runs) |
 
 **Suggestions** (never applied automatically):
-- FTP: 95% of the best 20-minute power in the last 6 weeks.
+- FTP: see "FTP estimate" under Cycling power below.
 - LTHR: the highest 20-minute heart rate in the last 6 weeks.
 - MHR: the highest heart rate in the last year.
 
@@ -158,10 +158,27 @@ The weights, points per set, and assumed effort are **product choices**, version
 | --- | --- |
 | Weekly schedule | The athlete's usual week: per weekday, up to 4 sessions (sport, focus, minutes, time of day). |
 | Next session | The first scheduled session from now. A day runs morning, midday, unspecified, then evening. A session counts as done when a recorded activity of the same sport exists today (one activity per scheduled session). |
-| Next-session advice | Starts from the plan and changes it only when recent training calls for it. Rides: the next-workout engine's choice (a planned interval session becomes recovery after two hard days; a long or easy ride stays as planned). Runs: easy after a hard run yesterday; strides when there's been no quality in 10 days. Swims: intervals, or technique after a quiet fortnight. Lifting: add 5 lb / 2.5 kg or a rep, or start lighter after more than a week off. |
-| Overview | Two sentences per sport: the last 4 weeks against the 4 before, then the next session's advice. About 15 words each; tests fail above 20. Cycling: time-weighted average power. Running: pace in the busiest heart-rate band. Swimming: active pace in the most common pool. Lifting: records in 4 weeks. Triathlon: the share of time per discipline. Written by rules from these facts; a language model may later reword the same facts. |
-| Average power | Per ride, every recorded second with power (coasting included, pauses excluded). |
-| FTP projection | A least-squares line through each week's best 20-minute power over the last 12 weeks, at least 4 weeks with an effort, extended 6 weeks; FTP ≈ 95% of it. Not shown when the trend is flat or falling (under 0.5 W a week), or steeper than 8% in 6 weeks. A trend, not a prediction. |
+| Next-session card | One short line. It starts from the plan and changes it only when recent training calls for it. Rides: the next-workout engine's workout, "… instead" after hard days, or the zone 2 power range for long and easy rides. Runs: the zone's heart-rate range, or "Easy instead" after a hard run yesterday. Swims: the set. Lifting: the target below. The day is named unless the session is today. |
+| Lifting target | **Double progression** from the top set (heaviest weight, then most reps) of the last session of that lift. Below 8 reps: same weight, one more rep. At 8 or more: add weight (10 lb / 5 kg for squat and Romanian deadlift, 5 lb / 2.5 kg otherwise) and drop to the reps with about the same estimated 1RM, kept within 6–8. So 190 × 7 → 190 × 8 → 200 × 6. Body weight only: one more rep up to 12, then +5 lb / 2.5 kg × 6. More than 14 days since that lift: repeat the last numbers. More than 28 days: about 10% lighter (2 fewer reps at body weight). Targets come from what was actually lifted, so a missed target is tried again. |
+| Which lift | The card names the lift most due: among lifts from the last 8 weeks (those done at least twice, if any), the longest since trained; ties go to barbell lifts, then the most frequent. |
+| Overview | Two sentences per sport: the last 4 weeks against the 4 before, then the next session's advice. About 15 words each; tests fail above 20. Cycling: time-weighted average power. Running: pace in the busiest heart-rate band. Swimming: active pace in the most common pool. Lifting: records in 4 weeks, then the target. Triathlon: the share of time per discipline. Written by rules from these facts; a language model may later reword the same facts. |
+
+## Cycling power (cycling-trend-2)
+
+Three weekly lines on one chart, each of which can be hidden. Computed from each ride's stored **power by heart rate** (pedalling seconds and watt-seconds at each whole bpm; like the histograms, it doesn't depend on any setting).
+
+| Item | Definition |
+| --- | --- |
+| At zone 2 HR | Mean power over every pedalling second with heart rate in zone 2 (69–84% of threshold), pooled across the week's rides, so long rides count for more. Needs 10 minutes in the week. |
+| At zone 3+ HR | The same at 84% of threshold and above. Needs 5 minutes. Heart rate lags power, so the recovery straight after a hard effort counts here. |
+| Weighted | The week's weighted power, pooled by time: (Σ seconds × weighted⁴ ÷ Σ seconds)^¼. It's the same formula as NP; in-app labels avoid the trademark. |
+| Curve | Each week pools its neighbours with a **Gaussian kernel** (standard deviation 1.25 weeks), weighted by time, so weeks with more riding count for more. The app draws it with a Catmull-Rom spline. A curve never runs past the first or last week with data, and crosses a gap whole or not at all: up to 2 empty weeks, or 4 for zone 3+, because hard riding is sparse by design. A week alone draws as a short dash. Tapping a week shows its **actual** number, which the curve smooths. |
+| Week in progress | Included. These are averages, not totals, so a partial week doesn't read as a drop, and its small amount of time gives it little weight in the curve. |
+| Change | The curve's last value against its first in the range. Needs 4 weeks with data. Under 2 W is "same". |
+| FTP estimate | The higher of two readings from the last 6 weeks, because each can only read low. **Best effort:** 95% of the best 20-minute power. **Heart rate:** the FTP that best explains power at each heart rate (time-weighted least squares through the origin), using the app's own zone tables, where the top of each heart-rate zone corresponds to the top of the same-numbered power zone (69%→56%, 84%→76%, 95%→91%, 106%→106%). Needs a threshold heart rate and 30 minutes in zones 2–4; rounded to 5 W. A suggestion: Baseline never changes the FTP setting. On one real ride (Wahoo FTP 200 W) the best-effort reading was 129 W and the heart-rate reading 178–187 W at the 160–165 bpm threshold its zones imply. Not validated beyond that. |
+| Zone 2 target | Power zone 2 (56–75% of FTP), from the FTP setting, or from the estimate if none is set. |
+| FTP projection | A least-squares line through each week's best 20-minute power over the last 12 weeks, at least 4 weeks with an effort, extended 6 weeks; FTP ≈ 95% of it. Shown only when rising at over 0.5 W a week and no steeper than 8% in 6 weeks. A trend, not a prediction. |
+| Tips | Up to two, the first that apply, in order: too few rides (under 6 in 4 weeks); too many hard rides (over half of at least 3 in 2 weeks); no hard ride in 2 weeks; under 2 h a week at zone 2 heart rate; FTP setting 5% or more from the estimate; zone 2 power down 5 W or up 3 W; otherwise, keep going. **Product heuristics, not reviewed by a coach.** |
 
 ## Not yet calculated
 

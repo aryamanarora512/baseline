@@ -9,6 +9,8 @@ weeks before. Sentences stay short (about 15 words) by design.
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 
+from . import thresholds
+
 CALCULATION_VERSION = "overview-1"
 PERIOD = timedelta(days=28)
 
@@ -45,6 +47,9 @@ class Context:
     next_session: dict[str, NextUp] = field(default_factory=dict)  # by sport
     ride_suggestion: tuple[str, str, bool] | None = None  # (workout name, short reason, is it hard) from the engine
     ftp_set: bool = False
+    ftp: int | None = None
+    threshold_hr: int | None = None
+    lift_target: dict | None = None  # strength.next_lift_target
     records: list[dict] = field(default_factory=list)  # strength.record_timeline events, newest first
     pace_comparison: dict | None = None  # running.build_explorer()["comparison"]
 
@@ -235,12 +240,10 @@ def strength(ctx: Context) -> list[str]:
 
 
 def strength_advice(ctx: Context) -> str:
-    recent, before = _periods(ctx, "strength")
-    latest = max((s.local_date for s in recent + before), default=None)
-    if latest is None or (ctx.today - latest).days > 7:
-        return "start a little lighter than last time"
-    step = "5 lb" if ctx.weight_unit == "lb" else "2.5 kg"
-    return f"add {step} or one rep to your top set if last time felt solid"
+    if ctx.lift_target:
+        display = ctx.lift_target["display"]
+        return display[0].lower() + display[1:]
+    return "log your sets so Baseline can set targets"
 
 
 # Triathlon ------------------------------------------------------------------
@@ -267,7 +270,58 @@ def triathlon(ctx: Context) -> list[str]:
 
 
 WRITERS = {"cycling": cycling, "running": running, "swimming": swimming, "strength": strength, "triathlon": triathlon}
-ADVICE = {"cycling": cycling_advice, "running": running_advice, "swimming": swimming_advice, "strength": strength_advice}
+
+
+# The next session card: one short, concrete line ---------------------------
+
+def _zone2_power(ctx: Context) -> str:
+    zones = thresholds.power_zones(ctx.ftp)
+    return f"Zone 2, {zones[1]['range']}" if zones else "Zone 2"
+
+
+def _hr_zone(ctx: Context, zone: int, label: str) -> str:
+    zones = thresholds.hr_zones(ctx.threshold_hr, None)
+    return f"{label}, {zones[zone - 1]['range']}" if zones else label
+
+
+def _cycling_target(ctx: Context) -> str:
+    plan = _planned(ctx, "cycling")
+    if plan in QUALITY:
+        if not ctx.ride_suggestion:
+            return plan.capitalize()
+        name, _, hard = ctx.ride_suggestion
+        return name if hard else f"{name} instead"
+    if ctx.ride_suggestion:
+        name, reason, hard = ctx.ride_suggestion
+        if plan is None or (not hard and "recover" in reason):
+            return name if plan is None else f"{name} instead"
+    return _zone2_power(ctx)
+
+
+def _running_target(ctx: Context) -> str:
+    plan = _planned(ctx, "running")
+    recent, _ = _periods(ctx, "running")
+    latest = max(recent, key=lambda s: s.local_date, default=None)
+    hard_yesterday = bool(latest and (ctx.today - latest.local_date).days <= 1 and (latest.intensity_rank or 0) >= 3)
+    if plan in QUALITY and not hard_yesterday:
+        return _hr_zone(ctx, 3, "Tempo") if plan == "tempo" else _hr_zone(ctx, 4, "Intervals")
+    return ("Easy instead, zone 2" if plan in QUALITY else _hr_zone(ctx, 2, "Zone 2"))
+
+
+def _swimming_target(ctx: Context) -> str:
+    plan = _planned(ctx, "swimming")
+    recent, _ = _periods(ctx, "swimming")
+    rusty = len([s for s in recent if (ctx.today - s.local_date).days < 14]) < 2
+    if plan in QUALITY:
+        return "8 × 100, generous rest" if rusty else "8 × 100, short rest"
+    return "Drills, then steady 100s" if plan == "technique" else "Steady 100s"
+
+
+def card_target(ctx: Context, sport: str) -> str | None:
+    """The next session card's one line, such as "Squat 190 × 7". None when there's nothing to go on."""
+    if sport == "strength":
+        return ctx.lift_target["display"] if ctx.lift_target else None
+    return {"cycling": _cycling_target, "running": _running_target, "swimming": _swimming_target}[sport](ctx)
 
 # Short reasons for each next-workout rule (training/next_workout.py).
 RULE_REASONS = {

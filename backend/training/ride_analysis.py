@@ -22,7 +22,7 @@ third-party trademarks; see docs/METRICS.md.
 from dataclasses import dataclass
 from math import ceil
 
-CALCULATION_VERSION = "ride-3"  # ride-3: adds the power curve; ride-2: decoupling only for steady rides
+CALCULATION_VERSION = "ride-4"  # ride-4: adds power by heart rate; ride-3: the power curve; ride-2: steady-only decoupling
 MAX_GAP_S = 5
 WEIGHTED_WINDOW_S = 30
 PEAK_DURATIONS_S = (5, 60, 300, 1200)
@@ -185,6 +185,21 @@ def histogram(segments: list[Segment]) -> dict[int, int]:
     return counts
 
 
+def power_by_heart_rate(power: list[Segment], hr: list[Segment]) -> dict[str, list[float]]:
+    """Pedalling seconds and total power at each whole heart rate, as
+    {bpm: [seconds, watt-seconds]}. Like the histograms it doesn't depend on any
+    setting, so power in any heart-rate zone can be worked out exactly later."""
+    bins: dict[str, list[float]] = {}
+    for ps, hs in zip(power, hr):
+        for p, h in zip(ps.values, hs.values):
+            if p is None or h is None or p <= 0 or h <= 0:
+                continue
+            entry = bins.setdefault(str(int(round(h))), [0, 0.0])
+            entry[0] += 1
+            entry[1] += p
+    return bins
+
+
 def zone_seconds(hist: dict, threshold: float, zones: list) -> list[dict]:
     totals = {number: 0 for number, _, _ in zones}
     for value, seconds in hist.items():
@@ -294,9 +309,11 @@ def summarise(offsets: list[float], power: list | None, heart_rate: list | None,
         summary["efficiency"] = (summary["power"]["weighted"] / summary["heart_rate"]["average"]
                                  if summary["power"]["weighted"] and summary["heart_rate"]["average"] else None)
         summary["decoupling"] = decoupling(p_seg, h_seg, summary["power"]["weighted"], summary["power"]["average"])
+        summary["power_by_hr"] = power_by_heart_rate(p_seg, h_seg)
     else:
         summary["efficiency"] = None
         summary["decoupling"] = {"available": False, "reason": "Needs both power and heart rate."}
+        summary["power_by_hr"] = {}
     return summary
 
 

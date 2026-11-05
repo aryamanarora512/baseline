@@ -4,6 +4,27 @@ Each entry records what we chose, why, and what would make us change it. Newest 
 
 ---
 
+### 043 · Cycling power as smooth curves by heart-rate zone
+**Chose (athlete's request, 4 Nov 2026):** the cycling tab's chart becomes one combined graph: average power at zone 2 heart rate, average power at zone 3+ heart rate, and weighted power as a wash behind them. Toggles work like Desmos: filled circle shown, hollow hidden, and the choice is remembered. Below it: an FTP estimate, the zone 2 target, and up to two tips. This replaces average power per ride.
+**Why:** power at a fixed heart rate is the clearest sign of aerobic fitness, and it separates easy from hard riding, which a plain average mixes together.
+**Curves:** the athlete asked for smooth curves with no dots, so each week is smoothed on the server with a time-weighted Gaussian kernel, then drawn with a Catmull-Rom spline. A spline alone would just draw noise more prettily, and a moving average of weekly means would let ten minutes count as much as ten hours. Honesty is kept by reporting each week's real number beside its curve value, shown on tap, and by never drawing a curve past the data or across a long gap.
+**Stored data:** each ride summary gains power by heart rate at 1-bpm resolution (calculation `ride-4`), following decision 028: any heart-rate zone can be computed exactly later without rereading samples.
+**FTP estimate:** 95% of the best 20 minutes read 129 W on the athlete's real ride against the Wahoo's 200 W, because most riding isn't an all-out 20 minutes. So there's now a second reading from heart rate, and the higher one is used. It deliberately has no new constants: it uses the app's own zone tables. Training zones and this chart share one estimator, so they can't disagree. Tested against one real ride only.
+**Label:** "Weighted", not "Normalized": same formula, but in-app labels avoid the trademark.
+**Revisit:**
+- correcting for heart-rate lag after hard efforts (it pulls zone 3+ power down);
+- per-sport threshold heart rates;
+- replacing the tip rules with a coach-reviewed set.
+
+### 042 · Concrete targets, and Progress on the first screen
+**Chose (athlete's request, 3 Nov 2026):** the main page drops "How effort is counted" and "Compare training blocks", and the Next session card shrinks to one concrete line, such as "Squat 190 × 7". The goal is that Progress is visible with barely any scrolling. Lifting targets use double progression, with 6–8 reps; the athlete's example, 190 × 7 → 190 × 8 → 200 × 6, is exactly what the rule produces.
+**Why:** a number to aim for is more useful in the gym than general advice. Targets come from what was actually lifted, so a missed target is tried again rather than the plan drifting from reality. Dropping back by estimated 1RM means a heavier weight is about as hard as the set that earned it.
+**Kept reachable:** the block comparison moved to Analyze → Compare. Each session on a tapped day still says how it was scored, and the full definition is in METRICS.md. The card names the day when the session isn't today, so it can't be misread as today's.
+**Revisit:**
+- targets per exercise (the card names only the most due lift), and prefilling the dial with them;
+- rep ranges that follow the athlete's phase, since 6–8 doesn't suit a block of heavy triples;
+- whether a hard target should hold back after a poor session, once check-ins exist.
+
 ### 041 · A weekly schedule, a next session, and a two-sentence overview per sport
 **Chose (athlete's request, 30 Oct 2026):**
 - The main page's **Suggested** button gives way to a **Next session** card, read from the athlete's usual week. The week is set in a calendar-like editor: each weekday holds sessions with sport, focus, minutes, and time of day.

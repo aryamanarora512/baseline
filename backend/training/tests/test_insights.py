@@ -247,6 +247,66 @@ class RepRecordTests(SimpleTestCase):
                          ["10 reps at body weight", "8 reps at body weight"])
 
 
+def lift_session(day, *sets, unit="lb"):
+    return strength.ExerciseSession(day.toordinal(), datetime(day.year, day.month, day.day, 12, tzinfo=timezone.utc), day, "Lift",
+                                    tuple(strength.LoggedSet(strength.to_kg(w, unit), r) for w, r in sets))
+
+
+class NextTargetTests(SimpleTestCase):
+    def target(self, key, *sets, unit="lb", days=3):
+        return strength.next_target(EXERCISES[key], lift_session(TODAY - timedelta(days=days), *sets, unit=unit), TODAY, unit)
+
+    def test_the_athletes_progression(self):
+        self.assertEqual(self.target("squat", (190, 6))["display"], "Squat 190 × 7")
+        self.assertEqual(self.target("squat", (190, 7))["display"], "Squat 190 × 8")
+        self.assertEqual(self.target("squat", (190, 8))["display"], "Squat 200 × 6")
+        self.assertEqual(self.target("squat", (200, 6))["display"], "Squat 200 × 7")
+
+    def test_a_missed_target_is_tried_again(self):
+        # Aimed for 190 × 8, managed 7: the next target comes from what was lifted.
+        self.assertEqual(self.target("squat", (190, 7))["display"], "Squat 190 × 8")
+
+    def test_the_top_set_counts_not_the_back_off_sets(self):
+        self.assertEqual(self.target("squat", (185, 8), (205, 3), (185, 6))["display"], "Squat 205 × 4")
+
+    def test_load_steps_by_lift_and_unit(self):
+        self.assertEqual(self.target("row", (135, 8))["display"], "Row 140 × 6")
+        self.assertEqual(self.target("shoulder_press", (40, 8))["display"], "Shoulder press 45 × 6")
+        self.assertEqual(self.target("squat", (85, 8), unit="kg")["display"], "Squat 90 × 6")
+        self.assertEqual(self.target("bench_press", (60, 8), unit="kg")["display"], "Bench press 62.5 × 6")
+
+    def test_well_above_the_range_keeps_more_reps(self):
+        self.assertEqual(self.target("row", (135, 10))["display"], "Row 140 × 8")
+
+    def test_bodyweight_adds_reps_then_load(self):
+        self.assertEqual(self.target("pull_up", (0, 9))["display"], "Pull-up × 10")
+        self.assertEqual(self.target("pull_up", (0, 12))["display"], "Pull-up +5 × 6")
+        self.assertEqual(self.target("pull_up", (10, 6), (0, 10))["display"], "Pull-up +10 × 7")
+
+    def test_time_away_holds_or_eases_back(self):
+        self.assertEqual(self.target("squat", (190, 8), days=20)["display"], "Squat 190 × 8")
+        self.assertEqual(self.target("squat", (190, 8), days=40)["display"], "Squat 170 × 8")
+        self.assertEqual(self.target("pull_up", (0, 9), days=40)["display"], "Pull-up × 7")
+
+    def test_the_most_due_lift_is_chosen(self):
+        def days_ago_(n, *sets):
+            return lift_session(TODAY - timedelta(days=n), *sets)
+
+        # Alternating sessions: squat and pull-up were 3 days ago, row yesterday.
+        sessions = {"squat": [days_ago_(10, (190, 6)), days_ago_(3, (190, 6))],
+                    "pull_up": [days_ago_(10, (0, 8)), days_ago_(3, (0, 8))],
+                    "row": [days_ago_(8, (135, 6)), days_ago_(1, (135, 6))]}
+        self.assertEqual(strength.next_lift_target(sessions, TODAY, "lb")["display"], "Squat 190 × 7")  # barbell beats pull-up
+        # An exercise tried once long ago doesn't take over.
+        sessions["bench_press"] = [days_ago_(45, (135, 6))]
+        self.assertEqual(strength.next_lift_target(sessions, TODAY, "lb")["exercise"], "squat")
+        self.assertIsNone(strength.next_lift_target({}, TODAY, "lb"))
+
+    def test_only_old_history_uses_the_latest_lift_and_eases_back(self):
+        sessions = {"squat": [lift_session(TODAY - timedelta(days=100), (200, 6))]}
+        self.assertEqual(strength.next_lift_target(sessions, TODAY, "lb")["display"], "Squat 180 × 6")
+
+
 class InsightApiTests(TestCase):
     def setUp(self):
         cache.clear()

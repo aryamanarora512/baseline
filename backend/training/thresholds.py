@@ -4,8 +4,8 @@ ride markers that show how they're changing.
 Pure functions: recorded samples and the athlete's settings go in, plain dicts
 come out. Conventions (also in docs/METRICS.md):
 - The athlete sets FTP, threshold heart rate, and maximum heart rate. Baseline
-  never changes them. It can *suggest* an estimate from recent rides, with the
-  ride it came from; it's saved only if the athlete chooses to use it.
+  never changes them. It can *suggest* an estimate from recent rides (for FTP, see
+  ftp_estimate.py); it's saved only if the athlete chooses to use it.
 - Markers are measured on rides with recorded samples. A ride without enough
   data for a marker is counted and left out, never drawn as 0.
 - Heart rate of 0 is a dropout, not a heartbeat, and is treated as missing.
@@ -14,7 +14,7 @@ come out. Conventions (also in docs/METRICS.md):
 from dataclasses import dataclass
 from datetime import date, timedelta
 
-from . import ride_analysis
+from . import ftp_estimate, ride_analysis
 
 CALCULATION_VERSION = "thresholds-1"
 RANGES = {"3m": 92, "6m": 183, "1y": 366, "all": None}
@@ -25,8 +25,7 @@ POWER_AT_HR_DEFAULT = 160
 POWER_AT_HR_BAND = 3  # ± bpm around the target
 POWER_AT_HR_MIN_S = 5 * 60
 ZONE2_MIN_S = 10 * 60
-FTP_FROM_20MIN = 0.95  # the common 20-minute field estimate
-ESTIMATE_WINDOW_DAYS = {"ftp": 42, "threshold_hr": 42, "max_hr": 365}
+ESTIMATE_WINDOW_DAYS = {"ftp": ftp_estimate.WINDOW_DAYS, "threshold_hr": 42, "max_hr": 365}
 
 
 @dataclass(frozen=True)
@@ -58,6 +57,7 @@ def ride_markers(ride: Ride, *, hr_target: int, threshold_hr: int | None) -> dic
         "hr_20min": ride_analysis.peak(h_seg, 1200) if h_seg else None,
         # A 5-second average, so a single spike from a strap losing contact doesn't count.
         "max_hr": ride_analysis.peak(h_seg, 5) if h_seg else None,
+        "power_by_hr": ride_analysis.power_by_heart_rate(p_seg, h_seg) if p_seg and h_seg else {},
     }
     if p_seg and h_seg:
         pairs = _paired(p_seg, h_seg)
@@ -158,23 +158,41 @@ def _series(marker: Marker, measured: list[tuple[Ride, dict]], start: date | Non
     }
 
 
-def _estimate(metric: str, measured: list[tuple[Ride, dict]], today: date, current: int | None) -> dict | None:
+def _ftp_suggestion(measured: list[tuple[Ride, dict]], today: date, threshold_hr: int | None, current: int | None) -> dict | None:
+    evidence = [ftp_estimate.Evidence(ride.activity_id, ride.local_date, ride.name, values["best_20min"],
+                                      {int(bpm): tuple(entry) for bpm, entry in values["power_by_hr"].items()})
+                for ride, values in measured]
+    found = ftp_estimate.estimate(evidence, today, threshold_hr)
+    if found is None:
+        return None
+    return _suggestion(found["value"], "W", found["explanation"], found["activity_id"], current)
+
+
+def _suggestion(value: int, unit: str, explanation: str, activity_id: int | None, current: int | None) -> dict:
+    difference = None if current is None else value - current
+    return {
+        "value": value, "display": f"{value} {unit}", "explanation": explanation,
+        "comparison": None if difference is None else (
+            "The same as your current setting." if difference == 0
+            else f"{abs(difference)} {unit} {'above' if difference > 0 else 'below'} your current setting."),
+        "activity_id": activity_id,
+    }
+
+
+def _estimate(metric: str, measured: list[tuple[Ride, dict]], today: date, current: int | None,
+              threshold_hr: int | None = None) -> dict | None:
     """A suggestion the athlete may accept. Never applied automatically."""
+    if metric == "ftp":
+        return _ftp_suggestion(measured, today, threshold_hr, current)
     window = ESTIMATE_WINDOW_DAYS[metric]
     recent = [(ride, values) for ride, values in measured if ride.local_date >= today - timedelta(days=window - 1)]
-    key = {"ftp": "best_20min", "threshold_hr": "hr_20min", "max_hr": "max_hr"}[metric]
+    key = {"threshold_hr": "hr_20min", "max_hr": "max_hr"}[metric]
     candidates = [(ride, values[key]) for ride, values in recent if values[key] is not None]
     if not candidates:
         return None
     ride, source = max(candidates, key=lambda pair: pair[1])
     when = f"{ride.name} on {_short(ride.local_date)}"
-    if metric == "ftp":
-        value = round(source * FTP_FROM_20MIN)
-        explanation = (f"95% of your best 20-minute power in the last {window // 7} weeks ({round(source)} W, {when}). "
-                       "A common field estimate. It's only as good as that effort: if it wasn't all-out, your FTP "
-                       "is probably higher. A test gives a better number.")
-        unit = "W"
-    elif metric == "threshold_hr":
+    if metric == "threshold_hr":
         value = round(source)
         explanation = (f"Your highest 20-minute heart rate in the last {window // 7} weeks ({when}). It estimates "
                        "threshold heart rate only if that was a hard, steady effort of about 30 minutes or more.")
@@ -184,14 +202,7 @@ def _estimate(metric: str, measured: list[tuple[Ride, dict]], today: date, curre
         explanation = (f"The highest heart rate recorded in the last year ({when}). Your true maximum is at least "
                        "this; it's only reached in an all-out finish.")
         unit = "bpm"
-    difference = None if current is None else value - current
-    return {
-        "value": value, "display": f"{value} {unit}", "explanation": explanation,
-        "comparison": None if difference is None else (
-            "The same as your current setting." if difference == 0
-            else f"{abs(difference)} {unit} {'above' if difference > 0 else 'below'} your current setting."),
-        "activity_id": ride.activity_id,
-    }
+    return _suggestion(value, unit, explanation, ride.activity_id, current)
 
 
 def build_trends(metric: str, rides: list[Ride], *, range_key: str, today: date, hr_target: int,
@@ -210,7 +221,7 @@ def build_trends(metric: str, rides: list[Ride], *, range_key: str, today: date,
         "hr_target": hr_target,
         "markers": [_series(marker, measured, start) for marker in markers_for(metric, hr_target, threshold_hr)],
         "rides_in_range": len(in_range),
-        "estimate": _estimate(metric, measured, today, current),
+        "estimate": _estimate(metric, measured, today, current, threshold_hr),
         "calculation_version": CALCULATION_VERSION,
     }
 

@@ -333,6 +333,93 @@ def _event(session: ExerciseSession, exercise: Exercise, record: str, detail: st
             "record": record, "detail": detail}
 
 
+# Next session's target -----------------------------------------------------
+#
+# Double progression: each session, one more rep at the same weight. At the top
+# of the rep range, add weight and drop back to the reps that give about the same
+# estimated max, so 190 × 7 → 190 × 8 → 200 × 6. A target always comes from what
+# was actually lifted, so a missed target is simply tried again.
+
+REP_RANGE = (6, 8)
+BODYWEIGHT_TOP_REPS = 12  # at body weight, add reps up to here, then add load
+LOWER_BODY_LIFTS = {"squat", "romanian_deadlift"}
+HOLD_AFTER_DAYS = 14  # after this long away, repeat the last numbers
+EASE_BACK_AFTER_DAYS = 28  # after this long, start about 10% lighter
+EASE_BACK = 0.9
+TARGET_WINDOW = timedelta(weeks=8)
+EQUIPMENT_ORDER = {"barbell": 0, "dumbbell": 1, "bodyweight": 2}
+
+
+def _load_step(exercise: Exercise, unit: str) -> float:
+    if exercise.key in LOWER_BODY_LIFTS:
+        return 10 if unit == "lb" else 5
+    return 5 if unit == "lb" else 2.5
+
+
+def _on_grid(weight: float, unit: str) -> float:
+    """The nearest weight the dial can show: 2.5 lb or 0.5 kg steps."""
+    grid = 2.5 if unit == "lb" else 0.5
+    return round(weight / grid) * grid
+
+
+def next_target(exercise: Exercise, session: ExerciseSession, today: date, unit: str) -> dict:
+    """What to lift next time, from the top set of the last session of this exercise."""
+    top = max(session.sets, key=lambda s: (s.weight_kg, s.reps))
+    weight = _on_grid(from_kg(top.weight_kg, unit), unit)
+    reps = top.reps
+    away = (today - session.local_date).days
+    low, high = REP_RANGE
+
+    if away > EASE_BACK_AFTER_DAYS:
+        if weight == 0:
+            reps = max(1, reps - 2)
+        else:
+            weight = _on_grid(weight * EASE_BACK, unit)
+    elif away > HOLD_AFTER_DAYS:
+        pass
+    elif weight == 0:
+        if reps >= BODYWEIGHT_TOP_REPS:
+            weight, reps = _load_step(exercise, unit), low
+        else:
+            reps += 1
+    elif reps < high:
+        reps += 1
+    else:
+        heavier = weight + _load_step(exercise, unit)
+        same_max = weight * (1 + reps / 30)
+        reps = max(low, min(high, int(30 * (same_max / heavier - 1))))
+        weight = heavier
+
+    name = exercise.name.split(" (")[0]
+    if exercise.bodyweight:
+        display = f"{name} × {reps}" if weight == 0 else f"{name} +{_number(weight)} × {reps}"
+    else:
+        display = f"{name} {_number(weight)} × {reps}"
+    return {"exercise": exercise.key, "name": name, "weight": weight, "reps": reps, "unit": unit, "display": display,
+            "based_on": f"{set_label(top, exercise, unit)} on {_short_date(session.local_date)}"}
+
+
+def next_lift_target(sessions_by_exercise: dict[str, list[ExerciseSession]], today: date, unit: str) -> dict | None:
+    """The target for the lift most due. Among exercises from the last 8 weeks
+    (those done at least twice, if any), the longest since it was trained; ties go
+    to barbell lifts, then the one done most often. Alternating sessions therefore
+    rotate by themselves."""
+    start = today - TARGET_WINDOW
+    known = {key: sessions for key, sessions in sessions_by_exercise.items() if key in EXERCISES and sessions}
+    if not known:
+        return None
+    recent = {key: [s for s in sessions if s.local_date >= start] for key, sessions in known.items()}
+    regular = {key: sessions for key, sessions in recent.items() if len(sessions) >= 2}
+    pool = regular or {key: sessions for key, sessions in recent.items() if sessions}
+    order = list(EXERCISES)
+    if not pool:  # nothing lately: the last thing they did
+        key = max(known, key=lambda k: max(s.started_at for s in known[k]))
+        return next_target(EXERCISES[key], max(known[key], key=lambda s: s.started_at), today, unit)
+    key = min(pool, key=lambda k: (max(s.local_date for s in pool[k]), EQUIPMENT_ORDER[EXERCISES[k].equipment],
+                                   -len(pool[k]), order.index(k)))
+    return next_target(EXERCISES[key], max(pool[key], key=lambda s: s.started_at), today, unit)
+
+
 def _best_line(latest_is_best: bool, best: dict, range_key: str) -> str:
     if latest_is_best:
         return f"Your best in the {RANGE_LABELS[range_key]}."

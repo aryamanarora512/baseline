@@ -20,8 +20,9 @@ A multisport training journal for iPhone: bring your cycling, running, swimming,
 | Training zones: FTP, threshold and maximal heart rate, each with a chart of ride markers (best 20/5-min power, power at a heart rate, Zone 2 power, peak heart rates), a suggestion you can accept, and the zones they produce | Working, tested **with synthetic rides only** |
 | Next workout: rule-based suggestion with explanation, evidence, alternatives, scheduling, and a decision log | Working, tested; rules not yet reviewed by a coach |
 | Weightlifting: **+** → choose activity → pick exercises (7 in the catalog) → weight and reps on a detented dial; per-exercise charts (estimated 1RM, heaviest weight, volume; reps for bodyweight moves) and history | Working, tested |
-| Main page "Your training": an 8-week training calendar (14 × 4, contributions-style, one blue scale by **effort points**: time × intensity × sport weight), streaks, a block time machine (any two periods side by side), and per-sport analysis: cycling power curve with a 5 s / 1 min / 5 min / 20 min fingerprint, running pace-vs-heart-rate explorer, weightlifting rep records and record timeline, triathlon discipline balance with brick workouts | Working, tested **with a synthetic year** (`manage.py load_synthetic_year`) |
-| Analyze: Compare and Weekly review | Explained, but not built yet (Increments 2–3) |
+| Main page "Your training": an 8-week training calendar (14 × 4, contributions-style, one blue scale by **effort points**: time × intensity × sport weight), the next session from your weekly schedule with a concrete target ("Squat 190 × 7"), and per-sport analysis: cycling power by heart-rate zone as smooth toggleable curves, an FTP estimate, a zone 2 target, tips, and a power curve with a 5 s / 1 min / 5 min / 20 min fingerprint, running pace-vs-heart-rate explorer, weightlifting rep records and record timeline, triathlon discipline balance with brick workouts | Working, tested **with a synthetic year** (`manage.py load_synthetic_year`) |
+| Analyze → Compare: any two training blocks side by side | Working, tested with a synthetic year |
+| Analyze: saved benchmarks and Weekly review | Explained, but not built yet (Increments 2–3) |
 | Benchmarks, check-ins, custom exercises, lifting CSV import | Not built yet; see [docs/ROADMAP.md](docs/ROADMAP.md) |
 | Garmin / Wahoo automatic sync | Unavailable: both require developer approval we don't have |
 | Deployment: Docker image, gunicorn, HTTPS settings, health check | Ready and checked locally; **not deployed** (runs only on the development Mac) |
@@ -109,12 +110,14 @@ xcodebuild -project ios/Baseline.xcodeproj -scheme Baseline -destination 'platfo
 cd backend && .venv/bin/python manage.py test
 ```
 
-195 tests, including:
+244 tests, including:
 - **Accounts:** isolation, hashed tokens, per-device logout, expiry, rate limits, the reset-link lifecycle, deletion.
 - **Import:** rest and drills excluded from swim time, damaged and wrong files rejected with nothing saved, re-importing the same file adds nothing, multisport legs counted once.
 - **Ride analysis:** pauses never bridged, 5-second dropout limit, missing vs zero, time-weighted averages, weighted power and load against hand calculations, zones for any FTP, decoupling withheld for intervals.
 - **Next workout:** every rule as a scenario (including a threshold ride yesterday → an easy ride today), the decision log written once per situation, accepted/dismissed responses, isolation between athletes.
-- **Schedule and overview:** sessions ordered by time of day, done sessions skipped, plan-aware advice (planned intervals swapped for recovery after two hard days, a long ride kept), sentences no longer than 20 words, weight-unit-aware lifting advice, FTP projection shown only for a believable rising trend.
+- **Schedule and overview:** sessions ordered by time of day, done sessions skipped, plan-aware card lines (planned intervals swapped for recovery after two hard days, a long ride kept), sentences no longer than 20 words, FTP projection shown only for a believable rising trend.
+- **Cycling power:** weeks pooled by time, not by ride; zone edges matching the heart-rate zones; weighted power pooled by the fourth power; too little time gives no value rather than zero; smoothing softens a spike but keeps the real number, never extends past the data, and crosses a gap whole or not at all; the FTP estimate recovering a known FTP from easy riding; tips short and first-match.
+- **Lifting targets:** 190 × 7 → 190 × 8 → 200 × 6, a missed target tried again, load steps by lift and unit, bodyweight reps then load, holding or easing back after time away, the most due lift chosen.
 - **Effort points:** the athlete's examples in order (2 h recovery < 2 h zone 2 < 1.5 h VO2max), swimming counting as much as twice the riding at the same effort, power preferred over heart rate, honest fallback when neither exists, lifting by sets, days adding up sessions, hardest first.
 - **Training page:** the power curve never bridges a stop and matches per-ride peaks, fingerprint verdicts and their sentence, constellation levels (lifting counts without an invented duration) and streaks that survive until the week ends, running pace combined by time and distance within one heart-rate band, brick detection, block changes (faster pace counts as positive, unequal blocks compared per week), rep records from recorded lifts only.
 - **Training zones:** power at a heart rate needs 5 minutes near it, Zone 2 power uses the threshold heart rate, a heart-rate spike isn't a maximum, zero heart rate is missing, suggestions use only recent rides, zone boundaries against hand calculations, threshold below maximum.
@@ -172,9 +175,9 @@ All endpoints are under `/api/` and use JSON. Authenticated endpoints need `Auth
 | GET | `triathlon/balance/?range=` | ✓ | Weekly swim/bike/run minutes, the split, and brick workouts |
 | GET | `blocks/compare/?a_start=&a_end=&b_start=&b_end=` | ✓ | Two periods side by side per sport, best efforts, and the sessions behind them |
 | GET / PUT | `schedule/week/` | ✓ | The usual week; PUT replaces it |
-| GET | `next-session/` | ✓ | The next scheduled session, with advice adjusted to recent training |
+| GET | `next-session/` | ✓ | The next scheduled session and one concrete target, such as "Squat 190 × 7" |
 | GET | `overview/{sport}/` | ✓ | Two short sentences: the last 4 weeks, and what to do next |
-| GET | `cycling/power-trend/?range=` | ✓ | Average power per ride, current FTP, and a projection |
+| GET | `cycling/power-trend/?range=` | ✓ | Weekly power at zone 2 and zone 3+ heart rate and weighted power (real values and smoothed curves), FTP estimate, zone 2 target, tips |
 | GET | `thresholds/` | ✓ | FTP, threshold and maximal heart rate, and the zones they produce |
 | GET | `thresholds/{ftp\|threshold_hr\|max_hr}/?range=&hr=` | ✓ | Ride markers over time, the setting's history, and a suggestion from recent rides |
 | GET | `next-workout/` | ✓ | Suggested workout, why, evidence, limits, alternatives, schedule |

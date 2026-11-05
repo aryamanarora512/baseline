@@ -234,8 +234,9 @@ enum TrainingRoute: Hashable {
     case blocks
 }
 
-/// The main page: the year of training at a glance, a way to compare training
-/// blocks, and progress by sport, each sport with its own visual analysis.
+/// The main page: recent training at a glance, the next session, and progress by
+/// sport, each sport with its own visual analysis. Kept short, so Progress is close
+/// to the top.
 struct ProgressScreen: View {
     @Environment(Session.self) private var session
     @State private var selected: SportView?
@@ -245,15 +246,13 @@ struct ProgressScreen: View {
         let current = selected.flatMap { views.contains($0) ? $0 : nil } ?? views.first ?? .running
 
         Page(title: "Your training", eyebrow: profile.map { "Welcome, \($0.displayName)" }) {
-            TrainingConstellation()
-                .scrollBlur(.handledInside)
-            NavigationLink(value: TrainingRoute.blocks) { BluePill(title: "Compare training blocks") }
-                .buttonStyle(.plain)
-                .accessibilityHint("This month against the last, or any two periods")
-            NextSessionCard()
+            BlurStack(spacing: Spacing.m) {
+                TrainingConstellation().scrollBlur(.handledInside)
+                NextSessionCard()
+            }
+            .scrollBlur(.handledInside)
 
             Text("Progress").font(Typeface.title).accessibilityAddTraits(.isHeader)
-                .padding(.top, Spacing.s)
             if views.count > 1 {
                 SportTabs(views: views, current: current) { selected = $0 }
                     .scrollBlur(.uniform)
@@ -268,7 +267,6 @@ struct ProgressScreen: View {
             case .trainingZones: TrainingZonesView()
             }
         }
-        .navigationDestination(for: TrainingRoute.self) { _ in BlockCompareView() }
         .navigationDestination(for: ScheduleRoute.self) { _ in WeeklyScheduleEditor() }
         .navigationDestination(for: Int.self) { ActivityDetailView(activityID: $0) }
         .navigationDestination(for: ExerciseRoute.self) { ExerciseProgressView(key: $0.key) }
@@ -284,7 +282,7 @@ private struct SportProgress: View {
             OverviewCard(sport: sport.rawValue)
             switch sport {
             case .cycling:
-                PowerTrendSection().scrollBlur(.handledInside)
+                CyclingPowerSection().scrollBlur(.handledInside)
                 PowerCurveSection().scrollBlur(.handledInside)
                 weekly
             case .running:
@@ -369,6 +367,9 @@ struct AnalyzeScreen: View {
             if section == "rides" {
                 RidesAnalysisSection()
             } else if section == "compare" {
+                NavigationLink(value: TrainingRoute.blocks) { BluePill(title: "Compare training blocks") }
+                    .buttonStyle(.plain)
+                    .accessibilityHint("This month against the last, or any two periods")
                 Text("See what changed between two training blocks in a session you repeat.").foregroundStyle(.inkMuted)
                 numbered(steps)
                 EmptyStateCard(
@@ -388,6 +389,10 @@ struct AnalyzeScreen: View {
                 ) { EmptyView() }
             }
         }
+        .navigationDestination(for: TrainingRoute.self) { _ in BlockCompareView() }
+        .navigationDestination(for: AnalysisRoute.self) { RideAnalysisScreen(activity: $0.activity) }
+        .navigationDestination(for: PlanRoute.self) { _ in TrainingZonesView() }
+        .navigationDestination(for: Int.self) { ActivityDetailView(activityID: $0) }
     }
 
     private func numbered(_ items: [(String, String)]) -> some View {
@@ -435,9 +440,6 @@ private struct RidesAnalysisSection: View {
             }
         }
         .scrollBlur(.handledInside)
-        .navigationDestination(for: AnalysisRoute.self) { RideAnalysisScreen(activity: $0.activity) }
-        .navigationDestination(for: PlanRoute.self) { _ in TrainingZonesView() }
-        .navigationDestination(for: Int.self) { ActivityDetailView(activityID: $0) }
         .task(id: session.dataVersion) {
             rides = (try? await session.analysableRides())?.results ?? []
         }

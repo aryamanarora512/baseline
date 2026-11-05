@@ -54,22 +54,20 @@ struct WeeklyScheduleInput: Encodable, Sendable {
 struct NextSessionState: Decodable, Sendable {
     struct Upcoming: Decodable, Sendable {
         var date: String
-        var when: String
-        var weekday: String
-        var timeOfDay: String
+        /// "Tomorrow" or a weekday; nil when the session is today.
+        var dayLabel: String?
         var sport: String
         var focus: String
-        var focusLabel: String
         var minutes: Int?
         var title: String
-        var advice: String?
+        /// One short line, such as "Squat 190 × 7" or "Zone 2, 140–189 W".
+        var target: String?
         var suggestsWorkout: Bool?
     }
 
     /// ready, no_schedule, or empty
     var status: String
     var session: Upcoming?
-    var after: [Upcoming]?
     var message: String?
 }
 
@@ -80,37 +78,82 @@ struct SportOverview: Decodable, Sendable {
     var calculationVersion: String
 }
 
+/// Cycling power week by week: three series with smoothed curves, plus the FTP
+/// estimate, the zone 2 target, and tips. `value` is a week's actual number; `trend`
+/// is the curve drawn through it, and is nil where a curve doesn't reach.
 struct PowerTrend: Decodable, Sendable {
+    struct Week: Decodable, Identifiable, Sendable {
+        struct RideRef: Decodable, Identifiable, Sendable {
+            var activityId: Int
+            var label: String
+            var name: String
+            var id: Int { activityId }
+        }
+
+        var start: String
+        var period: String
+        var inProgress: Bool
+        var rides: [RideRef]
+        var id: String { start }
+    }
+
     struct Point: Decodable, Identifiable, Sendable {
-        var activityId: Int
-        var date: String
-        var label: String
-        var name: String
-        var value: Double
-        var display: String
+        var start: String
+        var value: Double?
+        var display: String?
+        var trend: Double?
         var minutes: Int?
-        var id: Int { activityId }
+        var id: String { start }
     }
 
-    struct Step: Decodable, Sendable {
-        var date: String
-        var value: Int
-    }
-
-    struct Projection: Decodable, Sendable {
+    struct Series: Decodable, Identifiable, Sendable {
+        /// zone2, zone3, or weighted
+        var key: String
+        var label: String
         var available: Bool
+        var reason: String?
+        var points: [Point]
+        var latestDisplay: String?
+        var latestWeek: String?
+        var change: String?
+        var changeWatts: Int?
+        var id: String { key }
+    }
+
+    struct Ftp: Decodable, Sendable {
+        struct Estimate: Decodable, Sendable {
+            var value: Int
+            var method: String
+            var activityId: Int?
+            var explanation: String
+        }
+
+        var estimate: Estimate?
+        var comparison: String?
+        var settingWatts: Int?
+        var projection: String?
+    }
+
+    struct Zone2Target: Decodable, Sendable {
+        var range: String
+        var share: String
+        var basis: String
+    }
+
+    struct Tip: Decodable, Identifiable, Sendable {
+        var id: String
         var text: String
-        var watts: Int?
-        var byLabel: String?
-        var gain: Int?
     }
 
     var range: String
     var rangeLabel: String
     var ranges: [RangeChoice]
-    var points: [Point]
-    var ftpHistory: [Step]
-    var ftpText: String
-    var projection: Projection
+    var weeks: [Week]
+    var series: [Series]
+    var prompt: String?
+    var ftp: Ftp
+    var zone2Target: Zone2Target?
+    var tips: [Tip]
     var definition: String
+    var calculationVersion: String
 }

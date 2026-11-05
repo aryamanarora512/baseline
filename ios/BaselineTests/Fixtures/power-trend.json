@@ -1,6 +1,6 @@
 {
- "range": "3m",
- "range_label": "last 3 months",
+ "range": "6m",
+ "range_label": "last 6 months",
  "ranges": [
   {
    "key": "3m",
@@ -15,203 +15,1012 @@
    "label": "last year"
   }
  ],
- "points": [
+ "weeks": [
   {
-   "activity_id": 341,
-   "date": "2026-08-01",
-   "label": "Aug 1",
-   "name": "Synthetic Morning ride",
-   "value": 151,
-   "display": "151 W",
-   "minutes": 120
+   "start": "2026-05-11",
+   "period": "May 11–17",
+   "in_progress": false,
+   "rides": [
+    {
+     "activity_id": 578,
+     "label": "May 12",
+     "name": "Synthetic Evening ride"
+    },
+    {
+     "activity_id": 581,
+     "label": "May 16",
+     "name": "Synthetic Morning ride"
+    },
+    {
+     "activity_id": 582,
+     "label": "May 17",
+     "name": "Synthetic Morning ride"
+    }
+   ]
   },
   {
-   "activity_id": 342,
-   "date": "2026-08-04",
-   "label": "Aug 4",
-   "name": "Synthetic Evening ride",
-   "value": 156,
-   "display": "156 W",
-   "minutes": 60
+   "start": "2026-05-18",
+   "period": "May 18–24",
+   "in_progress": false,
+   "rides": [
+    {
+     "activity_id": 584,
+     "label": "May 19",
+     "name": "Synthetic Evening ride"
+    },
+    {
+     "activity_id": 587,
+     "label": "May 23",
+     "name": "Synthetic Morning ride"
+    }
+   ]
   },
   {
-   "activity_id": 345,
-   "date": "2026-08-08",
-   "label": "Aug 8",
-   "name": "Synthetic Morning ride",
-   "value": 153,
-   "display": "153 W",
-   "minutes": 81
+   "start": "2026-05-25",
+   "period": "May 25–31",
+   "in_progress": false,
+   "rides": [
+    {
+     "activity_id": 589,
+     "label": "May 26",
+     "name": "Synthetic Evening ride"
+    },
+    {
+     "activity_id": 593,
+     "label": "May 30",
+     "name": "Synthetic Night ride"
+    }
+   ]
   },
   {
-   "activity_id": 347,
-   "date": "2026-08-11",
-   "label": "Aug 11",
-   "name": "Synthetic Evening ride",
-   "value": 157,
-   "display": "157 W",
-   "minutes": 60
+   "start": "2026-06-01",
+   "period": "Jun 1–7",
+   "in_progress": false,
+   "rides": [
+    {
+     "activity_id": 596,
+     "label": "Jun 2",
+     "name": "Synthetic Evening ride"
+    },
+    {
+     "activity_id": 599,
+     "label": "Jun 6",
+     "name": "Synthetic Morning ride"
+    }
+   ]
   },
   {
-   "activity_id": 349,
-   "date": "2026-08-15",
-   "label": "Aug 15",
-   "name": "Synthetic Morning ride",
-   "value": 149,
-   "display": "149 W",
-   "minutes": 112
+   "start": "2026-06-08",
+   "period": "Jun 8–14",
+   "in_progress": false,
+   "rides": [
+    {
+     "activity_id": 600,
+     "label": "Jun 9",
+     "name": "Synthetic Evening ride"
+    },
+    {
+     "activity_id": 603,
+     "label": "Jun 13",
+     "name": "Synthetic Morning ride"
+    },
+    {
+     "activity_id": 604,
+     "label": "Jun 14",
+     "name": "Synthetic Morning ride"
+    }
+   ]
   },
   {
-   "activity_id": 353,
-   "date": "2026-08-22",
-   "label": "Aug 22",
-   "name": "Synthetic Morning ride",
-   "value": 154,
-   "display": "154 W",
-   "minutes": 124
+   "start": "2026-06-15",
+   "period": "Jun 15–21",
+   "in_progress": false,
+   "rides": []
   },
   {
-   "activity_id": 355,
-   "date": "2026-08-25",
-   "label": "Aug 25",
-   "name": "Synthetic Evening ride",
-   "value": 156,
-   "display": "156 W",
-   "minutes": 60
+   "start": "2026-06-22",
+   "period": "Jun 22–28",
+   "in_progress": false,
+   "rides": []
   },
   {
-   "activity_id": 358,
-   "date": "2026-08-29",
-   "label": "Aug 29",
-   "name": "Synthetic Morning ride",
-   "value": 155,
-   "display": "155 W",
-   "minutes": 68
+   "start": "2026-06-29",
+   "period": "Jun 29–Jul 5",
+   "in_progress": false,
+   "rides": [
+    {
+     "activity_id": 606,
+     "label": "Jun 30",
+     "name": "Synthetic Evening ride"
+    },
+    {
+     "activity_id": 609,
+     "label": "Jul 4",
+     "name": "Synthetic Morning ride"
+    },
+    {
+     "activity_id": 610,
+     "label": "Jul 5",
+     "name": "Synthetic Morning ride"
+    }
+   ]
   },
   {
-   "activity_id": 359,
-   "date": "2026-09-01",
-   "label": "Sep 1",
-   "name": "Synthetic Evening ride",
-   "value": 155,
-   "display": "155 W",
-   "minutes": 60
+   "start": "2026-07-06",
+   "period": "Jul 6–12",
+   "in_progress": false,
+   "rides": [
+    {
+     "activity_id": 612,
+     "label": "Jul 7",
+     "name": "Synthetic Evening ride"
+    },
+    {
+     "activity_id": 614,
+     "label": "Jul 11",
+     "name": "Synthetic Morning ride"
+    },
+    {
+     "activity_id": 615,
+     "label": "Jul 12",
+     "name": "Synthetic Morning ride"
+    }
+   ]
   },
   {
-   "activity_id": 361,
-   "date": "2026-09-05",
-   "label": "Sep 5",
-   "name": "Synthetic Morning ride",
-   "value": 147,
-   "display": "147 W",
-   "minutes": 47
+   "start": "2026-07-13",
+   "period": "Jul 13–19",
+   "in_progress": false,
+   "rides": [
+    {
+     "activity_id": 619,
+     "label": "Jul 18",
+     "name": "Synthetic Morning ride"
+    }
+   ]
   },
   {
-   "activity_id": 366,
-   "date": "2026-09-15",
-   "label": "Sep 15",
-   "name": "Synthetic Evening ride",
-   "value": 154,
-   "display": "154 W",
-   "minutes": 60
+   "start": "2026-07-20",
+   "period": "Jul 20–26",
+   "in_progress": false,
+   "rides": [
+    {
+     "activity_id": 621,
+     "label": "Jul 21",
+     "name": "Synthetic Evening ride"
+    },
+    {
+     "activity_id": 624,
+     "label": "Jul 25",
+     "name": "Synthetic Morning ride"
+    }
+   ]
   },
   {
-   "activity_id": 369,
-   "date": "2026-09-19",
-   "label": "Sep 19",
-   "name": "Synthetic Morning ride",
-   "value": 150,
-   "display": "150 W",
-   "minutes": 101
+   "start": "2026-07-27",
+   "period": "Jul 27–Aug 2",
+   "in_progress": false,
+   "rides": [
+    {
+     "activity_id": 625,
+     "label": "Jul 28",
+     "name": "Synthetic Evening ride"
+    },
+    {
+     "activity_id": 630,
+     "label": "Aug 1",
+     "name": "Synthetic Night ride"
+    }
+   ]
   },
   {
-   "activity_id": 371,
-   "date": "2026-09-22",
-   "label": "Sep 22",
-   "name": "Synthetic Evening ride",
-   "value": 154,
-   "display": "154 W",
-   "minutes": 60
+   "start": "2026-08-03",
+   "period": "Aug 3–9",
+   "in_progress": false,
+   "rides": [
+    {
+     "activity_id": 634,
+     "label": "Aug 4",
+     "name": "Synthetic Evening ride"
+    },
+    {
+     "activity_id": 637,
+     "label": "Aug 8",
+     "name": "Synthetic Morning ride"
+    }
+   ]
   },
   {
-   "activity_id": 373,
-   "date": "2026-09-26",
-   "label": "Sep 26",
-   "name": "Synthetic Morning ride",
-   "value": 147,
-   "display": "147 W",
-   "minutes": 112
+   "start": "2026-08-10",
+   "period": "Aug 10–16",
+   "in_progress": false,
+   "rides": [
+    {
+     "activity_id": 638,
+     "label": "Aug 11",
+     "name": "Synthetic Evening ride"
+    },
+    {
+     "activity_id": 641,
+     "label": "Aug 15",
+     "name": "Synthetic Morning ride"
+    }
+   ]
   },
   {
-   "activity_id": 377,
-   "date": "2026-10-03",
-   "label": "Oct 3",
-   "name": "Synthetic Morning ride",
-   "value": 147,
-   "display": "147 W",
-   "minutes": 74
+   "start": "2026-08-17",
+   "period": "Aug 17–23",
+   "in_progress": false,
+   "rides": [
+    {
+     "activity_id": 643,
+     "label": "Aug 18",
+     "name": "Synthetic Evening ride"
+    },
+    {
+     "activity_id": 645,
+     "label": "Aug 22",
+     "name": "Synthetic Morning ride"
+    }
+   ]
   },
   {
-   "activity_id": 380,
-   "date": "2026-10-10",
-   "label": "Oct 10",
-   "name": "Synthetic Morning ride",
-   "value": 153,
-   "display": "153 W",
-   "minutes": 68
+   "start": "2026-08-24",
+   "period": "Aug 24–30",
+   "in_progress": false,
+   "rides": [
+    {
+     "activity_id": 649,
+     "label": "Aug 29",
+     "name": "Synthetic Morning ride"
+    }
+   ]
   },
   {
-   "activity_id": 382,
-   "date": "2026-10-13",
-   "label": "Oct 13",
-   "name": "Synthetic Evening ride",
-   "value": 153,
-   "display": "153 W",
-   "minutes": 60
+   "start": "2026-08-31",
+   "period": "Aug 31–Sep 6",
+   "in_progress": false,
+   "rides": [
+    {
+     "activity_id": 651,
+     "label": "Sep 1",
+     "name": "Synthetic Evening ride"
+    },
+    {
+     "activity_id": 654,
+     "label": "Sep 5",
+     "name": "Synthetic Morning ride"
+    }
+   ]
   },
   {
-   "activity_id": 385,
-   "date": "2026-10-17",
-   "label": "Oct 17",
-   "name": "Synthetic Morning ride",
-   "value": 152,
-   "display": "152 W",
-   "minutes": 79
+   "start": "2026-09-07",
+   "period": "Sep 7–13",
+   "in_progress": false,
+   "rides": [
+    {
+     "activity_id": 655,
+     "label": "Sep 8",
+     "name": "Synthetic Evening ride"
+    },
+    {
+     "activity_id": 657,
+     "label": "Sep 12",
+     "name": "Synthetic Morning ride"
+    }
+   ]
   },
   {
-   "activity_id": 388,
-   "date": "2026-10-24",
-   "label": "Oct 24",
-   "name": "Synthetic Morning ride",
-   "value": 145,
-   "display": "145 W",
-   "minutes": 90
+   "start": "2026-09-14",
+   "period": "Sep 14–20",
+   "in_progress": false,
+   "rides": []
+  },
+  {
+   "start": "2026-09-21",
+   "period": "Sep 21–27",
+   "in_progress": false,
+   "rides": [
+    {
+     "activity_id": 662,
+     "label": "Sep 22",
+     "name": "Synthetic Evening ride"
+    },
+    {
+     "activity_id": 665,
+     "label": "Sep 26",
+     "name": "Synthetic Morning ride"
+    }
+   ]
+  },
+  {
+   "start": "2026-09-28",
+   "period": "Sep 28–Oct 4",
+   "in_progress": false,
+   "rides": [
+    {
+     "activity_id": 667,
+     "label": "Sep 29",
+     "name": "Synthetic Evening ride"
+    },
+    {
+     "activity_id": 669,
+     "label": "Oct 3",
+     "name": "Synthetic Morning ride"
+    }
+   ]
+  },
+  {
+   "start": "2026-10-05",
+   "period": "Oct 5–11",
+   "in_progress": false,
+   "rides": [
+    {
+     "activity_id": 673,
+     "label": "Oct 10",
+     "name": "Synthetic Morning ride"
+    }
+   ]
+  },
+  {
+   "start": "2026-10-12",
+   "period": "Oct 12–18",
+   "in_progress": false,
+   "rides": [
+    {
+     "activity_id": 676,
+     "label": "Oct 17",
+     "name": "Synthetic Morning ride"
+    }
+   ]
+  },
+  {
+   "start": "2026-10-19",
+   "period": "Oct 19–25",
+   "in_progress": false,
+   "rides": [
+    {
+     "activity_id": 678,
+     "label": "Oct 20",
+     "name": "Synthetic Evening ride"
+    },
+    {
+     "activity_id": 681,
+     "label": "Oct 24",
+     "name": "Synthetic Morning ride"
+    }
+   ]
+  },
+  {
+   "start": "2026-10-26",
+   "period": "Oct 26–Nov 1",
+   "in_progress": false,
+   "rides": [
+    {
+     "activity_id": 684,
+     "label": "Oct 31",
+     "name": "Synthetic Morning ride"
+    }
+   ]
+  },
+  {
+   "start": "2026-11-02",
+   "period": "Nov 2–8",
+   "in_progress": true,
+   "rides": []
   }
  ],
+ "series": [
+  {
+   "key": "zone2",
+   "label": "At zone 2 HR",
+   "available": true,
+   "reason": null,
+   "points": [
+    {
+     "start": "2026-05-11",
+     "value": 146.1,
+     "display": "146 W",
+     "trend": 145.9,
+     "minutes": 215
+    },
+    {
+     "start": "2026-05-18",
+     "value": 147.5,
+     "display": "148 W",
+     "trend": 145.7,
+     "minutes": 133
+    },
+    {
+     "start": "2026-05-25",
+     "value": 134.3,
+     "display": "134 W",
+     "trend": 144.8,
+     "minutes": 24
+    },
+    {
+     "start": "2026-06-01",
+     "value": 144.7,
+     "display": "145 W",
+     "trend": 144.2,
+     "minutes": 168
+    },
+    {
+     "start": "2026-06-08",
+     "value": 143.9,
+     "display": "144 W",
+     "trend": 144.4,
+     "minutes": 186
+    },
+    {
+     "start": "2026-06-15",
+     "value": null,
+     "display": null,
+     "trend": 145.9,
+     "minutes": null
+    },
+    {
+     "start": "2026-06-22",
+     "value": null,
+     "display": null,
+     "trend": 148.8,
+     "minutes": null
+    },
+    {
+     "start": "2026-06-29",
+     "value": 150.9,
+     "display": "151 W",
+     "trend": 149.5,
+     "minutes": 222
+    },
+    {
+     "start": "2026-07-06",
+     "value": 148.0,
+     "display": "148 W",
+     "trend": 149.2,
+     "minutes": 240
+    },
+    {
+     "start": "2026-07-13",
+     "value": 148.6,
+     "display": "149 W",
+     "trend": 149.1,
+     "minutes": 96
+    },
+    {
+     "start": "2026-07-20",
+     "value": 151.2,
+     "display": "151 W",
+     "trend": 149.2,
+     "minutes": 112
+    },
+    {
+     "start": "2026-07-27",
+     "value": 138.2,
+     "display": "138 W",
+     "trend": 149.6,
+     "minutes": 24
+    },
+    {
+     "start": "2026-08-03",
+     "value": 149.6,
+     "display": "150 W",
+     "trend": 150.7,
+     "minutes": 147
+    },
+    {
+     "start": "2026-08-10",
+     "value": 154.8,
+     "display": "155 W",
+     "trend": 151.7,
+     "minutes": 133
+    },
+    {
+     "start": "2026-08-17",
+     "value": 149.3,
+     "display": "149 W",
+     "trend": 152.3,
+     "minutes": 139
+    },
+    {
+     "start": "2026-08-24",
+     "value": 157.3,
+     "display": "157 W",
+     "trend": 152.5,
+     "minutes": 108
+    },
+    {
+     "start": "2026-08-31",
+     "value": 148.7,
+     "display": "149 W",
+     "trend": 152.3,
+     "minutes": 94
+    },
+    {
+     "start": "2026-09-07",
+     "value": 153.0,
+     "display": "153 W",
+     "trend": 151.9,
+     "minutes": 101
+    },
+    {
+     "start": "2026-09-14",
+     "value": null,
+     "display": null,
+     "trend": 151.4,
+     "minutes": null
+    },
+    {
+     "start": "2026-09-21",
+     "value": 152.3,
+     "display": "152 W",
+     "trend": 150.3,
+     "minutes": 153
+    },
+    {
+     "start": "2026-09-28",
+     "value": 146.6,
+     "display": "147 W",
+     "trend": 149.6,
+     "minutes": 139
+    },
+    {
+     "start": "2026-10-05",
+     "value": 150.1,
+     "display": "150 W",
+     "trend": 150.0,
+     "minutes": 72
+    },
+    {
+     "start": "2026-10-12",
+     "value": 152.4,
+     "display": "152 W",
+     "trend": 151.4,
+     "minutes": 64
+    },
+    {
+     "start": "2026-10-19",
+     "value": 154.2,
+     "display": "154 W",
+     "trend": 151.8,
+     "minutes": 133
+    },
+    {
+     "start": "2026-10-26",
+     "value": 147.6,
+     "display": "148 W",
+     "trend": 151.1,
+     "minutes": 88
+    },
+    {
+     "start": "2026-11-02",
+     "value": null,
+     "display": null,
+     "trend": null,
+     "minutes": null
+    }
+   ],
+   "latest_display": "148 W",
+   "latest_week": "2026-10-26",
+   "change": "+5 W since May 11",
+   "change_watts": 5
+  },
+  {
+   "key": "zone3",
+   "label": "At zone 3+ HR",
+   "available": true,
+   "reason": null,
+   "points": [
+    {
+     "start": "2026-05-11",
+     "value": 214.1,
+     "display": "214 W",
+     "trend": 211.5,
+     "minutes": 24
+    },
+    {
+     "start": "2026-05-18",
+     "value": 195.8,
+     "display": "196 W",
+     "trend": 207.0,
+     "minutes": 5
+    },
+    {
+     "start": "2026-05-25",
+     "value": 207.6,
+     "display": "208 W",
+     "trend": 204.0,
+     "minutes": 94
+    },
+    {
+     "start": "2026-06-01",
+     "value": 186.4,
+     "display": "186 W",
+     "trend": 202.9,
+     "minutes": 42
+    },
+    {
+     "start": "2026-06-08",
+     "value": 218.4,
+     "display": "218 W",
+     "trend": 204.3,
+     "minutes": 32
+    },
+    {
+     "start": "2026-06-15",
+     "value": null,
+     "display": null,
+     "trend": 208.0,
+     "minutes": null
+    },
+    {
+     "start": "2026-06-22",
+     "value": null,
+     "display": null,
+     "trend": 210.7,
+     "minutes": null
+    },
+    {
+     "start": "2026-06-29",
+     "value": 207.3,
+     "display": "207 W",
+     "trend": 212.5,
+     "minutes": 40
+    },
+    {
+     "start": "2026-07-06",
+     "value": 220.3,
+     "display": "220 W",
+     "trend": 215.1,
+     "minutes": 34
+    },
+    {
+     "start": "2026-07-13",
+     "value": null,
+     "display": null,
+     "trend": 217.3,
+     "minutes": null
+    },
+    {
+     "start": "2026-07-20",
+     "value": 221.6,
+     "display": "222 W",
+     "trend": 217.5,
+     "minutes": 34
+    },
+    {
+     "start": "2026-07-27",
+     "value": 213.8,
+     "display": "214 W",
+     "trend": 217.8,
+     "minutes": 94
+    },
+    {
+     "start": "2026-08-03",
+     "value": 241.0,
+     "display": "241 W",
+     "trend": 218.4,
+     "minutes": 19
+    },
+    {
+     "start": "2026-08-10",
+     "value": 203.6,
+     "display": "204 W",
+     "trend": 215.8,
+     "minutes": 5
+    },
+    {
+     "start": "2026-08-17",
+     "value": 214.5,
+     "display": "215 W",
+     "trend": 207.8,
+     "minutes": 31
+    },
+    {
+     "start": "2026-08-24",
+     "value": 157.2,
+     "display": "157 W",
+     "trend": 203.6,
+     "minutes": 13
+    },
+    {
+     "start": "2026-08-31",
+     "value": 217.0,
+     "display": "217 W",
+     "trend": 205.5,
+     "minutes": 33
+    },
+    {
+     "start": "2026-09-07",
+     "value": null,
+     "display": null,
+     "trend": 209.5,
+     "minutes": null
+    },
+    {
+     "start": "2026-09-14",
+     "value": null,
+     "display": null,
+     "trend": 211.9,
+     "minutes": null
+    },
+    {
+     "start": "2026-09-21",
+     "value": null,
+     "display": null,
+     "trend": 211.3,
+     "minutes": null
+    },
+    {
+     "start": "2026-09-28",
+     "value": 211.1,
+     "display": "211 W",
+     "trend": 211.1,
+     "minutes": 31
+    },
+    {
+     "start": "2026-10-05",
+     "value": null,
+     "display": null,
+     "trend": null,
+     "minutes": null
+    },
+    {
+     "start": "2026-10-12",
+     "value": null,
+     "display": null,
+     "trend": null,
+     "minutes": null
+    },
+    {
+     "start": "2026-10-19",
+     "value": null,
+     "display": null,
+     "trend": null,
+     "minutes": null
+    },
+    {
+     "start": "2026-10-26",
+     "value": null,
+     "display": null,
+     "trend": null,
+     "minutes": null
+    },
+    {
+     "start": "2026-11-02",
+     "value": null,
+     "display": null,
+     "trend": null,
+     "minutes": null
+    }
+   ],
+   "latest_display": "211 W",
+   "latest_week": "2026-09-28",
+   "change": "Same since May 11",
+   "change_watts": 0
+  },
+  {
+   "key": "weighted",
+   "label": "Weighted",
+   "available": true,
+   "reason": null,
+   "points": [
+    {
+     "start": "2026-05-11",
+     "value": 161.9,
+     "display": "162 W",
+     "trend": 165.4,
+     "minutes": 244
+    },
+    {
+     "start": "2026-05-18",
+     "value": 154.7,
+     "display": "155 W",
+     "trend": 168.8,
+     "minutes": 141
+    },
+    {
+     "start": "2026-05-25",
+     "value": 197.6,
+     "display": "198 W",
+     "trend": 172.5,
+     "minutes": 120
+    },
+    {
+     "start": "2026-06-01",
+     "value": 164.2,
+     "display": "164 W",
+     "trend": 171.9,
+     "minutes": 214
+    },
+    {
+     "start": "2026-06-08",
+     "value": 168.4,
+     "display": "168 W",
+     "trend": 169.6,
+     "minutes": 223
+    },
+    {
+     "start": "2026-06-15",
+     "value": null,
+     "display": null,
+     "trend": 168.4,
+     "minutes": null
+    },
+    {
+     "start": "2026-06-22",
+     "value": null,
+     "display": null,
+     "trend": 167.7,
+     "minutes": null
+    },
+    {
+     "start": "2026-06-29",
+     "value": 169.7,
+     "display": "170 W",
+     "trend": 166.5,
+     "minutes": 268
+    },
+    {
+     "start": "2026-07-06",
+     "value": 163.3,
+     "display": "163 W",
+     "trend": 166.0,
+     "minutes": 280
+    },
+    {
+     "start": "2026-07-13",
+     "value": 145.4,
+     "display": "145 W",
+     "trend": 170.1,
+     "minutes": 99
+    },
+    {
+     "start": "2026-07-20",
+     "value": 184.6,
+     "display": "185 W",
+     "trend": 179.3,
+     "minutes": 148
+    },
+    {
+     "start": "2026-07-27",
+     "value": 203.7,
+     "display": "204 W",
+     "trend": 183.5,
+     "minutes": 120
+    },
+    {
+     "start": "2026-08-03",
+     "value": 174.1,
+     "display": "174 W",
+     "trend": 178.5,
+     "minutes": 169
+    },
+    {
+     "start": "2026-08-10",
+     "value": 162.2,
+     "display": "162 W",
+     "trend": 170.7,
+     "minutes": 141
+    },
+    {
+     "start": "2026-08-17",
+     "value": 166.9,
+     "display": "167 W",
+     "trend": 166.2,
+     "minutes": 173
+    },
+    {
+     "start": "2026-08-24",
+     "value": 154.3,
+     "display": "154 W",
+     "trend": 165.5,
+     "minutes": 124
+    },
+    {
+     "start": "2026-08-31",
+     "value": 178.7,
+     "display": "179 W",
+     "trend": 165.9,
+     "minutes": 129
+    },
+    {
+     "start": "2026-09-07",
+     "value": 153.1,
+     "display": "153 W",
+     "trend": 164.1,
+     "minutes": 107
+    },
+    {
+     "start": "2026-09-14",
+     "value": null,
+     "display": null,
+     "trend": 161.0,
+     "minutes": null
+    },
+    {
+     "start": "2026-09-21",
+     "value": 158.9,
+     "display": "159 W",
+     "trend": 160.3,
+     "minutes": 161
+    },
+    {
+     "start": "2026-09-28",
+     "value": 164.1,
+     "display": "164 W",
+     "trend": 160.1,
+     "minutes": 173
+    },
+    {
+     "start": "2026-10-05",
+     "value": 147.0,
+     "display": "147 W",
+     "trend": 158.9,
+     "minutes": 74
+    },
+    {
+     "start": "2026-10-12",
+     "value": 165.5,
+     "display": "165 W",
+     "trend": 156.7,
+     "minutes": 68
+    },
+    {
+     "start": "2026-10-19",
+     "value": 153.6,
+     "display": "154 W",
+     "trend": 154.0,
+     "minutes": 139
+    },
+    {
+     "start": "2026-10-26",
+     "value": 145.0,
+     "display": "145 W",
+     "trend": 151.3,
+     "minutes": 90
+    },
+    {
+     "start": "2026-11-02",
+     "value": null,
+     "display": null,
+     "trend": null,
+     "minutes": null
+    }
+   ],
+   "latest_display": "145 W",
+   "latest_week": "2026-10-26",
+   "change": "−14 W since May 11",
+   "change_watts": -14
+  }
+ ],
+ "prompt": null,
  "ftp": {
-  "watts": 220,
-  "since": "2026-10-28"
+  "estimate": {
+   "value": 215,
+   "method": "heart rate",
+   "activity_id": null,
+   "explanation": "From your power at each heart rate over the last 6 weeks, read against your zones (threshold heart rate 165 bpm). Heat, fatigue, and caffeine shift it, so a test gives a better number."
+  },
+  "comparison": "5 W below your 220 W setting",
+  "setting_watts": 220,
+  "projection": null
  },
- "ftp_history": [
+ "zone2_target": {
+  "range": "123–166 W",
+  "share": "56–75% of FTP",
+  "basis": "From your 220 W FTP"
+ },
+ "tips": [
   {
-   "date": "2026-09-01",
-   "value": 240
+   "id": "add-quality",
+   "text": "No hard ride in 2 weeks. Add 3 × 10 minutes at 194–202 W once a week."
   },
   {
-   "date": "2026-10-28",
-   "value": 220
-  },
-  {
-   "date": "2026-10-28",
-   "value": 220
+   "id": "more-zone2",
+   "text": "Only 1.5 h a week at zone 2 heart rate. Add a 90-minute ride at 123–166 W."
   }
  ],
- "ftp_text": "FTP 220 W, set Oct 28 (entered by you).",
- "projection": {
-  "available": false,
-  "estimate_now": 142,
-  "text": "Your best 20-minute efforts have been flat or falling, so no gain is projected."
- },
- "definition": "Each point is one ride's average power: every recorded second with power, coasting included, pauses excluded. The projection extends the trend of your best 20-minute effort each week over the last 12 weeks, and FTP is taken as 95% of it.",
- "calculation_version": "cycling-trend-1"
+ "definition": "Each week pools every pedalling second of your rides, so long rides count for more than short ones. The first two lines are your average power while your heart rate was in that range. Zone 2 is 114–138 bpm; zone 3+ is 139 bpm and above. More power at the same heart rate means better aerobic fitness. Heart rate lags power, so the recovery straight after a hard effort counts toward zone 3+. Weighted is weighted power, pooled by time. Curves are smoothed across neighbouring weeks and don't extend past your data; tap the chart for a week's actual numbers.",
+ "calculation_version": "cycling-trend-2"
 }

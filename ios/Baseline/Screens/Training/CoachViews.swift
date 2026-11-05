@@ -1,4 +1,3 @@
-import Charts
 import SwiftUI
 
 enum ScheduleRoute: Hashable {
@@ -24,26 +23,28 @@ struct BluePill: View {
 
 // MARK: - Next session
 
-/// The next session in the athlete's usual week, with advice adjusted to recent training.
+/// The next session in the athlete's usual week, kept compact: what it is and
+/// the one number or line to aim for.
 struct NextSessionCard: View {
     @Environment(Session.self) private var session
     @State private var state: NextSessionState?
     @State private var failed = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.m) {
-            HStack(alignment: .firstTextBaseline) {
-                Eyebrow("Next session")
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            HStack(alignment: .center) {
+                Text(eyebrow).font(Typeface.caption).tracking(1).foregroundStyle(.inkMuted)
+                    .accessibilityAddTraits(.isHeader)
                 Spacer()
                 NavigationLink(value: ScheduleRoute.editWeek) {
                     HStack(spacing: Spacing.xs) {
-                        Image(systemName: "calendar").font(.system(size: 12, weight: .semibold))
+                        Image(systemName: "calendar").font(.system(size: 11, weight: .semibold))
                         Text("Edit schedule")
                     }
                     .font(Typeface.caption.weight(.medium))
                     .foregroundStyle(.ink)
-                    .padding(.horizontal, Spacing.m)
-                    .frame(height: 30)
+                    .padding(.horizontal, Spacing.s + 2)
+                    .frame(height: 26)
                     .overlay(Capsule().stroke(Color.chipBorder, lineWidth: 1))
                     .contentShape(.capsule)
                 }
@@ -51,7 +52,11 @@ struct NextSessionCard: View {
             }
             content
         }
-        .card(padding: Spacing.l)
+        .padding(.horizontal, Spacing.l)
+        .padding(.vertical, Spacing.m)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.surface, in: .rect(cornerRadius: Metrics.cardRadius))
+        .overlay(RoundedRectangle(cornerRadius: Metrics.cardRadius).stroke(.cardBorder, lineWidth: 1))
         .task(id: session.dataVersion) {
             do {
                 state = try await session.nextSession()
@@ -62,35 +67,20 @@ struct NextSessionCard: View {
         }
     }
 
+    private var eyebrow: String {
+        let day = state?.session?.dayLabel.map { " · \($0)" } ?? ""
+        return ("Next session" + day).uppercased()
+    }
+
     @ViewBuilder
     private var content: some View {
         if let state, let next = state.session {
-            let row = HStack(alignment: .top, spacing: Spacing.m) {
-                if let sport = SportView(rawValue: next.sport) { SportIcon(sport: sport, size: 34) }
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(next.when).font(Typeface.caption).foregroundStyle(Color.action)
-                    Text(next.title + (next.minutes.map { " · \($0) min" } ?? "")).font(Typeface.headline)
-                    if let advice = next.advice {
-                        Text(advice.capitalizedFirst + ".").font(Typeface.callout).foregroundStyle(.inkMuted)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
-                Spacer(minLength: 0)
-                if next.suggestsWorkout == true {
-                    Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.inkMuted)
-                        .padding(.top, Spacing.m)
-                }
-            }
             if next.suggestsWorkout == true {
-                NavigationLink(value: PlanRoute.nextWorkout) { row.contentShape(.rect) }
+                NavigationLink(value: PlanRoute.nextWorkout) { row(next, chevron: true).contentShape(.rect) }
                     .buttonStyle(.plain)
                     .accessibilityHint("Opens the suggested workout and why")
             } else {
-                row.accessibilityElement(children: .combine)
-            }
-            if let after = state.after, !after.isEmpty {
-                Text("Then: " + after.map { "\($0.when) \($0.title.lowercased())" }.joined(separator: ", "))
-                    .font(Typeface.caption).foregroundStyle(.inkMuted)
+                row(next, chevron: false).accessibilityElement(children: .combine)
             }
         } else if let state {
             Text(state.message ?? "Nothing scheduled.").font(Typeface.callout).foregroundStyle(.inkMuted)
@@ -101,6 +91,22 @@ struct NextSessionCard: View {
             // Text rather than a spinner: the card takes the per-pixel scroll blur,
             // which can't draw UIKit-backed views like ProgressView.
             Text("Finding your next session…").font(Typeface.callout).foregroundStyle(.inkMuted)
+        }
+    }
+
+    private func row(_ next: NextSessionState.Upcoming, chevron: Bool) -> some View {
+        HStack(alignment: .center, spacing: Spacing.m) {
+            if let sport = SportView(rawValue: next.sport) { SportIcon(sport: sport, size: 28) }
+            VStack(alignment: .leading, spacing: 1) {
+                Text(next.title + (next.minutes.map { " · \($0) min" } ?? "")).font(Typeface.callout).foregroundStyle(.inkMuted)
+                if let target = next.target {
+                    Text(target).font(Typeface.headline).monospacedDigit()
+                }
+            }
+            Spacer(minLength: 0)
+            if chevron {
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.inkMuted)
+            }
         }
     }
 }
@@ -139,92 +145,6 @@ struct OverviewCard: View {
             }
         }
         .task(id: "\(sport)-\(session.dataVersion)") { overview = try? await session.overview(sport: sport) }
-    }
-}
-
-// MARK: - Cycling power trend
-
-/// Average power ride by ride, against the FTP setting, then the FTP and its projection.
-struct PowerTrendSection: View {
-    @Environment(Session.self) private var session
-    @AppStorage("insights.powerTrend.range") private var range = "3m"
-    @State private var trend: PowerTrend?
-    @State private var problem: String?
-    @State private var selected: Int?
-
-    private struct Key: Hashable { let range: String; let version: Int }
-
-    var body: some View {
-        BlurStack(spacing: Spacing.m) {
-            if let trend {
-                HStack(alignment: .firstTextBaseline) {
-                    Text("Average power").font(Typeface.title2).accessibilityAddTraits(.isHeader)
-                    Spacer()
-                    Menu {
-                        ForEach(trend.ranges) { option in
-                            Button { range = option.key } label: {
-                                if option.key == trend.range { Label(option.label.capitalizedFirst, systemImage: "checkmark") }
-                                else { Text(option.label.capitalizedFirst) }
-                            }
-                        }
-                    } label: {
-                        HStack(spacing: Spacing.xs) {
-                            Text(trend.rangeLabel.capitalizedFirst)
-                            Image(systemName: "chevron.down").font(.footnote.weight(.semibold))
-                        }
-                        .font(Typeface.callout).foregroundStyle(Color.chartLine).frame(minHeight: Metrics.touch)
-                    }
-                }
-                .scrollBlur(.uniform)
-                if trend.points.isEmpty {
-                    Text("No rides with a power meter in the \(trend.rangeLabel).").foregroundStyle(.inkMuted)
-                        .card(padding: Spacing.l)
-                } else {
-                    DatedLineChart(
-                        points: trend.points.compactMap { point in
-                            DateText.day(point.date).map {
-                                DatedPoint(id: point.activityId, day: $0, value: point.value, display: point.display, label: point.label)
-                            }
-                        },
-                        unit: "W",
-                        allowsNegativeFloor: true,
-                        selected: $selected
-                    )
-                    .accessibilityLabel("Average power by ride, watts")
-                    if let point = trend.points.first(where: { $0.activityId == selected }) ?? trend.points.last {
-                        NavigationLink(value: point.activityId) {
-                            HStack {
-                                Text("\(point.label) · \(point.name): \(point.display)").font(Typeface.callout)
-                                Spacer()
-                                Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.inkMuted)
-                            }
-                            .contentShape(.rect)
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-                VStack(alignment: .leading, spacing: Spacing.xs) {
-                    Text(trend.ftpText).font(Typeface.headline)
-                    Text(trend.projection.text).font(Typeface.callout)
-                        .foregroundStyle(trend.projection.available ? Color.ink : Color.inkMuted)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                Text(trend.definition).font(Typeface.caption).foregroundStyle(.inkMuted)
-                    .fixedSize(horizontal: false, vertical: true)
-            } else if let problem {
-                FormAlert(message: problem)
-            } else {
-                ProgressView().frame(maxWidth: .infinity, minHeight: 200)
-            }
-        }
-        .task(id: Key(range: range, version: session.dataVersion)) {
-            do {
-                trend = try await session.powerTrend(range: range)
-                problem = nil
-            } catch {
-                problem = (error as? APIError ?? .unreachable).errorDescription
-            }
-        }
     }
 }
 

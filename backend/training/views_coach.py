@@ -112,9 +112,11 @@ def _context(user, settings, today, *, sport: str | None = None) -> overview.Con
         next_by_sport.setdefault(planned.sport, overview.NextUp(
             schedule.payload(day, planned, today)["when"], schedule.title(planned), planned.focus))
 
+    current_ftp, _ = planning.ftp_on(records, today)
     ctx = overview.Context(today=today, sessions=sessions, distance_unit=settings.distance_unit,
                            swim_unit=settings.swim_unit, weight_unit=settings.weight_unit,
-                           next_session=next_by_sport, ftp_set=bool(records))
+                           next_session=next_by_sport, ftp_set=bool(records),
+                           ftp=current_ftp.watts if current_ftp else None, threshold_hr=profile.threshold_hr)
     if sport in (None, "cycling") and records:
         decision = next_workout.recommend(planning.ride_facts(user, settings, today), today)
         workout = WORKOUTS[decision.workout_key]
@@ -122,10 +124,12 @@ def _context(user, settings, today, *, sport: str | None = None) -> overview.Con
                                workout.category in next_workout.HARD | {"sweet_spot"})
     if sport in (None, "strength"):
         unit = settings.weight_unit
+        lifts = exercise_sessions(user, settings)
         ctx.records = sorted(
-            (event for key, items in exercise_sessions(user, settings).items() if key in EXERCISES
+            (event for key, items in lifts.items() if key in EXERCISES
              for event in strength.record_timeline(EXERCISES[key], items, unit)),
             key=lambda event: event["date"], reverse=True)
+        ctx.lift_target = strength.next_lift_target(lifts, today, unit)
     if sport in (None, "running"):
         runs = [running.Run(a.id, local_date(a, settings), a.name, a.distance_m, a.timer_seconds, a.elapsed_seconds,
                             ((a.analysis_summary or {}).get("heart_rate") or {}).get("average"))
@@ -161,26 +165,35 @@ class NextSessionView(APIView):
             return Response({"status": "empty", "session": None, "message": "Nothing is scheduled in the next week."})
         day, planned = upcoming[0]
         session = schedule.payload(day, planned, today)
-        session["advice"] = overview.ADVICE[planned.sport](ctx)
+        # Only said when it isn't today, so the card can't read as today's session.
+        session["day_label"] = None if day == today else schedule.when(day, today)
+        session["target"] = overview.card_target(ctx, planned.sport)
         session["suggests_workout"] = planned.sport == "cycling" and ctx.ride_suggestion is not None
-        later = [schedule.payload(d, p, today) for d, p in upcoming[1:3]]
-        return Response({"status": "ready", "session": session, "after": later,
-                         "calculation_version": schedule.CALCULATION_VERSION})
+        return Response({"status": "ready", "session": session, "calculation_version": schedule.CALCULATION_VERSION})
 
 
 class PowerTrendView(APIView):
     def get(self, request):
-        range_key = request.query_params.get("range", "3m")
-        if range_key not in cycling_trend.RANGES:
-            return Response({"range": [f"Choose one of: {', '.join(cycling_trend.RANGES)}."]}, status=status.HTTP_400_BAD_REQUEST)
+        range_key = request.query_params.get("range", "6m")
+        if range_key not in cycling_trend.RANGE_WEEKS:
+            return Response({"range": [f"Choose one of: {', '.join(cycling_trend.RANGE_WEEKS)}."]}, status=status.HTTP_400_BAD_REQUEST)
         settings = settings_for(request.user)
         today = _today(settings)
+        threshold_hr = Profile.for_user(request.user).threshold_hr
+        records = list(FtpRecord.objects.filter(owner=request.user))
         rides = []
-        for a in Activity.objects.filter(owner=request.user, sport="cycling", analysis_summary__isnull=False):
-            power = (a.analysis_summary or {}).get("power") or {}
-            curve = power.get("curve") or {}
-            rides.append(cycling_trend.Ride(a.id, local_date(a, settings), a.name, power.get("average"),
-                                            curve.get("1200"), a.timer_seconds / 60 if a.timer_seconds else None))
+        for a in Activity.objects.filter(owner=request.user, sport="cycling"):
+            day = local_date(a, settings)
+            summary = a.analysis_summary or {}
+            power = summary.get("power") or {}
+            category = "unknown"
+            if (today - day).days < 28:  # only the tips look at how hard a ride was
+                ftp, _ = planning.ftp_on(records, day)
+                category = next_workout.classify(summary, ftp.watts if ftp else None, threshold_hr, a.timer_seconds)[0]
+            rides.append(cycling_trend.Ride(
+                a.id, day, a.name, a.timer_seconds / 60 if a.timer_seconds else None, (power.get("curve") or {}).get("1200"),
+                power.get("weighted"), power.get("known_s"), cycling_trend.parse_power_by_hr(summary), category))
         history = [(r.effective_date, r.watts, r.get_source_display())
-                   for r in sorted(FtpRecord.objects.filter(owner=request.user), key=lambda r: (r.effective_date, r.created_at))]
-        return Response(cycling_trend.build_trend(rides, today=today, range_key=range_key, ftp_history=history))
+                   for r in sorted(records, key=lambda r: (r.effective_date, r.created_at))]
+        return Response(cycling_trend.build_trend(rides, today=today, range_key=range_key, week_start=settings.week_start,
+                                                  threshold_hr=threshold_hr, ftp_history=history))
