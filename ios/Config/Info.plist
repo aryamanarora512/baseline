@@ -9,6 +9,11 @@
 	     server running on your Mac over Wi-Fi. Production builds use HTTPS on the internet. -->
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>During development, Baseline connects to the Baseline server running on your Mac over your Wi-Fi network.</string>
+	<!-- Voice is push-to-talk and recognised on the iPhone; audio is never sent anywhere. -->
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Baseline listens only while the microphone button is on, so you can tell your coach what's changed.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Baseline asks iOS to recognise your words on this iPhone only, so your voice stays here. It's never saved.</string>
 	<!-- Allows plain HTTP only to local addresses such as the Django dev server. -->
 	<key>NSAppTransportSecurity</key>
 	<dict>

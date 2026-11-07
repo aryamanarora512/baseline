@@ -1,5 +1,7 @@
 # Roadmap: progress charts and explainable training review
 
+> **Superseded by [BASELINE_2.md](BASELINE_2.md) from 5 November 2026.** This records what was planned and built before the pivot to a training coach. Its unbuilt increments may still be useful, but they're no longer the plan.
+
 Based on the plan of 19 October 2026. Each increment is built only after the previous one meets its acceptance gate. Nothing here is validated with athletes or coaches yet.
 
 ## Increment 1: working Progress screen *(built)*

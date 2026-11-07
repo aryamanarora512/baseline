@@ -4,6 +4,94 @@ Each entry records what we chose, why, and what would make us change it. Newest 
 
 ---
 
+### 054 · Progress answers "Am I moving toward my goals?" first
+**Chose (athlete's request, 5 Nov 2026):** the page opens with the training block as a row of moons, then one measure per goal with a plain verdict: improving, holding, slipping, maintained, or too early to say. The calendar, History, Analyze, and every sport chart follow. Each kind of goal gets the measure that answers it, such as pace at the same heart rate for running faster, or a lift at the same reps for maintaining.
+**Why:** Baseline now knows what the athlete is trying to do, so a sport-by-sport dashboard makes them work out the answer themselves.
+**Honesty:** there's no combined score. Thresholds are published in METRICS.md, too little data says so, and estimates name their method. Pace charts are flipped so up always means better, and the screen says so. Heat, hills, and sleep move these numbers too.
+**Spare time is free time:** the Plan tab says "3 h 15 min planned, 4 h 15 min free", with no gauge to fill. The budget is a limit, not a target.
+**Revisit:** real benchmarks, such as a 5K, once saved benchmarks exist.
+
+### 053 · Voice runs on the iPhone, and refuses to use a server
+**Chose:** push-to-talk with `SFSpeechRecognizer` and `requiresOnDeviceRecognition`. If a device can't recognise speech by itself, the app says so and offers typing. Replies can be spoken by iOS's own voice. No audio is saved or sent, and only the edited text goes to Baseline's server.
+**Why:** your rule was never to send audio silently to a third party. It also removes the upload step that makes voice slow.
+**Known problem:** iOS's own permission prompt for this API says speech data "will be sent to Apple". That's Apple's fixed wording, shown before any request is made. It sits badly next to what the app is doing, so the app's own line explains on-device recognition. Apple's newer `SpeechAnalyzer` (iOS 26) is described as entirely on device and its session mentions only the microphone permission, so it may remove that prompt.
+**Not verified:** the simulator can't recognise speech on-device, so only the refusal path has been seen working. Listening, the sphere's reaction to voice, and spoken replies need a real iPhone.
+**Revisit:** move to `SpeechAnalyzer` on iOS 26 and later after the first test on the athlete's phone.
+
+### 052 · The writeup's realtime stack: what was used and what wasn't
+**Adopted:** three layers (speech, model, voice) and a schema between the model and the app.
+**Not adopted:**
+- WebSockets, FastAPI, or LiveKit: the slow step they avoid is uploading audio, which on-device speech removes. A second backend also breaks the "no microservices" rule. Reconsider only for hands-free conversation mid-ride.
+- Gemini Live: sends audio to Google, the free tier's data can be used to improve Google's products, and it skips the editable transcript.
+- Canary-Qwen: built on NVIDIA's NeMo, and this Mac has no NVIDIA GPU.
+- Its example of a model editing the database and saying "Done!": that breaks "never silently rewrite the plan", and it would throw away the approval moment.
+**Kept for later:** Kokoro-82M (Apache 2.0) as a nicer voice, decided by ear once voice works on a phone.
+**Where the model lives:** on the server, so each iPhone stores nothing. The athlete's iPhone 14 Plus can't run Apple Intelligence, so Apple's on-device and Private Cloud Compute models aren't options for that phone. They remain a future option for iPhone 15 Pro and later, which is why tools and validation stay on Django.
+**Revisit:** deployment. A model on this Mac only works while the Mac is reachable. A deployed server needs its own model or a hosted one, which is a cost decision for the athlete.
+
+### 051 · The coach understands with rules first, then `qwen3:8b` in a fixed form
+**Measured, not assumed.** `manage.py coach_eval` scores understanding on real sentences. It was tuned on 48 and then, once only, run on 31 held back from tuning:
+
+| Approach | Tuning set | Held back | Wrong change proposed (held back) | Median | Slowest |
+| --- | --- | --- | --- | --- | --- |
+| Tool calling, `qwen3:8b` (first attempt) | 33/48 | not run | not run | 1.4 s | 14 s |
+| Tool calling, `llama3.2:3b` (first attempt) | 26/48 | not run | not run | 1.0 s | 6.2 s |
+| Rules alone | 43/48 | 25/31 | 0 | instant | instant |
+| Fixed form, `llama3.2:3b` | 35/48 | not run | not run | 0.4 s | 3.8 s |
+| Fixed form, `qwen3:8b` | 45/48 | 31/31 | 0 | 0.95 s | 8.8 s |
+| **Rules, then fixed-form `qwen3:8b`** | **48/48** | **31/31** | **0** | **instant** | **1.5 s** |
+
+**Why not native tool calling:** the model often answered in words instead, saying "I'll make it easier" without calling anything. That's the failure your spec forbids, and it can't happen when Ollama holds the answer to a schema.
+**Why rules first:** clear sentences answer instantly and can't be misread by a model, and rules ask when unsure. The model takes what they can't place, so it's only used when it's needed. Rules were also the better first baseline: they beat both models until the form changed.
+**A model's words rarely reach the athlete.** Everything it decides becomes one checked action, and the reply comes from the rules. The one exception is a general training question, whose answer can't contain any number that wasn't in what it was given.
+**Spec's tool names:** `get_*` tools turned out unnecessary because the facts go in up front and answers come from real data. `save_approved_plan_change` is deliberately not available to the model at all: only the athlete's tap reaches it.
+**Limits of this evidence:** 79 sentences written by one person in the same voice, against one scenario. Real people will be messier. The first answer after loading takes about 7 seconds; the rest take about a second.
+**Revisit:** when real sentences exist, add them to the set before changing anything. Newer small models on Ollama's list haven't been assessed.
+
+### 050 · Changing the plan: say it or drag it, see it, approve it, undo it
+**Chose:** `plan_changes.py`, pure and deterministic, is the only place a saved week changes. Saying something and dragging a block both produce the same proposal: the week as it is, then blocks gliding to where they'd go, one or two sentences on the compromise, Approve or Not now, and Undo afterwards.
+**Rules:** finished and past sessions never change. Sessions move only within their week, to a day still to come. Hard or long sessions are protected first. Lost time isn't made up, and the explanation says so.
+**Checked twice:** every change passes `validate` when proposed and again when approved. If the plan changed in between, nothing is applied.
+**Undo is exact:** each proposal stores the session's fields before and after. On a real plan, approve then undo matched a snapshot field for field.
+**Kept:** one line of what was asked, and the change. Conversations themselves aren't stored.
+**Revisit:** moves between weeks, and undoing a replaced plan.
+
+### 049 · The design: everything rises from a line, and the sky is the state
+**Chose (athlete's concepts and the tides reference, 5 Nov 2026):** Today has one sky. It's day while training is left and night once it's done or on a rest day. Marking a session done turns day into night. The week is a moon whose phase is sessions done ÷ sessions planned, so it's full when the week is. Workouts stand on a thin line, which is also the brand: a baseline. Labels and hairlines follow the reference, with the moon sitting over the lines. The coach is a turning wireframe sphere that's one tap away on every tab.
+**Why:** these are the moments people remember, and each one is real data. Nothing here is decoration: the sky, the moon, and the shape all come from the plan. Marking something done gets a change you can feel, without a streak to protect or a score to chase.
+**Accessibility:** every animation respects Reduce Motion, and colour is never the only cue.
+**Not done:** the "day" sky doesn't follow the real time of day, and Today doesn't page between days.
+**Revisit:** a page per upcoming day, as in the reference, and a real listening animation check on a phone.
+
+### 048 · Direction for the coach and voice (built, see 051–053)
+**Chose (5 Nov 2026):** Ollama on the Mac behind a provider interface, called only by Django, with the model limited to reading through allow-listed tools and asking for changes through proposals. For voice, Apple's on-device speech recognition first, not Whisper.
+**Why:** this keeps authentication and validation in one place, and a model failure can't touch scheduling. On-device recognition means audio never leaves the phone and there's nothing to download. The brief suggested browser recording and Whisper because it assumed a web app; this is a native one.
+**Revisit:** Whisper if on-device accuracy on workout language isn't good enough. The model question when the API is deployed, since a model on this Mac only works while this Mac is reachable. See [BASELINE_2.md](BASELINE_2.md).
+
+### 047 · A plan is saved as dated sessions with copied structure; new plans replace, never edit
+**Chose:** `PlannedSession` rows copy their structure out of the template library. Building a new plan marks the old one `replaced` and keeps every row. A proposal endpoint computes a week and saves nothing; a separate call commits it in one transaction. Whether a session counts as done or missed is worked out when it's read: a recorded activity of that sport on that day completes it, and a past session with nothing recorded is missed.
+**Why:** changing a template later can't silently rewrite a plan someone already saw. Keeping old plans makes undo possible (the coach needs it). Separating proposal from commit is the same shape the coach will use. Working out state on read means a GET never writes, and an imported ride counts without a separate step.
+**Mark done creates no activity:** it records only what the athlete said, so the analytics never gain sessions that weren't recorded.
+**Revisit:** storing the match between a session and an activity if two sessions of one sport in a day start needing it.
+
+### 046 · The planner is deterministic rules plus an exhaustive search, not a solver
+**Chose:** `planner.py` has five plain steps: how many sessions, which ones, how long, which days, which weeks. For days, it scores every arrangement and takes the lowest penalty. A week has at most 5,040 arrangements.
+**Why:** the brief says deterministic first, with OR-Tools only if justified. With at most seven days it isn't justified: exhaustive search is simple, always finds the best arrangement under its scoring, needs no dependency, and every rule can be explained in an interview or to an athlete.
+**Conservative on purpose:** at most one session more than the athlete does now, no hard sessions for beginners, the budget is a limit rather than a target, and sessions grow past their usual length only for people already training that often. Missed sessions are never made up. Nothing claims the week is the best one for a person. **No coach has reviewed these rules.**
+**Revisit:** a solver if per-day time limits, double days, and shared constraints make the search too large or the penalties unmanageable.
+
+### 045 · Four tabs; History and Analyze move under Progress; a plan takes priority over the usual week
+**Chose:** Today, Plan, Progress, Profile. Activities and Analyze become links on Progress, so nothing is lost. When a plan exists, the overview and next session read from it; otherwise, the usual week still applies.
+**Why:** the brief asks for four destinations with one clear purpose each. Two schedules that could disagree would be worse than either one alone, so one has priority. The usual week also prefills the new setup, so existing schedules aren't wasted.
+**Revisit:** remove `WeeklySession` once no account depends on it.
+
+### 044 · Baseline 2.0 evolves the existing app on a branch
+**Chose (athlete's request, 5 Nov 2026):** pivot to a coach for recreational athletes, on the `baseline-2.0` branch, after a checkpoint commit and a copy of the database. New data goes in new tables through a reversible migration, tested forwards and backwards on a copy of the real database. V1 plans running, cycling, and weightlifting; swimming and triathlon analytics stay but aren't planned.
+**Why:** the accounts, imports, and analytics work and have tests. Rebuilding would lose all of that. New tables can't damage existing rows, and the sport is stored as a string, so another sport needs only templates and a sequence.
+**Added to the catalog:** goblet squat, dumbbell Romanian deadlift, dumbbell row, push-up, and split squat (`exercises-2`), so a plan can be followed without a barbell. The existing exercises are unchanged.
+**Export format 5** now includes setup, goals, availability, and plans.
+**Revisit:** merge to `main` once the slice has been used for a while.
+
 ### 043 · Cycling power as smooth curves by heart-rate zone
 **Chose (athlete's request, 4 Nov 2026):** the cycling tab's chart becomes one combined graph: average power at zone 2 heart rate, average power at zone 3+ heart rate, and weighted power as a wash behind them. Toggles work like Desmos: filled circle shown, hollow hidden, and the choice is remembered. Below it: an FTP estimate, the zone 2 target, and up to two tips. This replaces average power per ride.
 **Why:** power at a fixed heart rate is the clearest sign of aerobic fitness, and it separates easy from hard riding, which a plain average mixes together.
@@ -273,4 +361,7 @@ MHR is a new profile field.
 - Locally (DEBUG on), rate limits use the in-process cache, so they reset when the server restarts. Deployed, they use the database cache (decision 031).
 - Email is printed to the server console. No real email is sent until SMTP settings are configured.
 - The API isn't deployed yet: it runs only on the development Mac. See docs/DEPLOYMENT.md.
+- No coach has reviewed the planner's rules, the change rules, or the session library.
+- The coach's model runs on the development Mac. Away from it, the coach falls back to rules and says so.
+- Voice hasn't been tried on a real iPhone yet.
 - The Garmin and Wahoo help links in the app couldn't be fetched automatically (both sites block bots). Check them by hand before a pilot.

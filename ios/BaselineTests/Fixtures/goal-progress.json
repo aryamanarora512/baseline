@@ -1,0 +1,243 @@
+{
+ "status": "ready",
+ "goals": [
+  {
+   "sport": "running",
+   "role": "primary",
+   "kind": "faster",
+   "goal_label": "Run faster",
+   "role_label": "PRIMARY GOAL · RUNNING",
+   "title": "Pace at the same heart rate",
+   "value": null,
+   "caption": "Needs runs with heart rate",
+   "change": null,
+   "verdict": "too_early",
+   "verdict_label": "Too early to say",
+   "lower_is_better": true,
+   "points": [],
+   "definition": "Moving pace on your runs in your most common 10-bpm heart-rate band, combined by total time and distance. Higher on the chart is faster.",
+   "evidence": null
+  },
+  {
+   "sport": "strength",
+   "role": "secondary",
+   "kind": "stronger",
+   "goal_label": "Get stronger",
+   "role_label": "SECONDARY GOAL · WEIGHTLIFTING",
+   "title": "Squat · estimated 1RM",
+   "value": "234.3 lb",
+   "caption": "in the last 4 weeks",
+   "change": null,
+   "verdict": "too_early",
+   "verdict_label": "Too early to say",
+   "lower_is_better": false,
+   "points": [
+    {
+     "week": "2026-08-17",
+     "value": null,
+     "trend": null,
+     "display": null
+    },
+    {
+     "week": "2026-08-24",
+     "value": null,
+     "trend": null,
+     "display": null
+    },
+    {
+     "week": "2026-08-31",
+     "value": null,
+     "trend": null,
+     "display": null
+    },
+    {
+     "week": "2026-09-07",
+     "value": null,
+     "trend": null,
+     "display": null
+    },
+    {
+     "week": "2026-09-14",
+     "value": null,
+     "trend": null,
+     "display": null
+    },
+    {
+     "week": "2026-09-21",
+     "value": null,
+     "trend": null,
+     "display": null
+    },
+    {
+     "week": "2026-09-28",
+     "value": null,
+     "trend": null,
+     "display": null
+    },
+    {
+     "week": "2026-10-05",
+     "value": null,
+     "trend": null,
+     "display": null
+    },
+    {
+     "week": "2026-10-12",
+     "value": null,
+     "trend": null,
+     "display": null
+    },
+    {
+     "week": "2026-10-19",
+     "value": null,
+     "trend": null,
+     "display": null
+    },
+    {
+     "week": "2026-10-26",
+     "value": null,
+     "trend": null,
+     "display": null
+    },
+    {
+     "week": "2026-11-02",
+     "value": 106.29,
+     "trend": 106.29,
+     "display": "234.3 lb"
+    }
+   ],
+   "definition": "Epley's formula, weight × (1 + reps ÷ 30), on your best set of 10 reps or fewer. It's an estimate, not a lift you did. Bodyweight moves count reps instead.",
+   "evidence": null
+  },
+  {
+   "sport": "cycling",
+   "role": "maintain",
+   "kind": "",
+   "goal_label": "Keep riding",
+   "role_label": "MAINTAIN · CYCLING",
+   "title": "Riding time per week",
+   "value": null,
+   "caption": "Nothing recorded lately",
+   "change": null,
+   "verdict": "too_early",
+   "verdict_label": "Too early to say",
+   "lower_is_better": false,
+   "points": [
+    {
+     "week": "2026-08-17",
+     "value": null,
+     "trend": null,
+     "display": null
+    },
+    {
+     "week": "2026-08-24",
+     "value": null,
+     "trend": null,
+     "display": null
+    },
+    {
+     "week": "2026-08-31",
+     "value": null,
+     "trend": null,
+     "display": null
+    },
+    {
+     "week": "2026-09-07",
+     "value": null,
+     "trend": null,
+     "display": null
+    },
+    {
+     "week": "2026-09-14",
+     "value": null,
+     "trend": null,
+     "display": null
+    },
+    {
+     "week": "2026-09-21",
+     "value": null,
+     "trend": null,
+     "display": null
+    },
+    {
+     "week": "2026-09-28",
+     "value": null,
+     "trend": null,
+     "display": null
+    },
+    {
+     "week": "2026-10-05",
+     "value": null,
+     "trend": null,
+     "display": null
+    },
+    {
+     "week": "2026-10-12",
+     "value": null,
+     "trend": null,
+     "display": null
+    },
+    {
+     "week": "2026-10-19",
+     "value": null,
+     "trend": null,
+     "display": null
+    },
+    {
+     "week": "2026-10-26",
+     "value": null,
+     "trend": null,
+     "display": null
+    },
+    {
+     "week": "2026-11-02",
+     "value": null,
+     "trend": null,
+     "display": null
+    }
+   ],
+   "definition": "Average riding time per week over the last 4 weeks. It counts as maintained at 80% or more of the 4 weeks before.",
+   "evidence": null
+  }
+ ],
+ "block": {
+  "week": 1,
+  "of": 4,
+  "weeks": [
+   {
+    "done": 0,
+    "planned": 2,
+    "phase": 0.0,
+    "number": 1,
+    "current": true,
+    "recovery": false
+   },
+   {
+    "done": 0,
+    "planned": 5,
+    "phase": 0.0,
+    "number": 2,
+    "current": false,
+    "recovery": false
+   },
+   {
+    "done": 0,
+    "planned": 5,
+    "phase": 0.0,
+    "number": 3,
+    "current": false,
+    "recovery": false
+   },
+   {
+    "done": 0,
+    "planned": 5,
+    "phase": 0.0,
+    "number": 4,
+    "current": false,
+    "recovery": true
+   }
+  ],
+  "done": 0,
+  "planned": 17
+ },
+ "calculation_version": "goals-1"
+}

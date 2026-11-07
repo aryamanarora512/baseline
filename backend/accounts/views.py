@@ -172,13 +172,14 @@ class AccountExportView(APIView):
     """Everything stored about the signed-in account, as a downloadable JSON file."""
 
     def get(self, request):
-        from training.serializers import ActivitySerializer  # training depends on accounts, not the reverse
+        from training.plan_service import export_payload  # training depends on accounts, not the reverse
+        from training.serializers import ActivitySerializer
         from training.views import settings_for
 
         activities = request.user.activities.select_related("source_file").prefetch_related("sets").order_by("started_at")
         payload = {
             "format": "baseline-export",
-            "format_version": 4,
+            "format_version": 6,
             "exported_at": timezone.now(),
             "units_note": "Raw values are metres, seconds, and kilograms; 'display' fields use your profile's units.",
             "account": {"email": request.user.email, "date_joined": request.user.date_joined},
@@ -193,6 +194,7 @@ class AccountExportView(APIView):
             "recommendations": list(request.user.recommendations.order_by("created_at").values(
                 "created_at", "for_date", "engine_version", "rule_id", "workout_key", "alternatives", "evidence",
                 "response", "chosen_workout_key", "responded_at")),
+            **export_payload(request.user),
         }
         response = Response(payload)
         response["Content-Disposition"] = 'attachment; filename="baseline-export.json"'

@@ -24,13 +24,29 @@ struct BluePill: View {
 // MARK: - Next session
 
 /// The next session in the athlete's usual week, kept compact: what it is and
-/// the one number or line to aim for.
+/// the one number or line to aim for. Shown until there's a plan, and only if a
+/// usual week was set up before plans existed.
 struct NextSessionCard: View {
     @Environment(Session.self) private var session
     @State private var state: NextSessionState?
     @State private var failed = false
 
     var body: some View {
+        // A VStack rather than a Group: an empty Group is no view at all, and its task would stop.
+        VStack(spacing: 0) {
+            if state?.status != "no_schedule" { card }
+        }
+        .task(id: session.dataVersion) {
+            do {
+                state = try await session.nextSession()
+                failed = false
+            } catch {
+                failed = true
+            }
+        }
+    }
+
+    private var card: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
             HStack(alignment: .center) {
                 Text(eyebrow).font(Typeface.caption).tracking(1).foregroundStyle(.inkMuted)
@@ -57,14 +73,6 @@ struct NextSessionCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.surface, in: .rect(cornerRadius: Metrics.cardRadius))
         .overlay(RoundedRectangle(cornerRadius: Metrics.cardRadius).stroke(.cardBorder, lineWidth: 1))
-        .task(id: session.dataVersion) {
-            do {
-                state = try await session.nextSession()
-                failed = false
-            } catch {
-                failed = true
-            }
-        }
     }
 
     private var eyebrow: String {

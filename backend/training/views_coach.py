@@ -14,7 +14,7 @@ from rest_framework.views import APIView
 
 from accounts.models import Profile
 
-from . import cycling_trend, effort, next_workout, overview, planning, running, schedule, strength
+from . import cycling_trend, effort, next_workout, overview, plan_service, planning, running, schedule, strength
 from .exercises import EXERCISES
 from .models import Activity, FtpRecord, WeeklySession
 from .progress import local_date, pool_context
@@ -32,6 +32,12 @@ def _today(settings):
 def _template(user) -> list[schedule.Planned]:
     return [schedule.Planned(s.weekday, s.position, s.sport, s.focus, s.minutes, s.time_of_day)
             for s in WeeklySession.objects.filter(owner=user)]
+
+
+def _upcoming(user, today, done_today) -> list[tuple]:
+    """The next sessions: from the active plan when there is one, otherwise the usual week."""
+    from_plan = plan_service.upcoming_planned(user, today, done_today)
+    return from_plan if from_plan is not None else schedule.upcoming(_template(user), today, done_today)
 
 
 def _template_payload(user) -> dict:
@@ -106,7 +112,7 @@ def _context(user, settings, today, *, sport: str | None = None) -> overview.Con
             active_swim_s=a.active_swim_seconds, pace_distance_m=a.pace_distance_m, pool=context[0] if context else None))
 
     done_today = Counter(s.sport for s in sessions if s.local_date == today)
-    upcoming = schedule.upcoming(_template(user), today, done_today)
+    upcoming = _upcoming(user, today, done_today)
     next_by_sport: dict[str, overview.NextUp] = {}
     for day, planned in upcoming:
         next_by_sport.setdefault(planned.sport, overview.NextUp(
@@ -154,13 +160,13 @@ class NextSessionView(APIView):
     def get(self, request):
         settings = settings_for(request.user)
         today = _today(settings)
-        has_schedule = WeeklySession.objects.filter(owner=request.user).exists()
+        has_schedule = WeeklySession.objects.filter(owner=request.user).exists() or plan_service.active_plan(request.user)
         if not has_schedule:
             return Response({"status": "no_schedule", "session": None,
                              "message": "Set up your usual week and your next session will show here."})
         ctx = _context(request.user, settings, today)
         done_today = Counter(s.sport for s in ctx.sessions if s.local_date == today)
-        upcoming = schedule.upcoming(_template(request.user), today, done_today)
+        upcoming = _upcoming(request.user, today, done_today)
         if not upcoming:
             return Response({"status": "empty", "session": None, "message": "Nothing is scheduled in the next week."})
         day, planned = upcoming[0]

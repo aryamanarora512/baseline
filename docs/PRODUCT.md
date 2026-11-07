@@ -1,5 +1,7 @@
 # Baseline — product brief
 
+> **Superseded by [BASELINE_2.md](BASELINE_2.md) from 5 November 2026.** Baseline is now a training coach for recreational athletes. This brief is kept as the record of the original product.
+
 *Working title, not a checked or registered name. Last updated 17 October 2026.*
 
 Everything in this document is a **hypothesis to validate**. No interviews, pilot users, or results exist yet.

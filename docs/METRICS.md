@@ -180,6 +180,51 @@ Three weekly lines on one chart, each of which can be hidden. Computed from each
 | FTP projection | A least-squares line through each week's best 20-minute power over the last 12 weeks, at least 4 weeks with an effort, extended 6 weeks; FTP ≈ 95% of it. Shown only when rising at over 0.5 W a week and no steeper than 8% in 6 weeks. A trend, not a prediction. |
 | Tips | Up to two, the first that apply, in order: too few rides (under 6 in 4 weeks); too many hard rides (over half of at least 3 in 2 weeks); no hard ride in 2 weeks; under 2 h a week at zone 2 heart rate; FTP setting 5% or more from the estimate; zone 2 power down 5 W or up 3 W; otherwise, keep going. **Product heuristics, not reviewed by a coach.** |
 
+## Training plan (planner-1, templates-1)
+
+Built by `training/planner.py` from the saved setup. It's deterministic, and every plan stores what it was given (`inputs`), what it assumed, and what it left out. These are conservative defaults, not a claim that the week is the best one for a person, and no coach has reviewed them.
+
+- **Sessions a week:** one more than recent training, between 2–3 for someone just starting, 3–5 for someone training regularly, and 3–6 for someone experienced. Never more than the days available. Every chosen sport gets one if the days allow.
+- **Recent training** is what the athlete entered. If they aren't sure, it's their recorded sessions over the last 4 weeks, and if there are none, an assumption labelled as one.
+- **Sharing sessions:** one per sport in goal order, then by weight ÷ (sessions so far + 1), with primary 3, secondary 2, and maintain 1. A maintained sport gets one session.
+- **Hard sessions a week:** none for someone just starting, at most 1 for someone training regularly, and at most 2 for someone experienced.
+- **Length:** each session starts at its minimum, then grows to its usual length in priority order until the budget runs out. If even the minimums don't fit, the lowest-priority sessions are dropped, and the plan says so. Past the usual length only for athletes whose recent training is at least the planned number of sessions. Beginners' usual length is 75% of the standard one. The budget and the longest-session setting are never exceeded.
+- **Days:** every arrangement of sessions on available days is scored, and the lowest penalty wins (hard next to hard 100, hard next to long 60, lifting next to lifting 30, long next to long 20, lifting the day before hard or long 8, same endurance sport on neighbouring days 6, long on a weekday when a weekend day is free 4). Sunday counts as next to Monday. Ties take the first arrangement, so results are stable.
+- **Weeks:** four. The first three are the same. In the fourth, hard sessions become easy, other sessions run at 70% of their length (never below the minimum), and lifts lose one set. A plan started midweek begins with what's left of that week. Missed sessions are never made up.
+- **Effort** is how a block should feel, from 1 (very easy) to 5 (very hard). It's a description, not a measurement.
+- **Ride targets** are shown in watts only when an FTP is set. Runs go by feel, since Baseline doesn't calculate running zones yet.
+- **Lift targets** come only from logged sets, using the double-progression rule above. An exercise with no history shows no target.
+- **State:** a session is completed if the athlete said so or a recorded activity of that sport exists that day (one activity per session), skipped if they said so, and missed if its date has passed with neither.
+
+## Changing a week (plan_changes)
+
+Every change is worked out by `training/plan_changes.py`, whoever asked for it. Nothing applies until the athlete approves.
+
+- **No training on a day:** the session moves to the free usual day still to come that fits the spacing rules best, nearest first among equals. With no free day, a hard or long session takes an easy session's slot (a run or ride gives way before a lift) and that session drops out. An easy session just drops out.
+- **Limited time on a day:** a session that can run that short does. One that can't trades places with a session that can, moves to a free day, becomes its easy version, or as a last resort drops out, in that order.
+- **Moving a named session:** to a free day, or swapping with what's there. The athlete asked, so side-by-side hard sessions are allowed, and the explanation says what that costs. Blocked days and finished sessions are still refused.
+- **Easier:** hard becomes that sport's easy session. A lift loses a set. Anything else is 25% shorter, down to its minimum.
+- **Limited time this week:** easy runs and rides are cut first, then lifts, then long sessions, then hard ones. If trimming isn't enough, sessions drop out in the same order.
+- **Always:** only sessions still to come can change, and only within their week. Time that's lost is never added elsewhere. A change can't exceed the weekly time, put two sessions on one day, or use a length outside a session's range. An approved "no training" or time limit is remembered for that date.
+
+## Goals (goals-1)
+
+One measure per goal, from recorded training only, chosen by `training/goal_progress.py`. There's no combined score. Unless noted, the last 4 weeks are compared with the 4 before. Curves pool neighbouring weeks with a Gaussian kernel (1.25 weeks) and never run past the data.
+
+| Goal | Measure | Verdict |
+| --- | --- | --- |
+| Run faster | Moving pace in your most common 10-bpm heart-rate band, earlier runs against later runs in the last 3 months | 3 s per km or mile either way counts as a change |
+| Run further | Longest run by distance | Above +5% improving, below −5% slipping |
+| Ride further | Longest ride by moving time, so indoor rides count | Above +5% improving, below −5% slipping |
+| Ride stronger | Power at zone 2 heart rate, or weighted power without a threshold heart rate | 3 W either way |
+| Get stronger | Your most logged loaded lift: estimated 1RM by Epley on sets of 10 reps or fewer (most reps at body weight for bodyweight moves) | 2% either way |
+| Keep running or riding | Average time per week | Maintained at 80% or more of the 4 weeks before |
+| Keep lifting | Heaviest weight at your usual reps, latest session against the 8 weeks before | Maintained at 97.5% or more |
+
+Too little data gives "Too early to say" rather than a guess. Heat, hills, sleep, and equipment move these numbers too.
+
+**Block moons:** a moon's phase is sessions done ÷ sessions planned that week. Dropped and skipped sessions don't count against it.
+
 ## Not yet calculated
 
 Saved benchmarks, running routes, weekly training-load trends (including lifting in weekly totals), and weekly review observations. See [ROADMAP.md](ROADMAP.md). Nothing on the Progress screen estimates any of these.

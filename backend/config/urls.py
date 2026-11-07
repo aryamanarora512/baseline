@@ -7,5 +7,6 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/", include(api_urlpatterns)),
     path("api/", include("training.urls")),
+    path("api/", include("coach.urls")),
     *page_urlpatterns,
 ]

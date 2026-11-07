@@ -1,0 +1,269 @@
+{
+ "status": "ready",
+ "plan": {
+  "id": 4,
+  "start_date": "2026-11-05",
+  "end_date": "2026-11-29",
+  "budget_minutes": 300,
+  "budget_label": "5 h",
+  "assumptions": [
+   "You train about 4 times a week, as you said.",
+   "One hard session a week."
+  ],
+  "notes": [
+   "3 h 35 min planned. The other 1 h 25 min of your week stays free."
+  ],
+  "planner_version": "planner-1"
+ },
+ "week": {
+  "start": "2026-11-02",
+  "end": "2026-11-08",
+  "title": "This week",
+  "planned_minutes": 85,
+  "planned_label": "1 h 25 min",
+  "free_label": "3 h 35 min",
+  "previous": null,
+  "next": "2026-11-09",
+  "recovery_week": false,
+  "days": [
+   {
+    "date": "2026-11-02",
+    "weekday": 0,
+    "name": "Monday",
+    "is_today": false,
+    "blocked": false,
+    "limit_minutes": null,
+    "sessions": []
+   },
+   {
+    "date": "2026-11-03",
+    "weekday": 1,
+    "name": "Tuesday",
+    "is_today": false,
+    "blocked": false,
+    "limit_minutes": null,
+    "sessions": []
+   },
+   {
+    "date": "2026-11-04",
+    "weekday": 2,
+    "name": "Wednesday",
+    "is_today": false,
+    "blocked": false,
+    "limit_minutes": null,
+    "sessions": []
+   },
+   {
+    "date": "2026-11-05",
+    "weekday": 3,
+    "name": "Thursday",
+    "is_today": true,
+    "blocked": false,
+    "limit_minutes": null,
+    "sessions": [
+     {
+      "id": 53,
+      "date": "2026-11-05",
+      "weekday": 3,
+      "day_label": "Today",
+      "week_index": 0,
+      "recovery_week": false,
+      "state": "today",
+      "marked_done": false,
+      "activity_id": null,
+      "change_note": null,
+      "sport": "running",
+      "title": "Short intervals",
+      "template_key": "run_intervals",
+      "intensity": "hard",
+      "minutes": 40,
+      "duration": "40 min",
+      "purpose": "Short, quick efforts with plenty of recovery.",
+      "time_of_day": "morning",
+      "segments": [
+       {
+        "label": "Warm-up",
+        "minutes": 10,
+        "effort": 2,
+        "cue": "Jog gently.",
+        "target": null
+       },
+       {
+        "label": "Quick",
+        "minutes": 2,
+        "effort": 4,
+        "cue": "Controlled, not a sprint.",
+        "target": null
+       },
+       {
+        "label": "Recover",
+        "minutes": 2,
+        "effort": 1,
+        "cue": "Walk or jog until your breathing settles.",
+        "target": null
+       },
+       {
+        "label": "Quick",
+        "minutes": 2,
+        "effort": 4,
+        "cue": "Controlled, not a sprint.",
+        "target": null
+       },
+       {
+        "label": "Recover",
+        "minutes": 2,
+        "effort": 1,
+        "cue": "Walk or jog until your breathing settles.",
+        "target": null
+       },
+       {
+        "label": "Quick",
+        "minutes": 2,
+        "effort": 4,
+        "cue": "Controlled, not a sprint.",
+        "target": null
+       },
+       {
+        "label": "Recover",
+        "minutes": 2,
+        "effort": 1,
+        "cue": "Walk or jog until your breathing settles.",
+        "target": null
+       },
+       {
+        "label": "Quick",
+        "minutes": 2,
+        "effort": 4,
+        "cue": "Controlled, not a sprint.",
+        "target": null
+       },
+       {
+        "label": "Recover",
+        "minutes": 2,
+        "effort": 1,
+        "cue": "Walk or jog until your breathing settles.",
+        "target": null
+       },
+       {
+        "label": "Quick",
+        "minutes": 2,
+        "effort": 4,
+        "cue": "Controlled, not a sprint.",
+        "target": null
+       },
+       {
+        "label": "Recover",
+        "minutes": 2,
+        "effort": 1,
+        "cue": "Walk or jog until your breathing settles.",
+        "target": null
+       },
+       {
+        "label": "Quick",
+        "minutes": 2,
+        "effort": 4,
+        "cue": "Controlled, not a sprint.",
+        "target": null
+       },
+       {
+        "label": "Recover",
+        "minutes": 2,
+        "effort": 1,
+        "cue": "Walk or jog until your breathing settles.",
+        "target": null
+       },
+       {
+        "label": "Cool-down",
+        "minutes": 6,
+        "effort": 1,
+        "cue": "Slow to a walk.",
+        "target": null
+       }
+      ],
+      "exercises": [],
+      "cue": null,
+      "headline": "Controlled, not a sprint."
+     }
+    ]
+   },
+   {
+    "date": "2026-11-06",
+    "weekday": 4,
+    "name": "Friday",
+    "is_today": false,
+    "blocked": false,
+    "limit_minutes": null,
+    "sessions": [
+     {
+      "id": 54,
+      "date": "2026-11-06",
+      "weekday": 4,
+      "day_label": "Tomorrow",
+      "week_index": 0,
+      "recovery_week": false,
+      "state": "upcoming",
+      "marked_done": false,
+      "activity_id": null,
+      "change_note": null,
+      "sport": "strength",
+      "title": "Full body B",
+      "template_key": "lift_b",
+      "intensity": "moderate",
+      "minutes": 45,
+      "duration": "45 min",
+      "purpose": "Hinge, press, and pull.",
+      "time_of_day": "morning",
+      "segments": [],
+      "exercises": [
+       {
+        "key": "romanian_deadlift",
+        "name": "Romanian deadlift",
+        "sets": 3,
+        "reps": "6–8",
+        "target": null,
+        "based_on": null
+       },
+       {
+        "key": "shoulder_press",
+        "name": "Shoulder press",
+        "sets": 3,
+        "reps": "6–8",
+        "target": null,
+        "based_on": null
+       },
+       {
+        "key": "pull_up",
+        "name": "Pull-up",
+        "sets": 3,
+        "reps": "6–12",
+        "target": null,
+        "based_on": null
+       }
+      ],
+      "cue": "Stop each set with about 2 reps left in you.",
+      "headline": null
+     }
+    ]
+   },
+   {
+    "date": "2026-11-07",
+    "weekday": 5,
+    "name": "Saturday",
+    "is_today": false,
+    "blocked": false,
+    "limit_minutes": null,
+    "sessions": []
+   },
+   {
+    "date": "2026-11-08",
+    "weekday": 6,
+    "name": "Sunday",
+    "is_today": false,
+    "blocked": false,
+    "limit_minutes": null,
+    "sessions": []
+   }
+  ]
+ },
+ "last_change": null
+}

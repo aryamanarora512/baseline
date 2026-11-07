@@ -1,0 +1,75 @@
+{
+ "saved": false,
+ "goal_options": [
+  {
+   "sport": "running",
+   "kind": "further",
+   "label": "Run further"
+  },
+  {
+   "sport": "running",
+   "kind": "faster",
+   "label": "Run faster"
+  },
+  {
+   "sport": "cycling",
+   "kind": "further",
+   "label": "Ride further"
+  },
+  {
+   "sport": "cycling",
+   "kind": "faster",
+   "label": "Ride stronger"
+  },
+  {
+   "sport": "strength",
+   "kind": "stronger",
+   "label": "Get stronger"
+  }
+ ],
+ "recorded_sessions_per_week": 0,
+ "has_swimming": false,
+ "goals": [
+  {
+   "sport": "running",
+   "role": "primary",
+   "kind": "further",
+   "target_date": null
+  },
+  {
+   "sport": "strength",
+   "role": "maintain",
+   "kind": "",
+   "target_date": null
+  },
+  {
+   "sport": "cycling",
+   "role": "maintain",
+   "kind": "",
+   "target_date": null
+  }
+ ],
+ "experience": "some",
+ "recent_sessions_per_week": 0,
+ "weekly_minutes": 240,
+ "longest_session_minutes": null,
+ "equipment": "full_gym",
+ "days": [
+  {
+   "weekday": 0,
+   "time_of_day": ""
+  },
+  {
+   "weekday": 2,
+   "time_of_day": ""
+  },
+  {
+   "weekday": 4,
+   "time_of_day": ""
+  },
+  {
+   "weekday": 5,
+   "time_of_day": ""
+  }
+ ]
+}

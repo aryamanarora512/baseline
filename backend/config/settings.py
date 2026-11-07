@@ -55,6 +55,7 @@ INSTALLED_APPS = [
     "knox",
     "accounts",
     "training",
+    "coach",
 ]
 
 MIDDLEWARE = [
@@ -157,8 +158,17 @@ REST_FRAMEWORK = {
         "auth": os.environ.get("AUTH_THROTTLE_RATE", "10/min"),
         # File uploads, per athlete. Generous for catching up on a backlog of exports.
         "imports": os.environ.get("IMPORT_THROTTLE_RATE", "120/hour"),
+        # Coach messages, per athlete. Each can take a few seconds of model time.
+        "coach": os.environ.get("COACH_THROTTLE_RATE", "240/hour"),
     },
 }
+
+# The coach's language model. It runs on this machine through Ollama and is only ever
+# reached from here; if it can't be reached, the coach falls back to its rules and says so.
+COACH_PROVIDER = os.environ.get("COACH_PROVIDER", "ollama")  # ollama or rules
+COACH_MODEL = os.environ.get("COACH_MODEL", "qwen3:8b")
+OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
+OLLAMA_TIMEOUT_SECONDS = float(os.environ.get("OLLAMA_TIMEOUT_SECONDS", "45"))
 
 
 # Email: printed to the server console locally. Configure SMTP variables to send for real.
