@@ -57,7 +57,8 @@ struct ThresholdTrends: Decodable, Sendable {
         var display: String
         var explanation: String
         var comparison: String?
-        var activityId: Int
+        /// The ride it came from; nil when it comes from many rides.
+        var activityId: Int?
     }
 
     var metric: String

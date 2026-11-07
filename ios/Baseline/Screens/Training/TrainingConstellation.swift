@@ -26,7 +26,6 @@ struct TrainingConstellation: View {
                 if let day = calendar.days.first(where: { $0.date == selected }) {
                     DayDetail(day: day)
                 }
-                explanation(calendar)
             } else if let problem {
                 FormAlert(message: problem)
             } else {
@@ -67,24 +66,6 @@ struct TrainingConstellation: View {
     private func hours(_ value: Double) -> String {
         if value > 0 && value < 1 { return "\(Int((value * 60).rounded())) min" }
         return "\(value.formatted(.number.precision(.fractionLength(0...1)))) h"
-    }
-
-    private func explanation(_ calendar: TrainingCalendar) -> some View {
-        let assumed = calendar.summary.assumedSessions
-        let assumedNote: String = assumed == 0 ? "" :
-            "\(assumed) session\(assumed == 1 ? "" : "s") in these 8 weeks had no power or heart rate to measure, so an endurance effort is assumed."
-        return DisclosureGroup("How effort is counted") {
-            VStack(alignment: .leading, spacing: Spacing.s) {
-                Text(calendar.definition)
-                if !assumedNote.isEmpty { Text(assumedNote).foregroundStyle(.inkMuted) }
-                Text("Calculation \(calendar.calculationVersion)").foregroundStyle(.inkMuted)
-            }
-            .font(Typeface.callout)
-            .fixedSize(horizontal: false, vertical: true)
-            .padding(.top, Spacing.s)
-        }
-        .font(Typeface.callout)
-        .scrollBlur(.uniform)
     }
 
     // MARK: Grid

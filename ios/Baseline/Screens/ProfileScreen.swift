@@ -9,6 +9,7 @@ struct ProfileScreen: View {
     @State private var exportProblem: String?
     @State private var exporting = false
     @State private var confirmingDelete = false
+    @State private var buildingPlan = false
 
     enum EditDestination: Hashable { case profile, sports, measurements, sources }
 
@@ -39,6 +40,14 @@ struct ProfileScreen: View {
                         DetailRow(label: "Strength", value: "Powerlifting emphasis")
                     }
                     NavigationLink("Change sports", value: EditDestination.sports).buttonStyle(.secondary)
+                }
+
+                ProfileSection(title: "Your plan") {
+                    Button("Change goals or days") { buildingPlan = true }.buttonStyle(.secondary)
+                }
+
+                ProfileSection(title: "Coach") {
+                    CoachDetails()
                 }
 
                 ProfileSection(title: "Training zones") {
@@ -99,6 +108,7 @@ struct ProfileScreen: View {
             .fileExporter(isPresented: Binding(get: { export != nil }, set: { if !$0 { export = nil } }),
                           document: export, contentType: .json, defaultFilename: "baseline-export") { _ in }
             .sheet(isPresented: $confirmingDelete) { DeleteAccountSheet() }
+            .fullScreenCover(isPresented: $buildingPlan) { PlanSetupFlow { buildingPlan = false } }
         }
     }
 
@@ -123,6 +133,26 @@ struct ProfileScreen: View {
             exportProblem = (error as? APIError ?? .unreachable).errorDescription
         }
         exporting = false
+    }
+}
+
+/// What runs the coach, and where your words go.
+private struct CoachDetails: View {
+    @Environment(Session.self) private var session
+    @AppStorage("coach.speaksReplies") private var speaksReplies = false
+    @State private var status: CoachStatus?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.s) {
+            if let status {
+                DetailRow(label: "Runs on", value: status.modelAvailable ? status.provider.replacingOccurrences(of: "ollama:", with: "") : "Baseline's rules")
+            }
+            Toggle("Speak replies", isOn: $speaksReplies).font(Typeface.body)
+            Text("Your voice is turned into text on this iPhone and never sent or kept. Your words go only to your Baseline server, which runs the model itself. "
+                 + "Nothing goes to an outside AI service, and conversations aren't saved.")
+                .font(Typeface.callout).foregroundStyle(.inkMuted).fixedSize(horizontal: false, vertical: true)
+        }
+        .task { status = try? await session.coachStatus() }
     }
 }
 

@@ -1,0 +1,11 @@
+{
+ "provider": "rules",
+ "model_available": false,
+ "has_plan": true,
+ "suggestions": [
+  "I can't train tomorrow",
+  "Only 30 minutes tomorrow",
+  "Make tomorrow easier",
+  "How am I doing?"
+ ]
+}

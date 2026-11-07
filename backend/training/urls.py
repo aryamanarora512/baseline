@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import views, views_coach, views_insights, views_planning, views_strength, views_thresholds
+from . import views, views_coach, views_insights, views_plan, views_planning, views_strength, views_thresholds
 
 urlpatterns = [
     path("activities/", views.ActivityListView.as_view()),
@@ -33,4 +33,10 @@ urlpatterns = [
     path("next-session/", views_coach.NextSessionView.as_view()),
     path("overview/<str:sport>/", views_coach.OverviewView.as_view()),
     path("cycling/power-trend/", views_coach.PowerTrendView.as_view()),
+    path("training-setup/", views_plan.TrainingSetupView.as_view()),
+    path("plan/", views_plan.PlanView.as_view()),
+    path("plan/proposal/", views_plan.PlanProposalView.as_view()),
+    path("plan/sessions/<int:pk>/status/", views_plan.PlanSessionStatusView.as_view()),
+    path("today/", views_plan.TodayView.as_view()),
+    path("progress/goals/", views_plan.GoalProgressView.as_view()),
 ]

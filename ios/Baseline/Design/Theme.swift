@@ -46,6 +46,10 @@ extension ShapeStyle where Self == Color {
     static var info: Color { Color(hex: 0x9CCFE6) }
     /// Blue action buttons (the arrows on Training zones), sampled from the design.
     static var action: Color { Color(hex: 0x509DC9) }
+    /// Controlled blocks in a workout, and the coach's sphere.
+    static var ice: Color { Color(hex: 0x8DB4D2) }
+    /// The thin line everything in Today rests on.
+    static var hairline: Color { Color.white.opacity(0.14) }
 }
 
 /// One colour per sport, everywhere a sport is colour-coded (the constellation,

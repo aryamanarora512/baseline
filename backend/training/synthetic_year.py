@@ -170,7 +170,7 @@ def plan_year(today: date, seed: int = 7) -> YearPlan:
         # Tuesday: indoor quality ride (endurance in recovery weeks).
         if (start := at(1, 22)) and not skip():
             rotation = {"base": ["sweet_spot_3x10", "endurance_60"], "build": ["threshold_2x15", "vo2max_5x3"],
-                        "race": ["forty_twenty", "threshold_2x15", "vo2max_5x3"], "autumn": ["endurance_60"]}[phase]
+                        "race": ["forty_twenty", "threshold_2x15", "vo2max_5x3"], "autumn": ["sweet_spot_3x10", "endurance_60"]}[phase]
             kind = "endurance_60" if recovery else rotation[week % len(rotation)]
             _ride(plan, start, kind, ftp=ftp, minutes=60, sub_sport="virtual_activity", km=None, seed=week * 10 + 1)
 

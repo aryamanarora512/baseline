@@ -8,7 +8,7 @@ ever compared within one exercise.
 
 from dataclasses import dataclass
 
-LIBRARY_VERSION = "exercises-1"
+LIBRARY_VERSION = "exercises-2"
 
 
 @dataclass(frozen=True)
@@ -40,4 +40,15 @@ EXERCISES: dict[str, Exercise] = {e.key: e for e in [
     Exercise("bench_press", "Bench press (barbell)", ("Chest",), ("Shoulders", "Triceps"), "barbell", _BARBELL),
     Exercise("romanian_deadlift", "Romanian deadlift (barbell)", ("Hamstrings", "Glutes"), ("Lower back", "Forearms"),
              "barbell", _BARBELL),
+    # Home versions, so a plan can be followed with dumbbells or body weight alone.
+    Exercise("goblet_squat", "Goblet squat (dumbbell)", ("Quadriceps", "Glutes"), ("Core",), "dumbbell",
+             "Log the weight of the one dumbbell you hold."),
+    Exercise("dumbbell_rdl", "Romanian deadlift (dumbbell)", ("Hamstrings", "Glutes"), ("Lower back", "Forearms"), "dumbbell",
+             "Log the weight of one dumbbell."),
+    Exercise("dumbbell_row", "Row (dumbbell)", ("Upper back", "Lats"), ("Biceps",), "dumbbell",
+             "Log the weight of one dumbbell."),
+    Exercise("push_up", "Push-up", ("Chest",), ("Shoulders", "Triceps"), "bodyweight",
+             "Log only added weight. 0 means body weight alone."),
+    Exercise("split_squat", "Split squat", ("Quadriceps", "Glutes"), ("Hamstrings",), "bodyweight",
+             "Log only added weight. 0 means body weight alone."),
 ]}

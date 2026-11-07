@@ -7,6 +7,7 @@ from datetime import date, timedelta
 from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import SimpleTestCase, TestCase
+from django.utils import timezone as dj_timezone
 
 from training import cycling_trend, overview, schedule
 from training.tests.test_planning_api import client_for, days_ago, make_user, post_json, ride_file
@@ -72,18 +73,43 @@ class OverviewTests(SimpleTestCase):
         self.assertEqual(overview.running(ctx(runs, next_session=plan))[1],
                          "Next run (today): swap it for an easy run; your last run was hard.")
 
-    def test_strength_advice_uses_the_weight_unit(self):
+    def test_strength_sentence_names_the_target(self):
         lifts = [overview.Session(TODAY - timedelta(days=2), "strength")]
-        self.assertIn("2.5 kg", overview.strength(ctx(lifts, weight_unit="kg"))[1])
-        self.assertIn("5 lb", overview.strength(ctx(lifts, weight_unit="lb"))[1])
+        target = {"display": "Squat 190 × 7"}
+        plan = {"strength": overview.NextUp("Today", "Strength session", "strength")}
+        self.assertEqual(overview.strength(ctx(lifts, lift_target=target, next_session=plan))[1], "Next lift (today): squat 190 × 7.")
+
+    def test_card_lines_are_short_and_concrete(self):
+        def line(sport, focus, **kwargs):
+            plan = {sport: overview.NextUp("Today", "Session", focus)}
+            return overview.card_target(ctx(next_session=plan, **kwargs), sport)
+
+        self.assertEqual(line("strength", "strength", lift_target={"display": "Squat 190 × 7"}), "Squat 190 × 7")
+        self.assertIsNone(line("strength", "strength"))
+        self.assertEqual(line("cycling", "long", ftp=250), "Zone 2, 140–189 W")
+        self.assertEqual(line("cycling", "long"), "Zone 2")
+        hard = ("Threshold 2 × 15", "since your last hard ride was a few days ago", True)
+        tired = ("Recovery spin", "to recover after two hard days", False)
+        self.assertEqual(line("cycling", "intervals", ride_suggestion=hard, ftp=250), "Threshold 2 × 15")
+        self.assertEqual(line("cycling", "intervals", ride_suggestion=tired, ftp=250), "Recovery spin instead")
+        self.assertEqual(line("cycling", "long", ride_suggestion=tired, ftp=250), "Recovery spin instead")
+        self.assertEqual(line("running", "easy", threshold_hr=165), "Zone 2, 114–138 bpm")
+        self.assertEqual(line("running", "tempo", threshold_hr=165), "Tempo, 139–156 bpm")
+        self.assertEqual(line("swimming", "technique"), "Drills, then steady 100s")
+        self.assertEqual(line("swimming", "intervals"), "8 × 100, generous rest")
+
+    def test_running_card_eases_off_after_a_hard_run(self):
+        runs = [overview.Session(TODAY - timedelta(days=1), "running", minutes=40, intensity_rank=4)]
+        plan = {"running": overview.NextUp("Today", "Tempo run", "tempo")}
+        self.assertEqual(overview.card_target(ctx(runs, next_session=plan), "running"), "Easy instead, zone 2")
 
     def test_empty_sports_say_so(self):
         self.assertEqual(overview.swimming(ctx())[0], "No swims yet.")
 
 
-def trend_ride(days, best20, avg=150):
+def trend_ride(days, best20):
     day = TODAY - timedelta(days=days)
-    return cycling_trend.Ride(days, day, "Ride", avg, best20, 60)
+    return cycling_trend.Ride(days, day, "Ride", 60, best20)
 
 
 class PowerTrendTests(SimpleTestCase):
@@ -103,12 +129,6 @@ class PowerTrendTests(SimpleTestCase):
         steep = [trend_ride(7 * w + 1, 300 - 12 * w) for w in range(8)]
         self.assertIn("faster than a trend can be trusted", cycling_trend.projection(steep, TODAY, 220)["text"])
 
-    def test_trend_points_and_ftp_text(self):
-        rides = [trend_ride(3, None, avg=152), trend_ride(400, None, avg=140)]
-        result = cycling_trend.build_trend(rides, today=TODAY, range_key="3m", ftp_history=[(date(2026, 9, 1), 240, "Entered by you")])
-        self.assertEqual([p["value"] for p in result["points"]], [152])
-        self.assertEqual(result["ftp_text"], "FTP 240 W, set Sep 1 (entered by you).")
-
 
 class CoachApiTests(TestCase):
     def setUp(self):
@@ -126,8 +146,27 @@ class CoachApiTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(len(response.json()["days"][3]["sessions"]), 1)
         nxt = self.client.get("/api/next-session/").json()
-        self.assertEqual((nxt["status"], nxt["session"]["sport"], nxt["session"]["when"]), ("ready", "running", "Today"))
-        self.assertTrue(nxt["session"]["advice"])
+        self.assertEqual((nxt["status"], nxt["session"]["sport"], nxt["session"]["day_label"]), ("ready", "running", None))
+        self.assertEqual(nxt["session"]["target"], "Zone 2")  # no threshold heart rate set
+        self.assertNotIn("after", nxt)
+
+    def test_next_session_names_the_day_unless_it_is_today(self):
+        tomorrow = (dj_timezone.now().date() + timedelta(days=1)).weekday()
+        self.put_week([{"weekday": tomorrow, "sessions": [{"sport": "swimming", "focus": "technique"}]}])
+        self.assertEqual(self.client.get("/api/next-session/").json()["session"]["day_label"], "Tomorrow")
+
+    def test_next_lift_target_comes_from_the_last_session(self):
+        self.user.profile.weight_unit = "lb"
+        self.user.profile.save()
+        self.put_week([{"weekday": d, "sessions": [{"sport": "strength", "focus": "strength"}]} for d in range(7)])
+        self.assertIsNone(self.client.get("/api/next-session/").json()["session"]["target"])
+        for days, reps in ((9, 6), (2, 6)):
+            response = post_json(self.client, "/api/strength/sessions/", {
+                "started_at": days_ago(days).isoformat(), "weight_unit": "lb",
+                "sets": [{"exercise": "squat", "weight": 190, "reps": reps}]})
+            self.assertEqual(response.status_code, 201)
+        self.assertEqual(self.client.get("/api/next-session/").json()["session"]["target"], "Squat 190 × 7")
+        self.assertIn("squat 190 × 7", self.client.get("/api/overview/strength/").json()["sentences"][1])
 
     def test_schedule_validation(self):
         self.assertEqual(self.put_week([{"weekday": 1, "sessions": []}, {"weekday": 1, "sessions": []}]).status_code, 400)
@@ -143,8 +182,10 @@ class CoachApiTests(TestCase):
         self.assertEqual(len(cycling["sentences"]), 2)
         self.assertIn("W over the last 4 weeks", cycling["sentences"][0])
         trend = self.client.get("/api/cycling/power-trend/").json()
-        self.assertEqual(len(trend["points"]), 1)
-        self.assertIn("FTP 250 W", trend["ftp_text"])
+        self.assertEqual(len(trend["weeks"]), 26)
+        weighted = next(s for s in trend["series"] if s["key"] == "weighted")
+        self.assertEqual(len([p for p in weighted["points"] if p["value"]]), 1)
+        self.assertEqual(trend["ftp"]["setting_watts"], 250)
         self.assertEqual(self.client.get("/api/overview/rowing/").status_code, 404)
         self.assertEqual(self.client.get("/api/cycling/power-trend/", {"range": "2w"}).status_code, 400)
 

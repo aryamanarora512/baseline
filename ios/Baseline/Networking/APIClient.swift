@@ -90,8 +90,8 @@ struct APIClient: Sendable {
         try Self.decode(await perform("GET", path, query: query, body: nil))
     }
 
-    func send<Response: Decodable>(_ method: String, _ path: String, body: some Encodable) async throws -> Response {
-        try Self.decode(await perform(method, path, body: Self.encoder.encode(body)))
+    func send<Response: Decodable>(_ method: String, _ path: String, body: some Encodable, timeout: TimeInterval = 20) async throws -> Response {
+        try Self.decode(await perform(method, path, body: Self.encoder.encode(body), timeout: timeout))
     }
 
     /// For endpoints that answer 204 No Content.

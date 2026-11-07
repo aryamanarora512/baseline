@@ -198,3 +198,81 @@ extension Session {
         try await authorized { try await api.get("/api/cycling/power-trend/", query: ["range": range]) }
     }
 }
+
+/// Goals and availability, the training plan, and Today.
+extension Session {
+    func trainingSetup() async throws -> TrainingSetupState {
+        try await authorized { try await api.get("/api/training-setup/") }
+    }
+
+    func saveTrainingSetup(_ input: TrainingSetupInput) async throws {
+        let _: TrainingSetupState = try await authorized { try await api.send("PUT", "/api/training-setup/", body: input) }
+    }
+
+    /// What a plan would look like. Saves nothing.
+    func planProposal() async throws -> PlanProposal {
+        try await authorized { try await api.get("/api/plan/proposal/") }
+    }
+
+    func startPlan() async throws {
+        let _: PlanWeekState = try await authorized { try await api.send("POST", "/api/plan/", body: EmptyBody()) }
+        trainingDataChanged()
+    }
+
+    func planWeek(start: String?) async throws -> PlanWeekState {
+        try await authorized { try await api.get("/api/plan/", query: start.map { ["start": $0] } ?? [:]) }
+    }
+
+    func setPlanSession(id: Int, status: String) async throws -> PlanSession {
+        let updated: PlanSession = try await authorized {
+            try await api.send("POST", "/api/plan/sessions/\(id)/status/", body: PlanSessionStatus(status: status))
+        }
+        trainingDataChanged()
+        return updated
+    }
+
+    func today() async throws -> TodayState {
+        try await authorized { try await api.get("/api/today/") }
+    }
+
+    func goalProgress() async throws -> GoalProgressState {
+        try await authorized { try await api.get("/api/progress/goals/") }
+    }
+}
+
+/// The coach. Sending a message can propose a change, but only approving one changes the plan.
+extension Session {
+    func coachStatus() async throws -> CoachStatus {
+        try await authorized { try await api.get("/api/coach/") }
+    }
+
+    func sendToCoach(_ text: String) async throws -> CoachReply {
+        try await authorized { try await api.send("POST", "/api/coach/message/", body: CoachMessage(text: text), timeout: 60) }
+    }
+
+    func proposeMove(sessionID: Int, to date: String) async throws -> CoachReply {
+        try await authorized { try await api.send("POST", "/api/coach/move/", body: CoachMove(sessionId: sessionID, date: date)) }
+    }
+
+    func approveProposal(id: Int) async throws -> CoachProposal {
+        let result: CoachProposal = try await authorized { try await api.send("POST", "/api/coach/proposals/\(id)/approve/", body: CoachEmptyBody()) }
+        trainingDataChanged()
+        return result
+    }
+
+    func declineProposal(id: Int) async throws {
+        let _: CoachProposal = try await authorized { try await api.send("POST", "/api/coach/proposals/\(id)/decline/", body: CoachEmptyBody()) }
+    }
+
+    func undoProposal(id: Int) async throws -> CoachProposal {
+        let result: CoachProposal = try await authorized { try await api.send("POST", "/api/coach/proposals/\(id)/undo/", body: CoachEmptyBody()) }
+        trainingDataChanged()
+        return result
+    }
+}
+
+private struct PlanSessionStatus: Encodable, Sendable {
+    var status: String
+}
+
+private struct EmptyBody: Encodable, Sendable {}

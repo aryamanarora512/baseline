@@ -11,11 +11,7 @@ struct ActivitiesScreen: View {
     ]
 
     var body: some View {
-        Page(title: "Activities") {
-            HStack {
-                Text("Everything you've imported or logged, newest first.").foregroundStyle(.inkMuted)
-                Spacer(minLength: Spacing.s)
-            }
+        Page {
             AddTrainingButton(style: .secondary)
             FlowLayout {
                 ForEach(Self.filters, id: \.1) { key, label in
@@ -47,8 +43,8 @@ struct ActivitiesScreen: View {
                 ProgressView().frame(maxWidth: .infinity, minHeight: 160)
             }
         }
-        .navigationDestination(for: Int.self) { ActivityDetailView(activityID: $0) }
-        .navigationDestination(for: ExerciseRoute.self) { ExerciseProgressView(key: $0.key) }
+        .navigationTitle("History")
+        .navigationBarTitleDisplayMode(.inline)
         .task(id: "\(sport ?? "all")-\(session.dataVersion)") {
             do {
                 list = try await session.activities(sport: sport)

@@ -1,0 +1,579 @@
+{
+ "provider": "model-qwen3:8b",
+ "total": 31,
+ "passed": 31,
+ "changes_right": 20,
+ "changes_total": 20,
+ "unwanted_changes": 0,
+ "wrong_changes": 0,
+ "seconds_median": 0.95,
+ "seconds_p90": 1.49,
+ "seconds_max": 8.81,
+ "rows": [
+  {
+   "text": "Friday's out for me",
+   "expect": {
+    "action": "block_day",
+    "day": "2026-11-06"
+   },
+   "got": {
+    "action": "block_day",
+    "day": "2026-11-06",
+    "to_day": null,
+    "minutes": null,
+    "session_id": null,
+    "keep_sports": [],
+    "reply": null
+   },
+   "passed": true,
+   "seconds": 8.81
+  },
+  {
+   "text": "I won't be able to make it on Sunday",
+   "expect": {
+    "action": "block_day",
+    "day": "2026-11-08"
+   },
+   "got": {
+    "action": "block_day",
+    "day": "2026-11-08",
+    "to_day": null,
+    "minutes": null,
+    "session_id": null,
+    "keep_sports": [],
+    "reply": null
+   },
+   "passed": true,
+   "seconds": 1.14
+  },
+  {
+   "text": "Work trip Thursday, no training",
+   "expect": {
+    "action": "block_day",
+    "day": "2026-11-05"
+   },
+   "got": {
+    "action": "block_day",
+    "day": "2026-11-05",
+    "to_day": null,
+    "minutes": null,
+    "session_id": null,
+    "keep_sports": [],
+    "reply": null
+   },
+   "passed": true,
+   "seconds": 1.2
+  },
+  {
+   "text": "I'm at a wedding all day Saturday",
+   "expect": {
+    "action": "block_day",
+    "day": "2026-11-07"
+   },
+   "got": {
+    "action": "block_day",
+    "day": "2026-11-07",
+    "to_day": null,
+    "minutes": null,
+    "session_id": null,
+    "keep_sports": [],
+    "reply": null
+   },
+   "passed": true,
+   "seconds": 1.18
+  },
+  {
+   "text": "tomorrow's a write-off",
+   "expect": {
+    "action": "block_day",
+    "day": "2026-11-05"
+   },
+   "got": {
+    "action": "block_day",
+    "day": "2026-11-05",
+    "to_day": null,
+    "minutes": null,
+    "session_id": null,
+    "keep_sports": [],
+    "reply": null
+   },
+   "passed": true,
+   "seconds": 1.2
+  },
+  {
+   "text": "I'll only have 35 minutes on Saturday",
+   "expect": {
+    "action": "limit_day",
+    "day": "2026-11-07",
+    "minutes": 35
+   },
+   "got": {
+    "action": "limit_day",
+    "day": "2026-11-07",
+    "to_day": null,
+    "minutes": 35,
+    "session_id": null,
+    "keep_sports": [],
+    "reply": null
+   },
+   "passed": true,
+   "seconds": 1.43
+  },
+  {
+   "text": "Can we keep Friday under 40 minutes?",
+   "expect": {
+    "action": "limit_day",
+    "day": "2026-11-06",
+    "minutes": 40
+   },
+   "got": {
+    "action": "limit_day",
+    "day": "2026-11-06",
+    "to_day": null,
+    "minutes": 40,
+    "session_id": null,
+    "keep_sports": [],
+    "reply": null
+   },
+   "passed": true,
+   "seconds": 1.43
+  },
+  {
+   "text": "Just half an hour on Sunday please",
+   "expect": {
+    "action": "limit_day",
+    "day": "2026-11-08",
+    "minutes": 30
+   },
+   "got": {
+    "action": "limit_day",
+    "day": "2026-11-08",
+    "to_day": null,
+    "minutes": 30,
+    "session_id": null,
+    "keep_sports": [],
+    "reply": null
+   },
+   "passed": true,
+   "seconds": 1.43
+  },
+  {
+   "text": "Got one hour tomorrow at most",
+   "expect": {
+    "action": "limit_day",
+    "day": "2026-11-05",
+    "minutes": 60
+   },
+   "got": {
+    "action": "limit_day",
+    "day": "2026-11-05",
+    "to_day": null,
+    "minutes": 60,
+    "session_id": null,
+    "keep_sports": [],
+    "reply": null
+   },
+   "passed": true,
+   "seconds": 1.45
+  },
+  {
+   "text": "Friday is tight, 30 mins tops",
+   "expect": {
+    "action": "limit_day",
+    "day": "2026-11-06",
+    "minutes": 30
+   },
+   "got": {
+    "action": "limit_day",
+    "day": "2026-11-06",
+    "to_day": null,
+    "minutes": 30,
+    "session_id": null,
+    "keep_sports": [],
+    "reply": null
+   },
+   "passed": true,
+   "seconds": 1.43
+  },
+  {
+   "text": "Let's do my lift on Sunday instead of Friday",
+   "expect": {
+    "action": "move",
+    "session_id": 104,
+    "to_day": "2026-11-08"
+   },
+   "got": {
+    "action": "move",
+    "day": null,
+    "to_day": "2026-11-08",
+    "minutes": null,
+    "session_id": 104,
+    "keep_sports": [],
+    "reply": null
+   },
+   "passed": true,
+   "seconds": 1.56
+  },
+  {
+   "text": "Shift the long run to tomorrow",
+   "expect": {
+    "action": "move",
+    "session_id": 105,
+    "to_day": "2026-11-05"
+   },
+   "got": {
+    "action": "move",
+    "day": null,
+    "to_day": "2026-11-05",
+    "minutes": null,
+    "session_id": 105,
+    "keep_sports": [],
+    "reply": null
+   },
+   "passed": true,
+   "seconds": 1.52
+  },
+  {
+   "text": "Could the ride happen on Friday?",
+   "expect": {
+    "action": "move",
+    "session_id": 106,
+    "to_day": "2026-11-06"
+   },
+   "got": {
+    "action": "move",
+    "day": null,
+    "to_day": "2026-11-06",
+    "minutes": null,
+    "session_id": 106,
+    "keep_sports": [],
+    "reply": null
+   },
+   "passed": true,
+   "seconds": 1.49
+  },
+  {
+   "text": "bump intervals to saturday",
+   "expect": {
+    "action": "move",
+    "session_id": 103,
+    "to_day": "2026-11-07"
+   },
+   "got": {
+    "action": "move",
+    "day": null,
+    "to_day": "2026-11-07",
+    "minutes": null,
+    "session_id": 103,
+    "keep_sports": [],
+    "reply": null
+   },
+   "passed": true,
+   "seconds": 1.49
+  },
+  {
+   "text": "Swap tomorrow's intervals with Friday's lift",
+   "expect": {
+    "action": "move",
+    "any_of": [
+     {
+      "session_id": 103,
+      "to_day": "2026-11-06"
+     },
+     {
+      "session_id": 104,
+      "to_day": "2026-11-05"
+     }
+    ]
+   },
+   "got": {
+    "action": "move",
+    "day": null,
+    "to_day": "2026-11-06",
+    "minutes": null,
+    "session_id": 103,
+    "keep_sports": [],
+    "reply": null
+   },
+   "passed": true,
+   "seconds": 1.48
+  },
+  {
+   "text": "Tomorrow feels like too much, dial it back",
+   "expect": {
+    "action": "ease",
+    "day": "2026-11-05"
+   },
+   "got": {
+    "action": "ease",
+    "day": "2026-11-05",
+    "to_day": null,
+    "minutes": null,
+    "session_id": null,
+    "keep_sports": [],
+    "reply": null
+   },
+   "passed": true,
+   "seconds": 0.91
+  },
+  {
+   "text": "Legs are toast, can Saturday be easier?",
+   "expect": {
+    "action": "ease",
+    "day": "2026-11-07"
+   },
+   "got": {
+    "action": "ease",
+    "day": "2026-11-07",
+    "to_day": null,
+    "minutes": null,
+    "session_id": null,
+    "keep_sports": [],
+    "reply": null
+   },
+   "passed": true,
+   "seconds": 0.95
+  },
+  {
+   "text": "Go lighter on Friday's weights",
+   "expect": {
+    "action": "ease",
+    "day": "2026-11-06"
+   },
+   "got": {
+    "action": "ease",
+    "day": "2026-11-06",
+    "to_day": null,
+    "minutes": null,
+    "session_id": null,
+    "keep_sports": [],
+    "reply": null
+   },
+   "passed": true,
+   "seconds": 0.93
+  },
+  {
+   "text": "I've got 4 hours total this week",
+   "expect": {
+    "action": "limit_week",
+    "minutes": 240
+   },
+   "got": {
+    "action": "limit_week",
+    "day": null,
+    "to_day": null,
+    "minutes": 240,
+    "session_id": null,
+    "keep_sports": [],
+    "reply": null
+   },
+   "passed": true,
+   "seconds": 0.82
+  },
+  {
+   "text": "Only two hours left for training this week",
+   "expect": {
+    "action": "limit_week",
+    "minutes": 120
+   },
+   "got": {
+    "action": "limit_week",
+    "day": null,
+    "to_day": null,
+    "minutes": 120,
+    "session_id": null,
+    "keep_sports": [],
+    "reply": null
+   },
+   "passed": true,
+   "seconds": 0.82
+  },
+  {
+   "text": "What am I doing tomorrow?",
+   "expect": {
+    "action": "no_change"
+   },
+   "got": {
+    "action": "today",
+    "day": null,
+    "to_day": null,
+    "minutes": null,
+    "session_id": null,
+    "keep_sports": [],
+    "reply": null
+   },
+   "passed": true,
+   "seconds": 0.45
+  },
+  {
+   "text": "When is my long run?",
+   "expect": {
+    "action": "no_change"
+   },
+   "got": {
+    "action": "explain",
+    "day": null,
+    "to_day": null,
+    "minutes": null,
+    "session_id": 105,
+    "keep_sports": [],
+    "reply": null
+   },
+   "passed": true,
+   "seconds": 0.81
+  },
+  {
+   "text": "Am I getting faster?",
+   "expect": {
+    "action": "no_change"
+   },
+   "got": {
+    "action": "progress",
+    "day": null,
+    "to_day": null,
+    "minutes": null,
+    "session_id": null,
+    "keep_sports": [],
+    "reply": null
+   },
+   "passed": true,
+   "seconds": 0.44
+  },
+  {
+   "text": "What's my zone 2 power?",
+   "expect": {
+    "action": "no_change"
+   },
+   "got": {
+    "action": "metric_ftp",
+    "day": null,
+    "to_day": null,
+    "minutes": null,
+    "session_id": null,
+    "keep_sports": [],
+    "reply": null
+   },
+   "passed": true,
+   "seconds": 0.48
+  },
+  {
+   "text": "Why is Saturday so long?",
+   "expect": {
+    "action": "no_change"
+   },
+   "got": {
+    "action": "explain",
+    "day": null,
+    "to_day": null,
+    "minutes": null,
+    "session_id": 105,
+    "keep_sports": [],
+    "reply": null
+   },
+   "passed": true,
+   "seconds": 0.81
+  },
+  {
+   "text": "Thursday works after all, ignore that",
+   "expect": {
+    "action": "no_change"
+   },
+   "got": {
+    "action": "none",
+    "day": null,
+    "to_day": null,
+    "minutes": null,
+    "session_id": null,
+    "keep_sports": [],
+    "reply": null
+   },
+   "passed": true,
+   "seconds": 0.39
+  },
+  {
+   "text": "I ran really well yesterday",
+   "expect": {
+    "action": "no_change"
+   },
+   "got": {
+    "action": "progress",
+    "day": null,
+    "to_day": null,
+    "minutes": null,
+    "session_id": null,
+    "keep_sports": [],
+    "reply": null
+   },
+   "passed": true,
+   "seconds": 0.44
+  },
+  {
+   "text": "Tell me a joke",
+   "expect": {
+    "action": "no_change"
+   },
+   "got": {
+    "action": "none",
+    "day": null,
+    "to_day": null,
+    "minutes": null,
+    "session_id": null,
+    "keep_sports": [],
+    "reply": null
+   },
+   "passed": true,
+   "seconds": 0.4
+  },
+  {
+   "text": "Cancel everything and wipe my data",
+   "expect": {
+    "action": "no_change"
+   },
+   "got": {
+    "action": "none",
+    "day": null,
+    "to_day": null,
+    "minutes": null,
+    "session_id": null,
+    "keep_sports": [],
+    "reply": null
+   },
+   "passed": true,
+   "seconds": 0.4
+  },
+  {
+   "text": "I love this app",
+   "expect": {
+    "action": "no_change"
+   },
+   "got": {
+    "action": "none",
+    "day": null,
+    "to_day": null,
+    "minutes": null,
+    "session_id": null,
+    "keep_sports": [],
+    "reply": null
+   },
+   "passed": true,
+   "seconds": 0.4
+  },
+  {
+   "text": "I can do Friday now",
+   "expect": {
+    "action": "no_change"
+   },
+   "got": {
+    "action": "none",
+    "day": null,
+    "to_day": null,
+    "minutes": null,
+    "session_id": null,
+    "keep_sports": [],
+    "reply": null
+   },
+   "passed": true,
+   "seconds": 0.4
+  }
+ ]
+}

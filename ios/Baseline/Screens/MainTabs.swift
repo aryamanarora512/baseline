@@ -1,15 +1,15 @@
 import SwiftUI
 
 enum MainTab: String, CaseIterable, Identifiable {
-    case progress, activities, analyze, profile
+    case today, plan, progress, profile
 
     var id: String { rawValue }
     var title: String { rawValue.capitalized }
     var symbol: String {
         switch self {
+        case .today: "sun.max.fill"
+        case .plan: "calendar"
         case .progress: "chart.bar.fill"
-        case .activities: "list.bullet"
-        case .analyze: "rectangle.split.2x1.fill"
         case .profile: "person.crop.circle.fill"
         }
     }
@@ -19,19 +19,32 @@ enum MainTab: String, CaseIterable, Identifiable {
 /// `BaselineTabBar`, because iOS 26's glass bar tints itself from the content
 /// behind it and can't be set to the reference's dark capsule.
 struct MainTabView: View {
-    @State private var selection = MainTab.progress
+    @State private var selection = MainTab.today
+    @State private var coach = CoachPresenter()
+    @Namespace private var coachZoom
 
     var body: some View {
+        @Bindable var coach = coach
         TabView(selection: $selection) {
+            NavigationStack { TodayScreen() }.tabRoot(.today)
+            NavigationStack { PlanScreen() }.tabRoot(.plan)
             NavigationStack { ProgressScreen() }.tabRoot(.progress)
-            NavigationStack { ActivitiesScreen() }.tabRoot(.activities)
-            NavigationStack { AnalyzeScreen() }.tabRoot(.analyze)
             NavigationStack { ProfileScreen() }.tabRoot(.profile)
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            BaselineTabBar(selection: $selection)
+            HStack(spacing: Spacing.s) {
+                BaselineTabBar(selection: $selection)
+                CoachOrbButton().zoomSource(id: "coach", in: coachZoom)
+            }
+            .padding(.horizontal, 12)
+            .padding(.bottom, -11)  // sits 23 pt above the screen edge, as in the reference
         }
         .ignoresSafeArea(.keyboard, edges: .bottom)  // the bar stays put instead of riding up on the keyboard
+        .environment(coach)
+        .fullScreenCover(isPresented: $coach.isPresented) {
+            CoachScreen(startsListening: coach.startsListening) { coach.isPresented = false }
+                .zoomDestination(id: "coach", in: coachZoom)
+        }
     }
 }
 
@@ -82,8 +95,6 @@ struct BaselineTabBar: View {
         }
         .overlay(Capsule().stroke(Color.white.opacity(0.14), lineWidth: 1))
         .shadow(color: .black.opacity(0.25), radius: 12, y: 4)
-        .padding(.horizontal, 15)
-        .padding(.bottom, -11)  // sits 23 pt above the screen edge, as in the reference
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Tabs")
     }
@@ -232,10 +243,12 @@ struct AddTrainingButton: View {
 
 enum TrainingRoute: Hashable {
     case blocks
+    case history
+    case analyze
 }
 
-/// The main page: the year of training at a glance, a way to compare training
-/// blocks, and progress by sport, each sport with its own visual analysis.
+/// Recent training at a glance, then progress by sport, each sport with its own
+/// visual analysis. History and ride analysis are one tap from here.
 struct ProgressScreen: View {
     @Environment(Session.self) private var session
     @State private var selected: SportView?
@@ -244,16 +257,20 @@ struct ProgressScreen: View {
         let views = profile?.views ?? []
         let current = selected.flatMap { views.contains($0) ? $0 : nil } ?? views.first ?? .running
 
-        Page(title: "Your training", eyebrow: profile.map { "Welcome, \($0.displayName)" }) {
-            TrainingConstellation()
-                .scrollBlur(.handledInside)
-            NavigationLink(value: TrainingRoute.blocks) { BluePill(title: "Compare training blocks") }
-                .buttonStyle(.plain)
-                .accessibilityHint("This month against the last, or any two periods")
-            NextSessionCard()
+        Page(title: "Your progress") {
+            GoalProgressSection { selected = $0 }
+                .scrollBlur(.uniform)
 
-            Text("Progress").font(Typeface.title).accessibilityAddTraits(.isHeader)
-                .padding(.top, Spacing.s)
+            BlurStack(spacing: Spacing.m) {
+                TrainingConstellation().scrollBlur(.handledInside)
+                HStack(spacing: Spacing.s) {
+                    NavigationLink(value: TrainingRoute.history) { ProgressLink(title: "History", symbol: "list.bullet") }
+                    NavigationLink(value: TrainingRoute.analyze) { ProgressLink(title: "Analyze", symbol: "waveform.path.ecg") }
+                }
+                .buttonStyle(.plain)
+            }
+            .scrollBlur(.handledInside)
+
             if views.count > 1 {
                 SportTabs(views: views, current: current) { selected = $0 }
                     .scrollBlur(.uniform)
@@ -262,16 +279,34 @@ struct ProgressScreen: View {
         } trailing: {
             AddTrainingPlusButton()
         }
-        .navigationDestination(for: PlanRoute.self) { route in
+        .trainingDestinations()
+        .navigationDestination(for: TrainingRoute.self) { route in
             switch route {
-            case .nextWorkout: NextWorkoutView()
-            case .trainingZones: TrainingZonesView()
+            case .blocks: BlockCompareView()
+            case .history: ActivitiesScreen()
+            case .analyze: AnalyzeScreen()
             }
         }
-        .navigationDestination(for: TrainingRoute.self) { _ in BlockCompareView() }
-        .navigationDestination(for: ScheduleRoute.self) { _ in WeeklyScheduleEditor() }
-        .navigationDestination(for: Int.self) { ActivityDetailView(activityID: $0) }
-        .navigationDestination(for: ExerciseRoute.self) { ExerciseProgressView(key: $0.key) }
+        .navigationDestination(for: AnalysisRoute.self) { RideAnalysisScreen(activity: $0.activity) }
+    }
+}
+
+/// A small outlined link under the training calendar.
+private struct ProgressLink: View {
+    let title: String
+    let symbol: String
+
+    var body: some View {
+        HStack(spacing: Spacing.xs) {
+            Image(systemName: symbol).font(.system(size: 11, weight: .semibold)).accessibilityHidden(true)
+            Text(title)
+        }
+        .font(Typeface.caption.weight(.medium))
+        .foregroundStyle(.ink)
+        .padding(.horizontal, Spacing.m)
+        .frame(height: 30)
+        .overlay(Capsule().stroke(Color.chipBorder, lineWidth: 1))
+        .contentShape(.capsule)
     }
 }
 
@@ -284,7 +319,7 @@ private struct SportProgress: View {
             OverviewCard(sport: sport.rawValue)
             switch sport {
             case .cycling:
-                PowerTrendSection().scrollBlur(.handledInside)
+                CyclingPowerSection().scrollBlur(.handledInside)
                 PowerCurveSection().scrollBlur(.handledInside)
                 weekly
             case .running:
@@ -353,7 +388,7 @@ private struct SportTabs: View {
     }
 }
 
-/// Analysis lives here: comparisons between training blocks, and (later) the weekly review.
+/// Opened from Progress: ride analysis, comparisons between training blocks, and (later) the weekly review.
 struct AnalyzeScreen: View {
     @State private var section = "rides"
 
@@ -364,11 +399,14 @@ struct AnalyzeScreen: View {
     ]
 
     var body: some View {
-        Page(title: "Analyze") {
+        Page {
             ChoiceGroup(label: "Section", selection: $section, options: [("rides", "Rides"), ("compare", "Compare"), ("review", "Review")])
             if section == "rides" {
                 RidesAnalysisSection()
             } else if section == "compare" {
+                NavigationLink(value: TrainingRoute.blocks) { BluePill(title: "Compare training blocks") }
+                    .buttonStyle(.plain)
+                    .accessibilityHint("This month against the last, or any two periods")
                 Text("See what changed between two training blocks in a session you repeat.").foregroundStyle(.inkMuted)
                 numbered(steps)
                 EmptyStateCard(
@@ -388,6 +426,8 @@ struct AnalyzeScreen: View {
                 ) { EmptyView() }
             }
         }
+        .navigationTitle("Analyze")
+        .navigationBarTitleDisplayMode(.inline)
     }
 
     private func numbered(_ items: [(String, String)]) -> some View {
@@ -415,6 +455,8 @@ private struct RidesAnalysisSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.xl) {
             TrainingZonesCard()
+            NavigationLink(value: PlanRoute.nextWorkout) { BluePill(title: "Suggested next ride") }
+                .buttonStyle(.plain)
 
             VStack(alignment: .leading, spacing: 0) {
                 Eyebrow("Rides with power or heart rate").padding(.bottom, Spacing.s)
@@ -435,9 +477,6 @@ private struct RidesAnalysisSection: View {
             }
         }
         .scrollBlur(.handledInside)
-        .navigationDestination(for: AnalysisRoute.self) { RideAnalysisScreen(activity: $0.activity) }
-        .navigationDestination(for: PlanRoute.self) { _ in TrainingZonesView() }
-        .navigationDestination(for: Int.self) { ActivityDetailView(activityID: $0) }
         .task(id: session.dataVersion) {
             rides = (try? await session.analysableRides())?.results ?? []
         }

@@ -129,5 +129,5 @@ class StrengthApiTests(TestCase):
     def test_export_includes_sets(self):
         self.log(("pull_up", 0, 12))
         export = self.client.get("/api/account/export/").json()
-        self.assertEqual(export["format_version"], 4)
+        self.assertEqual(export["format_version"], 6)
         self.assertEqual(export["activities"][0]["strength"]["exercises"][0]["sets"][0]["reps"], 12)

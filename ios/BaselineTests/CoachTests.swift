@@ -16,11 +16,11 @@ struct CoachTests {
         #expect(week.days.allSatisfy { $0.sessions.allSatisfy { $0.title != nil } })
     }
 
-    @Test func nextSessionCarriesAdvice() throws {
+    @Test func nextSessionCarriesItsTarget() throws {
         let state = try APIClient.decoder.decode(NextSessionState.self, from: fixture("next-session"))
         #expect(state.status == "ready")
         let next = try #require(state.session)
-        #expect(!(next.advice ?? "").isEmpty)
+        #expect(!(next.target ?? "").isEmpty)
     }
 
     @Test func overviewIsTwoShortSentences() throws {
@@ -29,11 +29,21 @@ struct CoachTests {
         #expect(overview.sentences.allSatisfy { $0.split(separator: " ").count <= 20 })
     }
 
-    @Test func powerTrendDecodes() throws {
+    @Test func powerTrendHasThreeSeriesOverTheSameWeeks() throws {
         let trend = try APIClient.decoder.decode(PowerTrend.self, from: fixture("power-trend"))
-        #expect(!trend.points.isEmpty)
-        #expect(trend.ftpText.hasPrefix("FTP"))
-        #expect(!trend.projection.text.isEmpty)
+        #expect(trend.series.map(\.key) == ["zone2", "zone3", "weighted"])
+        let weeks = trend.weeks.map(\.start)
+        for series in trend.series {
+            #expect(series.points.map(\.start) == weeks)
+            #expect(series.available)
+        }
+        #expect(trend.ftp.estimate != nil)
+        #expect(trend.zone2Target != nil)
+        #expect((1...2).contains(trend.tips.count))
+        // A week's real number is kept beside the smoothed curve.
+        let points = try #require(trend.series.first?.points)
+        let measured = points.filter { $0.value != nil && $0.trend != nil }
+        #expect(!measured.isEmpty)
     }
 
     @Test func scheduleEncodesSnakeCase() throws {

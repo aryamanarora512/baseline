@@ -19,12 +19,12 @@
    "name": "Tuesday",
    "sessions": [
     {
-     "sport": "cycling",
-     "focus": "intervals",
-     "focus_label": "Intervals",
+     "sport": "strength",
+     "focus": "strength",
+     "focus_label": "Strength",
      "minutes": 60,
      "time_of_day": "evening",
-     "title": "Intervals ride"
+     "title": "Strength session"
     }
    ]
   },

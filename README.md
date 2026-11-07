@@ -1,17 +1,26 @@
 # Baseline
 
-Baseline is an AI native multisport training journal for recreational athletes. It is designed to bring cycling, running, swimming, and strength training together, and compare the sessions you repeat across training blocks with the evidence visible. Its goal is to make progress clear and suggest new training methodologies to break training plateaus. 
+Your personal training coach, built around your life. Tell Baseline your sports, your goal, and your time, and it builds a manageable plan, shows you what to do today, and keeps the analysis of everything you've done.
 
-Building the backend with claude code. Using Django's ORM for the database structure. Using React for the web profile and Swift for the iOS app. 
+Building the backend with claude code. Using Django's ORM for the database structure. Using React for the web profile and Swift for the iOS app.
+
+The plan and architecture are in [docs/BASELINE_2.md](docs/BASELINE_2.md).
 
 ## Status
 
 | Area | State |
 | --- | --- |
+| Goals and availability: sports, main and secondary goal, experience, days, weekly time, equipment; prefilled from your sports, usual week, and recorded training | Working, tested |
+| Training plan: running, cycling, and weightlifting, from a deterministic planner (`planner-1`). See the week before accepting; 4 weeks, the last one lighter; never over your time budget | Working, tested; **rules not reviewed by a coach**. Sessions can't be moved individually yet |
+| Today: a sky that turns from day to night when you finish, the week as a moon, today's session standing on a line, one action, and one real observation | Working, tested |
+| Plan: a visual week, each session in full, done, skipped, missed, and moved. Hold and drag a block to move a session | Working, tested |
+| Coach, on every tab: say or type what's different, watch the week change, then approve or undo. Rules first, then `qwen3:8b` on Ollama, falling back to rules if the model can't be reached | Working, tested on 79 sentences written by one person |
+| Progress opens with your goals: one measure per goal and a plain verdict | Working, tested |
+| Voice: push-to-talk, recognised on the iPhone, optional spoken replies | Built, **not yet proven**: only the refusal path has been seen, because the simulator can't recognise speech on-device |
 | Account: sign up, log in, log out, password reset, delete account | Working, tested |
 | Profile: name, time zone, units, goal (editable) | Working, tested |
 | Sport selection: 2 × 2 cards, main + additional sports, powerlifting emphasis | Working, tested |
-| Data export (JSON): account, profile, activities, file provenance | Working, tested |
+| Data export (JSON): account, profile, activities, file provenance, goals, plans | Working, tested |
 | FIT import (rides, runs, pool/open-water swims, multisport) with preview and duplicate checks | Working, tested **with synthetic files only**; real device exports not yet tried |
 | Manual rides, runs, swims; edit and delete | Working, tested |
 | Progress: weekly cycling/running/swim/triathlon charts, evidence per week, table view | Working, tested |
@@ -20,13 +29,14 @@ Building the backend with claude code. Using Django's ORM for the database struc
 | Training zones: FTP, threshold and maximal heart rate, each with a chart of ride markers (best 20/5-min power, power at a heart rate, Zone 2 power, peak heart rates), a suggestion you can accept, and the zones they produce | Working, tested **with synthetic rides only** |
 | Next workout: rule-based suggestion with explanation, evidence, alternatives, scheduling, and a decision log | Working, tested; rules not yet reviewed by a coach |
 | Weightlifting: **+** → choose activity → pick exercises (7 in the catalog) → weight and reps on a detented dial; per-exercise charts (estimated 1RM, heaviest weight, volume; reps for bodyweight moves) and history | Working, tested |
-| Main page "Your training": an 8-week training calendar (14 × 4, contributions-style, one blue scale by **effort points**: time × intensity × sport weight), streaks, a block time machine (any two periods side by side), and per-sport analysis: cycling power curve with a 5 s / 1 min / 5 min / 20 min fingerprint, running pace-vs-heart-rate explorer, weightlifting rep records and record timeline, triathlon discipline balance with brick workouts | Working, tested **with a synthetic year** (`manage.py load_synthetic_year`) |
-| Analyze: Compare and Weekly review | Explained, but not built yet (Increments 2–3) |
+| Progress tab: an 8-week training calendar (14 × 4, contributions-style, one blue scale by **effort points**: time × intensity × sport weight), links to History and Analyze, and per-sport analysis: cycling power by heart-rate zone as smooth toggleable curves, an FTP estimate, a zone 2 target, tips, and a power curve with a 5 s / 1 min / 5 min / 20 min fingerprint, running pace-vs-heart-rate explorer, weightlifting rep records and record timeline, triathlon discipline balance with brick workouts | Working, tested **with a synthetic year** (`manage.py load_synthetic_year`) |
+| Analyze → Compare: any two training blocks side by side | Working, tested with a synthetic year |
+| Analyze: saved benchmarks and Weekly review | Explained, but not built yet (Increments 2–3) |
 | Benchmarks, check-ins, custom exercises, lifting CSV import | Not built yet; see [docs/ROADMAP.md](docs/ROADMAP.md) |
 | Garmin / Wahoo automatic sync | Unavailable: both require developer approval we don't have |
 | Deployment: Docker image, gunicorn, HTTPS settings, health check | Ready and checked locally; **not deployed** (runs only on the development Mac) |
 
-Docs: [product brief](docs/PRODUCT.md) · [metric definitions](docs/METRICS.md) · [next-workout engine](docs/NEXT_WORKOUT_ENGINE.md) · [roadmap](docs/ROADMAP.md) · [iPhone and deployment](docs/DEPLOYMENT.md) · [decision log](docs/DECISIONS.md)
+Docs: [Baseline 2.0 plan](docs/BASELINE_2.md) · [original product brief](docs/PRODUCT.md) · [metric definitions](docs/METRICS.md) · [next-workout engine](docs/NEXT_WORKOUT_ENGINE.md) · [roadmap](docs/ROADMAP.md) · [iPhone and deployment](docs/DEPLOYMENT.md) · [decision log](docs/DECISIONS.md)
 
 ## Architecture
 
@@ -51,16 +61,17 @@ flowchart LR
 - **Authentication:** Django's password hashing and validators, plus per-device tokens from [django-rest-knox](https://github.com/jazzband/django-rest-knox). The server stores only a hash of each token; the app keeps the token in the iOS Keychain.
 - **Analytics** are pure Python functions (`training/progress.py`) with no HTTP or database code. Every response carries its definition, unit, time zone, week start, and calculation version. See [docs/METRICS.md](docs/METRICS.md).
 - **Imports** are parsed in memory with Garmin's FIT SDK and saved in one transaction: every session in a file, or none.
+- **Plans** are built by `training/planner.py`, pure Python that never touches the database, from sessions defined in `training/plan_templates.py`. `plan_service.py` handles saving. Rules are in [docs/METRICS.md](docs/METRICS.md#training-plan-planner-1-templates-1).
 
 ```
 backend/
   config/               settings, URLs
   accounts/             users, profiles, auth, export
-  training/             activities, FIT import, progress analytics, fixtures
+  training/             activities, FIT import, analytics, planner, fixtures
 ios/                    Xcode project: Baseline (app) and BaselineTests
   Baseline/Networking   models, API client, Keychain, session state
   Baseline/Design       colours, type, buttons, chips, sport illustrations
-  Baseline/Screens      welcome/auth, setup, Progress, Activities, Add training, Analyze, Profile
+  Baseline/Screens      welcome/auth, setup, Today, Plan, Progress, History, Add training, Analyze, Profile
 docs/                   product brief, metrics, roadmap, decision log
 ```
 
@@ -103,18 +114,49 @@ xcodebuild -project ios/Baseline.xcodeproj -scheme Baseline -destination 'platfo
 
 **On your own iPhone:** run `backend/scripts/serve-lan.sh` instead of `runserver`, connect the phone, enable Developer Mode, and press Run in Xcode with the phone selected. The Debug build reaches the Mac at `http://<Mac name>.local:8000`. Step-by-step instructions, including the network caveats, are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
+## The coach's model
+
+The coach works without this: it falls back to its rules and says so. For the model:
+
+```bash
+brew install --cask ollama-app
+```
+
+```bash
+ollama pull qwen3:8b
+```
+
+```bash
+OLLAMA_NO_CLOUD=1 OLLAMA_HOST=127.0.0.1:11434 OLLAMA_KEEP_ALIVE=30m ollama serve
+```
+
+To score understanding against the test sentences (add `--holdout` only to report results, never to tune):
+
+```bash
+cd backend && .venv/bin/python manage.py coach_eval --model qwen3:8b
+```
+
+The model's instructions are in `backend/coach/config/`. Settings: `COACH_PROVIDER` (`ollama` or `rules`), `COACH_MODEL`, and `OLLAMA_URL`.
+
 ## Tests
 
 ```bash
 cd backend && .venv/bin/python manage.py test
 ```
 
-195 tests, including:
+402 tests, including:
+- **Coach:** nothing changes until approved; approve then undo restores every field; a stale proposal is refused; invalid model output, impossible changes, and other athletes' sessions all change nothing; symptoms are handled before any model; invented numbers never reach the athlete; everything keeps working with the model down.
+- **Changing a week:** lost time is never made up, finished sessions never move, hard sessions stay apart unless asked for, a lift outlasts an easy ride, and `validate` catches every kind of bad edit.
+- **Goals:** each measure against known numbers, published thresholds, "too early" rather than a guess, and other athletes' data never counting.
+- **Planner:** never over budget across hundreds of combinations of experience, time, goals, and days; only available days used; hard sessions never side by side; beginners with no hard sessions and few short ones; too little time or too few days said plainly; the same input giving the same week.
+- **Plan journey:** setup → proposal (saves nothing) → plan → Today through the real endpoints; old goals and plans kept; finished sessions surviving a new plan; recorded activities completing sessions; missed sessions not made up; no invented lift targets or watts; other athletes' plans unreachable.
 - **Accounts:** isolation, hashed tokens, per-device logout, expiry, rate limits, the reset-link lifecycle, deletion.
 - **Import:** rest and drills excluded from swim time, damaged and wrong files rejected with nothing saved, re-importing the same file adds nothing, multisport legs counted once.
 - **Ride analysis:** pauses never bridged, 5-second dropout limit, missing vs zero, time-weighted averages, weighted power and load against hand calculations, zones for any FTP, decoupling withheld for intervals.
 - **Next workout:** every rule as a scenario (including a threshold ride yesterday → an easy ride today), the decision log written once per situation, accepted/dismissed responses, isolation between athletes.
-- **Schedule and overview:** sessions ordered by time of day, done sessions skipped, plan-aware advice (planned intervals swapped for recovery after two hard days, a long ride kept), sentences no longer than 20 words, weight-unit-aware lifting advice, FTP projection shown only for a believable rising trend.
+- **Schedule and overview:** sessions ordered by time of day, done sessions skipped, plan-aware card lines (planned intervals swapped for recovery after two hard days, a long ride kept), sentences no longer than 20 words, FTP projection shown only for a believable rising trend.
+- **Cycling power:** weeks pooled by time, not by ride; zone edges matching the heart-rate zones; weighted power pooled by the fourth power; too little time gives no value rather than zero; smoothing softens a spike but keeps the real number, never extends past the data, and crosses a gap whole or not at all; the FTP estimate recovering a known FTP from easy riding; tips short and first-match.
+- **Lifting targets:** 190 × 7 → 190 × 8 → 200 × 6, a missed target tried again, load steps by lift and unit, bodyweight reps then load, holding or easing back after time away, the most due lift chosen.
 - **Effort points:** the athlete's examples in order (2 h recovery < 2 h zone 2 < 1.5 h VO2max), swimming counting as much as twice the riding at the same effort, power preferred over heart rate, honest fallback when neither exists, lifting by sets, days adding up sessions, hardest first.
 - **Training page:** the power curve never bridges a stop and matches per-ride peaks, fingerprint verdicts and their sentence, constellation levels (lifting counts without an invented duration) and streaks that survive until the week ends, running pace combined by time and distance within one heart-rate band, brick detection, block changes (faster pace counts as positive, unequal blocks compared per week), rep records from recorded lifts only.
 - **Training zones:** power at a heart rate needs 5 minutes near it, Zone 2 power uses the threshold heart rate, a heart-rate spike isn't a maximum, zero heart rate is missing, suggestions use only recent rides, zone boundaries against hand calculations, threshold below maximum.
@@ -126,15 +168,27 @@ cd backend && .venv/bin/python manage.py test
 xcodebuild test -project ios/Baseline.xcodeproj -scheme Baseline -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
 ```
 
-47 tests pin the app–server contract (including decoding responses recorded from the real API in `BaselineTests/Fixtures`), plus measurement validation, unit conversion, "Not sure" handling, per-account files, backup exclusion, and the dial's snapping and set suggestions.
+72 tests pin the app–server contract (including decoding responses recorded from the real API in `BaselineTests/Fixtures`), plus measurement validation, unit conversion, "Not sure" handling, per-account files, backup exclusion, and the dial's snapping and set suggestions.
 
 CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs the backend suite against PostgreSQL 16 and the iOS tests on a macOS runner on every push.
 
 ## Manual check
 
+Build a plan first:
+
+1. **Today → Get started** → choose Running and Weightlifting → **Run further** → set Weightlifting to Improve → **I train regularly** → choose your days and 5 h → **Full gym**.
+2. **Your week** shows the sessions, the total (never over 5 h), and what was assumed. Nothing is saved yet: tap **Cancel**, and Today still offers to build a plan.
+3. Go through it again and tap **Start this plan**. **Plan** shows the week, and the last week is lighter. Open a session to see its blocks or lifts.
+4. On a day with a session, tap or hold a block in its shape to read it, then **Mark done**: day turns to night and the moon grows. **Undo** brings it back. **History** gains nothing, because marking done doesn't invent an activity. Log the session with **+** instead, and it counts as done, with a link to what you recorded.
+5. Tap the sphere and say or type "I have to work late on Friday. I can only train for 30 minutes." The blocks move, and nothing is saved until **Approve**. Hold **Hold to compare** to see the week as it is. **Plan** shows what moved, and **Undo** restores it exactly.
+6. On **Plan**, hold a block and drag it to another day: the same proposal, the same approval.
+7. **Your progress** opens with your goals. Every chart is still below, with **History** and **Analyze** one tap away.
+
+Then the rest of the app:
+
 1. **Get started** → a weak password shows Django's reasons → a valid one lands on *About you*.
 2. Fill in your profile → choose **Triathlon** (Cycling and Running show "Included with Triathlon") → add Strength → continue.
-3. **Continue to Baseline** → Progress shows Triathlon, Swimming, Cycling, … tabs with empty states.
+3. **Continue to Baseline** → Today offers to build a plan; Progress shows Triathlon, Swimming, Cycling, … tabs with empty states.
 4. Quit and relaunch the app: you stay signed in (Keychain token).
 5. **Profile → Export my data** → saves a JSON file.
 6. **Log out** → **Log in → Forgot your password?** → open the link printed in the Django terminal → set a new password → the old password no longer works.
@@ -157,6 +211,18 @@ All endpoints are under `/api/` and use JSON. Authenticated endpoints need `Auth
 | DELETE | `account/` | ✓ | Delete account; body `{password}` |
 | GET | `account/export/` | ✓ | Download everything stored about the account |
 | GET / PATCH | `profile/` | ✓ | Read or partially update the profile |
+| GET / PUT | `training-setup/` | ✓ | Goals, availability, experience, weekly time, and equipment. Before saving, GET returns suggestions with `saved: false` |
+| GET | `plan/proposal/` | ✓ | The week a new plan would have, with assumptions and notes. Saves nothing |
+| GET / POST | `plan/?start=` | ✓ | One week of the active plan; POST saves a new plan and keeps the old one |
+| POST | `plan/sessions/{id}/status/` | ✓ | `{status: completed\|skipped\|planned}`. Records what you said; never creates an activity |
+| GET | `today/` | ✓ | Day or night, today's sessions, what's next, the week's moon, the block, and one observation |
+| GET | `progress/goals/` | ✓ | Each goal's measure and verdict, and the block's moons |
+| GET | `coach/` | ✓ | Whether the model is reachable, and suggestions. Loads the model in the background |
+| POST | `coach/message/` | ✓ | `{text}` → a reply, and a proposal if it's a change. Changes nothing |
+| POST | `coach/move/` | ✓ | `{session_id, date}` → a proposal for moving that session |
+| POST | `coach/proposals/{id}/approve/` | ✓ | Applies a proposal after checking it again (409 if the plan changed first) |
+| POST | `coach/proposals/{id}/decline/` | ✓ | Declines it |
+| POST | `coach/proposals/{id}/undo/` | ✓ | Restores every session it changed (409 if they've changed since) |
 | GET / POST | `activities/` | ✓ | List (optional `?sport=`) or log a manual ride/run/swim |
 | GET / PATCH / PUT / DELETE | `activities/{id}/` | ✓ | Detail; correct name/notes/setting; replace a manual entry; delete |
 | POST | `imports/fit/preview/` | ✓ | Parse a `.fit` upload and show what would be saved (saves nothing) |
@@ -172,9 +238,9 @@ All endpoints are under `/api/` and use JSON. Authenticated endpoints need `Auth
 | GET | `triathlon/balance/?range=` | ✓ | Weekly swim/bike/run minutes, the split, and brick workouts |
 | GET | `blocks/compare/?a_start=&a_end=&b_start=&b_end=` | ✓ | Two periods side by side per sport, best efforts, and the sessions behind them |
 | GET / PUT | `schedule/week/` | ✓ | The usual week; PUT replaces it |
-| GET | `next-session/` | ✓ | The next scheduled session, with advice adjusted to recent training |
+| GET | `next-session/` | ✓ | The next scheduled session and one concrete target, such as "Squat 190 × 7" |
 | GET | `overview/{sport}/` | ✓ | Two short sentences: the last 4 weeks, and what to do next |
-| GET | `cycling/power-trend/?range=` | ✓ | Average power per ride, current FTP, and a projection |
+| GET | `cycling/power-trend/?range=` | ✓ | Weekly power at zone 2 and zone 3+ heart rate and weighted power (real values and smoothed curves), FTP estimate, zone 2 target, tips |
 | GET | `thresholds/` | ✓ | FTP, threshold and maximal heart rate, and the zones they produce |
 | GET | `thresholds/{ftp\|threshold_hr\|max_hr}/?range=&hr=` | ✓ | Ride markers over time, the setting's history, and a suggestion from recent rides |
 | GET | `next-workout/` | ✓ | Suggested workout, why, evidence, limits, alternatives, schedule |

@@ -253,3 +253,143 @@ class WeeklySession(models.Model):
 
     class Meta:
         ordering = ["weekday", "position"]
+
+
+class TrainingSetup(models.Model):
+    """What the athlete told Baseline about their training life. Changing it never
+    touches recorded activities; a plan keeps a copy of what it was built from."""
+
+    class Experience(models.TextChoices):
+        NEW = "new", "Just starting"
+        SOME = "some", "Train regularly"
+        EXPERIENCED = "experienced", "Years of structured training"
+
+    class Equipment(models.TextChoices):
+        FULL_GYM = "full_gym", "Full gym"
+        DUMBBELLS = "dumbbells", "Dumbbells"
+        BODYWEIGHT = "bodyweight", "Body weight"
+
+    owner = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="training_setup")
+    experience = models.CharField(max_length=12, choices=Experience.choices)
+    # NULL means "not sure": the planner then reads recorded training or assumes, and says so.
+    recent_sessions_per_week = models.PositiveSmallIntegerField(null=True, blank=True)
+    weekly_minutes = models.PositiveSmallIntegerField()
+    longest_session_minutes = models.PositiveSmallIntegerField(null=True, blank=True)
+    equipment = models.CharField(max_length=12, choices=Equipment.choices, default=Equipment.FULL_GYM)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+
+class TrainingGoal(models.Model):
+    """What the athlete wants from one sport. Replaced goals stay, inactive, as history."""
+
+    class Role(models.TextChoices):
+        PRIMARY = "primary", "Primary goal"
+        SECONDARY = "secondary", "Secondary goal"
+        MAINTAIN = "maintain", "Maintain"
+
+    class Kind(models.TextChoices):
+        NONE = "", "None"
+        FURTHER = "further", "Go further"
+        FASTER = "faster", "Get faster"
+        STRONGER = "stronger", "Get stronger"
+
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="training_goals")
+    sport = models.CharField(max_length=16)  # a key in plan_templates.PLANNABLE_SPORTS
+    role = models.CharField(max_length=10, choices=Role.choices)
+    kind = models.CharField(max_length=10, choices=Kind.choices, blank=True, default="")
+    target_date = models.DateField(null=True, blank=True)
+    active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    ended_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-active", "created_at"]
+        constraints = [
+            models.UniqueConstraint(fields=["owner", "sport"], condition=models.Q(active=True), name="one_active_goal_per_sport"),
+            models.UniqueConstraint(fields=["owner"], condition=models.Q(active=True, role="primary"), name="one_primary_goal"),
+        ]
+
+
+class ScheduleAvailability(models.Model):
+    """A weekday the athlete can usually train, and when."""
+
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="availability")
+    weekday = models.PositiveSmallIntegerField(choices=WeeklySession.Weekday.choices)
+    time_of_day = models.CharField(max_length=8, choices=WeeklySession.TimeOfDay.choices, blank=True, default="")
+
+    class Meta:
+        ordering = ["weekday"]
+        constraints = [models.UniqueConstraint(fields=["owner", "weekday"], name="one_availability_per_weekday")]
+
+
+class TrainingPlan(models.Model):
+    """A saved block of training. Building a new one replaces the old one but keeps it."""
+
+    class Status(models.TextChoices):
+        ACTIVE = "active", "Active"
+        REPLACED = "replaced", "Replaced"
+
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="training_plans")
+    status = models.CharField(max_length=8, choices=Status.choices, default=Status.ACTIVE)
+    start_date = models.DateField()
+    end_date = models.DateField()
+    planner_version = models.CharField(max_length=16)
+    templates_version = models.CharField(max_length=16)
+    weekly_minutes = models.PositiveSmallIntegerField()  # the budget it was built against
+    # Exactly what the planner was given, and what it had to assume or leave out.
+    inputs = models.JSONField()
+    assumptions = models.JSONField(default=list)
+    notes = models.JSONField(default=list)
+    created_at = models.DateTimeField(auto_now_add=True)
+    replaced_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        constraints = [models.UniqueConstraint(fields=["owner"], condition=models.Q(status="active"), name="one_active_plan")]
+
+
+class PlannedSession(models.Model):
+    """One dated session of a plan. Its structure is a copy, so later changes to the
+    template library can't rewrite a plan the athlete already saw."""
+
+    class Status(models.TextChoices):
+        PLANNED = "planned", "Planned"
+        COMPLETED = "completed", "Completed"
+        SKIPPED = "skipped", "Skipped"
+
+    plan = models.ForeignKey(TrainingPlan, on_delete=models.CASCADE, related_name="sessions")
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="plan_sessions")
+    date = models.DateField()
+    time_of_day = models.CharField(max_length=8, choices=WeeklySession.TimeOfDay.choices, blank=True, default="")
+    sport = models.CharField(max_length=16)
+    template_key = models.CharField(max_length=40)
+    title = models.CharField(max_length=60)
+    focus = models.CharField(max_length=16, choices=WeeklySession.Focus.choices)
+    intensity = models.CharField(max_length=8)  # easy, moderate, or hard
+    minutes = models.PositiveSmallIntegerField()
+    week_index = models.PositiveSmallIntegerField()  # 0 for the plan's first week
+    recovery_week = models.BooleanField(default=False)
+    structure = models.JSONField()
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.PLANNED)
+    status_changed_at = models.DateTimeField(null=True, blank=True)
+    # Set by an approved change, e.g. "Moved from Friday" or "Was 50 min". Empty if untouched.
+    change_note = models.CharField(max_length=60, blank=True)
+
+    class Meta:
+        ordering = ["date", "id"]
+        indexes = [models.Index(fields=["owner", "date"])]
+
+
+class ScheduleConstraint(models.Model):
+    """A one-off limit on one date, saved when the athlete approves a change: no
+    training that day, or at most so many minutes. Later changes respect it."""
+
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="schedule_constraints")
+    date = models.DateField()
+    max_minutes = models.PositiveSmallIntegerField(null=True, blank=True)  # NULL means no training that day
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["date"]
+        constraints = [models.UniqueConstraint(fields=["owner", "date"], name="one_constraint_per_date")]

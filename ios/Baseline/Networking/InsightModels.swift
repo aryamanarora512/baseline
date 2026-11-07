@@ -82,8 +82,6 @@ struct TrainingCalendar: Decodable, Sendable {
     var windowWeeks: Int
     var days: [Day]
     var summary: Summary
-    var definition: String
-    var calculationVersion: String
 }
 
 // MARK: - Cycling power curve

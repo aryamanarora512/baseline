@@ -1,41 +1,18 @@
 {
  "status": "ready",
  "session": {
-  "date": "2026-10-30",
-  "when": "Today midday",
-  "weekday": "Friday",
-  "time_of_day": "midday",
+  "date": "2026-11-03",
+  "when": "Today evening",
+  "weekday": "Tuesday",
+  "time_of_day": "evening",
   "sport": "strength",
   "focus": "strength",
   "focus_label": "Strength",
   "minutes": 60,
   "title": "Strength session",
-  "advice": "add 5 lb or one rep to your top set if last time felt solid",
+  "day_label": null,
+  "target": "Row 140 × 8",
   "suggests_workout": false
  },
- "after": [
-  {
-   "date": "2026-10-31",
-   "when": "Tomorrow morning",
-   "weekday": "Saturday",
-   "time_of_day": "morning",
-   "sport": "cycling",
-   "focus": "long",
-   "focus_label": "Long",
-   "minutes": 150,
-   "title": "Long ride"
-  },
-  {
-   "date": "2026-11-01",
-   "when": "Sunday morning",
-   "weekday": "Sunday",
-   "time_of_day": "morning",
-   "sport": "running",
-   "focus": "long",
-   "focus_label": "Long",
-   "minutes": 75,
-   "title": "Long run"
-  }
- ],
  "calculation_version": "schedule-1"
 }

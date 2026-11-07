@@ -402,6 +402,16 @@ enum DateText {
     }
 
     /// "2026-09-01" → "Sep 1, 2026", the style the server uses for dates.
+    /// "Nov 2", for the ends of a chart.
+    static func short(_ text: String) -> String {
+        guard let date = day(text) else { return text }
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.timeZone = TimeZone(identifier: "UTC")
+        formatter.dateFormat = "MMM d"
+        return formatter.string(from: date)
+    }
+
     static func readable(_ text: String) -> String {
         guard let date = day(text) else { return text }
         let formatter = DateFormatter()
