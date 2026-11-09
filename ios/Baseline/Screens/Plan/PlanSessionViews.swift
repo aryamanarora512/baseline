@@ -2,13 +2,21 @@ import SwiftUI
 
 struct PlanSessionRoute: Hashable {
     let session: PlanSession
+    /// Where a zoom into the session starts from, when it opens from a shape on Today.
+    var zoomID: String?
 }
 
 /// Where every main tab can go from a session or an activity.
 extension View {
-    func trainingDestinations() -> some View {
+    func trainingDestinations(zoom: Namespace.ID? = nil) -> some View {
         self
-            .navigationDestination(for: PlanSessionRoute.self) { PlanSessionDetail(session: $0.session) }
+            .navigationDestination(for: PlanSessionRoute.self) { route in
+                if let zoom, let id = route.zoomID {
+                    PlanSessionDetail(session: route.session).zoomDestination(id: id, in: zoom)
+                } else {
+                    PlanSessionDetail(session: route.session)
+                }
+            }
             .navigationDestination(for: Int.self) { ActivityDetailView(activityID: $0) }
             .navigationDestination(for: ExerciseRoute.self) { ExerciseProgressView(key: $0.key) }
             .navigationDestination(for: ScheduleRoute.self) { _ in WeeklyScheduleEditor() }
@@ -64,6 +72,8 @@ struct PlanSessionActions: View {
     let planned: PlanSession
     /// Whether "Skip" is offered beside the main action. Today keeps to one action.
     var offersSkip = false
+    /// A small pill that fits beside a title, for Today.
+    var isCompact = false
     var onChange: (PlanSession) -> Void = { _ in }
 
     @State private var busy = false
@@ -71,6 +81,15 @@ struct PlanSessionActions: View {
     @State private var logging = false
 
     var body: some View {
+        Group {
+            if isCompact { compact } else { full }
+        }
+        .sheet(isPresented: $logging) {
+            NavigationStack { StrengthLogFlow(done: { logging = false }) }
+        }
+    }
+
+    private var full: some View {
         VStack(alignment: .leading, spacing: Spacing.m) {
             FormAlert(message: problem)
             if planned.isOpen {
@@ -95,8 +114,36 @@ struct PlanSessionActions: View {
                 }
             }
         }
-        .sheet(isPresented: $logging) {
-            NavigationStack { StrengthLogFlow(done: { logging = false }) }
+    }
+
+    @ViewBuilder
+    private var compact: some View {
+        Group {
+            if planned.isOpen {
+                Button(planned.sport == "strength" ? "Log sets" : busy ? "Saving…" : "Mark done") {
+                    if planned.sport == "strength" { logging = true } else { set("completed") }
+                }
+                .font(Typeface.label)
+                .foregroundStyle(Color.onCream)
+                .padding(.horizontal, Spacing.m + 2)
+                .frame(height: 38)
+                .background(Color.cream, in: .capsule)
+                .buttonStyle(.plain)
+                .disabled(busy)
+            } else if let activity = planned.activityId {
+                NavigationLink(value: activity) {
+                    Text("See it").font(Typeface.label).frame(minHeight: 38).contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+            } else {
+                Button("Undo") { set("planned") }.buttonStyle(.plain).font(Typeface.label).frame(minHeight: 38).disabled(busy)
+            }
+        }
+        .fixedSize()
+        .alert("That didn't save", isPresented: Binding(get: { problem != nil }, set: { if !$0 { problem = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(problem ?? "")
         }
     }
 

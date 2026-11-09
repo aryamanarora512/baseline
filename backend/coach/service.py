@@ -15,7 +15,7 @@ from training import plan_changes, plan_service, plan_templates, planner
 from training.models import PlannedSession, ScheduleConstraint, TrainingPlan
 from training.plan_changes import Change, ChangeRejected, Edit
 
-from . import providers, understanding
+from . import conversation, design, knowledge, providers, understanding
 from .context import CoachContext
 from .models import CoachActionProposal
 from .understanding import Ask
@@ -24,6 +24,8 @@ UNDO_WINDOW = timedelta(days=7)
 SHORT_DAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 CHANGE_ACTIONS = {"block_day", "limit_day", "limit_week", "move", "ease"}
 MAX_TEXT = 500
+MAX_CONTEXT = 240
+INTENSITY_RANK = {"easy": 0, "moderate": 1, "hard": 2}
 
 
 class ProposalClosed(Exception):
@@ -32,9 +34,12 @@ class ProposalClosed(Exception):
         self.message = message
 
 
-def _response(reply: str, *, proposal=None, suggestions=(), action=None, source="rules", model_available=None, safety=False) -> dict:
+def _response(reply: str, *, proposal=None, suggestions=(), action=None, source="rules", model_available=None, safety=False, used=(),
+              draft=None, report=None, workout=None, routine=None, topic=None) -> dict:
     return {"reply": reply, "proposal": proposal_payload(proposal) if proposal else None, "suggestions": list(suggestions),
-            "action": action, "source": source, "model_available": model_available, "safety": safety}
+            "action": action, "source": source, "model_available": model_available, "safety": safety,
+            "sources": knowledge.citations(used), "draft": draft, "report": report, "workout": workout, "routine": routine,
+            "topic": topic}
 
 
 # Status ---------------------------------------------------------------------------
@@ -56,11 +61,10 @@ def _starters(context: CoachContext) -> list[str]:
         return []
     upcoming = [i for i in context.items if i.open and i.date > context.today]
     if not upcoming:
-        return ["What's next?", "How am I doing?"]
+        return ["What's next?", "How am I doing?", "Design a workout"]
     first = upcoming[0]
     name = _relative_day(first.date, context.today)
-    day_phrase = name if name == "tomorrow" else f"on {name}"
-    return [f"I can't train {name}", f"Only 30 minutes {day_phrase}", f"Make {name} easier", "How am I doing?"]
+    return ["How am I doing?", "Design a workout", f"I can't train {name}", f"Make {name} easier"]
 
 
 def _relative_day(day: date, today: date) -> str:
@@ -70,7 +74,7 @@ def _relative_day(day: date, today: date) -> str:
 
 # A message ------------------------------------------------------------------------
 
-def handle_message(user, text: str, *, provider=None, today: date | None = None) -> dict:
+def handle_message(user, text: str, *, provider=None, today: date | None = None, note: str = "") -> dict:
     text = text.strip()[:MAX_TEXT]
     # Symptoms come first and never depend on a model.
     safety = understanding.safety_reply(text)
@@ -78,6 +82,7 @@ def handle_message(user, text: str, *, provider=None, today: date | None = None)
         return _response(safety[0], suggestions=safety[1], safety=True)
 
     context = CoachContext(user, today)
+    context.note = note[:MAX_CONTEXT]
     provider = provider or providers.current_provider()
     model_available = True if provider.uses_model else None
     try:
@@ -90,11 +95,19 @@ def handle_message(user, text: str, *, provider=None, today: date | None = None)
 
     out = _act(context, ask, text, source)
     out["source"], out["model_available"] = source, model_available
+    out["topic"] = out.get("topic") or ask.action
     return out
 
 
 def _act(context: CoachContext, ask: Ask, text: str, source: str) -> dict:
-    if ask.action in CHANGE_ACTIONS or ask.action in ("today", "next", "explain", "progress", "metric_hours"):
+    if ask.action == "knowledge":
+        mine = context.personal_line(ask.used[0], text) if ask.used else None
+        return _response(f"{ask.reply} {mine}" if mine else ask.reply, used=ask.used)
+    if ask.action == "design":
+        return {**design.draft_reply(context, ask), "topic": "design"}
+    if ask.action in CONVERSATION:
+        return _conversation(context, ask, text, source)
+    if ask.action in CHANGE_ACTIONS or ask.action in ("today", "next", "explain"):
         if context.plan is None:
             return _response("You don't have a plan yet. It takes a minute to build one.", action="build_plan")
     if ask.action in CHANGE_ACTIONS:
@@ -103,22 +116,58 @@ def _act(context: CoachContext, ask: Ask, text: str, source: str) -> dict:
         return _response(_today_answer(context))
     if ask.action == "next":
         return _response(_next_answer(context))
-    if ask.action == "progress":
-        return _response(_progress_answer(context))
     if ask.action == "explain":
-        return _response(_explain_answer(context, ask))
+        answer, session = _explain_answer(context, ask)
+        return _response(answer, workout=session, topic="explain")
     if ask.action == "metric_ftp":
         record = context.read_metric("ftp")
         return _response(f"Your FTP is {record['ftp_watts']} W." if record.get("ftp_watts") else "You haven't set an FTP yet. You can in Profile.")
-    if ask.action == "metric_hours":
-        return _response(f"You've averaged {context.read_metric('weekly_hours')['average_hours_per_week_last_4_weeks']} hours a week over the last 4 weeks.")
     if ask.action == "change_goals":
         return _response(ask.reply or "A new goal means a new plan.", action="change_goals")
     if ask.action == "unsupported":
         return _response(ask.reply or "That's not something I can do yet.", suggestions=_starters(context))
     if ask.action in ("none", "invalid") and not ask.reply:
-        return _response("I can change your schedule and tell you what's coming up. Try one of these.", suggestions=_starters(context))
-    return _response(ask.reply or "I'm not sure what you need. Try one of these.", suggestions=ask.suggestions or _starters(context))
+        return _response(FALLBACK, suggestions=_starters(context))
+    return _response(ask.reply or FALLBACK, suggestions=ask.suggestions or _starters(context))
+
+
+FALLBACK = "I didn't quite follow that one. I can help with your week, how you're doing, a workout, or a training question."
+CONVERSATION = {"readiness", "progress", "workout", "recovery", "recent", "improve", "triathlon", "more", "metric_hours"}
+
+
+def _conversation(context: CoachContext, ask: Ask, text: str, source: str) -> dict:
+    """A reply in words and cards. If it suggests a change to the week, that change is
+    checked and held for approval exactly like one the athlete asked for directly."""
+    if ask.action == "readiness" and context.plan is None:
+        return _response("You don't have a plan yet, so there's nothing to change. Once you do, I can fit things like this around it.",
+                         action="build_plan", topic="readiness")
+    if ask.action == "readiness":
+        reply = conversation.readiness(context, ask)
+    elif ask.action == "progress":
+        reply = conversation.progress(context, ask)
+    elif ask.action == "workout":
+        reply = conversation.workout(context, ask)
+    elif ask.action == "recovery":
+        reply = conversation.recovery(context)
+    elif ask.action in ("recent", "metric_hours"):
+        reply = conversation.recent(context, ask if ask.action == "recent" else Ask("recent", period="month"))
+    elif ask.action == "improve":
+        reply = conversation.improve(context, ask)
+    elif ask.action == "triathlon":
+        reply = conversation.triathlon(context, text)
+    else:
+        reply = conversation.more(context)
+    proposal = None
+    if reply.change is not None and reply.change.status == "ready" and context.plan is not None:
+        week = context.week_for(reply.change_day)
+        try:
+            plan_changes.validate(week, reply.change)
+            proposal = _save_proposal(context, week, reply.change, text, source)
+        except ChangeRejected as rejected:
+            reply.text += f" I can't change it from here, though: {rejected.reason[:1].lower() + rejected.reason[1:]}"
+    topic = "metric_hours" if ask.action == "metric_hours" else ask.action
+    return _response(reply.text, proposal=proposal, suggestions=reply.suggestions, used=reply.used, report=reply.report,
+                     workout=reply.workout, routine=reply.routine, action=reply.action, topic=topic)
 
 
 def _change(context: CoachContext, ask: Ask, text: str, source: str) -> dict:
@@ -191,28 +240,21 @@ def _next_answer(context: CoachContext) -> str:
     return f"Next is {_describe(context, item.id)}, {_relative_day(item.date, context.today)}."
 
 
-def _progress_answer(context: CoachContext) -> str:
-    goals = context.read_goals()["goals"]
-    if not goals:
-        return "You haven't set any goals yet."
-    lines = []
-    for goal in goals[:2]:
-        if goal["value"]:
-            lines.append(f"{goal['measure']}: {goal['value']}, {goal['verdict'].lower()}.")
-        else:
-            lines.append(f"{goal['goal']}: too early to say.")
-    return " ".join(lines)
-
-
-def _explain_answer(context: CoachContext, ask: Ask) -> str:
+def _explain_answer(context: CoachContext, ask: Ask) -> tuple[str, dict | None]:
+    """The session they mean, what it's for, and the one thing to aim for, with the session itself to look at."""
     item = next((i for i in context.items if i.id == ask.session_id), None) or understanding.resolve_session(
         context.items, ask.session_hint, ask.day, context.today)
     if item is None:
         item = next((i for i in context.items if i.open), None)
     if item is None:
-        return "Nothing is coming up to explain."
+        return "Nothing is coming up to explain.", None
     template = plan_templates.TEMPLATES[item.template_key]
-    return f"{template.title}: {template.purpose}"
+    payload = context.payloads[item.id]
+    day = conversation.when(item.date, context.today)
+    text = f"{day[:1].upper() + day[1:]}'s {template.title.lower()} is {payload['duration']}. {template.purpose}"
+    if payload["headline"]:
+        text += f" The thing to aim for: {payload['headline'][:1].lower() + payload['headline'][1:]}."
+    return text, payload
 
 
 # Saving a proposal ----------------------------------------------------------------
@@ -235,7 +277,8 @@ def _edited_values(context: CoachContext, row: PlannedSession, edit: Edit, usual
         sets = max(1, sets - 1)
     equipment = context.plan.inputs.get("equipment", "full_gym")
     values.update(template_key=template.key, title=template.title, focus=template.focus, intensity=template.intensity,
-                  minutes=edit.minutes, structure=plan_templates.structure(template, edit.minutes, equipment=equipment, sets=sets))
+                  minutes=edit.minutes, structure=plan_templates.structure(template, edit.minutes, equipment=equipment, sets=sets,
+                                                                           step=row.structure.get("step")))
     notes, details, kind = [], [], "shortened"
     if edit.date != row.date:
         values.update(date=edit.date.isoformat(), time_of_day=usual_times.get(edit.date.weekday(), row.time_of_day))
@@ -245,7 +288,8 @@ def _edited_values(context: CoachContext, row: PlannedSession, edit: Edit, usual
     if edit.template_key != row.template_key:
         notes.append(f"was {row.title}")
         details.append(f"Now {template.title.lower()}")
-        kind = "eased"
+        easier = INTENSITY_RANK[template.intensity] < INTENSITY_RANK[row.intensity] or (template.intensity == row.intensity and edit.minutes < row.minutes)
+        kind = "eased" if easier else "swapped"
     elif edit.minutes != row.minutes:
         notes.append(f"was {row.minutes} min")
         details.append(f"{row.minutes} → {edit.minutes} min")

@@ -118,6 +118,26 @@ class StrengthTests(SimpleTestCase):
         self.assertEqual((result["value"], result["verdict"]), ("8 reps", "improving"))
 
 
+class InsightTests(SimpleTestCase):
+    def _goal(self, **fields):
+        return {"title": "Longest run", "goal_label": "Run further", "value": "13.9 km", "change": "−1.1 km", "verdict": "slipping", **fields}
+
+    def test_each_verdict_reads_plainly_and_stays_short(self):
+        for fields, expected in (({}, "Longest run is slipping: 13.9 km, −1.1 km."),
+                                 ({"verdict": "improving", "change": "+2 km"}, "Longest run is improving: 13.9 km, +2 km."),
+                                 ({"verdict": "holding", "change": "Same"}, "Longest run is holding at 13.9 km."),
+                                 ({"verdict": "maintained", "change": None}, "Longest run is maintained at 13.9 km."),
+                                 ({"verdict": "too_early", "change": None}, "Longest run is 13.9 km so far. It's too early to call a trend."),
+                                 ({"verdict": "too_early", "value": None, "change": None}, "Nothing recorded yet for run further. Your next sessions start this chart.")):
+            text = goal_progress.insight(self._goal(**fields))
+            self.assertEqual(text, expected)
+            self.assertLess(len(text.split()), 20)
+
+    def test_the_longest_titles_stay_under_twenty_words(self):
+        text = goal_progress.insight(self._goal(title="Power at zone 2 heart rate", value="148 W", change="+12 W", verdict="improving"))
+        self.assertLess(len(text.split()), 20)
+
+
 class GoalsApiTests(TestCase):
     def setUp(self):
         self.user = make_user("goals-progress@example.com")

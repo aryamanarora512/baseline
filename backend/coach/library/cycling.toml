@@ -1,0 +1,148 @@
+# Cycling concepts. Written in our own words from PubMed abstracts (see sources.toml).
+# status: "source_checked" means the abstract was read and the entry written from it.
+# Only a person changes it to "reviewed".
+
+[[concept]]
+id = "cycling.aerobic_zone2"
+sport = "cycling"
+concept = "Aerobic endurance training (zone 2)"
+definition = "In a physiological three-zone framework, low-intensity training sits below the first lactate or ventilatory threshold. A panel of 14 sport scientists and coaches agreed zone 2 is best done just below that first threshold, as continuous, variable, or interval sessions."
+purpose = ["Develop aerobic endurance", "Accumulate manageable training volume"]
+important_notes = [
+  "Zone systems use different definitions, so zone 2 in one system isn't zone 2 in another.",
+  "Heart rate alone does not identify the first threshold, and one fixed heart-rate formula doesn't suit everyone.",
+  "The adaptations expected from zone 2 might not be unique to it. Slightly higher or lower intensities could bring them too.",
+  "A suitable duration depends on your training history.",
+  "This is expert opinion, not a trial.",
+]
+in_baseline = "Easy rides are set at 56–75% of FTP when you have one, and otherwise by whether you could hold a conversation."
+keywords = ["zone 2", "z2", "base", "aerobic", "low intensity", "easy ride", "endurance ride", "first threshold", "lt1", "heart rate"]
+evidence = "expert"
+sources = ["40010355", "32729096"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "cycling.ftp"
+sport = "cycling"
+concept = "Functional threshold power (FTP)"
+definition = "FTP is meant to be the highest power you can hold in a quasi-steady state for about an hour. It's commonly estimated as 95% of your average power in a 20-minute test."
+purpose = ["A practical training anchor that needs no lab or blood sample", "A way to set power targets and see change"]
+important_notes = [
+  "The 20-minute test is reliable when repeated, but for one person it isn't interchangeable with a 60-minute effort or a lab threshold. In one study of 23 trained men, the gap could be tens of watts either way.",
+  "Riders held their estimated FTP for about 34 to 51 minutes in two small studies, not a full hour.",
+  "One study concluded FTP isn't a valid marker of the boundary between heavy and severe exercise. Treat it as a useful anchor, not a physiological threshold.",
+  "Most of this research is on trained male cyclists.",
+]
+in_baseline = "FTP sets the watts on your rides. Rides go by feel until you set one, and any estimate says how it was made."
+keywords = ["ftp", "threshold power", "20 minute test", "hour power", "power test", "raise ftp", "improve ftp"]
+evidence = "review"
+sources = ["34304689", "29801189", "36803419"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "cycling.power_zones"
+sport = "cycling"
+concept = "Power zones"
+definition = "Power zones split effort into bands set as percentages of an anchor such as FTP. They're a practical way to set a target, not a measure of what your body is doing."
+purpose = ["Give a session a clear target", "Make sessions comparable over time"]
+important_notes = [
+  "A fixed percentage of a maximal anchor, such as maximum heart rate or VO2max, has little merit for producing the same response in everyone.",
+  "The first lactate or ventilatory threshold has some support as the top of moderate effort. Critical power and critical speed have the best support as the top of heavy effort.",
+  "How you respond in one session doesn't always predict long-term adaptation, so better targets still need testing in training studies.",
+]
+in_baseline = "Zones are a starting point. Every block also says how it should feel, so a target that feels wrong for you can be checked against that."
+keywords = ["zones", "power zones", "percent of ftp", "training zones", "targets", "watts"]
+evidence = "review"
+sources = ["32729096"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "cycling.power_duration"
+sport = "cycling"
+concept = "Power-duration and critical power"
+definition = "The longer you ride, the less power you can hold, and this follows a consistent curve. It reduces to two numbers: critical power, the highest power at which your body can stabilise, and W', a fixed amount of work available above it."
+purpose = ["Predict how long an effort above critical power can last", "Profile a rider across durations"]
+important_notes = [
+  "Below critical power, responses can stabilise. Above it they can't, and the effort ends once W' is used up.",
+  "One review recommends several test efforts under set conditions, and advises against single-effort predictions such as FTP.",
+]
+in_baseline = "Your cycling graphs show your best efforts across durations. Baseline doesn't yet calculate critical power or W'."
+keywords = ["critical power", "cp", "w prime", "power curve", "power duration", "fatigue threshold", "power profile"]
+evidence = "review"
+sources = ["27031742", "34708276"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "cycling.cadence_torque"
+sport = "cycling"
+concept = "Cadence and low-cadence (torque) work"
+definition = "Low-cadence work means pedalling below your freely chosen cadence, which puts more force through each pedal stroke. What counts as low depends on power: 80 rpm can be low at a maximal effort, while 40–70 rpm is low at a modest one."
+purpose = ["A possible way to add muscular load on the bike"]
+important_notes = [
+  "A systematic review of seven dissimilar studies found no strong evidence of a benefit.",
+  "Some of those studies found no clear gain, or a better result from the rider's own cadence.",
+  "If you try it, the review tentatively suggests moderate to maximal intensity.",
+]
+in_baseline = "Plans don't add low-cadence sessions by themselves. Cadence is left to you."
+keywords = ["cadence", "low cadence", "rpm", "torque", "big gear", "force", "pedalling", "spin"]
+evidence = "review"
+sources = ["28095074"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "cycling.threshold_work"
+sport = "cycling"
+concept = "Threshold, tempo, and sweet-spot riding"
+definition = "Threshold and tempo work means sustained efforts between the first and second thresholds, or close to the second. Sweet-spot riding, just below FTP, is a coaching convention within that band."
+purpose = ["Practise sustained work near a threshold set for you", "Add quality without the cost of very hard intervals"]
+important_notes = [
+  "A network meta-analysis found recreational athletes may improve more with a pyramidal mix, which includes this moderate work, while competitive athletes may do better with a polarized one.",
+  "In a trial of 30 recreational runners, both a polarized program and a between-thresholds program improved 10 km time, and the difference between them wasn't significant.",
+  "No trial of sweet spot by name was found when this entry was written, so treat it as a convention rather than a proven method.",
+]
+in_baseline = "Recreational riders get tempo or sweet spot as their hard session. Threshold blocks need experience, and blocks grow across the first three weeks."
+keywords = ["threshold", "tempo", "sweet spot", "sweetspot", "2x20", "over under", "moderate intensity", "raise ftp"]
+evidence = "review"
+sources = ["39888556", "23752040"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "cycling.vo2_intervals"
+sport = "cycling"
+concept = "VO2max and short intervals"
+definition = "VO2max intervals are hard efforts, repeated enough to keep your oxygen uptake high. They can be minutes long, or short efforts such as 30 seconds on and 15 off."
+purpose = ["Raise the ceiling of your aerobic system"]
+important_notes = [
+  "A meta-analysis of 53 trials found even short or low-volume intervals help, but intervals of at least 2 minutes, with at least 15 minutes of hard work, done for at least 4 to 12 weeks, had the larger effects.",
+  "At matched fixed power, 30/15 intervals gave more time near VO2max than 5-minute intervals. When 12 well-trained riders paced themselves at maximal effort, there was no difference.",
+  "Evidence for packing many of these sessions into a few days comes from well-trained cyclists, so it doesn't carry over to newer riders.",
+]
+in_baseline = "Only experienced athletes who already train regularly get these, and never on the days next to another hard session."
+keywords = ["vo2max", "vo2", "intervals", "hiit", "30/15", "40/20", "short intervals", "long intervals", "aerobic ceiling"]
+evidence = "review"
+sources = ["30733142", "40328438", "39639702"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "cycling.strength_for_cyclists"
+sport = "cycling"
+concept = "Strength training for cyclists"
+definition = "Heavy strength training alongside riding can improve cycling economy, and a review of endurance-trained athletes found the most compelling added benefit for cycling performance came from heavy rather than explosive work."
+purpose = ["Improve cycling economy", "Support performance alongside riding"]
+important_notes = [
+  "Findings on power at the lactate threshold are mixed.",
+  "This comes from a 2014 narrative review of endurance-trained athletes.",
+]
+in_baseline = "Plans avoid lifting the day before your hard or long session."
+keywords = ["lift", "lifting", "weights", "squats", "gym", "strength", "cyclist", "cycling economy", "bike", "ride faster"]
+evidence = "review"
+sources = ["23914932"]
+status = "source_checked"
+version = 1

@@ -1,0 +1,192 @@
+# Weightlifting concepts. Written in our own words from PubMed abstracts (see sources.toml).
+
+[[concept]]
+id = "lifting.progressive_overload"
+sport = "strength"
+concept = "Progressive overload"
+definition = "Progressive overload means gradually asking more of a muscle. That can mean more weight, or more reps at the same weight."
+purpose = ["Keep giving your muscles a reason to adapt"]
+important_notes = [
+  "The American College of Sports Medicine's 2026 position stand says healthy adults should do progressive resistance training.",
+  "In an 8-week trial of 43 trained lifters, adding load and adding reps both worked. Differences were small and of questionable practical importance.",
+]
+in_baseline = "Lift targets add a rep up to the top of a 6–8 range, then add weight and drop the reps. A target always comes from what you actually lifted."
+keywords = ["progressive overload", "progression", "add weight", "add reps", "more weight", "double progression", "get stronger"]
+evidence = "review"
+sources = ["41843416", "36199287"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "lifting.strength_vs_size"
+sport = "strength"
+concept = "Specificity: strength versus muscle size"
+definition = "Training tends to improve what it asks for. Heavier loads build more one-rep-max strength, while muscle size can grow across a wide range of loads."
+purpose = ["Match the load to your goal"]
+important_notes = [
+  "The 2026 ACSM position stand found voluntary strength was helped by loads of at least 80% of one-rep max, full range of motion, 2–3 sets, lifting early in the session, and at least 2 sessions a week.",
+  "It found muscle size was helped by at least 10 sets a week and by eccentric overload.",
+  "Few prescription choices mattered much overall, so consistency counts for more than fine details.",
+  "In the low- versus high-load meta-analysis, all sets went to failure, so light loads were lifted very hard.",
+]
+in_baseline = "Lifts use 6–8 reps, stopping about 2 reps short of failure."
+keywords = ["heavy", "light", "load", "reps", "hypertrophy", "muscle size", "build muscle", "strength", "light weights", "specificity", "rep range"]
+evidence = "review"
+sources = ["41843416", "28834797"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "lifting.sets_and_volume"
+sport = "strength"
+concept = "Sets and training volume"
+definition = "Volume is how many hard sets a muscle gets each week. More sets bring more muscle and strength, but with diminishing returns, especially for strength."
+purpose = ["Decide how much work is enough"]
+important_notes = [
+  "The 2026 ACSM position stand linked strength to 2–3 sets of an exercise, and muscle size to at least 10 sets a week.",
+  "In meta-regressions of 67 studies, volume and frequency had different dose-responses for size and strength, and sets that only partly train a muscle seemed to count for about half.",
+]
+in_baseline = "Plans give 2–3 sets per lift, and one set fewer in the lighter week."
+keywords = ["sets", "how many sets", "volume", "sets per week", "more sets", "dose", "weekly sets", "junk volume"]
+evidence = "review"
+sources = ["41843416", "41343037"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "lifting.frequency"
+sport = "strength"
+concept = "Lifting frequency"
+definition = "Frequency is how many times a week you lift. Strength gains tend to rise with frequency, with diminishing returns, while its effect on muscle size may be negligible."
+purpose = ["Decide how many sessions to fit in"]
+important_notes = [
+  "The 2026 ACSM position stand found strength was helped by at least 2 sessions a week.",
+  "Meta-regressions of 67 studies support strength rising with frequency, with diminishing returns.",
+]
+in_baseline = "A main strength goal gets up to three sessions a week, a secondary goal two, and maintaining one."
+keywords = ["how often", "times a week", "days a week", "frequency", "sessions a week", "full body", "twice a week", "split"]
+evidence = "review"
+sources = ["41343037", "41843416"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "lifting.rir_rpe"
+sport = "strength"
+concept = "Reps in reserve and lifting to failure"
+definition = "Reps in reserve is how many more reps you could have done when you stop a set. It's a simple way to set effort without testing your maximum."
+purpose = ["Set load by feel", "Decide how close to failure to go"]
+important_notes = [
+  "A scoping review of 31 studies found the scale feasible and useful, and predictions are more accurate close to failure.",
+  "In exploratory meta-regressions, strength gains were similar across a wide range of reps in reserve, while muscle size improved closer to failure. The authors urge caution.",
+  "The 2026 ACSM position stand found training to failure didn't consistently change outcomes.",
+]
+in_baseline = "Plans ask you to stop each set with about 2 reps left."
+keywords = ["rir", "rpe", "reps in reserve", "failure", "to failure", "close to failure", "how hard", "reps left"]
+evidence = "review"
+sources = ["38563729", "38970765", "41843416"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "lifting.mechanical_tension"
+sport = "strength"
+concept = "What makes muscle grow"
+definition = "Mechanical signals from loading a muscle are the leading candidate for what starts muscle growth after lifting. How muscle senses them isn't fully worked out."
+purpose = ["Explain why load and effort matter"]
+important_notes = [
+  "Muscle damage is probably not essential for growth, so soreness isn't something to chase.",
+  "A role for metabolic stress rests on indirect evidence.",
+]
+in_baseline = "Targets focus on the load and reps you lifted, not on how sore you got."
+keywords = ["muscle growth", "hypertrophy", "mechanical tension", "soreness", "sore", "doms", "pump", "muscle damage", "grow"]
+evidence = "review"
+sources = ["30335577"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "lifting.e1rm"
+sport = "strength"
+concept = "Estimated one-rep max"
+definition = "An estimated one-rep max predicts your heaviest single lift from a set of several reps, so you don't have to test it directly."
+purpose = ["Compare sets done at different weights and reps"]
+important_notes = [
+  "In 70 adults on bench press and leg press, predictions from a 5-rep maximum were the most accurate, and no more than 10 reps should go into a linear equation.",
+  "Accuracy differed by exercise: leg press predictions were much further off than bench press.",
+]
+in_baseline = "Baseline uses Epley's formula, and gives no estimate from sets above 10 reps."
+keywords = ["1rm", "one rep max", "e1rm", "estimate", "max", "epley", "12 rep", "predict", "maximum"]
+evidence = "study"
+sources = ["16937972"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "lifting.exercise_variation"
+sport = "strength"
+concept = "Exercise variation"
+definition = "Exercise variation means changing which lifts you do. Some planned variation may help, while constant random change may hold you back."
+purpose = ["Train a muscle from different angles", "Keep progress measurable"]
+important_notes = [
+  "A systematic review of 8 studies found some systematic variation may help regional growth and strength, while excessive, random rotation may compromise gains.",
+  "All 241 participants were young men.",
+]
+in_baseline = "Plans alternate two full-body sessions and keep the same lifts, so your targets can build."
+keywords = ["variation", "change exercises", "muscle confusion", "switch", "rotate", "different exercises", "routine", "plateau"]
+evidence = "review"
+sources = ["35438660"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "lifting.maintenance"
+sport = "strength"
+concept = "Maintaining strength"
+definition = "Maintenance is the least training that holds what you've built. For strength, keeping the weight heavy seems to matter most."
+purpose = ["Protect strength when time is short"]
+important_notes = [
+  "A narrative review found strength and muscle size could be held for up to 32 weeks with as little as 1 session a week and 1 set per exercise, if the relative load stays the same.",
+  "Older adults may need up to 2 sessions a week and 2–3 sets per exercise to keep muscle size.",
+  "There isn't enough data to say the same for athletes.",
+]
+in_baseline = "A maintenance goal gets one session a week with 2 sets per lift. Keep the weights the same."
+keywords = ["maintain", "maintenance", "keep strength", "keep my strength", "lose strength", "minimum", "least", "busy", "not lose", "minimal dose", "semester"]
+evidence = "review"
+sources = ["33629972"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "lifting.deload"
+sport = "strength"
+concept = "Deloads and lighter weeks"
+definition = "A deload is a planned lighter period. Whether lifters need one, and how it should look, isn't settled."
+purpose = ["Manage fatigue over a long block"]
+important_notes = [
+  "In a 9-week trial of 39 trained lifters, taking the middle week off entirely didn't change growth, power, or endurance, and strength improved less than with continuous training.",
+  "That was a full week away, not a lighter week, so it doesn't settle what a lighter week does.",
+]
+in_baseline = "The last week of each block is lighter, with a set fewer per lift. That's a coaching convention, not something this evidence proves."
+keywords = ["deload", "week off", "rest week", "lighter week", "reduced load", "recovery week", "time off", "take a week"]
+evidence = "trial"
+sources = ["38274324"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "lifting.periodization"
+sport = "strength"
+concept = "Periodized lifting"
+definition = "Periodized lifting changes load and volume on a plan rather than keeping them constant. Linear periodization changes them slowly, and undulating changes them often."
+purpose = ["Organise heavier and lighter work over time"]
+important_notes = [
+  "The evidence is mixed. A meta-analysis of 35 volume-matched studies favoured periodized training for one-rep-max strength but found no difference for muscle size. Undulating beat linear only in trained lifters.",
+  "The 2026 ACSM position stand found periodization didn't consistently change outcomes.",
+]
+in_baseline = "Plans don't periodize lifts yet. They use a steady rep range and a lighter last week."
+keywords = ["periodization", "periodisation", "undulating", "linear", "wave", "dup", "lifting program"]
+evidence = "review"
+sources = ["35044672", "41843416"]
+status = "source_checked"
+version = 1

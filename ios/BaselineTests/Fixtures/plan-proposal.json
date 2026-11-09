@@ -47,12 +47,12 @@
    "name": "Tuesday",
    "session": {
     "sport": "strength",
-    "title": "Full body A",
-    "template_key": "lift_a",
+    "title": "Strength for endurance",
+    "template_key": "lift_endurance",
     "intensity": "moderate",
-    "minutes": 45,
-    "duration": "45 min",
-    "purpose": "Squat, push, and pull.",
+    "minutes": 40,
+    "duration": "40 min",
+    "purpose": "Heavy lower-body lifts that support running and riding.",
     "time_of_day": "morning",
     "segments": [],
     "exercises": [
@@ -60,29 +60,29 @@
       "key": "squat",
       "name": "Squat",
       "sets": 3,
-      "reps": "6–8",
-      "target": "Squat 190 × 8",
-      "based_on": "190 lb × 7 on Nov 2"
+      "reps": "4–6",
+      "target": "Squat 200 × 5",
+      "based_on": "190 lb × 7 on Nov 4"
      },
      {
-      "key": "bench_press",
-      "name": "Bench press",
+      "key": "romanian_deadlift",
+      "name": "Romanian deadlift",
       "sets": 3,
-      "reps": "6–8",
+      "reps": "4–6",
       "target": null,
       "based_on": null
      },
      {
-      "key": "row",
-      "name": "Row",
+      "key": "split_squat",
+      "name": "Split squat",
       "sets": 3,
-      "reps": "6–8",
+      "reps": "4–12",
       "target": null,
       "based_on": null
      }
     ],
     "cue": "Stop each set with about 2 reps left in you.",
-    "headline": "Squat 190 × 8"
+    "headline": "Squat 200 × 5"
    }
   },
   {
@@ -90,31 +90,52 @@
    "name": "Wednesday",
    "session": {
     "sport": "cycling",
-    "title": "Endurance ride",
-    "template_key": "ride_endurance",
-    "intensity": "easy",
-    "minutes": 50,
-    "duration": "50 min",
-    "purpose": "Steady riding at a conversational effort.",
+    "title": "Steady maintenance ride",
+    "template_key": "ride_maintain",
+    "intensity": "moderate",
+    "minutes": 45,
+    "duration": "45 min",
+    "purpose": "Short, steady blocks that hold your riding fitness on little time.",
     "time_of_day": "morning",
     "segments": [
      {
       "label": "Warm-up",
-      "minutes": 5,
+      "minutes": 10,
       "effort": 1,
       "cue": "Spin lightly.",
       "target": "99–121 W"
      },
      {
-      "label": "Steady",
-      "minutes": 40,
-      "effort": 2,
-      "cue": "Easy. You could hold a conversation.",
-      "target": "123–165 W"
+      "label": "Tempo",
+      "minutes": 8,
+      "effort": 3,
+      "cue": "Steady pressure. Talking takes effort.",
+      "target": "167–198 W"
+     },
+     {
+      "label": "Recover",
+      "minutes": 4,
+      "effort": 1,
+      "cue": "Spin lightly.",
+      "target": "99–121 W"
+     },
+     {
+      "label": "Tempo",
+      "minutes": 8,
+      "effort": 3,
+      "cue": "Steady pressure. Talking takes effort.",
+      "target": "167–198 W"
+     },
+     {
+      "label": "Recover",
+      "minutes": 4,
+      "effort": 1,
+      "cue": "Spin lightly.",
+      "target": "99–121 W"
      },
      {
       "label": "Cool-down",
-      "minutes": 5,
+      "minutes": 11,
       "effort": 1,
       "cue": "Spin lightly.",
       "target": "99–121 W"
@@ -122,7 +143,7 @@
     ],
     "exercises": [],
     "cue": null,
-    "headline": "123–165 W"
+    "headline": "167–198 W"
    }
   },
   {
@@ -130,12 +151,12 @@
    "name": "Thursday",
    "session": {
     "sport": "running",
-    "title": "Short intervals",
-    "template_key": "run_intervals",
+    "title": "Threshold run",
+    "template_key": "run_threshold",
     "intensity": "hard",
-    "minutes": 40,
-    "duration": "40 min",
-    "purpose": "Short, quick efforts with plenty of recovery.",
+    "minutes": 50,
+    "duration": "50 min",
+    "purpose": "Comfortably hard blocks with short recoveries.",
     "time_of_day": "morning",
     "segments": [
      {
@@ -146,92 +167,36 @@
       "target": null
      },
      {
-      "label": "Quick",
-      "minutes": 2,
+      "label": "Comfortably hard",
+      "minutes": 10,
       "effort": 4,
-      "cue": "Controlled, not a sprint.",
+      "cue": "A pace you could hold for about an hour.",
       "target": null
      },
      {
       "label": "Recover",
-      "minutes": 2,
+      "minutes": 3,
       "effort": 1,
-      "cue": "Walk or jog until your breathing settles.",
+      "cue": "Jog easily.",
       "target": null
      },
      {
-      "label": "Quick",
-      "minutes": 2,
+      "label": "Comfortably hard",
+      "minutes": 10,
       "effort": 4,
-      "cue": "Controlled, not a sprint.",
+      "cue": "A pace you could hold for about an hour.",
       "target": null
      },
      {
       "label": "Recover",
-      "minutes": 2,
+      "minutes": 3,
       "effort": 1,
-      "cue": "Walk or jog until your breathing settles.",
-      "target": null
-     },
-     {
-      "label": "Quick",
-      "minutes": 2,
-      "effort": 4,
-      "cue": "Controlled, not a sprint.",
-      "target": null
-     },
-     {
-      "label": "Recover",
-      "minutes": 2,
-      "effort": 1,
-      "cue": "Walk or jog until your breathing settles.",
-      "target": null
-     },
-     {
-      "label": "Quick",
-      "minutes": 2,
-      "effort": 4,
-      "cue": "Controlled, not a sprint.",
-      "target": null
-     },
-     {
-      "label": "Recover",
-      "minutes": 2,
-      "effort": 1,
-      "cue": "Walk or jog until your breathing settles.",
-      "target": null
-     },
-     {
-      "label": "Quick",
-      "minutes": 2,
-      "effort": 4,
-      "cue": "Controlled, not a sprint.",
-      "target": null
-     },
-     {
-      "label": "Recover",
-      "minutes": 2,
-      "effort": 1,
-      "cue": "Walk or jog until your breathing settles.",
-      "target": null
-     },
-     {
-      "label": "Quick",
-      "minutes": 2,
-      "effort": 4,
-      "cue": "Controlled, not a sprint.",
-      "target": null
-     },
-     {
-      "label": "Recover",
-      "minutes": 2,
-      "effort": 1,
-      "cue": "Walk or jog until your breathing settles.",
+      "cue": "Jog easily.",
       "target": null
      },
      {
       "label": "Cool-down",
-      "minutes": 6,
+      "minutes": 14,
       "effort": 1,
       "cue": "Slow to a walk.",
       "target": null
@@ -239,7 +204,7 @@
     ],
     "exercises": [],
     "cue": null,
-    "headline": "Controlled, not a sprint."
+    "headline": "A pace you could hold for about an hour."
    }
   },
   {
@@ -298,6 +263,6 @@
  "notes": [
   "3 h 35 min planned. The other 1 h 25 min of your week stays free."
  ],
- "planner_version": "planner-1",
- "templates_version": "templates-1"
+ "planner_version": "planner-2",
+ "templates_version": "templates-2"
 }

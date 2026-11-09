@@ -362,13 +362,15 @@ def _on_grid(weight: float, unit: str) -> float:
     return round(weight / grid) * grid
 
 
-def next_target(exercise: Exercise, session: ExerciseSession, today: date, unit: str) -> dict:
-    """What to lift next time, from the top set of the last session of this exercise."""
+def next_target(exercise: Exercise, session: ExerciseSession, today: date, unit: str,
+                rep_range: tuple[int, int] = REP_RANGE) -> dict:
+    """What to lift next time, from the top set of the last session of this exercise, in
+    the session's rep range."""
     top = max(session.sets, key=lambda s: (s.weight_kg, s.reps))
     weight = _on_grid(from_kg(top.weight_kg, unit), unit)
     reps = top.reps
     away = (today - session.local_date).days
-    low, high = REP_RANGE
+    low, high = rep_range
 
     if away > EASE_BACK_AFTER_DAYS:
         if weight == 0:

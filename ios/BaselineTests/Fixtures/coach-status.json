@@ -1,11 +1,11 @@
 {
- "provider": "rules",
- "model_available": false,
+ "provider": "ollama:qwen3:8b",
+ "model_available": true,
  "has_plan": true,
  "suggestions": [
-  "I can't train tomorrow",
-  "Only 30 minutes tomorrow",
-  "Make tomorrow easier",
+  "I can't train Monday",
+  "Only 30 minutes on Monday",
+  "Make Monday easier",
   "How am I doing?"
  ]
 }

@@ -42,7 +42,7 @@ struct MainTabView: View {
         .ignoresSafeArea(.keyboard, edges: .bottom)  // the bar stays put instead of riding up on the keyboard
         .environment(coach)
         .fullScreenCover(isPresented: $coach.isPresented) {
-            CoachScreen(startsListening: coach.startsListening) { coach.isPresented = false }
+            CoachScreen(opening: coach.opening) { coach.isPresented = false }
                 .zoomDestination(id: "coach", in: coachZoom)
         }
     }

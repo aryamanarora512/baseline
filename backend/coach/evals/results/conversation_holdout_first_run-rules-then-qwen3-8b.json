@@ -1,0 +1,217 @@
+{
+ "provider": "rules-then-qwen3:8b",
+ "total": 20,
+ "passed": 19,
+ "results": [
+  {
+   "text": "Went for a 90 minute hike with my family today, legs are a bit tired. Is tomorrow still a go?",
+   "expect": "readiness",
+   "got": "readiness",
+   "passed": true,
+   "reply": "An hour and a half of hiking is a real session, Alex. Tomorrow's endurance ride is easy, so I'd keep it: an easy ride is a gentle way back after hiking. Keep it conversational, and cut it short if your legs are still heavy. If you're free for a bit, I can give you a quick 15-minute routine to take the edge off any soreness.",
+   "cards": [],
+   "seconds": 0.0
+  },
+  {
+   "text": "Played basketball for an hour last night, pretty intense. Should I still do Friday's tempo?",
+   "expect": "readiness",
+   "got": "readiness",
+   "passed": true,
+   "reply": "An hour of basketball at that effort is a hard day in its own right, Alex. Friday's tempo ride is 6 days away, so you've time to recover before it. If your legs still feel heavy that morning, ask me and I'll make it easier. If you're free for a bit, I can give you a quick 15-minute routine to take the edge off any soreness.",
+   "cards": [],
+   "seconds": 0.0
+  },
+  {
+   "text": "Didn't sleep well, maybe 4 hours. Should I train today?",
+   "expect": "readiness",
+   "got": "readiness",
+   "passed": true,
+   "reply": "4 hours of sleep is a short night, Alex. Today's long run is a long one, and I wouldn't stack it on top of that. I'd make it something shorter rather than skip it, so you're not doing two hard sessions in one day. Approve the change below, or keep the plan as it is.",
+   "cards": [
+    "proposal"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "text": "Feeling flat today, should I skip?",
+   "expect": "readiness",
+   "got": "readiness",
+   "passed": true,
+   "reply": "Feeling tired is worth listening to, Alex. Today's long run is a long one, and I wouldn't stack it on top of that. I'd make it something shorter rather than skip it, so you're not doing two hard sessions in one day. Approve the change below, or keep the plan as it is.",
+   "cards": [
+    "proposal"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "text": "Will 2 hours of soccer mess up my plan?",
+   "expect": "readiness",
+   "got": "readiness",
+   "passed": true,
+   "reply": "Two hours of soccer is a real session, Alex. Today's long run is a long one, and I wouldn't stack it on top of that. I'd make it something shorter rather than skip it, so you're not doing two hard sessions in one day. Approve the change below, or keep the plan as it is.",
+   "cards": [
+    "proposal"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "text": "Give me an overview of my training",
+   "expect": "report",
+   "got": "progress",
+   "passed": true,
+   "reply": "Here's where you are, Alex. You're in week 1 of 4. It's too early to read your power, longest run and strength: there isn't enough recorded yet. Next up is tomorrow's endurance ride.",
+   "cards": [
+    "report"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "text": "Am I getting fitter?",
+   "expect": "report",
+   "got": "progress",
+   "passed": true,
+   "reply": "Here's where you are, Alex. You're in week 1 of 4. It's too early to read your power, longest run and strength: there isn't enough recorded yet. Next up is tomorrow's endurance ride.",
+   "cards": [
+    "report"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "text": "How's my cycling going?",
+   "expect": "report",
+   "got": "progress",
+   "passed": true,
+   "reply": "Here's your riding, Alex. It's too early to read your power: there isn't enough recorded yet. Next up is tomorrow's endurance ride.",
+   "cards": [
+    "report"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "text": "Build me a 45 minute run workout",
+   "expect": "workout",
+   "got": "workout",
+   "passed": true,
+   "reply": "Here's a 45-minute tempo run. The main set is 25 minutes tempo (steady and strong, Talking takes effort, but you're in control).",
+   "cards": [
+    "workout"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "text": "I want a hard bike session for Friday, 75 minutes",
+   "expect": "workout",
+   "got": "workout",
+   "passed": true,
+   "reply": "Here's a 75-minute tempo ride for Friday. The main set is 2 × 20 minutes tempo (steady pressure, Talking takes effort), with 5 minutes easy between. Sweet spot ride needs an FTP, so this is a tempo ride instead.",
+   "cards": [
+    "workout"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "text": "What's a good sweet spot workout?",
+   "expect": "workout",
+   "got": "workout",
+   "passed": true,
+   "reply": "Here's a 60-minute tempo ride. The main set is 2 × 12 minutes tempo (steady pressure, Talking takes effort), with 5 minutes easy between, then 11 minutes steady. Sweet spot ride needs an FTP, so this is a tempo ride instead.",
+   "cards": [
+    "workout"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "text": "Anything I can do to recover faster?",
+   "expect": "recovery",
+   "got": "recovery",
+   "passed": true,
+   "reply": "Here's a quick one, Alex: ten minutes of very easy movement, then five of foam rolling if you have a roller. In the studies, both took the edge off soreness a little.",
+   "cards": [
+    "routine"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "text": "My legs are stiff from the long run, any stretches?",
+   "expect": "recovery",
+   "got": "recovery",
+   "passed": true,
+   "reply": "Here's a quick one, Alex: ten minutes of very easy movement, then five of foam rolling if you have a roller. In the studies, both took the edge off soreness a little.",
+   "cards": [
+    "routine"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "text": "How many hours did I train last week?",
+   "expect": "recent",
+   "got": "recent",
+   "passed": true,
+   "reply": "Last week (Oct 26–Nov 1) you trained 3 h 40 min: a ride (2 h), a run (1 h 10 min) and a swim (30 min).",
+   "cards": [
+    "report"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "text": "What did I do this week?",
+   "expect": "recent",
+   "got": "recent",
+   "passed": true,
+   "reply": "This week you trained 2 h 40 min: a ride (1 h 15 min), a run (45 min), a swim (40 min) and a lift. That's 0 of 0 planned sessions so far.",
+   "cards": [
+    "report"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "text": "How can I raise my FTP quickly?",
+   "expect": "improve",
+   "got": "improve",
+   "passed": true,
+   "reply": "The usual way to raise FTP is regular sustained riding near threshold, with easy riding around it. A meta-analysis of 53 trials found even short or low-volume intervals help, but intervals of at least 2 minutes, with at least 15 minutes of hard work, done for at least 4 to 12 weeks, had the larger effects. For where you are, that's one hard session a week. Your plan already has it: Friday's tempo ride. Here's how it looks.",
+   "cards": [
+    "workout"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "text": "I'm doing an Olympic triathlon in spring, what should I focus on?",
+   "expect": "triathlon",
+   "got": "triathlon",
+   "passed": true,
+   "reply": "Plans can't build toward a race date or include swimming yet, Alex, so I can't plan a triathlon properly. What I can do now is build the bike and run around it, and keep your lifting going.",
+   "cards": [],
+   "seconds": 0.0
+  },
+  {
+   "text": "Can you put a swim session in my week?",
+   "expect": "triathlon",
+   "got": "triathlon",
+   "passed": true,
+   "reply": "Plans don't include swimming yet, Alex, so I can't add one. Swims you record still count toward your weekly hours. For now your plan covers riding, running and lifting.",
+   "cards": [],
+   "seconds": 0.0
+  },
+  {
+   "text": "Is it okay to run the day after a hard ride?",
+   "expect": "knowledge",
+   "got": "decline",
+   "passed": false,
+   "reply": "I don't have reviewed material on that, so I won't guess. I can talk about training for running, cycling, and lifting.",
+   "cards": [],
+   "seconds": 1.75
+  },
+  {
+   "text": "What's the best way to get faster at running in 6 weeks?",
+   "expect": "improve",
+   "got": "improve",
+   "passed": true,
+   "reply": "6 weeks is short, Alex, but it's enough to start. The usual way to get faster is regular comfortably hard running, with easy running around it. A meta-analysis of 53 trials found even short intervals help, but intervals of at least 2 minutes, with at least 15 minutes of hard work, over at least 4 to 12 weeks had larger effects. For where you are, that's one hard session a week. Here's the tempo run I'd use for it. If this is your main goal now, I can draft a plan built around it.",
+   "cards": [
+    "workout"
+   ],
+   "seconds": 0.01
+  }
+ ]
+}

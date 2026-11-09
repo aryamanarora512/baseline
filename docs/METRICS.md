@@ -180,20 +180,35 @@ Three weekly lines on one chart, each of which can be hidden. Computed from each
 | FTP projection | A least-squares line through each week's best 20-minute power over the last 12 weeks, at least 4 weeks with an effort, extended 6 weeks; FTP ≈ 95% of it. Shown only when rising at over 0.5 W a week and no steeper than 8% in 6 weeks. A trend, not a prediction. |
 | Tips | Up to two, the first that apply, in order: too few rides (under 6 in 4 weeks); too many hard rides (over half of at least 3 in 2 weeks); no hard ride in 2 weeks; under 2 h a week at zone 2 heart rate; FTP setting 5% or more from the estimate; zone 2 power down 5 W or up 3 W; otherwise, keep going. **Product heuristics, not reviewed by a coach.** |
 
-## Training plan (planner-1, templates-1)
+## Training plan (planner-2, templates-2)
 
-Built by `training/planner.py` from the saved setup. It's deterministic, and every plan stores what it was given (`inputs`), what it assumed, and what it left out. These are conservative defaults, not a claim that the week is the best one for a person, and no coach has reviewed them.
+Built by `training/planner.py` from the saved setup, using sessions from `training/plan_templates.py`. It's deterministic, and every plan stores what it was given (`inputs`), what it assumed, and what it left out. The rules come from the coach's knowledge library ([COACH_KNOWLEDGE.md](COACH_KNOWLEDGE.md)), but no coach has reviewed them, and plans saved by planner-1 keep their sessions as they were.
 
 - **Sessions a week:** one more than recent training, between 2–3 for someone just starting, 3–5 for someone training regularly, and 3–6 for someone experienced. Never more than the days available. Every chosen sport gets one if the days allow.
 - **Recent training** is what the athlete entered. If they aren't sure, it's their recorded sessions over the last 4 weeks, and if there are none, an assumption labelled as one.
-- **Sharing sessions:** one per sport in goal order, then by weight ÷ (sessions so far + 1), with primary 3, secondary 2, and maintain 1. A maintained sport gets one session.
+- **Sharing sessions:** one per sport in goal order, then by weight ÷ (sessions so far + 1), with primary 3, secondary 2, and maintain 1.
+- **Which sessions:**
+
+  | | Running | Cycling |
+  | --- | --- | --- |
+  | Just starting | Easy runs and a long run; walk–run first if not running yet | Endurance rides and a long ride |
+  | Some experience, further | Tempo run | Tempo ride |
+  | Some experience, faster | Threshold run | Sweet spot ride |
+  | Experienced, further | Threshold run | Threshold ride |
+  | Experienced, faster | Threshold run, then 4 × 4 intervals | Threshold ride, then 4 × 4 intervals |
+  | Maintaining | A steady maintenance session, then easy ones (easy only when just starting) | The same |
+
+  Lifting: two full-body sessions alternating (three for a main strength goal), a heavier full-body session first for experienced lifters, heavier lower-body lifting (4–6 reps) when strength is secondary to running or riding, and one maintenance session for a maintained sport.
+- **What a session needs:** each session lists the experience, recent sessions a week, FTP, logged lifts, and equipment it needs. One an athlete doesn't meet yet becomes its first alternative that they do, and the plan says which and why. Threshold work needs 3 sessions a week already, 4 × 4 and 30/15 intervals need experience and 4, sweet spot needs an FTP, and the heavier lifting needs a logged session and a full gym.
 - **Hard sessions a week:** none for someone just starting, at most 1 for someone training regularly, and at most 2 for someone experienced.
-- **Length:** each session starts at its minimum, then grows to its usual length in priority order until the budget runs out. If even the minimums don't fit, the lowest-priority sessions are dropped, and the plan says so. Past the usual length only for athletes whose recent training is at least the planned number of sessions. Beginners' usual length is 75% of the standard one. The budget and the longest-session setting are never exceeded.
+- **Length:** each session starts at its minimum, then grows to its usual length in priority order until the budget runs out. If even the minimums don't fit, the lowest-priority sessions are dropped, and the plan says so. Past the usual length only for athletes whose recent training is at least the planned number of sessions. Beginners' usual length is 75% of the standard one. A maintenance session is never longer than the main goal's longest. The budget and the longest-session setting are never exceeded.
+- **Recent runs:** no run is planned more than 10% past the longest run recorded in the last 30 days, rounded down to 5 minutes. A cohort study measured this in distance; plans use time, so it's measured in time here. With nothing recorded, there's no limit beyond the setup.
 - **Days:** every arrangement of sessions on available days is scored, and the lowest penalty wins (hard next to hard 100, hard next to long 60, lifting next to lifting 30, long next to long 20, lifting the day before hard or long 8, same endurance sport on neighbouring days 6, long on a weekday when a weekend day is free 4). Sunday counts as next to Monday. Ties take the first arrangement, so results are stable.
-- **Weeks:** four. The first three are the same. In the fourth, hard sessions become easy, other sessions run at 70% of their length (never below the minimum), and lifts lose one set. A plan started midweek begins with what's left of that week. Missed sessions are never made up.
+- **Weeks:** four. In the first three, each hard session's main set builds: week 3 uses the most work that fits its time, and weeks 1 and 2 the rungs below that, so the session stays the same length. Long sessions run at 90%, 95%, and 100% of their length. In the fourth, hard sessions become easy, other sessions run at 70% of their length (never below the minimum), and lifts lose one set. A plan's preview shows week 2, the first one that is always whole. A plan started midweek begins with what's left of that week. Missed sessions are never made up.
+- **Checked before saving:** every session from the library, the right sport, within its length range, and its blocks adding up; every session suiting the athlete; no run past the recent limit; no hard sessions on consecutive days; no week over the time budget or the hard-session limit; and the lighter week with no hard session and no longer than the building weeks. A plan that fails isn't saved.
 - **Effort** is how a block should feel, from 1 (very easy) to 5 (very hard). It's a description, not a measurement.
 - **Ride targets** are shown in watts only when an FTP is set. Runs go by feel, since Baseline doesn't calculate running zones yet.
-- **Lift targets** come only from logged sets, using the double-progression rule above. An exercise with no history shows no target.
+- **Lift targets** come only from logged sets, using the double-progression rule above in each session's own rep range (6–8, or 4–6 for the heavier sessions). An exercise with no history shows no target.
 - **State:** a session is completed if the athlete said so or a recorded activity of that sport exists that day (one activity per session), skipped if they said so, and missed if its date has passed with neither.
 
 ## Changing a week (plan_changes)
@@ -222,6 +237,16 @@ One measure per goal, from recorded training only, chosen by `training/goal_prog
 | Keep lifting | Heaviest weight at your usual reps, latest session against the 8 weeks before | Maintained at 97.5% or more |
 
 Too little data gives "Too early to say" rather than a guess. Heat, hills, sleep, and equipment move these numbers too.
+
+## Training path on Today
+
+One marker per day of the block, from saved sessions and recorded activities only. There's no score in it.
+
+- **Height** is that day's planned work: minutes × 1.0 for easy, 1.15 for moderate, or 1.5 for hard, as a share of the heaviest day in the block, with the smallest session at 28% so it's clear of the line. Rest days and skipped sessions sit on the line. A recording with no duration, such as a lift, stands at 28%.
+- **Markers:** filled for done, outlined for still to come, a dashed ring for missed or skipped, and a small grey dot for rest. Today is larger, with a soft glow. A dropped or skipped session only speaks for a day if nothing else is on it.
+- **Recordings:** an activity on a day with nothing planned counts as done and shows as "Recorded".
+
+**Coach line:** one sentence from the first goal with data, most important first, using that goal's own measure and verdict, in under 20 words.
 
 **Block moons:** a moon's phase is sessions done ÷ sessions planned that week. Dropped and skipped sessions don't count against it.
 

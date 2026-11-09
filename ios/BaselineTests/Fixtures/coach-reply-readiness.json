@@ -1,0 +1,189 @@
+{
+ "reply": "Two hours of soccer at that effort is a hard day in its own right, Alex. Tomorrow's tempo ride is a hard one, and I wouldn't stack it on top of that. I'd make it an easy ride rather than skip it, so you keep moving without two hard days in a row. Approve the change below, or keep the plan as it is.",
+ "proposal": {
+  "id": 7,
+  "status": "pending",
+  "explanation": "Tempo ride becomes endurance ride at 75 minutes. That was a hard session, and it isn't made up later.",
+  "request": "I played soccer for 2 hours, pretty intense. Should I still do tomorrow's session?",
+  "source": "rules",
+  "days": [
+   {
+    "date": "2026-11-09",
+    "letter": "M",
+    "number": 9,
+    "is_today": false,
+    "blocked": false
+   },
+   {
+    "date": "2026-11-10",
+    "letter": "T",
+    "number": 10,
+    "is_today": false,
+    "blocked": false
+   },
+   {
+    "date": "2026-11-11",
+    "letter": "W",
+    "number": 11,
+    "is_today": false,
+    "blocked": false
+   },
+   {
+    "date": "2026-11-12",
+    "letter": "T",
+    "number": 12,
+    "is_today": true,
+    "blocked": false
+   },
+   {
+    "date": "2026-11-13",
+    "letter": "F",
+    "number": 13,
+    "is_today": false,
+    "blocked": false
+   },
+   {
+    "date": "2026-11-14",
+    "letter": "S",
+    "number": 14,
+    "is_today": false,
+    "blocked": false
+   },
+   {
+    "date": "2026-11-15",
+    "letter": "S",
+    "number": 15,
+    "is_today": false,
+    "blocked": false
+   }
+  ],
+  "before": [
+   {
+    "id": 55,
+    "date": "2026-11-09",
+    "sport": "cycling",
+    "title": "Endurance ride",
+    "minutes": 90,
+    "duration": "1 h 30 min",
+    "intensity": "easy",
+    "state": "missed"
+   },
+   {
+    "id": 56,
+    "date": "2026-11-10",
+    "sport": "running",
+    "title": "Easy run",
+    "minutes": 60,
+    "duration": "1 h",
+    "intensity": "easy",
+    "state": "missed"
+   },
+   {
+    "id": 57,
+    "date": "2026-11-11",
+    "sport": "strength",
+    "title": "Strength maintenance",
+    "minutes": 45,
+    "duration": "45 min",
+    "intensity": "moderate",
+    "state": "missed"
+   },
+   {
+    "id": 58,
+    "date": "2026-11-13",
+    "sport": "cycling",
+    "title": "Tempo ride",
+    "minutes": 75,
+    "duration": "1 h 15 min",
+    "intensity": "hard",
+    "state": "upcoming"
+   },
+   {
+    "id": 59,
+    "date": "2026-11-15",
+    "sport": "running",
+    "title": "Long run",
+    "minutes": 80,
+    "duration": "1 h 20 min",
+    "intensity": "easy",
+    "state": "upcoming"
+   }
+  ],
+  "after": [
+   {
+    "id": 55,
+    "date": "2026-11-09",
+    "sport": "cycling",
+    "title": "Endurance ride",
+    "minutes": 90,
+    "duration": "1 h 30 min",
+    "intensity": "easy",
+    "state": "missed"
+   },
+   {
+    "id": 56,
+    "date": "2026-11-10",
+    "sport": "running",
+    "title": "Easy run",
+    "minutes": 60,
+    "duration": "1 h",
+    "intensity": "easy",
+    "state": "missed"
+   },
+   {
+    "id": 57,
+    "date": "2026-11-11",
+    "sport": "strength",
+    "title": "Strength maintenance",
+    "minutes": 45,
+    "duration": "45 min",
+    "intensity": "moderate",
+    "state": "missed"
+   },
+   {
+    "id": 58,
+    "date": "2026-11-13",
+    "sport": "cycling",
+    "title": "Endurance ride",
+    "minutes": 75,
+    "duration": "1 h 15 min",
+    "intensity": "easy",
+    "state": "upcoming"
+   },
+   {
+    "id": 59,
+    "date": "2026-11-15",
+    "sport": "running",
+    "title": "Long run",
+    "minutes": 80,
+    "duration": "1 h 20 min",
+    "intensity": "easy",
+    "state": "upcoming"
+   }
+  ],
+  "changes": [
+   {
+    "session_id": 58,
+    "kind": "eased",
+    "title": "Tempo ride",
+    "detail": "Now endurance ride"
+   }
+  ],
+  "unchanged": 1,
+  "before_label": "5 h 50 min",
+  "after_label": "5 h 50 min"
+ },
+ "suggestions": [
+  "Show me the recovery routine"
+ ],
+ "action": null,
+ "source": "rules",
+ "model_available": null,
+ "safety": false,
+ "sources": [],
+ "draft": null,
+ "report": null,
+ "workout": null,
+ "routine": null,
+ "topic": "readiness"
+}

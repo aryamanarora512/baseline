@@ -1,0 +1,53 @@
+{
+ "reply": "Here's a quick one, Alex: ten minutes of very easy movement, then five of foam rolling if you have a roller. In the studies, both took the edge off soreness a little.",
+ "proposal": null,
+ "suggestions": [
+  "How am I doing?",
+  "What's next?"
+ ],
+ "action": null,
+ "source": "rules",
+ "model_available": null,
+ "safety": false,
+ "sources": [
+  {
+   "concept": "Recovering after a hard session",
+   "title": "An Evidence-Based Approach for Choosing Post-exercise Recovery Techniques to Reduce Markers of Muscle Damage, Soreness, Fatigue, and Inflammation: A Systematic Review With Meta-Analysis",
+   "journal": "Front Physiol",
+   "year": 2018,
+   "design": "Systematic review and meta-analysis of 99 randomized, crossover, and repeated-measure studies",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29755363/",
+   "reviewed": false
+  },
+  {
+   "concept": "Recovering after a hard session",
+   "title": "A Meta-Analysis of the Effects of Foam Rolling on Performance and Recovery",
+   "journal": "Front Physiol",
+   "year": 2019,
+   "design": "Meta-analysis of 21 studies",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31024339/",
+   "reviewed": false
+  }
+ ],
+ "draft": null,
+ "report": null,
+ "workout": null,
+ "routine": {
+  "title": "15-minute recovery",
+  "minutes": 15,
+  "steps": [
+   {
+    "label": "Easy movement",
+    "minutes": 10,
+    "detail": "Walk, or spin with almost no resistance. Easy enough to breathe through your nose the whole time."
+   },
+   {
+    "label": "Foam rolling",
+    "minutes": 5,
+    "detail": "Calves, quads, hamstrings and glutes, about a minute each. Slow passes, firm but never sharp. No roller? Five more minutes of easy movement."
+   }
+  ],
+  "note": "Stretching didn't reduce soreness in the studies, so it isn't in here. Do it anyway if you enjoy it."
+ },
+ "topic": "recovery"
+}

@@ -4,7 +4,7 @@ from datetime import timedelta
 
 from django.core import mail
 from django.core.cache import cache
-from django.test import Client, SimpleTestCase, TestCase
+from django.test import Client, SimpleTestCase, TestCase, override_settings
 from django.utils import timezone
 from knox.models import AuthToken
 
@@ -268,3 +268,24 @@ class PasswordResetTests(APITestCase):
     def test_tampered_link_shows_expired_page(self):
         response = Client().get("/reset-password/not-a-uid/abc-def/")
         self.assertFalse(response.context["validlink"])
+
+
+class DevTokenTests(TestCase):
+    """Development sign-in for a simulator: never on a deployed server."""
+
+    def test_it_refuses_without_debug(self):
+        from django.core.management import CommandError, call_command
+        user = User.objects.create_user(email="dev@example.com", password="unused-dev-pw-48")
+        with override_settings(DEBUG=False), self.assertRaises(CommandError):
+            call_command("dev_token", user.pk)
+
+    def test_with_debug_it_issues_an_ordinary_token(self):
+        from io import StringIO
+
+        from django.core.management import call_command
+        user = User.objects.create_user(email="dev@example.com", password="unused-dev-pw-48")
+        out = StringIO()
+        with override_settings(DEBUG=True):
+            call_command("dev_token", user.pk, stdout=out)
+        response = self.client.get("/api/account/", HTTP_AUTHORIZATION=f"Token {out.getvalue().strip()}")
+        self.assertEqual(response.status_code, 200)

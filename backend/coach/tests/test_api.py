@@ -7,9 +7,9 @@ from django.test import Client, override_settings
 from django.test import TestCase
 from django.utils import timezone
 
-from coach import providers, service
+from coach import knowledge, providers, service, tools
 from coach.models import CoachActionProposal
-from training.models import Activity, PlannedSession, ScheduleConstraint, TrainingPlan
+from training.models import Activity, FtpRecord, PlannedSession, ScheduleConstraint, TrainingPlan
 from training.plan_templates import TEMPLATES
 from training.tests.test_planner import SETUP_BODY, put_setup
 from training.tests.test_planning_api import client_for, days_ago, make_user, post_json
@@ -143,6 +143,8 @@ class CoachFlowTests(TestCase):
     def test_empty_and_long_messages(self):
         self.assertEqual(post_json(self.client, "/api/coach/message/", {"text": ""}).status_code, 400)
         self.assertEqual(post_json(self.client, "/api/coach/message/", {"text": "x" * 501}).status_code, 400)
+        self.assertEqual(post_json(self.client, "/api/coach/message/", {"text": "hi", "context": "x" * 241}).status_code, 400)
+        self.assertEqual(post_json(self.client, "/api/coach/message/", {"text": "What's next?", "context": "A line from Today."}).status_code, 200)
 
     def test_export_includes_changes(self):
         session = self.next_open()
@@ -270,13 +272,46 @@ class ModelTests(TestCase):
         self.assertIsNotNone(reply["proposal"])
         self.assertEqual(reply["source"], "ollama:fake")
 
-    def test_a_general_answer_with_invented_numbers_never_reaches_the_athlete(self):
-        reply = self.handle("why do easy days matter?", fake_model({"intent": "general_question"}, "Run at 5:30 per km for 47 minutes."))
-        self.assertNotIn("5:30", reply["reply"])
+    def test_the_model_only_points_at_reviewed_words(self):
+        reply = self.handle("why do easy days matter?", providers.HybridProvider(fake_model({"entry": "running.easy_running", "notes": [2]})))
+        entry = knowledge.library().concepts["running.easy_running"]
+        self.assertEqual(reply["reply"], f"{entry.definition} {entry.important_notes[1]}")
+        self.assertEqual(reply["sources"][0]["url"], "https://pubmed.ncbi.nlm.nih.gov/39616560/")
 
-    def test_a_general_answer_without_numbers_gets_through(self):
-        reply = self.handle("why do easy days matter?", fake_model({"intent": "general_question"}, "They let you absorb the hard work."))
-        self.assertIn("absorb", reply["reply"])
+    def test_words_of_its_own_never_reach_the_athlete(self):
+        reply = self.handle("why do easy days matter?", providers.HybridProvider(fake_model("Run at 5:30 per km for 47 minutes.")))
+        self.assertNotIn("5:30", reply["reply"])
+        self.assertIn(knowledge.library().concepts["running.easy_running"].definition, reply["reply"])
+
+    def test_an_entry_it_was_not_offered_is_ignored(self):
+        reply = self.handle("why do easy days matter?", providers.HybridProvider(fake_model({"entry": "lifting.deload", "notes": [1]})))
+        self.assertIn(knowledge.library().concepts["running.easy_running"].definition, reply["reply"])
+
+    def test_it_can_turn_down_a_question_the_library_only_seems_to_match(self):
+        reply = self.handle("why do easy days matter?", providers.HybridProvider(fake_model({"entry": "none", "notes": []})))
+        self.assertEqual(reply["reply"], tools.DECLINE)
+        self.assertEqual(reply["sources"], [])
+
+    def test_an_answer_applies_the_entry_to_their_own_numbers(self):
+        FtpRecord.objects.create(owner=self.user, watts=240, effective_date=today(), source="entered")
+        reply = self.handle("what is zone 2 training?", providers.RulesProvider())
+        self.assertTrue(reply["reply"].endswith("With your FTP of 240 W, Baseline sets easy riding at 134–180 W."))
+
+    def test_a_question_about_their_own_numbers_skips_the_library(self):
+        reply = self.handle("what's my ftp?", providers.HybridProvider(fake_model({"intent": "question_ftp"})))
+        self.assertIn("FTP", reply["reply"])
+        self.assertEqual(reply["sources"], [])
+
+    def test_the_line_they_tapped_reaches_the_model(self):
+        seen = []
+
+        def transport(path, body, timeout):
+            seen.append(body["messages"][0]["content"])
+            return {"message": {"content": json.dumps({"intent": "nothing"})}}
+
+        model = providers.OllamaProvider(model="fake", transport=transport)
+        service.handle_message(self.user, "why is that?", provider=model, note="Longest run is slipping: 13.9 km.")
+        self.assertIn("Longest run is slipping", seen[0])
 
     def test_symptoms_never_reach_the_model(self):
         model = fake_model()  # any call would raise IndexError

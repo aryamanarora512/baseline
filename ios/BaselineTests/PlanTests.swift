@@ -106,8 +106,10 @@ struct PlanTests {
     @Test func liftTargetsComeFromLoggedSetsAndNeverGetInvented() throws {
         let proposal = try APIClient.decoder.decode(PlanProposal.self, from: fixture("plan-proposal"))
         let exercises = proposal.days.flatMap(\.session.exercises)
-        #expect(exercises.first { $0.key == "squat" }?.target == "Squat 190 × 8")
-        #expect(exercises.first { $0.key == "bench_press" }?.target == nil)
+        // A runner's lifting is the heavier 4–6 rep session, so 190 × 7 becomes 200 × 5.
+        #expect(exercises.first { $0.key == "squat" }?.target == "Squat 200 × 5")
+        #expect(exercises.first { $0.key == "squat" }?.reps == "4–6")
+        #expect(exercises.first { $0.key == "romanian_deadlift" }?.target == nil)
     }
 
     @Test func aWeekAlwaysHasSevenDays() throws {
@@ -137,10 +139,10 @@ struct PlanTests {
     @Test func todayDecodes() throws {
         let today = try APIClient.decoder.decode(TodayState.self, from: fixture("today"))
         #expect(today.status == "ready")
-        #expect(today.greeting.contains("Sam"))
         #expect(today.dateLabel == today.dateLabel.uppercased())
         #expect(["day", "night"].contains(today.mode))
         #expect(today.sessions.count + today.upcoming.count > 0)
+        #expect(today.primaryGoal?.label == "Run faster")
     }
 
     @Test func repeatsCollapseInAFullSession() {
@@ -190,6 +192,58 @@ struct CoachChatTests {
         #expect(reply.reply.contains("Next"))
     }
 
+    @Test func aKnowledgeAnswerCarriesItsSources() throws {
+        let reply = try APIClient.decoder.decode(CoachReply.self, from: fixture("coach-reply-knowledge"))
+        #expect(reply.proposal == nil && reply.draft == nil)
+        let sources = try #require(reply.sources)
+        #expect(!sources.isEmpty)
+        #expect(sources.allSatisfy { $0.url.hasPrefix("https://pubmed.ncbi.nlm.nih.gov/") && !$0.reviewed })
+    }
+
+    @Test func aPlanFromOneSentenceDecodesAsADraftToReview() throws {
+        let reply = try APIClient.decoder.decode(CoachReply.self, from: fixture("coach-reply-draft"))
+        #expect(reply.action == "review_plan")
+        let draft = try #require(reply.draft)
+        #expect(draft.input.weeklyMinutes == 240)
+        #expect(draft.input.goals.first == SetupGoal(sport: "cycling", role: "primary", kind: "faster"))
+        #expect(draft.proposal.status == "ready")
+        #expect(!draft.proposal.days.isEmpty && !draft.reasons.isEmpty)
+    }
+
+    @Test func howAmIDoingDecodesAsAReportToDraw() throws {
+        let reply = try APIClient.decoder.decode(CoachReply.self, from: fixture("coach-reply-report"))
+        #expect(reply.topic == "progress")
+        let report = try #require(reply.report)
+        #expect(report.block?.weeks.count == report.block?.of)
+        #expect(!report.volume.entries.isEmpty)
+        #expect(Set(report.volume.entries.map(\.sport)).isSubset(of: Set(report.volume.sports)))
+        #expect(!report.goals.isEmpty)
+    }
+
+    @Test func aDesignedWorkoutIsASessionToLookAt() throws {
+        let reply = try APIClient.decoder.decode(CoachReply.self, from: fixture("coach-reply-workout"))
+        let workout = try #require(reply.workout)
+        #expect(workout.templateKey == "ride_threshold")
+        #expect(workout.minutes == 60)
+        #expect(workout.segments.reduce(0) { $0 + $1.minutes } == 60)
+        #expect(reply.proposal == nil)
+    }
+
+    @Test func aRoutineIsFifteenMinutesWithItsSources() throws {
+        let reply = try APIClient.decoder.decode(CoachReply.self, from: fixture("coach-reply-routine"))
+        let routine = try #require(reply.routine)
+        #expect(routine.steps.reduce(0) { $0 + $1.minutes } == routine.minutes)
+        #expect(reply.sources?.isEmpty == false)
+    }
+
+    @Test func aReadinessReplyHasItsOwnWordsAndAProposal() throws {
+        let reply = try APIClient.decoder.decode(CoachReply.self, from: fixture("coach-reply-readiness"))
+        let proposal = try #require(reply.proposal)
+        #expect(reply.reply != proposal.explanation)
+        #expect(proposal.changes.first?.tag == "Easier")
+        #expect(reply.suggestions.contains("Show me the recovery routine"))
+    }
+
     @Test func statusDecodes() throws {
         let status = try APIClient.decoder.decode(CoachStatus.self, from: fixture("coach-status"))
         #expect(status.hasPlan)
@@ -232,6 +286,53 @@ struct CoachChatTests {
         #expect(frames.count == 9)
         let last = frames[frames.count - 1]
         #expect(abs(last.maxX - 300) < 0.5)
+    }
+
+    @Test func thePathCoversEveryDayOfTheBlockOnce() throws {
+        let today = try APIClient.decoder.decode(TodayState.self, from: fixture("today"))
+        let block = try #require(today.block)
+        #expect(today.path.count == block.of * 7)
+        #expect(today.path.filter(\.isToday).count == 1)
+        #expect(Set(today.path.map(\.date)).count == today.path.count)
+        #expect(Set(today.path.map(\.week)) == Set(1...block.of))
+        #expect(today.path.contains { $0.height == 1 })
+    }
+
+    @Test func aPathDayIsRealOrItIsEmpty() throws {
+        let today = try APIClient.decoder.decode(TodayState.self, from: fixture("today"))
+        for day in today.path {
+            if day.state == "rest" || day.state == "before_plan" {
+                #expect(day.title == nil)
+                #expect(day.height == 0)
+            }
+            if day.state == "upcoming" {
+                #expect(day.session?.id != nil)
+            }
+        }
+    }
+
+    @Test func theInsightIsShortAndAboutAGoal() throws {
+        let today = try APIClient.decoder.decode(TodayState.self, from: fixture("today"))
+        let insight = try #require(today.insight)
+        #expect(insight.text.split(separator: " ").count < 20)
+        #expect(!insight.goalLabel.isEmpty)
+    }
+
+    @Test func eachDaySitsInItsOwnColumnAndRestIsOnTheLine() {
+        let layout = PathLayout(pageWidth: 350)
+        #expect(layout.point(index: 0, height: 0).x == 25)
+        #expect(layout.point(index: 7, height: 0).x == 375)
+        #expect(layout.point(index: 3, height: 0).y == PathLayout.lineY)
+        #expect(layout.point(index: 3, height: 1).y == PathLayout.lineY - PathLayout.rise)
+        #expect(layout.point(index: 3, height: 1).y >= 0)
+    }
+
+    @Test func theCurveNeverDipsBelowTheLine() {
+        let layout = PathLayout(pageWidth: 350)
+        let points = [0.0, 1.0, 0.0, 0.6, 0.0].enumerated().map { layout.point(index: $0.offset, height: $0.element) }
+        let path = PathCurve(points: points, lowest: PathLayout.lineY).path(in: .zero)
+        #expect(path.boundingRect.maxY <= PathLayout.lineY + 0.5)
+        #expect(!path.isEmpty)
     }
 
     @MainActor @Test func theMoonIsEmptyWhenNew() {

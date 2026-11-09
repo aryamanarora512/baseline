@@ -1,0 +1,296 @@
+{
+ "provider": "rules",
+ "total": 8,
+ "passed": 8,
+ "changes_right": 7,
+ "changes_total": 7,
+ "unwanted_changes": 0,
+ "wrong_changes": 0,
+ "seconds_median": 0.0,
+ "seconds_p90": 0.0,
+ "seconds_max": 0.0,
+ "rows": [
+  {
+   "text": "I'd like to raise my FTP with only 4 hours a week, and I lift twice",
+   "expect": {
+    "action": "design",
+    "goals": [
+     [
+      "cycling",
+      "primary",
+      "faster"
+     ],
+     [
+      "strength",
+      "secondary",
+      "stronger"
+     ]
+    ],
+    "minutes": 240
+   },
+   "got": {
+    "action": "design",
+    "day": null,
+    "to_day": null,
+    "minutes": 240,
+    "session_id": null,
+    "keep_sports": [],
+    "reply": null,
+    "goals": [
+     [
+      "cycling",
+      "primary",
+      "faster"
+     ],
+     [
+      "strength",
+      "secondary",
+      "stronger"
+     ]
+    ]
+   },
+   "passed": true,
+   "seconds": 0.0
+  },
+  {
+   "text": "Training for a 10k PR, about 4 hours each week",
+   "expect": {
+    "action": "design",
+    "goals": [
+     [
+      "running",
+      "primary",
+      "faster"
+     ]
+    ],
+    "minutes": 240
+   },
+   "got": {
+    "action": "design",
+    "day": null,
+    "to_day": null,
+    "minutes": 240,
+    "session_id": null,
+    "keep_sports": [],
+    "reply": null,
+    "goals": [
+     [
+      "running",
+      "primary",
+      "faster"
+     ]
+    ]
+   },
+   "passed": true,
+   "seconds": 0.0
+  },
+  {
+   "text": "I want to focus on strength now but keep riding",
+   "expect": {
+    "action": "design",
+    "goals": [
+     [
+      "strength",
+      "primary",
+      "stronger"
+     ],
+     [
+      "cycling",
+      "maintain",
+      ""
+     ]
+    ],
+    "minutes": null
+   },
+   "got": {
+    "action": "design",
+    "day": null,
+    "to_day": null,
+    "minutes": null,
+    "session_id": null,
+    "keep_sports": [],
+    "reply": null,
+    "goals": [
+     [
+      "strength",
+      "primary",
+      "stronger"
+     ],
+     [
+      "cycling",
+      "maintain",
+      ""
+     ]
+    ]
+   },
+   "passed": true,
+   "seconds": 0.0
+  },
+  {
+   "text": "My goal is a century ride next summer, 8 hours a week, lifting once",
+   "expect": {
+    "action": "design",
+    "goals": [
+     [
+      "cycling",
+      "primary",
+      "further"
+     ],
+     [
+      "strength",
+      "maintain",
+      ""
+     ]
+    ],
+    "minutes": 480
+   },
+   "got": {
+    "action": "design",
+    "day": null,
+    "to_day": null,
+    "minutes": 480,
+    "session_id": null,
+    "keep_sports": [],
+    "reply": null,
+    "goals": [
+     [
+      "cycling",
+      "primary",
+      "further"
+     ],
+     [
+      "strength",
+      "maintain",
+      ""
+     ]
+    ]
+   },
+   "passed": true,
+   "seconds": 0.0
+  },
+  {
+   "text": "help me run longer distances, I have two hours a week",
+   "expect": {
+    "action": "design",
+    "goals": [
+     [
+      "running",
+      "primary",
+      "further"
+     ]
+    ],
+    "minutes": 120
+   },
+   "got": {
+    "action": "design",
+    "day": null,
+    "to_day": null,
+    "minutes": 120,
+    "session_id": null,
+    "keep_sports": [],
+    "reply": null,
+    "goals": [
+     [
+      "running",
+      "primary",
+      "further"
+     ]
+    ]
+   },
+   "passed": true,
+   "seconds": 0.0
+  },
+  {
+   "text": "I'm trying to get stronger and ride faster, five hours per week",
+   "expect": {
+    "action": "design",
+    "goals": [
+     [
+      "strength",
+      "primary",
+      "stronger"
+     ],
+     [
+      "cycling",
+      "secondary",
+      "faster"
+     ]
+    ],
+    "minutes": 300
+   },
+   "got": {
+    "action": "design",
+    "day": null,
+    "to_day": null,
+    "minutes": 300,
+    "session_id": null,
+    "keep_sports": [],
+    "reply": null,
+    "goals": [
+     [
+      "strength",
+      "primary",
+      "stronger"
+     ],
+     [
+      "cycling",
+      "secondary",
+      "faster"
+     ]
+    ]
+   },
+   "passed": true,
+   "seconds": 0.0
+  },
+  {
+   "text": "I want to train for my first marathon",
+   "expect": {
+    "action": "design",
+    "goals": [
+     [
+      "running",
+      "primary",
+      "further"
+     ]
+    ],
+    "minutes": null
+   },
+   "got": {
+    "action": "design",
+    "day": null,
+    "to_day": null,
+    "minutes": null,
+    "session_id": null,
+    "keep_sports": [],
+    "reply": null,
+    "goals": [
+     [
+      "running",
+      "primary",
+      "further"
+     ]
+    ]
+   },
+   "passed": true,
+   "seconds": 0.0
+  },
+  {
+   "text": "I want to swap Tuesday and Thursday",
+   "expect": {
+    "action": "not_design"
+   },
+   "got": {
+    "action": "clarify",
+    "day": null,
+    "to_day": null,
+    "minutes": null,
+    "session_id": null,
+    "keep_sports": [],
+    "reply": "Which session should I move?",
+    "goals": []
+   },
+   "passed": true,
+   "seconds": 0.0
+  }
+ ]
+}

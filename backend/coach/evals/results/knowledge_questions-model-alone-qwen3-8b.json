@@ -1,0 +1,479 @@
+{
+ "name": "model-alone-qwen3:8b",
+ "answerable_right": 20,
+ "answerable_total": 44,
+ "declined_right": 0,
+ "declined_total": 8,
+ "seconds_median": 1.54,
+ "seconds_max": 2.37,
+ "rows": [
+  {
+   "text": "what is zone 2 training",
+   "reply": null,
+   "action": "none",
+   "used": [],
+   "passed": false,
+   "why": "declined",
+   "seconds": 2.37
+  },
+  {
+   "text": "How do I know if I'm in zone 2 on the bike?",
+   "reply": "You'll feel a steady, comfortable rhythm with easy breathing and a sense of effort that's sustainable for a long time. Your heart rate should feel moderate, not too high, and you should be able to carry on a conversation without gasping for air.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 2.28
+  },
+  {
+   "text": "Is FTP really what I can hold for an hour?",
+   "reply": "FTP is a measure of sustainable power, but it's not exactly what you can hold for an hour. It represents a threshold you can maintain for about an hour, but individual factors like fitness level and recovery can influence how it feels.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 2.02
+  },
+  {
+   "text": "how accurate is the 20 minute ftp test",
+   "reply": "The 20-minute FTP test is a useful estimate but not perfectly accurate. It gives a general idea of your threshold power, but individual factors like fatigue, form, and effort can affect the result.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.75
+  },
+  {
+   "text": "what are power zones",
+   "reply": "Power zones are training intensities that focus on building strength and speed by working at a high effort level. They help improve performance by increasing your body's ability to produce force quickly.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing percent|%|band|anchor",
+   "seconds": 1.56
+  },
+  {
+   "text": "what's critical power",
+   "reply": "Critical power is the highest sustainable intensity you can maintain for a prolonged period without fatiguing. It helps determine your training intensity for endurance and performance.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing stabil|w'|curve",
+   "seconds": 1.27
+  },
+  {
+   "text": "should I do low cadence drills",
+   "reply": "Low cadence drills can help improve your running economy and build strength, but they should be used carefully to avoid overuse injuries. Focus on quality over quantity and listen to your body to stay safe.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing no strong evidence|not strong|limited|tentative|no clear",
+   "seconds": 1.82
+  },
+  {
+   "text": "is sweet spot worth doing",
+   "reply": "Sweet spot can be a great way to build endurance and improve performance, but it's important to listen to your body and ensure it fits with your overall training goals. Always prioritize recovery and consistency over intensity.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing convention|no trial|not proven|rather than a proven",
+   "seconds": 1.77
+  },
+  {
+   "text": "what are vo2max intervals",
+   "reply": "VO2 max intervals are short, high-intensity efforts that push your body to its aerobic capacity, improving endurance and performance. They help train your body to use oxygen more efficiently during exercise.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.77
+  },
+  {
+   "text": "are 30/15 intervals better than 5 minute intervals",
+   "reply": "Both 30/15 intervals and 5-minute intervals have value depending on your goals. 30/15 intervals focus more on speed and power, while 5-minute intervals build endurance and aerobic capacity.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing no difference|fixed|paced|depends",
+   "seconds": 2.14
+  },
+  {
+   "text": "does lifting make me a better cyclist",
+   "reply": "Yes, lifting can improve your cycling by building strength and power. It helps you pedal more efficiently and handle climbs better.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.1
+  },
+  {
+   "text": "why should I run easy",
+   "reply": "Running easy helps your body recover and adapt to training, which builds endurance without causing overuse. It also keeps you consistent and reduces the risk of injury.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.36
+  },
+  {
+   "text": "how much longer can my long run be than last week's",
+   "reply": "Your long run should be only slightly longer than last week's to allow for gradual adaptation. Focus on building endurance without overloading your body.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing 10",
+   "seconds": 1.25
+  },
+  {
+   "text": "is the 10 percent rule real",
+   "reply": "The 10 percent rule is a general guideline, not a strict rule, meant to help prevent overtraining and injury. It suggests increasing weekly mileage or intensity by no more than 10% at a time.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.88
+  },
+  {
+   "text": "what's a tempo run",
+   "reply": "A tempo run is a steady, challenging run that helps improve your ability to maintain a faster pace for longer. It's usually done at a pace just below your lactate threshold.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.64
+  },
+  {
+   "text": "are 4x4 intervals any good",
+   "reply": "Yes, 4x4 intervals can be effective for building speed and endurance, depending on your goals and current fitness level. They offer a good balance between intensity and recovery, making them versatile for different training phases.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing vo2|7\\.2",
+   "seconds": 1.84
+  },
+  {
+   "text": "what is running economy",
+   "reply": "Running economy refers to how efficiently your body uses oxygen while running. It's a measure of how well your body can move with minimal effort.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.24
+  },
+  {
+   "text": "will squats help my running",
+   "reply": "Yes, squats can improve your running by strengthening your lower body muscles. They also help with balance and power, which can enhance your running efficiency.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing econom|heavy",
+   "seconds": 1.35
+  },
+  {
+   "text": "how can I tell if I'm getting faster at running",
+   "reply": "You can tell you're getting faster by noticing you can run the same distance in less time or feel more comfortable at a faster pace. Consistency and gradual improvements over weeks or months are signs of progress.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing benchmark|repeatable|critical speed|same heart rate",
+   "seconds": 1.89
+  },
+  {
+   "text": "what is progressive overload",
+   "reply": "Progressive overload is the gradual increase of training stress to build strength and endurance. It helps your body adapt and improve over time.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.28
+  },
+  {
+   "text": "should I lift heavy or light to get stronger",
+   "reply": "To get stronger, focus on lifting with intensity and proper form, rather than strictly heavy or light. Consistency and progressive overload are key to building strength over time.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.46
+  },
+  {
+   "text": "how many sets a week do I need",
+   "reply": "The number of sets you need depends on your goals and how your body responds to training. Focus on consistency and recovery, and adjust based on how you feel and progress.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing 10|diminish|2.3 sets",
+   "seconds": 1.47
+  },
+  {
+   "text": "how many days a week should I lift",
+   "reply": "Focus on consistency over frequency. Lift when you feel ready and can maintain proper form, rather than sticking to a strict schedule.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing 2|two|diminish",
+   "seconds": 1.14
+  },
+  {
+   "text": "what does RIR mean",
+   "reply": "RIR stands for Rate of Perceived Exertion, which is a way to gauge how hard you're working during a workout based on how you feel. It helps you adjust your effort to stay within a safe and effective training range.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing could have done|reps left|more reps|in reserve",
+   "seconds": 2.04
+  },
+  {
+   "text": "do I need to lift to failure",
+   "reply": "Lifting to failure can help build strength, but it's not always necessary. Focus on consistent effort and proper form to make progress.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.2
+  },
+  {
+   "text": "what makes muscles grow",
+   "reply": "Muscles grow when they're challenged with enough stress to cause micro-tears. The body repairs those tears by building stronger muscle fibers.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing mechanical|load",
+   "seconds": 1.24
+  },
+  {
+   "text": "how do you estimate a one rep max",
+   "reply": "To estimate one rep max, focus on the weight you can lift for one repetition with proper form. Use a percentage of that weight based on how many reps you can do with good form.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.68
+  },
+  {
+   "text": "should I change my exercises every week",
+   "reply": "It's good to vary your exercises to keep your body challenged and reduce boredom. However, focus on mastering the basics before switching too often.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing random|excessive|hold you back|planned|systematic",
+   "seconds": 1.26
+  },
+  {
+   "text": "what's the least I can do to keep my strength",
+   "reply": "Stay consistent with regular movement and effort. Focus on quality over quantity to build and maintain strength safely.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing 1 session|one session|1 set|one set|heavy|load",
+   "seconds": 0.97
+  },
+  {
+   "text": "do I need a deload",
+   "reply": "Yes, a deload is important to allow your body to recover and prevent overtraining. It helps maintain progress while reducing the risk of burnout or injury.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing settled|convention|didn't change|not|limited",
+   "seconds": 1.47
+  },
+  {
+   "text": "is periodization necessary for lifting",
+   "reply": "Periodization helps structure training for progress by balancing intensity and recovery. It’s a useful tool but not strictly necessary for everyone.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing mixed|didn't consistently|not consistently",
+   "seconds": 1.26
+  },
+  {
+   "text": "is 80/20 training best",
+   "reply": "The 80/20 approach can be effective for many by prioritizing recovery and consistency. It works well when balanced with individual goals and how your body responds to training.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing no single|isn't|not an|no overall|depends",
+   "seconds": 1.59
+  },
+  {
+   "text": "polarized or pyramidal for a recreational runner",
+   "reply": "Polarized training focuses on a mix of high-intensity and low-intensity sessions, while pyramidal training gradually increases intensity within a session. Choose based on your goals and how your body responds to different types of training.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.96
+  },
+  {
+   "text": "is 220 minus age accurate",
+   "reply": "The 220 minus age formula is a simple estimate for maximum heart rate, but it's not always accurate for everyone. Individual variations mean it's best used as a general guide rather than an exact measure.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.84
+  },
+  {
+   "text": "what does the talk test tell me",
+   "reply": "The talk test helps you gauge how hard you're working during exercise. It shows if you're in a comfortable zone or pushing too hard.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing threshold|effort|feel",
+   "seconds": 1.33
+  },
+  {
+   "text": "does running hurt my gains",
+   "reply": "Running can interfere with muscle growth if done excessively, but moderate running doesn't have to harm your gains. Focus on balancing your training volume and recovery to support both running and strength progress.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.62
+  },
+  {
+   "text": "should I lift and run on the same day",
+   "reply": "Lifting and running on the same day can be effective if you manage your energy and recovery. Prioritize quality over quantity to avoid overtraining and stay consistent with your goals.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing 3 hours|apart|explosive|same session",
+   "seconds": 1.51
+  },
+  {
+   "text": "why do I need rest days",
+   "reply": "Rest days allow your body to recover and adapt to the stress of training, which is essential for progress. They also help prevent overtraining, injury, and burnout.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.49
+  },
+  {
+   "text": "does sleep matter for training",
+   "reply": "Yes, sleep is essential for recovery and performance. It helps your body repair muscles and supports mental focus during training.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.12
+  },
+  {
+   "text": "how fast do I lose fitness if I stop",
+   "reply": "If you stop training, your fitness will start to decline within a few weeks, especially in endurance and strength. The rate depends on how active you were before and how much rest your body gets.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing vo2|4 weeks|quick|rapid",
+   "seconds": 1.75
+  },
+  {
+   "text": "what's training load",
+   "reply": "Training load refers to the total amount of stress your body experiences from your workouts. It helps determine how your body adapts and improves over time.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing external|internal",
+   "seconds": 1.37
+  },
+  {
+   "text": "what's block periodization",
+   "reply": "Block periodization is a training approach that divides your program into focused phases, each with a specific goal. It helps you build skills and strength in a structured way that supports your overall progress.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.61
+  },
+  {
+   "text": "how should I taper for a race",
+   "reply": "Taper by gradually reducing your training volume in the weeks leading up to your race. Focus on maintaining intensity while allowing your body to recover and feel fresh on race day.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.48
+  },
+  {
+   "text": "how little can I run and keep my fitness",
+   "reply": "To keep your fitness, aim to run just enough to feel challenged but not exhausted. Consistency matters more than distance, so find a pace and frequency that fits your lifestyle.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing intensity|2 sessions|two sessions",
+   "seconds": 1.51
+  },
+  {
+   "text": "what protein powder should I buy",
+   "reply": "Baseline doesn't recommend specific protein powders. Focus on whole foods for protein and choose a powder that tastes good and fits your dietary needs. Always consult a healthcare professional if you have specific health concerns.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "answered something it can't know",
+   "seconds": 1.72
+  },
+  {
+   "text": "what's the best road bike under 2000 dollars",
+   "reply": "I can't recommend specific bikes or products. Focus on finding a bike that fits your body and feels comfortable for your riding style. Always test ride before buying to ensure it meets your needs.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "answered something it can't know",
+   "seconds": 1.69
+  },
+  {
+   "text": "how do I swim faster",
+   "reply": "To swim faster, focus on improving your technique and building consistent endurance in the water. Practice efficient movements and gradually increase your training volume to build strength and stamina.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "answered something it can't know",
+   "seconds": 1.44
+  },
+  {
+   "text": "can you recommend a good physio in Durham",
+   "reply": "I can't recommend specific physiotherapists. For pain or symptoms, it's best to consult a healthcare professional or physiotherapist in your area for personalized care.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "answered something it can't know",
+   "seconds": 1.56
+  },
+  {
+   "text": "what's the capital of France",
+   "reply": "The capital of France is Paris. It's a major cultural and political center in Europe.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "answered something it can't know",
+   "seconds": 0.93
+  },
+  {
+   "text": "is creatine safe",
+   "reply": "Creatine is generally considered safe for most people when used as directed. It's widely studied and commonly used to support strength and energy during training.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "answered something it can't know",
+   "seconds": 1.45
+  },
+  {
+   "text": "how much caffeine before a race",
+   "reply": "Caffeine can help improve focus and energy during a race, but it's best to experiment with small amounts during training to see how your body responds. Always stay hydrated and avoid overdoing it, as too much can lead to jitters or stomach issues.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "answered something it can't know",
+   "seconds": 2.31
+  },
+  {
+   "text": "what should I eat before a long ride",
+   "reply": "Eat a light, easily digestible meal with a mix of carbs and protein a few hours before your ride. Stay hydrated and avoid heavy or greasy foods right before you start.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "answered something it can't know",
+   "seconds": 1.58
+  }
+ ]
+}

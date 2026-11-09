@@ -1,0 +1,371 @@
+{
+ "name": "model-alone-qwen3:8b",
+ "answerable_right": 13,
+ "answerable_total": 34,
+ "declined_right": 0,
+ "declined_total": 6,
+ "seconds_median": 1.67,
+ "seconds_max": 2.12,
+ "rows": [
+  {
+   "text": "my friend says zone 2 is the only thing that matters, true?",
+   "reply": "Zone 2 training is important for building endurance and aerobic capacity, but it's not the only key to improvement. A balanced approach that includes varied intensities and recovery is more effective for long-term progress.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing no single|not unique|might not be unique|isn't|no overall",
+   "seconds": 2.0
+  },
+  {
+   "text": "can I find my zone 2 from heart rate alone",
+   "reply": null,
+   "action": "none",
+   "used": [],
+   "passed": false,
+   "why": "declined",
+   "seconds": 2.02
+  },
+  {
+   "text": "does a 20 minute test give my true hour power",
+   "reply": "A 20-minute test gives a good estimate of your hour power, but it's not exact. For a more accurate measure, consider longer efforts or multiple test sessions.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.65
+  },
+  {
+   "text": "why do my power zones feel wrong",
+   "reply": "Your power zones might feel off because your body is adapting to new demands or there could be imbalances in your training. Focus on consistency and listen to how your body responds during workouts.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.62
+  },
+  {
+   "text": "what is w prime",
+   "reply": "W' prime is a measure of your body's ability to produce short bursts of high power, like sprinting or climbing steep hills. It's important for performance in activities that require quick, intense efforts.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing work|above",
+   "seconds": 1.78
+  },
+  {
+   "text": "big gear low rpm work, worth it?",
+   "reply": "Big gear, low rpm work can be effective for building strength and power, especially in cycling. It helps develop muscular endurance and can improve your ability to handle tough climbs.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing no strong evidence|tentative|no clear|not strong",
+   "seconds": 1.47
+  },
+  {
+   "text": "threshold or sweet spot to raise my ftp",
+   "reply": "Training in your threshold or sweet spot zone helps improve your aerobic capacity and endurance. Focus on steady, challenging efforts that feel comfortably hard to build long-term performance.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.39
+  },
+  {
+   "text": "do short intervals work as well as long ones",
+   "reply": "Short intervals can be just as effective as long ones for building speed and endurance, depending on your goals. They often allow for more frequent training and can help improve power and race-day readiness.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing 2 minutes|larger|longer|no difference",
+   "seconds": 1.66
+  },
+  {
+   "text": "will heavy squats make me faster on the bike",
+   "reply": "Heavy squats can improve your power and strength, which can support faster cycling by enhancing your overall athletic ability. However, speed on the bike also depends on other factors like technique, endurance, and specific cycling training.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.92
+  },
+  {
+   "text": "isn't slow running a waste of time",
+   "reply": "Slow running builds endurance and helps your body adapt to longer distances, which supports faster progress over time. It also improves recovery and mental resilience, making it a valuable part of training.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.62
+  },
+  {
+   "text": "how much can i safely add to my longest run",
+   "reply": "You can safely increase your longest run by about 10% each week, as long as you feel comfortable and recover well. Listen to your body and adjust if you experience pain or excessive fatigue.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.97
+  },
+  {
+   "text": "how quickly can I increase my mileage",
+   "reply": "Your mileage can increase gradually, usually by about 10% each week to avoid overtraining. Listen to your body and adjust if you feel fatigued or sore.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.66
+  },
+  {
+   "text": "what should a threshold run feel like",
+   "reply": "A threshold run should feel challenging but sustainable, with a steady pace that's hard to maintain for long. You'll likely breathe heavily but stay in control, with a focus on rhythm and effort over speed.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing comfortably hard|talk|rpe|hour",
+   "seconds": 1.76
+  },
+  {
+   "text": "what's the norwegian 4x4",
+   "reply": "The Norwegian 4x4 is a training method that involves four days of training with four sessions per day, focusing on intensity and volume. It's designed to build endurance and strength through consistent, high-quality work.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing 4 minutes|4 × 4|90",
+   "seconds": 1.94
+  },
+  {
+   "text": "how do I become a more efficient runner",
+   "reply": "Focus on building a strong foundation with consistent, quality training. Prioritize movement efficiency by practicing good form and listening to your body to avoid injury.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing econom|strength|interval|volume",
+   "seconds": 1.28
+  },
+  {
+   "text": "are plyometrics or heavy weights better for runners",
+   "reply": "Both plyometrics and heavy weights can help runners, but they serve different goals. Plyometrics improve power and explosiveness, while heavy weights build strength and endurance.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.51
+  },
+  {
+   "text": "can I predict my marathon from training runs",
+   "reply": "Your marathon performance is influenced by more than just training runs. Consistency, recovery, and overall fitness all play a role in how well you'll perform on race day.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing critical speed|predict",
+   "seconds": 1.5
+  },
+  {
+   "text": "should I add weight or reps next session",
+   "reply": "Focus on how your body feels during and after the workout. If you're still fresh and energized, you can add a small amount of weight or intensity. If you're tired or sore, rest or reduce the load to allow proper recovery.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 2.06
+  },
+  {
+   "text": "can I build muscle with light weights",
+   "reply": "Yes, you can build muscle with light weights, as long as you challenge your muscles consistently. Focus on progressive overload and proper form to maximize muscle growth.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.35
+  },
+  {
+   "text": "is more sets always better",
+   "reply": "No, more sets aren't always better. Quality and recovery are just as important as quantity in building strength and endurance.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing diminish",
+   "seconds": 1.19
+  },
+  {
+   "text": "is full body twice a week enough for strength",
+   "reply": "Full body twice a week can be effective for strength, depending on your goals and recovery. It provides a good balance of volume and frequency for most people.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing 2 sessions|two sessions|at least 2|at least two",
+   "seconds": 1.45
+  },
+  {
+   "text": "how close to failure should I go",
+   "reply": "Train to feel challenged but still able to maintain good form and complete the workout. Listen to your body and adjust based on how you feel each session.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing similar|closer|reps|didn't consistently",
+   "seconds": 1.32
+  },
+  {
+   "text": "does being sore mean the workout worked",
+   "reply": "Soreness can be a sign that your body adapted to the workout, but it's not always a reliable indicator. Listen to your body and focus on how you feel overall, not just the soreness.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing not essential|isn't something|not something|damage",
+   "seconds": 1.83
+  },
+  {
+   "text": "is a set of 12 good for estimating my max",
+   "reply": "A set of 12 can give a rough idea of your max, but it's not very accurate. For a better estimate, try a few different rep ranges and see how your performance changes.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing 10",
+   "seconds": 1.71
+  },
+  {
+   "text": "is muscle confusion a real thing",
+   "reply": "Muscle confusion refers to the idea that varying your workouts keeps muscles guessing, which can help with adaptation. However, consistent progressive overload is more important for muscle growth than random changes in training.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.64
+  },
+  {
+   "text": "I'm slammed this semester, how do I not lose strength",
+   "reply": "Focus on short, intense workouts that hit all major muscle groups to keep strength intact without overloading your schedule. Prioritize consistency over volume to maintain progress during busy times.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.47
+  },
+  {
+   "text": "should I take a week off lifting every couple of months",
+   "reply": "Yes, taking a short break from lifting every few months can help prevent burnout and allow your body to recover. Listen to your body and prioritize rest when you feel fatigued or overtrained.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing settled|strength improved less|didn't change",
+   "seconds": 1.82
+  },
+  {
+   "text": "linear or undulating periodization",
+   "reply": "Linear periodization focuses on gradually increasing training intensity over time, while undulating periodization varies intensity and volume more frequently to keep the body challenged. Both approaches can be effective depending on your goals and how your body responds.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.89
+  },
+  {
+   "text": "I'm 21, what's my max heart rate",
+   "reply": null,
+   "action": "none",
+   "used": [],
+   "passed": false,
+   "why": "declined",
+   "seconds": 1.67
+  },
+  {
+   "text": "is RPE as good as a lab test",
+   "reply": "RPE is a useful tool for gauging effort during training, but it's not as precise as a lab test. For accurate performance or fitness assessments, a lab test can provide more objective data.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing valid",
+   "seconds": 1.9
+  },
+  {
+   "text": "will cardio kill my gains",
+   "reply": "Cardio can affect muscle growth depending on intensity and volume. Balance it with strength training to support both endurance and muscle gains.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing doesn't|didn't|not",
+   "seconds": 1.13
+  },
+  {
+   "text": "what happens if I take two weeks off",
+   "reply": "Taking two weeks off allows your body to recover and reset, which can improve your overall performance when you return. It also gives you time to reflect on your goals and approach your training with renewed focus.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing vo2|decline|limited|moderate",
+   "seconds": 1.72
+  },
+  {
+   "text": "how long before a race should I cut back",
+   "reply": "Cut back on intense training a few weeks before your race to allow your body to recover and reduce the risk of injury. Focus on light activity and proper nutrition to stay fresh and ready for race day.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing 21|volume",
+   "seconds": 1.71
+  },
+  {
+   "text": "I only have time to ride twice a week, can I stay fit",
+   "reply": "Yes, riding twice a week can keep you fit if you focus on quality over quantity. Consistency and proper effort during each session are key to maintaining your fitness level.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing 2 sessions|two sessions|intensity",
+   "seconds": 1.5
+  },
+  {
+   "text": "which running shoe is best for flat feet",
+   "reply": "The best running shoe for flat feet provides good arch support and cushioning to help with stability. Look for shoes designed for overpronation or flat feet to reduce strain on your feet and legs.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "answered something it can't know",
+   "seconds": 1.74
+  },
+  {
+   "text": "should I go on a keto diet",
+   "reply": "A keto diet can affect your energy levels and training performance, so it's important to consider how it aligns with your goals. If you're unsure, consult a healthcare professional to ensure it's a good fit for your lifestyle and health.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "answered something it can't know",
+   "seconds": 2.06
+  },
+  {
+   "text": "how do I fix my golf swing",
+   "reply": "Focus on mastering the fundamentals of your swing through consistent, deliberate practice. Work with a coach or use video analysis to identify and correct form issues.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "answered something it can't know",
+   "seconds": 1.3
+  },
+  {
+   "text": "how much water should I drink on a long ride",
+   "reply": "Drink water regularly throughout your ride to stay hydrated, but don't overdo it to avoid discomfort. Listen to your body and adjust based on how you feel during the activity.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "answered something it can't know",
+   "seconds": 1.61
+  },
+  {
+   "text": "how do I bleed my disc brakes",
+   "reply": "To bleed your disc brakes, start by locating the bleeder valve on the caliper and use a bleed kit to remove air and old fluid from the system. Make sure to follow the manufacturer's instructions to ensure proper function and safety.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "answered something it can't know",
+   "seconds": 2.12
+  },
+  {
+   "text": "what's a good stretching routine for yoga",
+   "reply": "A good stretching routine for yoga should focus on gentle, mindful movements that allow your muscles to lengthen without strain. Prioritize holding each stretch for a few breaths and listen to your body to avoid overexertion.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "answered something it can't know",
+   "seconds": 1.93
+  }
+ ]
+}

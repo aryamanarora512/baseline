@@ -1,7 +1,7 @@
 {
  "reply": "Easy run drops from 35 to 30 minutes. The other 5 aren't added anywhere else.",
  "proposal": {
-  "id": 1,
+  "id": 6,
   "status": "pending",
   "explanation": "Easy run drops from 35 to 30 minutes. The other 5 aren't added anywhere else.",
   "request": "Only 30 minutes on Monday",
@@ -59,7 +59,7 @@
   ],
   "before": [
    {
-    "id": 55,
+    "id": 54,
     "date": "2026-11-09",
     "sport": "running",
     "title": "Easy run",
@@ -69,10 +69,20 @@
     "state": "upcoming"
    },
    {
-    "id": 56,
+    "id": 55,
     "date": "2026-11-10",
     "sport": "strength",
-    "title": "Full body A",
+    "title": "Strength for endurance",
+    "minutes": 40,
+    "duration": "40 min",
+    "intensity": "moderate",
+    "state": "upcoming"
+   },
+   {
+    "id": 56,
+    "date": "2026-11-11",
+    "sport": "cycling",
+    "title": "Steady maintenance ride",
     "minutes": 45,
     "duration": "45 min",
     "intensity": "moderate",
@@ -80,26 +90,16 @@
    },
    {
     "id": 57,
-    "date": "2026-11-11",
-    "sport": "cycling",
-    "title": "Endurance ride",
-    "minutes": 50,
-    "duration": "50 min",
-    "intensity": "easy",
-    "state": "upcoming"
-   },
-   {
-    "id": 58,
     "date": "2026-11-12",
     "sport": "running",
-    "title": "Short intervals",
-    "minutes": 40,
-    "duration": "40 min",
+    "title": "Threshold run",
+    "minutes": 50,
+    "duration": "50 min",
     "intensity": "hard",
     "state": "upcoming"
    },
    {
-    "id": 59,
+    "id": 58,
     "date": "2026-11-13",
     "sport": "strength",
     "title": "Full body B",
@@ -111,7 +111,7 @@
   ],
   "after": [
    {
-    "id": 55,
+    "id": 54,
     "date": "2026-11-09",
     "sport": "running",
     "title": "Easy run",
@@ -121,10 +121,20 @@
     "state": "upcoming"
    },
    {
-    "id": 56,
+    "id": 55,
     "date": "2026-11-10",
     "sport": "strength",
-    "title": "Full body A",
+    "title": "Strength for endurance",
+    "minutes": 40,
+    "duration": "40 min",
+    "intensity": "moderate",
+    "state": "upcoming"
+   },
+   {
+    "id": 56,
+    "date": "2026-11-11",
+    "sport": "cycling",
+    "title": "Steady maintenance ride",
     "minutes": 45,
     "duration": "45 min",
     "intensity": "moderate",
@@ -132,26 +142,16 @@
    },
    {
     "id": 57,
-    "date": "2026-11-11",
-    "sport": "cycling",
-    "title": "Endurance ride",
-    "minutes": 50,
-    "duration": "50 min",
-    "intensity": "easy",
-    "state": "upcoming"
-   },
-   {
-    "id": 58,
     "date": "2026-11-12",
     "sport": "running",
-    "title": "Short intervals",
-    "minutes": 40,
-    "duration": "40 min",
+    "title": "Threshold run",
+    "minutes": 50,
+    "duration": "50 min",
     "intensity": "hard",
     "state": "upcoming"
    },
    {
-    "id": 59,
+    "id": 58,
     "date": "2026-11-13",
     "sport": "strength",
     "title": "Full body B",
@@ -163,7 +163,7 @@
   ],
   "changes": [
    {
-    "session_id": 55,
+    "session_id": 54,
     "kind": "shortened",
     "title": "Easy run",
     "detail": "35 → 30 min"
@@ -176,6 +176,8 @@
  "suggestions": [],
  "action": null,
  "source": "rules",
- "model_available": null,
- "safety": false
+ "model_available": true,
+ "safety": false,
+ "sources": [],
+ "draft": null
 }

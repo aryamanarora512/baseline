@@ -3,7 +3,7 @@ import Foundation
 // Goals, availability, the training plan, and Today, as the API returns them.
 // The planner runs on the server; the app only displays and edits its inputs.
 
-struct TrainingSetupInput: Encodable, Sendable {
+struct TrainingSetupInput: Codable, Sendable {
     var goals: [SetupGoal]
     var experience: String
     /// Nil means "not sure": the server reads recorded training or assumes, and says so.
@@ -207,6 +207,29 @@ struct TrainingBlock: Decodable, Sendable {
     var planned: Int
 }
 
+/// One day on the training path: what was planned, and what really happened. Height is
+/// that day's planned work, from 0 (a rest day, on the line) to 1. It isn't a fitness score.
+struct PathDay: Decodable, Identifiable, Hashable, Sendable {
+    var date: String
+    var dateLabel: String
+    var letter: String
+    var number: Int
+    var week: Int
+    var isToday: Bool
+    /// completed, today, upcoming, missed, skipped, rest, or before_plan.
+    var state: String
+    var statusLabel: String
+    var planned: Bool
+    var sport: String?
+    var title: String?
+    var duration: String?
+    var recovery: Bool
+    var height: Double
+    var session: PlanSession?
+    var activityId: Int?
+    var id: String { date }
+}
+
 struct TodayState: Decodable, Sendable {
     struct WeekCount: Decodable, Sendable {
         var done: Int
@@ -215,14 +238,21 @@ struct TodayState: Decodable, Sendable {
         var leftLabel: String?
     }
 
-    struct Observation: Decodable, Sendable {
+    struct PrimaryGoal: Decodable, Sendable {
+        var label: String
         var sport: String
+    }
+
+    /// One short line about the athlete's own goals. Tapping it opens the coach with it as context.
+    struct Insight: Decodable, Equatable, Sendable {
         var text: String
+        var goalLabel: String
+        var sport: String
+        var suggestions: [String]
     }
 
     var date: String
     var dateLabel: String
-    var greeting: String
     /// ready, no_plan, or finished.
     var status: String
     /// day while there's training left today; night once it's done, or on a rest day.
@@ -231,12 +261,14 @@ struct TodayState: Decodable, Sendable {
     var upcoming: [PlanSession]
     var week: WeekCount?
     var block: TrainingBlock?
-    var observation: Observation?
-    var coachPrompt: String?
+    var path: [PathDay]
+    var primaryGoal: PrimaryGoal?
+    var insight: Insight?
 
-    /// What the big shape shows: today's session while it's open, otherwise the next one.
-    var hero: PlanSession? { sessions.first { $0.state == "today" } ?? upcoming.first }
-    var isHeroToday: Bool { sessions.contains { $0.state == "today" } }
+    /// Today's session while it's still to do.
+    var openToday: PlanSession? { sessions.first { $0.state == "today" } }
+    /// Today's session once it's been done or skipped.
+    var finishedToday: PlanSession? { sessions.first { $0.state != "today" } }
 }
 
 /// Am I moving toward my goals? One measure per goal, from recorded training.

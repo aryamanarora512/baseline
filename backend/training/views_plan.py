@@ -8,13 +8,12 @@ from rest_framework import serializers, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from accounts.models import Profile
 from coach import service as coach_service
 
-from . import overview, plan_service, plan_templates
+from . import plan_service, plan_templates
 from .models import PlannedSession, TrainingGoal, TrainingSetup, WeeklySession
 from .views import settings_for
-from .views_coach import _context, _today
+from .views_coach import _today
 
 
 class GoalInput(serializers.Serializer):
@@ -121,25 +120,6 @@ class PlanSessionStatusView(APIView):
         return Response(plan_service.session_payload(session, facts))
 
 
-def _greeting(user, settings) -> str:
-    hour = timezone.now().astimezone(settings.time_zone).hour
-    part = "morning" if hour < 12 else "afternoon" if hour < 18 else "evening"
-    name = Profile.for_user(user).display_name.split(" ")[0]
-    return f"Good {part}, {name}" if name else f"Good {part}"
-
-
-def _observation(user, settings, today, sport: str | None) -> dict | None:
-    """One short, real observation: the first sentence of that sport's overview.
-    None when there is no recent training to speak about."""
-    if sport not in overview.WRITERS:
-        return None
-    ctx = _context(user, settings, today, sport=sport)
-    if not any(s.sport == sport and (today - s.local_date) <= overview.PERIOD for s in ctx.sessions):
-        return None
-    sentences = overview.WRITERS[sport](ctx)
-    return {"sport": sport, "text": sentences[0], "calculation_version": overview.CALCULATION_VERSION} if sentences else None
-
-
 class GoalProgressView(APIView):
     """Am I moving toward my goals?"""
 
@@ -152,13 +132,5 @@ class TodayView(APIView):
     def get(self, request):
         settings = settings_for(request.user)
         today = _today(settings)
-        state = plan_service.today_sessions(request.user, settings, today)
-        sport = None
-        if state["sessions"]:
-            sport = state["sessions"][0]["sport"]
-        elif state["upcoming"]:
-            sport = state["upcoming"][0]["sport"]
-        return Response({
-            "date": today.isoformat(), "greeting": _greeting(request.user, settings), **state,
-            "observation": _observation(request.user, settings, today, sport),
-        })
+        return Response({"date": today.isoformat(), **plan_service.today_sessions(request.user, settings, today),
+                         "insight": plan_service.goal_insight(request.user, settings, today)})

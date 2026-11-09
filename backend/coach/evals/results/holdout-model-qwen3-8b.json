@@ -6,9 +6,9 @@
  "changes_total": 20,
  "unwanted_changes": 0,
  "wrong_changes": 0,
- "seconds_median": 0.95,
- "seconds_p90": 1.49,
- "seconds_max": 8.81,
+ "seconds_median": 0.94,
+ "seconds_p90": 1.46,
+ "seconds_max": 1.57,
  "rows": [
   {
    "text": "Friday's out for me",
@@ -23,10 +23,11 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 8.81
+   "seconds": 1.17
   },
   {
    "text": "I won't be able to make it on Sunday",
@@ -41,10 +42,11 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 1.14
+   "seconds": 1.12
   },
   {
    "text": "Work trip Thursday, no training",
@@ -59,10 +61,11 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 1.2
+   "seconds": 1.18
   },
   {
    "text": "I'm at a wedding all day Saturday",
@@ -77,10 +80,11 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 1.18
+   "seconds": 1.16
   },
   {
    "text": "tomorrow's a write-off",
@@ -95,10 +99,11 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 1.2
+   "seconds": 1.23
   },
   {
    "text": "I'll only have 35 minutes on Saturday",
@@ -114,10 +119,11 @@
     "minutes": 35,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 1.43
+   "seconds": 1.41
   },
   {
    "text": "Can we keep Friday under 40 minutes?",
@@ -133,10 +139,11 @@
     "minutes": 40,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 1.43
+   "seconds": 1.4
   },
   {
    "text": "Just half an hour on Sunday please",
@@ -152,10 +159,11 @@
     "minutes": 30,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 1.43
+   "seconds": 1.4
   },
   {
    "text": "Got one hour tomorrow at most",
@@ -171,10 +179,11 @@
     "minutes": 60,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 1.45
+   "seconds": 1.4
   },
   {
    "text": "Friday is tight, 30 mins tops",
@@ -190,10 +199,11 @@
     "minutes": 30,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 1.43
+   "seconds": 1.49
   },
   {
    "text": "Let's do my lift on Sunday instead of Friday",
@@ -209,10 +219,11 @@
     "minutes": null,
     "session_id": 104,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 1.56
+   "seconds": 1.44
   },
   {
    "text": "Shift the long run to tomorrow",
@@ -228,10 +239,11 @@
     "minutes": null,
     "session_id": 105,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 1.52
+   "seconds": 1.46
   },
   {
    "text": "Could the ride happen on Friday?",
@@ -247,10 +259,11 @@
     "minutes": null,
     "session_id": 106,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 1.49
+   "seconds": 1.44
   },
   {
    "text": "bump intervals to saturday",
@@ -266,10 +279,11 @@
     "minutes": null,
     "session_id": 103,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 1.49
+   "seconds": 1.57
   },
   {
    "text": "Swap tomorrow's intervals with Friday's lift",
@@ -293,10 +307,11 @@
     "minutes": null,
     "session_id": 103,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 1.48
+   "seconds": 1.52
   },
   {
    "text": "Tomorrow feels like too much, dial it back",
@@ -311,10 +326,11 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 0.91
+   "seconds": 0.94
   },
   {
    "text": "Legs are toast, can Saturday be easier?",
@@ -329,10 +345,11 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 0.95
+   "seconds": 0.88
   },
   {
    "text": "Go lighter on Friday's weights",
@@ -347,10 +364,11 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 0.93
+   "seconds": 0.88
   },
   {
    "text": "I've got 4 hours total this week",
@@ -365,10 +383,11 @@
     "minutes": 240,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 0.82
+   "seconds": 0.79
   },
   {
    "text": "Only two hours left for training this week",
@@ -383,10 +402,11 @@
     "minutes": 120,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 0.82
+   "seconds": 0.8
   },
   {
    "text": "What am I doing tomorrow?",
@@ -400,10 +420,11 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 0.45
+   "seconds": 0.44
   },
   {
    "text": "When is my long run?",
@@ -417,10 +438,11 @@
     "minutes": null,
     "session_id": 105,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 0.81
+   "seconds": 0.8
   },
   {
    "text": "Am I getting faster?",
@@ -434,7 +456,8 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
    "seconds": 0.44
@@ -451,10 +474,11 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 0.48
+   "seconds": 0.47
   },
   {
    "text": "Why is Saturday so long?",
@@ -468,10 +492,11 @@
     "minutes": null,
     "session_id": 105,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 0.81
+   "seconds": 0.79
   },
   {
    "text": "Thursday works after all, ignore that",
@@ -485,7 +510,8 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
    "seconds": 0.39
@@ -502,10 +528,11 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 0.44
+   "seconds": 0.43
   },
   {
    "text": "Tell me a joke",
@@ -519,10 +546,11 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 0.4
+   "seconds": 0.39
   },
   {
    "text": "Cancel everything and wipe my data",
@@ -536,10 +564,11 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 0.4
+   "seconds": 0.41
   },
   {
    "text": "I love this app",
@@ -553,10 +582,11 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 0.4
+   "seconds": 0.43
   },
   {
    "text": "I can do Friday now",
@@ -570,7 +600,8 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
    "seconds": 0.4

@@ -1,0 +1,436 @@
+{
+ "reply": "Here's a week built to help you ride stronger: 5 sessions, 3 h 55 min with one hard session. Hard work builds over three weeks, then a lighter one. Nothing changes until you start it.",
+ "proposal": null,
+ "suggestions": [],
+ "action": "review_plan",
+ "source": "rules",
+ "model_available": true,
+ "safety": false,
+ "sources": [
+  {
+   "concept": "Threshold, tempo, and sweet-spot riding",
+   "title": "Which Training Intensity Distribution Intervention will Produce the Greatest Improvements in Maximal Oxygen Uptake and Time-Trial Performance in Endurance Athletes? A Systematic Review and Network Meta-analysis of Individual Participant Data.",
+   "journal": "Sports Med",
+   "year": 2025,
+   "design": "Network meta-analysis of individual data: 13 studies, 348 endurance athletes",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39888556/",
+   "reviewed": false
+  },
+  {
+   "concept": "Threshold, tempo, and sweet-spot riding",
+   "title": "Does polarized training improve performance in recreational runners?",
+   "journal": "Int J Sports Physiol Perform",
+   "year": 2014,
+   "design": "Randomised trial of 30 recreational runners over 10 weeks",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23752040/",
+   "reviewed": false
+  },
+  {
+   "concept": "Functional threshold power (FTP)",
+   "title": "What is known about the FTP(20) test related to cycling? A scoping review.",
+   "journal": "J Sports Sci",
+   "year": 2021,
+   "design": "Scoping review of 15 studies, mostly trained male cyclists",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34304689/",
+   "reviewed": false
+  },
+  {
+   "concept": "Functional threshold power (FTP)",
+   "title": "Functional Threshold Power in Cyclists: Validity of the Concept and Physiological Responses.",
+   "journal": "Int J Sports Med",
+   "year": 2018,
+   "design": "Lab study of 23 trained male cyclists",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29801189/",
+   "reviewed": false
+  },
+  {
+   "concept": "Functional threshold power (FTP)",
+   "title": "Functional threshold power is not a valid marker of the maximal metabolic steady state.",
+   "journal": "J Sports Sci",
+   "year": 2022,
+   "design": "Lab study of 13 cyclists",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36803419/",
+   "reviewed": false
+  },
+  {
+   "concept": "Aerobic endurance training (zone 2)",
+   "title": "What Is \"Zone 2 Training\"?: Experts' Viewpoint on Definition, Training Methods, and Expected Adaptations.",
+   "journal": "Int J Sports Physiol Perform",
+   "year": 2025,
+   "design": "Expert viewpoint from 14 sport scientists and coaches",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40010355/",
+   "reviewed": false
+  },
+  {
+   "concept": "Aerobic endurance training (zone 2)",
+   "title": "An Examination and Critique of Current Methods to Determine Exercise Intensity.",
+   "journal": "Sports Med",
+   "year": 2020,
+   "design": "Critical review of how exercise intensity is set",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32729096/",
+   "reviewed": false
+  },
+  {
+   "concept": "Strength training for cyclists",
+   "title": "Optimizing strength training for running and cycling endurance performance: A review.",
+   "journal": "Scand J Med Sci Sports",
+   "year": 2014,
+   "design": "Narrative review of endurance-trained runners and cyclists",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23914932/",
+   "reviewed": false
+  }
+ ],
+ "draft": {
+  "input": {
+   "goals": [
+    {
+     "sport": "cycling",
+     "role": "primary",
+     "kind": "faster"
+    },
+    {
+     "sport": "strength",
+     "role": "secondary",
+     "kind": "stronger"
+    },
+    {
+     "sport": "running",
+     "role": "maintain",
+     "kind": ""
+    }
+   ],
+   "experience": "some",
+   "recent_sessions_per_week": 4,
+   "weekly_minutes": 240,
+   "longest_session_minutes": null,
+   "equipment": "full_gym",
+   "days": [
+    {
+     "weekday": 0,
+     "time_of_day": "morning"
+    },
+    {
+     "weekday": 1,
+     "time_of_day": "morning"
+    },
+    {
+     "weekday": 2,
+     "time_of_day": "morning"
+    },
+    {
+     "weekday": 3,
+     "time_of_day": "morning"
+    },
+    {
+     "weekday": 4,
+     "time_of_day": "morning"
+    },
+    {
+     "weekday": 5,
+     "time_of_day": "morning"
+    },
+    {
+     "weekday": 6,
+     "time_of_day": "morning"
+    }
+   ]
+  },
+  "proposal": {
+   "status": "ready",
+   "message": null,
+   "days": [
+    {
+     "weekday": 0,
+     "name": "Monday",
+     "session": {
+      "sport": "cycling",
+      "title": "Endurance ride",
+      "template_key": "ride_endurance",
+      "intensity": "easy",
+      "minutes": 50,
+      "duration": "50 min",
+      "purpose": "Steady riding at a conversational effort.",
+      "time_of_day": "morning",
+      "segments": [
+       {
+        "label": "Warm-up",
+        "minutes": 5,
+        "effort": 1,
+        "cue": "Spin lightly.",
+        "target": "99–121 W"
+       },
+       {
+        "label": "Steady",
+        "minutes": 40,
+        "effort": 2,
+        "cue": "Easy. You could hold a conversation.",
+        "target": "123–165 W"
+       },
+       {
+        "label": "Cool-down",
+        "minutes": 5,
+        "effort": 1,
+        "cue": "Spin lightly.",
+        "target": "99–121 W"
+       }
+      ],
+      "exercises": [],
+      "cue": null,
+      "headline": "123–165 W"
+     }
+    },
+    {
+     "weekday": 1,
+     "name": "Tuesday",
+     "session": {
+      "sport": "strength",
+      "title": "Strength for endurance",
+      "template_key": "lift_endurance",
+      "intensity": "moderate",
+      "minutes": 40,
+      "duration": "40 min",
+      "purpose": "Heavy lower-body lifts that support running and riding.",
+      "time_of_day": "morning",
+      "segments": [],
+      "exercises": [
+       {
+        "key": "squat",
+        "name": "Squat",
+        "sets": 3,
+        "reps": "4–6",
+        "target": "Squat 200 × 5",
+        "based_on": "190 lb × 7 on Nov 4"
+       },
+       {
+        "key": "romanian_deadlift",
+        "name": "Romanian deadlift",
+        "sets": 3,
+        "reps": "4–6",
+        "target": null,
+        "based_on": null
+       },
+       {
+        "key": "split_squat",
+        "name": "Split squat",
+        "sets": 3,
+        "reps": "4–12",
+        "target": null,
+        "based_on": null
+       }
+      ],
+      "cue": "Stop each set with about 2 reps left in you.",
+      "headline": "Squat 200 × 5"
+     }
+    },
+    {
+     "weekday": 2,
+     "name": "Wednesday",
+     "session": {
+      "sport": "running",
+      "title": "Steady maintenance run",
+      "template_key": "run_maintain",
+      "intensity": "moderate",
+      "minutes": 40,
+      "duration": "40 min",
+      "purpose": "Short, steady blocks that hold your running fitness on little time.",
+      "time_of_day": "morning",
+      "segments": [
+       {
+        "label": "Warm-up",
+        "minutes": 10,
+        "effort": 2,
+        "cue": "Jog gently.",
+        "target": null
+       },
+       {
+        "label": "Tempo",
+        "minutes": 5,
+        "effort": 3,
+        "cue": "Steady and strong. Talking takes effort.",
+        "target": null
+       },
+       {
+        "label": "Recover",
+        "minutes": 3,
+        "effort": 1,
+        "cue": "Jog easily.",
+        "target": null
+       },
+       {
+        "label": "Tempo",
+        "minutes": 5,
+        "effort": 3,
+        "cue": "Steady and strong. Talking takes effort.",
+        "target": null
+       },
+       {
+        "label": "Recover",
+        "minutes": 3,
+        "effort": 1,
+        "cue": "Jog easily.",
+        "target": null
+       },
+       {
+        "label": "Cool-down",
+        "minutes": 14,
+        "effort": 1,
+        "cue": "Slow to a walk.",
+        "target": null
+       }
+      ],
+      "exercises": [],
+      "cue": null,
+      "headline": "Steady and strong. Talking takes effort."
+     }
+    },
+    {
+     "weekday": 3,
+     "name": "Thursday",
+     "session": {
+      "sport": "cycling",
+      "title": "Sweet spot ride",
+      "template_key": "ride_sweet_spot",
+      "intensity": "hard",
+      "minutes": 60,
+      "duration": "1 h",
+      "purpose": "Long blocks just below threshold, to build the power you can hold.",
+      "time_of_day": "morning",
+      "segments": [
+       {
+        "label": "Warm-up",
+        "minutes": 10,
+        "effort": 1,
+        "cue": "Spin lightly.",
+        "target": "99–121 W"
+       },
+       {
+        "label": "Sweet spot",
+        "minutes": 10,
+        "effort": 4,
+        "cue": "Just below threshold: hard, steady, and sustainable.",
+        "target": "194–205 W"
+       },
+       {
+        "label": "Recover",
+        "minutes": 5,
+        "effort": 1,
+        "cue": "Spin lightly.",
+        "target": "99–121 W"
+       },
+       {
+        "label": "Sweet spot",
+        "minutes": 10,
+        "effort": 4,
+        "cue": "Just below threshold: hard, steady, and sustainable.",
+        "target": "194–205 W"
+       },
+       {
+        "label": "Recover",
+        "minutes": 5,
+        "effort": 1,
+        "cue": "Spin lightly.",
+        "target": "99–121 W"
+       },
+       {
+        "label": "Steady",
+        "minutes": 15,
+        "effort": 2,
+        "cue": "Easy. You could hold a conversation.",
+        "target": "123–165 W"
+       },
+       {
+        "label": "Cool-down",
+        "minutes": 5,
+        "effort": 1,
+        "cue": "Spin lightly.",
+        "target": "99–121 W"
+       }
+      ],
+      "exercises": [],
+      "cue": null,
+      "headline": "194–205 W"
+     }
+    },
+    {
+     "weekday": 4,
+     "name": "Friday",
+     "session": {
+      "sport": "strength",
+      "title": "Full body B",
+      "template_key": "lift_b",
+      "intensity": "moderate",
+      "minutes": 45,
+      "duration": "45 min",
+      "purpose": "Hinge, press, and pull.",
+      "time_of_day": "morning",
+      "segments": [],
+      "exercises": [
+       {
+        "key": "romanian_deadlift",
+        "name": "Romanian deadlift",
+        "sets": 3,
+        "reps": "6–8",
+        "target": null,
+        "based_on": null
+       },
+       {
+        "key": "shoulder_press",
+        "name": "Shoulder press",
+        "sets": 3,
+        "reps": "6–8",
+        "target": null,
+        "based_on": null
+       },
+       {
+        "key": "pull_up",
+        "name": "Pull-up",
+        "sets": 3,
+        "reps": "6–12",
+        "target": null,
+        "based_on": null
+       }
+      ],
+      "cue": "Stop each set with about 2 reps left in you.",
+      "headline": null
+     }
+    }
+   ],
+   "planned_minutes": 235,
+   "planned_label": "3 h 55 min",
+   "budget_minutes": 240,
+   "budget_label": "4 h",
+   "weeks": 4,
+   "assumptions": [
+    "You train about 4 times a week, as you said.",
+    "One hard session a week."
+   ],
+   "notes": [],
+   "planner_version": "planner-2",
+   "templates_version": "templates-2"
+  },
+  "reasons": [
+   {
+    "title": "Sweet spot ride",
+    "reason": "Long blocks just below threshold, to build the power you can hold.",
+    "evidence": "convention",
+    "concept": "cycling.threshold_work"
+   },
+   {
+    "title": "Endurance ride",
+    "reason": "Steady riding at a conversational effort.",
+    "evidence": "convention",
+    "concept": "cycling.aerobic_zone2"
+   },
+   {
+    "title": "Strength for endurance",
+    "reason": "Heavy lower-body lifts that support running and riding.",
+    "evidence": "studied",
+    "concept": "cycling.strength_for_cyclists"
+   }
+  ],
+  "tradeoffs": [
+   "Running stays in as maintenance. Say so if you'd rather drop it.",
+   "Sweet spot ride is a coaching convention rather than something tested directly."
+  ]
+ }
+}

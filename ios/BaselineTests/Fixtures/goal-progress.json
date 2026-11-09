@@ -205,7 +205,7 @@
   "weeks": [
    {
     "done": 0,
-    "planned": 2,
+    "planned": 0,
     "phase": 0.0,
     "number": 1,
     "current": true,
@@ -237,7 +237,7 @@
    }
   ],
   "done": 0,
-  "planned": 17
+  "planned": 15
  },
  "calculation_version": "goals-1"
 }

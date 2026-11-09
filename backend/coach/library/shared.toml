@@ -1,0 +1,210 @@
+# Concepts that apply across sports. Written in our own words from PubMed abstracts (see sources.toml).
+
+[[concept]]
+id = "shared.intensity_distribution"
+sport = "shared"
+concept = "Training intensity distribution (80/20, polarized, pyramidal)"
+definition = "Intensity distribution is how your training time splits between easy, moderate, and hard. Pyramidal means most easy, less moderate, and least hard. Polarized means mostly easy and hard, with little in between."
+purpose = ["Decide how to spread effort across a week"]
+important_notes = [
+  "No single split is best for everyone, so 80% easy and 20% hard isn't an unconditional rule.",
+  "A network meta-analysis of 13 studies and 348 athletes found no overall difference between polarized and pyramidal training.",
+  "Within that analysis, competitive athletes may gain more from polarized and recreational athletes from pyramidal.",
+  "Highly trained runners mostly follow a pyramidal pattern, as did over 80% of the fastest marathon runners in one large dataset.",
+]
+in_baseline = "Plans limit hard sessions by experience: none for new athletes, one with some experience, and up to two when experienced."
+keywords = ["80/20", "polarized", "polarised", "pyramidal", "intensity distribution", "how much hard", "how much easy", "easy hard split", "best split", "zone 2 only"]
+evidence = "review"
+sources = ["39888556", "35418513", "39616560"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "shared.max_heart_rate"
+sport = "shared"
+concept = "Maximum heart rate and age formulas"
+definition = "Maximum heart rate is the highest your heart reaches in an all-out effort. Age formulas only guess it, and can be well off for one person."
+purpose = ["Know what a heart-rate zone is really based on"]
+important_notes = [
+  "Against 99 measured treadmill tests, every common age equation showed poor agreement with measured maximum heart rate.",
+  "Use a value measured in a hard test where you can.",
+  "Even with a measured value, a fixed percentage of maximum heart rate has little merit for producing the same response in everyone.",
+]
+in_baseline = "Baseline never works out your maximum heart rate from your age. You enter it, or it comes from your recordings."
+keywords = ["max heart rate", "maximum heart rate", "hrmax", "mhr", "220", "220 minus age", "age formula", "heart rate zones", "heart rate"]
+evidence = "study"
+sources = ["33042384", "32729096"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "shared.feel_intensity"
+sport = "shared"
+concept = "Training by feel: the talk test and RPE"
+definition = "The talk test and rating of perceived exertion set effort by how it feels, with no lab test or equipment."
+purpose = ["Set effort when you don't have a measured threshold", "Check a target against how a session feels"]
+important_notes = [
+  "A critical review found both are valid markers of the ventilatory threshold and the respiratory compensation threshold.",
+  "Being unsure whether you can talk comfortably, or an RPE of 10–11, reflects the first of those. Being unable to talk comfortably, or an RPE of 13–15, reflects the second.",
+]
+in_baseline = "Every block says how it should feel, so plans work without a heart-rate strap or power meter."
+keywords = ["talk test", "rpe", "perceived exertion", "by feel", "feel", "how hard should", "conversation", "no power meter", "lab test"]
+evidence = "review"
+sources = ["35507232"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "shared.concurrent_training"
+sport = "shared"
+concept = "Combining endurance and strength"
+definition = "Concurrent training means doing endurance and strength work in the same program. In general, it doesn't hold back muscle size or maximal strength."
+purpose = ["Train for more than one thing at once"]
+important_notes = [
+  "A meta-analysis of 43 studies found adding aerobic training didn't compromise muscle size or maximal strength.",
+  "Explosive strength gains may be blunted, especially when both are done in the same session rather than at least 3 hours apart.",
+  "These results didn't depend on cycling versus running, training frequency, training status, or age.",
+]
+in_baseline = "Plans put one session on a day, and avoid lifting the day before your hard or long session."
+keywords = ["concurrent", "cardio", "kill gains", "gains", "same day", "before or after", "run and lift", "lift and ride", "lift and run", "hurt my gains", "both", "order"]
+evidence = "review"
+sources = ["34757594"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "shared.recovery"
+sport = "shared"
+concept = "Recovery and the stress-recovery balance"
+definition = "Recovery is the balance to training stress, and that stress includes the rest of your life as well as training. Balancing the two is essential for performing well over time."
+purpose = ["Absorb training", "Avoid underrecovery, overtraining, injury, and illness"]
+important_notes = [
+  "A consensus statement stresses how much responses vary between people and within one person over time.",
+  "It recommends monitoring recovery systematically rather than assuming it.",
+]
+in_baseline = "Hard sessions are spaced out, the last week of a block is lighter, and you can ask the coach to ease any session."
+keywords = ["recovery", "rest", "rest day", "recover", "overtraining", "tired", "burnout", "stress", "easy weeks", "recovery week", "why rest"]
+evidence = "expert"
+sources = ["29345524"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "shared.sleep"
+sport = "shared"
+concept = "Sleep and performance"
+definition = "Sleep supports performance and recovery. Of the interventions studied in athletes, getting more sleep at night or napping worked best."
+purpose = ["Protect recovery and performance"]
+important_notes = [
+  "A systematic review of 25 studies found sleep extension and naps most effective, while acknowledging limited high-quality evidence.",
+  "Sleep hygiene advice alone, removing devices at night, and cold water had no clear effect, though few studies tested them.",
+]
+in_baseline = "Baseline doesn't track sleep yet."
+keywords = ["sleep", "nap", "naps", "bedtime", "tired", "sleep hygiene", "hours of sleep"]
+evidence = "review"
+sources = ["37462808"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "shared.detraining"
+sport = "shared"
+concept = "Detraining: what happens when you stop"
+definition = "Detraining is losing training adaptations when training stops or falls too low. In under 4 weeks, highly trained athletes see VO2max and blood volume fall quickly."
+purpose = ["Set expectations after a break"]
+important_notes = [
+  "These short-term losses are more moderate in people who've only recently started training.",
+  "Over the same period, strength declines are limited.",
+  "This review dates from 2000.",
+]
+in_baseline = "Missed sessions aren't made up. After 4 weeks away from a lift, targets start about 10% lighter."
+keywords = ["detraining", "stop training", "time off", "take a break", "lose fitness", "how fast", "two weeks off", "break", "lay off"]
+evidence = "review"
+sources = ["10966148"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "shared.endurance_maintenance"
+sport = "shared"
+concept = "Maintaining endurance on less time"
+definition = "Endurance can be held with far less training than it took to build, as long as intensity stays up."
+purpose = ["Protect fitness when time is short or another sport comes first"]
+important_notes = [
+  "A narrative review found endurance could be held for up to 15 weeks with as few as 2 sessions a week, or with volume cut by 33–66%, as low as 13–26 minutes a session, if exercising heart rate stays the same.",
+  "It names intensity as the key variable. There isn't enough data to say the same for athletes.",
+]
+in_baseline = "When a sport is a maintenance goal, experienced athletes keep some steady blocks in it rather than only easy time."
+keywords = ["maintain", "maintenance", "keep fitness", "stay fit", "less time", "busy", "minimum", "twice a week", "keep riding", "keep running", "least"]
+evidence = "review"
+sources = ["33629972"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "shared.training_load"
+sport = "shared"
+concept = "Training load"
+definition = "Training load has two parts. External load is the work done, such as power, time, and distance. Internal load is how your body responds, such as heart rate and perceived effort."
+purpose = ["Control the stress on one athlete", "Compare planned and actual work"]
+important_notes = [
+  "The authors of this framework say coaches need both, because the goal is to control the stress on the individual.",
+]
+in_baseline = "Plans are measured in minutes and how hard each block should feel. The training path shows planned work, not a fitness score."
+keywords = ["training load", "load", "internal load", "external load", "tss", "stress score", "fatigue", "how much training"]
+evidence = "expert"
+sources = ["30614348"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "shared.periodization"
+sport = "shared"
+concept = "Periodization and block training"
+definition = "Periodization organises training into phases over time. Block periodization concentrates one kind of work into a short block, as an alternative to mixing everything together."
+purpose = ["Organise a season", "Focus training on one thing at a time"]
+important_notes = [
+  "A meta-analysis found small favourable effects of block over traditional organisation on VO2max and peak power, but the studies were small and of low quality.",
+  "One critique argues the theory rests on an outdated idea of stress as purely physical, and that plans need rethinking.",
+]
+in_baseline = "Plans run in 4-week blocks: three building weeks, then a lighter one. That rhythm is a coaching convention."
+keywords = ["periodization", "periodisation", "block", "block periodization", "phases", "season", "base build", "training block", "macrocycle"]
+evidence = "review"
+sources = ["31802956", "29189930"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "shared.taper"
+sport = "shared"
+concept = "Tapering before an event"
+definition = "A taper is a planned cut in training before an event, so you arrive fresh. It improves time-trial performance rather than VO2max or economy."
+purpose = ["Be fresh for an event without losing fitness"]
+important_notes = [
+  "A meta-analysis of 14 studies supports cutting volume by 41–60%, keeping intensity and frequency the same, for up to 21 days.",
+  "Tapers seemed to work better after a period of heavier training.",
+]
+in_baseline = "Plans don't taper toward a date yet."
+keywords = ["taper", "tapering", "before a race", "race week", "cut back", "peak", "event", "race day", "before my race"]
+evidence = "review"
+sources = ["37163550"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "shared.active_recovery"
+sport = "shared"
+concept = "Recovering after a hard session"
+definition = "Recovery techniques are what you do after training to feel less sore and tired. Light movement and massage have the best support. Stretching doesn't seem to reduce soreness."
+purpose = ["Take the edge off soreness after a hard day", "Choose what's worth your time after training"]
+important_notes = [
+  "A meta-analysis of 99 studies found active recovery, massage, compression garments, immersion, contrast water therapy, and cryotherapy reduced muscle soreness by small to large amounts, while the other methods it looked at, including stretching, didn't. Massage worked best for soreness and perceived fatigue.",
+  "A meta-analysis of 21 studies found foam rolling after exercise slightly reduced muscle pain and the drop in sprint and strength performance. The authors judged the effects minor overall, and better suited to a warm-up than to recovery.",
+  "Most of these outcomes are soreness, how tired people felt, and blood markers, rather than how well they trained the next day.",
+]
+in_baseline = "The coach's 15-minute routine is ten minutes of easy movement and five of foam rolling. It leaves out stretching."
+keywords = ["recover faster", "recovery routine", "speed up recovery", "foam roll", "foam rolling", "stretching", "stretches", "massage", "sore legs", "doms", "active recovery", "ice bath", "compression"]
+evidence = "review"
+sources = ["29755363", "31024339"]
+status = "source_checked"
+version = 1

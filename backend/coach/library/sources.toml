@@ -1,0 +1,426 @@
+# Every paper the knowledge library cites. Titles, journals, and years come straight from PubMed,
+# and `manage.py knowledge_check --online` compares them again. Only the abstracts were read
+# ("read"), and no text from any paper is stored here: entries are written in our own words.
+
+[source.40010355]
+title = "What Is \"Zone 2 Training\"?: Experts' Viewpoint on Definition, Training Methods, and Expected Adaptations."
+journal = "Int J Sports Physiol Perform"
+year = 2025
+doi = "10.1123/ijspp.2024-0303"
+kind = "expert"
+design = "Expert viewpoint from 14 sport scientists and coaches"
+read = "abstract"
+
+[source.41843416]
+title = "American College of Sports Medicine Position Stand. Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: An Overview of Reviews."
+journal = "Med Sci Sports Exerc"
+year = 2026
+doi = "10.1249/MSS.0000000000003897"
+kind = "review"
+design = "Position stand: an overview of 137 systematic reviews, over 30,000 healthy adults"
+read = "abstract"
+
+[source.39888556]
+title = "Which Training Intensity Distribution Intervention will Produce the Greatest Improvements in Maximal Oxygen Uptake and Time-Trial Performance in Endurance Athletes? A Systematic Review and Network Meta-analysis of Individual Participant Data."
+journal = "Sports Med"
+year = 2025
+doi = "10.1007/s40279-024-02149-3"
+kind = "review"
+design = "Network meta-analysis of individual data: 13 studies, 348 endurance athletes"
+read = "abstract"
+
+[source.34304689]
+title = "What is known about the FTP(20) test related to cycling? A scoping review."
+journal = "J Sports Sci"
+year = 2021
+doi = "10.1080/02640414.2021.1955515"
+kind = "review"
+design = "Scoping review of 15 studies, mostly trained male cyclists"
+read = "abstract"
+
+[source.29801189]
+title = "Functional Threshold Power in Cyclists: Validity of the Concept and Physiological Responses."
+journal = "Int J Sports Med"
+year = 2018
+doi = "10.1055/s-0044-101546"
+kind = "study"
+design = "Lab study of 23 trained male cyclists"
+read = "abstract"
+
+[source.36803419]
+title = "Functional threshold power is not a valid marker of the maximal metabolic steady state."
+journal = "J Sports Sci"
+year = 2022
+doi = "10.1080/02640414.2023.2176045"
+kind = "study"
+design = "Lab study of 13 cyclists"
+read = "abstract"
+
+[source.32729096]
+title = "An Examination and Critique of Current Methods to Determine Exercise Intensity."
+journal = "Sports Med"
+year = 2020
+doi = "10.1007/s40279-020-01322-8"
+kind = "review"
+design = "Critical review of how exercise intensity is set"
+read = "abstract"
+
+[source.34708276]
+title = "Power profiling and the power-duration relationship in cycling: a narrative review."
+journal = "Eur J Appl Physiol"
+year = 2022
+doi = "10.1007/s00421-021-04833-y"
+kind = "review"
+design = "Narrative review"
+read = "abstract"
+
+[source.27031742]
+title = "Critical Power: An Important Fatigue Threshold in Exercise Physiology."
+journal = "Med Sci Sports Exerc"
+year = 2016
+doi = "10.1249/MSS.0000000000000939"
+kind = "review"
+design = "Narrative review"
+read = "abstract"
+
+[source.28095074]
+title = "Effects of Cycling Training at Imposed Low Cadences: A Systematic Review."
+journal = "Int J Sports Physiol Perform"
+year = 2017
+doi = "10.1123/ijspp.2016-0574"
+kind = "review"
+design = "Systematic review of 7 dissimilar studies"
+read = "abstract"
+
+[source.31802956]
+title = "Block periodization of endurance training - a systematic review and meta-analysis."
+journal = "Open Access J Sports Med"
+year = 2019
+doi = "10.2147/OAJSM.S180408"
+kind = "review"
+design = "Systematic review and meta-analysis; the studies were small and of low quality"
+read = "abstract"
+
+[source.30733142]
+title = "Effects of different protocols of high intensity interval training for VO(2)max improvements in adults: A meta-analysis of randomised controlled trials."
+journal = "J Sci Med Sport"
+year = 2019
+doi = "10.1016/j.jsams.2019.01.013"
+kind = "review"
+design = "Meta-analysis of 53 randomised trials"
+read = "abstract"
+
+[source.17414804]
+title = "Aerobic high-intensity intervals improve VO2max more than moderate training."
+journal = "Med Sci Sports Exerc"
+year = 2007
+doi = "10.1249/mss.0b013e3180304570"
+kind = "trial"
+design = "Randomised trial of 40 moderately trained men over 8 weeks"
+read = "abstract"
+
+[source.39639702]
+title = "A microcycle of high-intensity short-interval sessions induces improvements in indicators of endurance performance compared to regular training."
+journal = "Eur J Sport Sci"
+year = 2025
+doi = "10.1002/ejsc.12223"
+kind = "study"
+design = "Controlled study of well-trained cyclists"
+read = "abstract"
+
+[source.40328438]
+title = "Multiple Short Intervals Induce Longer Time Above 90% of Maximal Oxygen Consumption Than Long Intervals When Matched by Similar Fixed Intensity, But Not During Self-Paced Cycling Ergometry."
+journal = "Int J Sports Physiol Perform"
+year = 2025
+doi = "10.1123/ijspp.2024-0115"
+kind = "study"
+design = "Lab comparison in 12 well-trained cyclists and triathletes"
+read = "abstract"
+
+[source.30614348]
+title = "Internal and External Training Load: 15 Years On."
+journal = "Int J Sports Physiol Perform"
+year = 2019
+doi = "10.1123/ijspp.2018-0935"
+kind = "expert"
+design = "Commentary from the authors of the framework"
+read = "abstract"
+
+[source.29345524]
+title = "Recovery and Performance in Sport: Consensus Statement."
+journal = "Int J Sports Physiol Perform"
+year = 2018
+doi = "10.1123/ijspp.2017-0759"
+kind = "expert"
+design = "Consensus statement"
+read = "abstract"
+
+[source.35507232]
+title = "An Examination and Critique of Subjective Methods to Determine Exercise Intensity: The Talk Test, Feeling Scale, and Rating of Perceived Exertion."
+journal = "Sports Med"
+year = 2022
+doi = "10.1007/s40279-022-01690-3"
+kind = "review"
+design = "Critical review"
+read = "abstract"
+
+[source.25164465]
+title = "Strategies to improve running economy."
+journal = "Sports Med"
+year = 2015
+doi = "10.1007/s40279-014-0246-y"
+kind = "review"
+design = "Narrative review"
+read = "abstract"
+
+[source.38165636]
+title = "Effect of Strength Training Programs in Middle- and Long-Distance Runners' Economy at Different Running Speeds: A Systematic Review with Meta-analysis."
+journal = "Sports Med"
+year = 2024
+doi = "10.1007/s40279-023-01978-y"
+kind = "review"
+design = "Systematic review and meta-analysis"
+read = "abstract"
+
+[source.36370207]
+title = "Heavy Resistance Training Versus Plyometric Training for Improving Running Economy and Running Time Trial Performance: A Systematic Review and Meta-analysis."
+journal = "Sports Med Open"
+year = 2022
+doi = "10.1186/s40798-022-00511-1"
+kind = "review"
+design = "Systematic review and meta-analysis of 22 studies"
+read = "abstract"
+
+[source.40623829]
+title = "How much running is too much? Identifying high-risk running sessions in a 5200-person cohort study."
+journal = "Br J Sports Med"
+year = 2025
+doi = "10.1136/bjsports-2024-109380"
+kind = "observational"
+design = "Cohort of 5,205 adult runners over 18 months, using watch data and self-reported injuries"
+read = "abstract"
+
+[source.30534459]
+title = "IS THERE EVIDENCE FOR AN ASSOCIATION BETWEEN CHANGES IN TRAINING LOAD AND RUNNING-RELATED INJURIES? A SYSTEMATIC REVIEW."
+journal = "Int J Sports Phys Ther"
+year = 2018
+doi = ""
+kind = "review"
+design = "Systematic review; only 4 studies qualified"
+read = "abstract"
+
+[source.37163550]
+title = "Effects of tapering on performance in endurance athletes: A systematic review and meta-analysis."
+journal = "PLoS One"
+year = 2023
+doi = "10.1371/journal.pone.0282838"
+kind = "review"
+design = "Systematic review and meta-analysis of 14 studies"
+read = "abstract"
+
+[source.35418513]
+title = "Training Periodization, Methods, Intensity Distribution, and Volume in Highly Trained and Elite Distance Runners: A Systematic Review."
+journal = "Int J Sports Physiol Perform"
+year = 2022
+doi = "10.1123/ijspp.2021-0435"
+kind = "review"
+design = "Systematic review of highly trained and elite runners"
+read = "abstract"
+
+[source.33042384]
+title = "Accuracy of Commonly Used Age-Predicted Maximal Heart Rate Equations."
+journal = "Int J Exerc Sci"
+year = 2020
+doi = "10.70252/XFSJ6815"
+kind = "study"
+design = "Comparison against 99 measured treadmill tests"
+read = "abstract"
+
+[source.34757594]
+title = "Compatibility of Concurrent Aerobic and Strength Training for Skeletal Muscle Size and Function: An Updated Systematic Review and Meta-Analysis."
+journal = "Sports Med"
+year = 2022
+doi = "10.1007/s40279-021-01587-7"
+kind = "review"
+design = "Systematic review and meta-analysis of 43 studies"
+read = "abstract"
+
+[source.23914932]
+title = "Optimizing strength training for running and cycling endurance performance: A review."
+journal = "Scand J Med Sci Sports"
+year = 2014
+doi = "10.1111/sms.12104"
+kind = "review"
+design = "Narrative review of endurance-trained runners and cyclists"
+read = "abstract"
+
+[source.39616560]
+title = "The Training Intensity Distribution of Marathon Runners Across Performance Levels."
+journal = "Sports Med"
+year = 2025
+doi = "10.1007/s40279-024-02137-7"
+kind = "observational"
+design = "Training data from 119,452 marathon runners"
+read = "abstract"
+
+[source.29189930]
+title = "Periodization Theory: Confronting an Inconvenient Truth."
+journal = "Sports Med"
+year = 2018
+doi = "10.1007/s40279-017-0823-y"
+kind = "expert"
+design = "Theoretical critique"
+read = "abstract"
+
+[source.10966148]
+title = "Detraining: loss of training-induced physiological and performance adaptations. Part I: short term insufficient training stimulus."
+journal = "Sports Med"
+year = 2000
+doi = "10.2165/00007256-200030020-00002"
+kind = "review"
+design = "Narrative review"
+read = "abstract"
+
+[source.36199287]
+title = "Progressive overload without progressing load? The effects of load or repetition progression on muscular adaptations."
+journal = "PeerJ"
+year = 2022
+doi = "10.7717/peerj.14142"
+kind = "trial"
+design = "Randomised trial of 43 trained lifters over 8 weeks"
+read = "abstract"
+
+[source.41343037]
+title = "The Resistance Training Dose Response: Meta-Regressions Exploring the Effects of Weekly Volume and Frequency on Muscle Hypertrophy and Strength Gains."
+journal = "Sports Med"
+year = 2026
+doi = "10.1007/s40279-025-02344-w"
+kind = "review"
+design = "Meta-regressions of 67 studies, 2,058 participants"
+read = "abstract"
+
+[source.38970765]
+title = "Exploring the Dose-Response Relationship Between Estimated Resistance Training Proximity to Failure, Strength Gain, and Muscle Hypertrophy: A Series of Meta-Regressions."
+journal = "Sports Med"
+year = 2024
+doi = "10.1007/s40279-024-02069-2"
+kind = "review"
+design = "Exploratory meta-regressions; the authors urge caution"
+read = "abstract"
+
+[source.38563729]
+title = "Feasibility and Usefulness of Repetitions-In-Reserve Scales for Selecting Exercise Intensity: A Scoping Review."
+journal = "Percept Mot Skills"
+year = 2024
+doi = "10.1177/00315125241241785"
+kind = "review"
+design = "Scoping review of 31 studies, mostly male adults"
+read = "abstract"
+
+[source.28834797]
+title = "Strength and Hypertrophy Adaptations Between Low- vs. High-Load Resistance Training: A Systematic Review and Meta-analysis."
+journal = "J Strength Cond Res"
+year = 2017
+doi = "10.1519/JSC.0000000000002200"
+kind = "review"
+design = "Systematic review and meta-analysis of 21 studies, all sets to failure"
+read = "abstract"
+
+[source.16937972]
+title = "Prediction of one repetition maximum strength from multiple repetition maximum testing and anthropometry."
+journal = "J Strength Cond Res"
+year = 2006
+doi = "10.1519/R-15304.1"
+kind = "study"
+design = "Testing of 70 adults on bench press and leg press"
+read = "abstract"
+
+[source.35438660]
+title = "Does Varying Resistance Exercises Promote Superior Muscle Hypertrophy and Strength Gains? A Systematic Review."
+journal = "J Strength Cond Res"
+year = 2022
+doi = "10.1519/JSC.0000000000004258"
+kind = "review"
+design = "Systematic review of 8 studies, 241 young men"
+read = "abstract"
+
+[source.33629972]
+title = "Maintaining Physical Performance: The Minimal Dose of Exercise Needed to Preserve Endurance and Strength Over Time."
+journal = "J Strength Cond Res"
+year = 2021
+doi = "10.1519/JSC.0000000000003964"
+kind = "review"
+design = "Narrative review"
+read = "abstract"
+
+[source.38274324]
+title = "Gaining more from doing less? The effects of a one-week deload period during supervised resistance training on muscular adaptations."
+journal = "PeerJ"
+year = 2024
+doi = "10.7717/peerj.16777"
+kind = "trial"
+design = "Randomised trial of 39 trained lifters over 9 weeks"
+read = "abstract"
+
+[source.30335577]
+title = "Stimuli and sensors that initiate skeletal muscle hypertrophy following resistance exercise."
+journal = "J Appl Physiol (1985)"
+year = 2019
+doi = "10.1152/japplphysiol.00685.2018"
+kind = "review"
+design = "Narrative review of mechanisms"
+read = "abstract"
+
+[source.35044672]
+title = "Effects of Periodization on Strength and Muscle Hypertrophy in Volume-Equated Resistance Training Programs: A Systematic Review and Meta-analysis."
+journal = "Sports Med"
+year = 2022
+doi = "10.1007/s40279-021-01636-1"
+kind = "review"
+design = "Systematic review and meta-analysis of 35 studies"
+read = "abstract"
+
+[source.37462808]
+title = "The Impact of Sleep Interventions on Athletic Performance: A Systematic Review."
+journal = "Sports Med Open"
+year = 2023
+doi = "10.1186/s40798-023-00599-z"
+kind = "review"
+design = "Systematic review of 25 studies; little high-quality evidence"
+read = "abstract"
+
+[source.32472926]
+title = "Calculation of Critical Speed from Raw Training Data in Recreational Marathon Runners."
+journal = "Med Sci Sports Exerc"
+year = 2020
+doi = "10.1249/MSS.0000000000002412"
+kind = "observational"
+design = "Training data from over 25,000 recreational runners"
+read = "abstract"
+
+[source.23752040]
+title = "Does polarized training improve performance in recreational runners?"
+journal = "Int J Sports Physiol Perform"
+year = 2014
+doi = "10.1123/ijspp.2012-0350"
+kind = "trial"
+design = "Randomised trial of 30 recreational runners over 10 weeks"
+read = "abstract"
+
+[source.29755363]
+title = "An Evidence-Based Approach for Choosing Post-exercise Recovery Techniques to Reduce Markers of Muscle Damage, Soreness, Fatigue, and Inflammation: A Systematic Review With Meta-Analysis"
+journal = "Front Physiol"
+year = 2018
+doi = "10.3389/fphys.2018.00403"
+kind = "review"
+design = "Systematic review and meta-analysis of 99 randomized, crossover, and repeated-measure studies"
+read = "abstract"
+
+[source.31024339]
+title = "A Meta-Analysis of the Effects of Foam Rolling on Performance and Recovery"
+journal = "Front Physiol"
+year = 2019
+doi = "10.3389/fphys.2019.00376"
+kind = "review"
+design = "Meta-analysis of 21 studies"
+read = "abstract"

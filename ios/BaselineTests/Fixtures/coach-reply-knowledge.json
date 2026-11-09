@@ -1,0 +1,30 @@
+{
+ "reply": "In a physiological three-zone framework, low-intensity training sits below the first lactate or ventilatory threshold. A panel of 14 sport scientists and coaches agreed zone 2 is best done just below that first threshold, as continuous, variable, or interval sessions. Zone systems use different definitions, so zone 2 in one system isn't zone 2 in another. Heart rate alone does not identify the first threshold, and one fixed heart-rate formula doesn't suit everyone. With your FTP of 220 W, Baseline sets easy riding at 123–165 W.",
+ "proposal": null,
+ "suggestions": [],
+ "action": null,
+ "source": "ollama:qwen3:8b",
+ "model_available": true,
+ "safety": false,
+ "sources": [
+  {
+   "concept": "Aerobic endurance training (zone 2)",
+   "title": "What Is \"Zone 2 Training\"?: Experts' Viewpoint on Definition, Training Methods, and Expected Adaptations.",
+   "journal": "Int J Sports Physiol Perform",
+   "year": 2025,
+   "design": "Expert viewpoint from 14 sport scientists and coaches",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40010355/",
+   "reviewed": false
+  },
+  {
+   "concept": "Aerobic endurance training (zone 2)",
+   "title": "An Examination and Critique of Current Methods to Determine Exercise Intensity.",
+   "journal": "Sports Med",
+   "year": 2020,
+   "design": "Critical review of how exercise intensity is set",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32729096/",
+   "reviewed": false
+  }
+ ],
+ "draft": null
+}

@@ -380,6 +380,29 @@ def ease_day(week: Week, day: date) -> Change:
                   (Edit(item.id, day, shorter, item.template_key),))
 
 
+def swap_session(week: Week, session_id: int, template_key: str, minutes: int) -> Change:
+    """The athlete asked for a particular session in place of the one planned that day.
+    Same sport and same day; the explanation says what it costs."""
+    item = next((i for i in week.items if i.id == session_id), None)
+    if item is None or not item.open:
+        return _no("That session has already happened or isn't in this week.")
+    new = TEMPLATES[template_key]
+    if new.sport != item.sport:
+        return _no(f"{item.template.title} can only become another {planner.SPORT_NAMES[item.sport]} session.")
+    if template_key == item.template_key and minutes == item.minutes:
+        return _nothing(f"{_sentence(day_label(item.date))} already has exactly that.")
+    edits = (Edit(item.id, item.date, minutes, template_key),)
+    text = f"{_sentence(day_label(item.date))}'s {item.template.title.lower()} becomes a {new.title.lower()}, {minutes} minutes."
+    after = _after(week, edits)
+    hard_before = sum(1 for i in week.items if i.template.intensity == "hard")
+    hard_after = sum(1 for i in after if i.template.intensity == "hard")
+    if _hard_clash(after) and not _hard_clash(list(week.items)):
+        text += " That puts two hard sessions side by side, so expect the second to feel harder."
+    elif hard_after > hard_before:
+        text += f" That makes {hard_after} hard sessions this week instead of {hard_before}."
+    return Change("ready", text, edits, explicit=True)
+
+
 def limit_week(week: Week, minutes: int) -> Change:
     """The athlete has `minutes` in total this week. Easy time goes first, hard sessions last."""
     finished = sum(i.minutes for i in week.items if not i.open and i.date <= week.today)

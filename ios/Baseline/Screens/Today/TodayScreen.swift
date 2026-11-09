@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The first thing you see. Day while there's training left to do; night once it's done,
-/// or on a rest day, with a moon that fills as the week does. Nothing here needs studying.
+/// What to do today, where you are in the block, what's next, and one line from your coach.
+/// Everything comes from your plan and what you've recorded, and it fits without studying it.
 struct TodayScreen: View {
     @Environment(Session.self) private var session
     @Environment(\.scenePhase) private var scenePhase
@@ -9,13 +9,15 @@ struct TodayScreen: View {
     @State private var problem: String?
     @State private var buildingPlan = false
     @State private var selectedBlock: Int?
+    @Namespace private var zoom
+
+    private static let margin: CGFloat = 22
 
     private var mode: Sky.Mode { state?.mode == "day" ? .day : .night }
-    private var isWarm: Bool { state?.isHeroToday == true && state?.hero?.intensity == "hard" }
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.l + 2) {
+            VStack(alignment: .leading, spacing: Spacing.l + 4) {
                 header
                 if let state {
                     content(state)
@@ -23,15 +25,15 @@ struct TodayScreen: View {
                     FormAlert(message: problem)
                 }
             }
-            .padding(.horizontal, Spacing.l)
+            .padding(.horizontal, Self.margin)
             .padding(.top, Spacing.m)
             .padding(.bottom, Spacing.xxxl)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .scrollIndicators(.hidden)
-        .background { Sky(mode: mode, warm: isWarm).animation(.easeInOut(duration: 1.5), value: mode) }
+        .background { Sky(mode: mode).animation(.easeInOut(duration: 1.5), value: mode) }
         .toolbar(.hidden, for: .navigationBar)
-        .trainingDestinations()
+        .trainingDestinations(zoom: zoom)
         .fullScreenCover(isPresented: $buildingPlan) { PlanSetupFlow { buildingPlan = false } }
         .task(id: session.dataVersion) { await load() }
         .onChange(of: scenePhase) { _, phase in
@@ -66,127 +68,102 @@ struct TodayScreen: View {
             PlanPrompt(title: "Block finished", message: "Your training stays in Progress. Ready for the next block?",
                        action: "Build next block") { buildingPlan = true }
         default:
-            ready(state)
-        }
-    }
-
-    @ViewBuilder
-    private func ready(_ state: TodayState) -> some View {
-        focus(state)
-        if !state.isHeroToday {
-            moonRows(state).transition(.opacity.combined(with: .offset(y: 28)))
-        }
-        if let hero = state.hero {
-            heroSection(hero, isToday: state.isHeroToday)
-        }
-        if state.isHeroToday {
-            weekRows(state)
-        }
-        if let prompt = state.coachPrompt {
-            CoachPrompt(prompt: prompt, observation: state.observation?.text)
+            focus(state)
+            if let block = state.block, !state.path.isEmpty {
+                TrainingPathView(days: state.path, block: block, goal: state.primaryGoal, margin: Self.margin, zoom: zoom)
+            }
+            if let next = state.upcoming.first {
+                upNext(next, isProminent: state.openToday == nil)
+            }
+            if let insight = state.insight {
+                CoachInsightRow(insight: insight)
+            }
         }
     }
 
     // MARK: Today's focus
 
-    private func focus(_ state: TodayState) -> some View {
-        let finished = state.sessions.filter { $0.state != "today" }
-        return VStack(alignment: .leading, spacing: Spacing.s) {
-            Eyebrow("Today's focus")
-            if let open = state.sessions.first(where: { $0.state == "today" }) {
-                NavigationLink(value: PlanSessionRoute(session: open)) {
-                    FocusRow(sport: open.sport, title: open.title, detail: open.duration, chevron: true)
-                }
-                .buttonStyle(.plain)
-            } else if let done = finished.first {
-                NavigationLink(value: PlanSessionRoute(session: done)) {
-                    FocusRow(sport: done.sport, title: done.title, detail: done.duration, chevron: true)
-                }
-                .buttonStyle(.plain)
-                PlanSessionActions(planned: done)
-            } else {
-                FocusRow(sport: nil, title: "Rest day", detail: "No session scheduled.", chevron: false)
-            }
-        }
-    }
-
-    /// The week as a moon, with the lines passing behind it.
-    private func moonRows(_ state: TodayState) -> some View {
-        let week = state.week
-        return ZStack {
-            VStack(spacing: 0) {
-                Rectangle().fill(.hairline).frame(height: 1)
-                InstrumentRow(label: "Done", value: week.map { "\($0.done) of \($0.planned)" } ?? "—")
-                InstrumentRow(label: "Left", value: week?.leftLabel ?? "All done")
-                InstrumentRow(label: "Block", value: state.block.map { "Week \($0.week) of \($0.of)" } ?? "—")
-            }
-            Moon(phase: week?.phase ?? 0, size: 92)
-                .animation(.smooth(duration: 1.6), value: week?.phase)
-        }
-        .accessibilityElement(children: .combine)
-    }
-
-    /// While there's training to do, the week stays in a line or two.
-    private func weekRows(_ state: TodayState) -> some View {
-        VStack(spacing: 0) {
-            Rectangle().fill(.hairline).frame(height: 1)
-            HStack {
-                Text("THIS WEEK").font(Typeface.caption).tracking(1.4).foregroundStyle(.inkMuted)
-                Spacer()
-                Moon(phase: state.week?.phase ?? 0, size: 16)
-                Text(state.week.map { "\($0.done) OF \($0.planned)" } ?? "—").font(Typeface.caption).tracking(1.1).monospacedDigit()
-            }
-            .frame(height: 44)
-            .overlay(alignment: .bottom) { Rectangle().fill(.hairline).frame(height: 1) }
-            .accessibilityElement(children: .combine)
-            if let next = state.upcoming.first {
-                NavigationLink(value: PlanSessionRoute(session: next)) {
-                    HStack {
-                        Text("NEXT").font(Typeface.caption).tracking(1.4).foregroundStyle(.inkMuted)
-                        Spacer()
-                        Text("\(next.title) · \(next.dayLabel ?? "")".uppercased()).font(Typeface.caption).tracking(1.1)
-                        Image(systemName: "chevron.right").font(.caption2.weight(.semibold)).foregroundStyle(.inkFaint)
-                    }
-                    .frame(height: 44)
-                    .contentShape(.rect)
-                }
-                .buttonStyle(.plain)
-                .overlay(alignment: .bottom) { Rectangle().fill(.hairline).frame(height: 1) }
-            }
-        }
-    }
-
-    // MARK: The big shape
-
     @ViewBuilder
-    private func heroSection(_ hero: PlanSession, isToday: Bool) -> some View {
-        VStack(alignment: .leading, spacing: Spacing.m) {
-            if !isToday {
-                HStack(alignment: .firstTextBaseline) {
-                    Eyebrow("Up next · \(hero.dayLabel ?? "")")
-                    Spacer()
-                    Text(hero.duration.uppercased()).font(Typeface.callout).tracking(1.2).foregroundStyle(.inkMuted)
+    private func focus(_ state: TodayState) -> some View {
+        if let open = state.openToday {
+            VStack(alignment: .leading, spacing: Spacing.m) {
+                focusRow(open, status: "Planned")
+                if open.segments.isEmpty {
+                    LiftBars(exercises: open.exercises, height: 30)
+                    if let headline = open.headline {
+                        Text(headline).font(Typeface.callout).foregroundStyle(.inkMuted)
+                    }
+                } else {
+                    WorkoutShape(segments: open.segments, height: 72, selected: $selectedBlock).id(open.id)
+                    WorkoutLegend(segments: open.segments, selected: selectedBlock)
                 }
-                NavigationLink(value: PlanSessionRoute(session: hero)) {
-                    Text(hero.title).font(Typeface.title2).frame(maxWidth: .infinity, alignment: .leading).contentShape(.rect)
+            }
+            .onChange(of: open.id) { _, _ in selectedBlock = nil }
+        } else if let finished = state.finishedToday {
+            focusRow(finished, status: finished.state == "skipped" ? "Skipped" : "Done")
+        } else {
+            HStack(spacing: Spacing.m) {
+                Moon(phase: 0.3, size: 30)
+                    .frame(width: 44, height: 44)
+                    .background(Color.white.opacity(0.07), in: .rect(cornerRadius: 12))
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("Rest day").font(Typeface.title2).accessibilityAddTraits(.isHeader)
+                    Text("Nothing planned today.").font(Typeface.callout).foregroundStyle(.inkMuted)
                 }
-                .buttonStyle(.plain)
+                Spacer(minLength: 0)
             }
-            if hero.segments.isEmpty {
-                LiftList(exercises: hero.exercises)
-                if let cue = hero.cue, isToday {
-                    Text(cue).font(Typeface.callout).foregroundStyle(.inkMuted).fixedSize(horizontal: false, vertical: true)
-                }
-            } else {
-                WorkoutShape(segments: hero.segments, height: isToday ? 168 : 96, selected: $selectedBlock)
-                    .id(hero.id)
-                WorkoutLegend(segments: hero.segments, selected: selectedBlock)
-            }
-            if isToday {
-                PlanSessionActions(planned: hero)
-            }
+            .accessibilityElement(children: .combine)
         }
-        .onChange(of: hero.id) { _, _ in selectedBlock = nil }
+    }
+
+    /// What it is, how long, how it's going, and the one thing to do about it.
+    private func focusRow(_ planned: PlanSession, status: String) -> some View {
+        HStack(spacing: Spacing.m) {
+            NavigationLink(value: PlanSessionRoute(session: planned, zoomID: "today-\(planned.id ?? 0)")) {
+                HStack(spacing: Spacing.m) {
+                    if let sport = SportView(rawValue: planned.sport) {
+                        SportIcon(sport: sport, size: 26)
+                            .frame(width: 44, height: 44)
+                            .background(Color.white.opacity(0.07), in: .rect(cornerRadius: 12))
+                    }
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(planned.title).font(Typeface.title2).lineLimit(1).minimumScaleFactor(0.8).accessibilityAddTraits(.isHeader)
+                        Text("\(planned.duration) · \(status)").font(Typeface.callout).foregroundStyle(.inkMuted)
+                    }
+                    Spacer(minLength: 0)
+                }
+                .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            .zoomSource(id: "today-\(planned.id ?? 0)", in: zoom)
+            PlanSessionActions(planned: planned, isCompact: true)
+        }
+    }
+
+    // MARK: Up next
+
+    /// The next session only. The whole section opens it.
+    private func upNext(_ next: PlanSession, isProminent: Bool) -> some View {
+        NavigationLink(value: PlanSessionRoute(session: next, zoomID: "next-\(next.id ?? 0)")) {
+            VStack(alignment: .leading, spacing: Spacing.s) {
+                HStack(alignment: .firstTextBaseline, spacing: Spacing.xs) {
+                    Text("UP NEXT").font(Typeface.caption).tracking(1.3).foregroundStyle(.inkMuted)
+                    Spacer(minLength: Spacing.s)
+                    Text("\(next.dayLabel ?? "") · \(next.duration)").font(Typeface.callout).foregroundStyle(.inkMuted)
+                    Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.inkFaint).accessibilityHidden(true)
+                }
+                Text(next.title).font(isProminent ? Typeface.title2 : Typeface.headline).accessibilityAddTraits(.isHeader)
+                if next.segments.isEmpty {
+                    LiftBars(exercises: next.exercises, height: isProminent ? 34 : 22)
+                } else {
+                    WorkoutShape(segments: next.segments, height: isProminent ? 56 : 30, isInteractive: false).id(next.id)
+                }
+            }
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .zoomSource(id: "next-\(next.id ?? 0)", in: zoom)
+        .accessibilityHint("Shows the full session")
     }
 
     private func load() async {
@@ -195,44 +172,12 @@ struct TodayScreen: View {
             if state == nil {
                 state = new
             } else {
-                withAnimation(.smooth(duration: 1.0)) { state = new }
+                withAnimation(.smooth(duration: 0.9)) { state = new }
             }
             problem = nil
         } catch {
             problem = (error as? APIError ?? .unreachable).errorDescription
         }
-    }
-}
-
-/// An icon tile, a title, and a short line.
-private struct FocusRow: View {
-    let sport: String?
-    let title: String
-    let detail: String
-    let chevron: Bool
-
-    var body: some View {
-        HStack(spacing: Spacing.m) {
-            Group {
-                if let sport, let view = SportView(rawValue: sport) {
-                    SportIcon(sport: view, size: 30)
-                } else {
-                    Image(systemName: "moon.stars").font(.system(size: 22)).foregroundStyle(.ice).accessibilityHidden(true)
-                }
-            }
-            .frame(width: 52, height: 52)
-            .background(Color.white.opacity(0.1), in: .rect(cornerRadius: 14))
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(Typeface.title2).accessibilityAddTraits(.isHeader)
-                Text(detail).font(Typeface.callout).foregroundStyle(.inkMuted)
-            }
-            Spacer(minLength: 0)
-            if chevron {
-                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.inkFaint)
-            }
-        }
-        .contentShape(.rect)
-        .accessibilityElement(children: .combine)
     }
 }
 

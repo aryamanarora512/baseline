@@ -17,16 +17,37 @@ from pathlib import Path
 
 from django.conf import settings
 
-from . import tools, understanding
+from . import knowledge, tools, understanding
 from .understanding import Ask
 
 logger = logging.getLogger(__name__)
 CONFIG = Path(__file__).parent / "config"
 UNSURE = {"unsupported", "clarify"}
+DECLINE = tools.DECLINE
 
 
 class ModelUnavailable(Exception):
     """The model couldn't be reached, timed out, or answered with something unusable."""
+
+
+def looks_for_knowledge(ask: Ask, text: str) -> bool:
+    """Whether what the rules made of a sentence should give way to the library."""
+    if understanding.asks_own_data(text):
+        return False
+    if ask.action == "unsupported":
+        return understanding.is_general_question(text) and not understanding.mentions_schedule(text)
+    if ask.action == "explain":
+        return not understanding.names_a_session(text)
+    if ask.action == "change_goals":
+        return not understanding.states_a_goal(text)
+    if ask.action in ("today", "next"):
+        return text.strip().lower().startswith("should i")
+    return ask.action == "clarify" and understanding.is_general_question(text)
+
+
+def library_answer(hits: list[knowledge.Hit], text: str) -> Ask:
+    """The library's own words, chosen without a model. This always works."""
+    return Ask("knowledge", reply=knowledge.plain_answer(hits[0], text), used=(hits[0].concept.id,))
 
 
 class RulesProvider:
@@ -37,7 +58,12 @@ class RulesProvider:
         return True
 
     def decide(self, text: str, context) -> Ask:
-        return replace(understanding.interpret(text, context.today, context.items), decided_by=self.name)
+        ruled = replace(understanding.interpret(text, context.today, context.items), decided_by=self.name)
+        if looks_for_knowledge(ruled, text):
+            hits = knowledge.search(text)
+            if hits:
+                return replace(library_answer(hits, text), decided_by=self.name)
+        return ruled
 
 
 def _post(path: str, body: dict, timeout: float) -> dict:
@@ -99,11 +125,20 @@ class OllamaProvider:
         return self._general_answer(text, context)
 
     def _general_answer(self, text: str, context) -> Ask:
-        """The one place a model's words reach the athlete, so they get checked first."""
-        reply = self._chat((CONFIG / "answering.md").read_text(), text, length=90)
-        if reply and tools.numbers_are_grounded(reply, [context.summary(), text]):
-            return Ask("chat", reply=reply)
-        return Ask("none")
+        hits = knowledge.search(text)
+        return self.knowledge_answer(hits, text) if hits else Ask("chat", reply=DECLINE)
+
+    def knowledge_answer(self, hits: list[knowledge.Hit], text: str) -> Ask:
+        """The model points at reviewed passages and never writes to the athlete, so what a
+        person reviewed is exactly what gets read. Writing its own sentences scored worse
+        (docs/DECISIONS.md). Anything unusable falls back to the library's own choice."""
+        system = (CONFIG / "choosing.md").read_text() + "\n\nEntries:\n" + knowledge.material(hits)
+        schema = tools.passage_schema([h.concept.id for h in hits])
+        try:
+            choice = json.loads(self._chat(system, text, schema=schema, length=60))
+        except ValueError:
+            return library_answer(hits, text)
+        return tools.answer_from_choice(choice, hits) or library_answer(hits, text)
 
 
 class HybridProvider:
@@ -125,7 +160,11 @@ class HybridProvider:
         self.model.warm_up()
 
     def decide(self, text: str, context) -> Ask:
-        ruled = self.rules.decide(text, context)
+        ruled = replace(understanding.interpret(text, context.today, context.items), decided_by=self.rules.name)
+        if looks_for_knowledge(ruled, text):
+            hits = knowledge.search(text)
+            if hits:
+                return replace(self.model.knowledge_answer(hits, text), decided_by=self.model.name)
         if ruled.action not in UNSURE:
             return ruled
         modelled = self.model.decide(text, context)  # may raise ModelUnavailable, for the caller to handle

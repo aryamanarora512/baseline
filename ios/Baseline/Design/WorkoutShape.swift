@@ -157,19 +157,25 @@ struct LiftList: View {
     }
 }
 
-/// A label on the left, a value on the right, and a hairline underneath.
-struct InstrumentRow: View {
-    let label: String
-    let value: String
+/// A lifting session in miniature: one bar for each set, grouped by exercise.
+struct LiftBars: View {
+    let exercises: [PlanExercise]
+    var height: CGFloat = 34
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline) {
-            Text(label.uppercased()).font(Typeface.caption).tracking(1.4).foregroundStyle(.inkMuted)
-            Spacer(minLength: Spacing.s)
-            Text(value.uppercased()).font(Typeface.caption).tracking(1.1).monospacedDigit()
+        HStack(alignment: .bottom, spacing: Spacing.s) {
+            ForEach(exercises) { exercise in
+                HStack(spacing: 3) {
+                    ForEach(0..<max(1, exercise.sets), id: \.self) { _ in
+                        RoundedRectangle(cornerRadius: 3).fill(SportColor.of("strength")).frame(maxWidth: 16)
+                    }
+                }
+            }
+            Spacer(minLength: 0)
         }
-        .frame(height: 40)
-        .overlay(alignment: .bottom) { Rectangle().fill(.hairline).frame(height: 1) }
-        .accessibilityElement(children: .combine)
+        .frame(height: height)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Session structure")
+        .accessibilityValue(exercises.map { "\($0.name), \($0.sets) sets" }.joined(separator: ". "))
     }
 }
