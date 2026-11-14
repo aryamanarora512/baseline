@@ -234,7 +234,7 @@
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				BASELINE_DEV_HOST = "Aryamans-MacBook-Pro-8.local";
+				BASELINE_DEV_HOST = "Aryamans-MacBook-Pro-9.local";
 				BASELINE_PRODUCTION_API_URL = "https://api.baseline.invalid";
 				DEVELOPMENT_TEAM = 7NS3566BN6;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -258,7 +258,7 @@
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				SDKROOT = iphoneos;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				BASELINE_DEV_HOST = "Aryamans-MacBook-Pro-8.local";
+				BASELINE_DEV_HOST = "Aryamans-MacBook-Pro-9.local";
 				BASELINE_PRODUCTION_API_URL = "https://api.baseline.invalid";
 				DEVELOPMENT_TEAM = 7NS3566BN6;
 				SWIFT_COMPILATION_MODE = wholemodule;
