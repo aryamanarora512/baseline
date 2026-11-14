@@ -92,14 +92,14 @@ struct TrainingConstellation: View {
                 HStack(spacing: Self.gap) {
                     Color.clear.frame(width: Self.labelWidth, height: 12)
                     ForEach(0..<Self.columnsPerRow, id: \.self) { column in
-                        Text(letters[column % 7]).font(.system(size: 9, weight: .medium)).foregroundStyle(.inkMuted)
+                        Text(letters[column % 7]).font(Typeface.small).foregroundStyle(.inkMuted)
                             .frame(width: cell)
                     }
                 }
                 .accessibilityHidden(true)
                 ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
                     HStack(spacing: Self.gap) {
-                        Text(rowLabel(row)).font(.system(size: 10, weight: .medium)).foregroundStyle(.inkMuted)
+                        Text(rowLabel(row)).font(Typeface.small).foregroundStyle(.inkMuted)
                             .frame(width: Self.labelWidth, alignment: .leading)
                             .accessibilityHidden(true)
                         ForEach(0..<Self.columnsPerRow, id: \.self) { column in

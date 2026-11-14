@@ -246,7 +246,7 @@ private struct LineToggle: View {
                 }
                 Text(value ?? "—").font(Typeface.title2).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
                     .foregroundStyle(isOn ? Color.ink : Color.inkMuted)
-                Text(caption ?? " ").font(.custom(Typeface.family, size: 11, relativeTo: .caption2)).foregroundStyle(.inkMuted)
+                Text(caption ?? " ").font(Typeface.small).foregroundStyle(.inkMuted)
                     .lineLimit(1).minimumScaleFactor(0.7)
             }
             .frame(maxWidth: .infinity, alignment: .leading)

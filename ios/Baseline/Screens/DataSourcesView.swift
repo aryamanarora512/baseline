@@ -89,7 +89,7 @@ private struct SourceRow: View {
                 Text(name).font(Typeface.headline)
                 Spacer()
                 if let status {
-                    Text(status.uppercased()).font(Typeface.caption).tracking(0.8).foregroundStyle(.inkMuted)
+                    Text(status).font(Typeface.caption).foregroundStyle(.inkMuted)
                 }
             }
             Text(description).font(Typeface.callout).foregroundStyle(.inkMuted)

@@ -1,0 +1,142 @@
+# Running concepts. Written in our own words from PubMed abstracts (see sources.toml).
+
+[[concept]]
+id = "running.easy_running"
+sport = "running"
+concept = "Easy running"
+definition = "Easy running stays below the first threshold, where you can talk comfortably. Most runners do most of their training here, and the faster runners are, the larger that share tends to be."
+purpose = ["Build volume at a manageable cost", "Leave room for hard sessions"]
+important_notes = [
+  "In training data from about 119,000 marathon runners, the fastest ran over three times the volume of slower runners, mostly by adding easy running. That's a correlation: faster runners may simply be able to train more.",
+  "Highly trained runners usually organise their weeks as a hard day followed by an easy day.",
+]
+in_baseline = "Easy runs are set by feel: you could hold a conversation, and walk breaks are fine."
+keywords = ["easy run", "easy days", "slow running", "conversational", "jog", "easy pace", "low intensity", "recovery run"]
+evidence = "observational"
+sources = ["39616560", "35418513"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "running.long_run"
+sport = "running"
+concept = "The long run and single-session spikes"
+definition = "The long run is the week's longest session, usually at an easy effort. For overuse injury, what seems to matter is how much longer one run is than your recent longest."
+purpose = ["Build endurance for longer distances", "Add volume in one session"]
+important_notes = [
+  "In 5,205 runners followed for 18 months, overuse injuries were more common when one run went more than 10% beyond the longest run of the past 30 days.",
+  "The injury rate was 1.64 times higher for spikes of 10–30%, 1.52 times for 30–100%, and 2.28 times for more than 100%.",
+  "This is an association from watch data and self-reported injuries, not proof of cause, and it measured distance.",
+]
+in_baseline = "Running sessions stay within 10% of your longest recorded run in the last 30 days. Plans use minutes, so it's measured in time."
+keywords = ["long run", "longest run", "how long", "spike", "single session", "add to my long run", "safely", "extend", "overuse injury"]
+evidence = "observational"
+sources = ["40623829"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "running.weekly_volume"
+sport = "running"
+concept = "Weekly volume and the 10% rule"
+definition = "Weekly volume is how much you run in a week. Common advice is to raise it by no more than 10% a week, but the evidence for that exact rule is weak."
+purpose = ["Grow training gradually", "Set expectations about how fast to build"]
+important_notes = [
+  "A systematic review found very limited evidence linking sudden weekly changes to injury. One included study found no difference between 10% and 24% weekly increases.",
+  "In a cohort of 5,205 runners, week-to-week change showed no relationship with injury, and the acute:chronic workload ratio showed a negative dose-response, while spikes in a single session did raise the rate.",
+  "Marathon runners with higher volume ran faster, but that's a correlation.",
+]
+in_baseline = "Plans aim for at most one more session a week than you do now, and never make up missed time."
+keywords = ["10 percent rule", "10% rule", "mileage", "weekly volume", "increase", "build up", "acwr", "acute chronic", "how quickly", "km per week"]
+evidence = "review"
+sources = ["30534459", "40623829", "39616560"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "running.threshold_tempo"
+sport = "running"
+concept = "Tempo and threshold running"
+definition = "Tempo and threshold running means continuous runs or longer intervals around the second threshold: comfortably hard, not all-out."
+purpose = ["Practise holding a strong pace", "Add quality without the cost of very hard intervals"]
+important_notes = [
+  "A systematic review found highly trained runners use both these sessions and shorter, harder ones, and mostly follow a pyramidal pattern.",
+  "Recreational athletes may improve more with a pyramidal mix, which includes this work, according to one network meta-analysis.",
+  "In 30 recreational runners, a polarized program and a between-thresholds program both improved 10 km time, without a significant difference.",
+]
+in_baseline = "Tempo and threshold runs are set by feel, as a pace you could hold for about an hour."
+keywords = ["tempo", "tempo run", "threshold run", "cruise intervals", "comfortably hard", "lactate threshold", "threshold pace"]
+evidence = "review"
+sources = ["35418513", "39888556", "23752040"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "running.intervals"
+sport = "running"
+concept = "Running intervals"
+definition = "Interval running alternates hard efforts with recoveries, so you can spend more time at high intensity than one continuous effort allows."
+purpose = ["Raise VO2max", "Improve the top end of your aerobic fitness"]
+important_notes = [
+  "In a trial of 40 moderately trained men, 4 × 4 minutes at 90–95% of maximum heart rate with 3 minutes of active rest, three times a week for 8 weeks, raised VO2max by 7.2%. That beat long slow and threshold running matched for total work.",
+  "A meta-analysis of 53 trials found even short intervals help, but intervals of at least 2 minutes, with at least 15 minutes of hard work, over at least 4 to 12 weeks had larger effects.",
+]
+in_baseline = "Only athletes with some experience get intervals, and never next to another hard session."
+keywords = ["intervals", "4x4", "4 x 4", "norwegian", "repeats", "vo2max", "speed work", "track", "hiit", "short intervals", "long intervals"]
+evidence = "trial"
+sources = ["17414804", "30733142"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "running.economy"
+sport = "running"
+concept = "Running economy"
+definition = "Running economy is the energy you need to run at a given submaximal speed. A more economical runner uses less oxygen at the same pace."
+purpose = ["A key part of distance performance alongside VO2max and threshold"]
+important_notes = [
+  "Training history and volume seem to matter, and it has traditionally improved through endurance training.",
+  "Uphill and level high-intensity intervals are often prescribed for it, and short-term strength and plyometric work have improved it.",
+  "A review notes there seems to be an optimal amount of stiffness and flexibility, not simply as much flexibility as possible.",
+]
+in_baseline = "Baseline doesn't measure running economy, since that takes a lab. Progress uses pace at the same heart rate instead."
+keywords = ["running economy", "efficient", "efficiency", "oxygen cost", "form", "economical"]
+evidence = "review"
+sources = ["25164465"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "running.strength_for_runners"
+sport = "running"
+concept = "Strength training for runners"
+definition = "Heavy strength training, plyometrics, and combinations of them can improve running economy by small to moderate amounts."
+purpose = ["Improve running economy", "Support time-trial performance"]
+important_notes = [
+  "A meta-analysis found high-load and combined training improved economy, while submaximal loads and isometrics seemed less effective.",
+  "Plyometrics may help most at lower speeds, up to about 12 km/h, and heavy loads more at higher speeds and in runners with a high VO2max.",
+  "Another meta-analysis found heavy training, especially near-maximal loads, may beat plyometrics for economy and time trials, and longer programs did better.",
+]
+in_baseline = "Plans avoid lifting the day before your hard or long run."
+keywords = ["squats", "lifting", "weights", "plyometrics", "plyos", "heavy", "strength", "runner", "running faster", "gym"]
+evidence = "review"
+sources = ["38165636", "36370207", "23914932"]
+status = "source_checked"
+version = 1
+
+[[concept]]
+id = "running.benchmarks"
+sport = "running"
+concept = "Running benchmarks and critical speed"
+definition = "A benchmark is a repeatable effort that shows whether you're getting faster. Critical speed, the highest speed at which your body can stabilise, can be estimated from your best efforts over three or more distances in ordinary training data."
+purpose = ["See real progress", "Inform race pacing"]
+important_notes = [
+  "In over 25,000 recreational runners, critical speed from training data predicted marathon performance, with an error of about 8%.",
+  "Runners who ran the first half of a marathon above 94% of critical speed were more likely to slow down a lot in the second half.",
+]
+in_baseline = "Progress compares your pace at the same heart rate. Saved benchmarks such as a 5K don't exist yet."
+keywords = ["benchmark", "time trial", "critical speed", "predict", "marathon time", "race pace", "getting faster", "test", "pacing", "5k"]
+evidence = "observational"
+sources = ["32472926"]
+status = "source_checked"
+version = 1

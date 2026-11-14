@@ -1,0 +1,302 @@
+{
+ "provider": "rules-then-qwen3:8b",
+ "total": 30,
+ "passed": 30,
+ "results": [
+  {
+   "text": "I just played soccer for 2 hours today. (Not all of it was super intense). Should I skip my threshold bike tomorrow and rest, or should I continue?",
+   "expect": "readiness",
+   "got": "readiness",
+   "passed": true,
+   "reply": "Tomorrow's actually an endurance ride, Alex, not a threshold session. Two hours of soccer is a real session, even with the easier spells. It's easy, so I'd keep it: an easy ride is a gentle way back after soccer. Keep it conversational, and cut it short if your legs are still heavy. If you're free for a bit, I can give you a quick 15-minute routine to take the edge off any soreness.",
+   "cards": [],
+   "seconds": 0.0
+  },
+  {
+   "text": "How am I doing?",
+   "expect": "report",
+   "got": "progress",
+   "passed": true,
+   "reply": "Here's where you are, Alex. You're in week 1 of 4. It's too early to read your power, longest run and strength: there isn't enough recorded yet. Next up is tomorrow's endurance ride.",
+   "cards": [
+    "report"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "text": "How do I improve my FTP in 1 month?",
+   "expect": "improve",
+   "got": "improve",
+   "passed": true,
+   "reply": "A month is short, Alex, but it's enough to start. The usual way to raise FTP is regular sustained riding near threshold, with easy riding around it. A meta-analysis of 53 trials found even short or low-volume intervals help, but intervals of at least 2 minutes, with at least 15 minutes of hard work, done for at least 4 to 12 weeks, had the larger effects. For where you are, that's one hard session a week. Your plan already has it: Friday's tempo ride. Here's how it looks.",
+   "cards": [
+    "workout"
+   ],
+   "seconds": 0.01
+  },
+  {
+   "text": "Design a workout for me",
+   "expect": "workout",
+   "got": "workout",
+   "passed": true,
+   "reply": "Happy to. What are you after? These fit your week.",
+   "cards": [],
+   "seconds": 0.0
+  },
+  {
+   "text": "Can you design me a threshold bike workout for tomorrow? I have an hour",
+   "expect": "workout",
+   "got": "workout",
+   "passed": true,
+   "reply": "Here's a 60-minute threshold ride for tomorrow. The main set is 2 × 10 minutes threshold (hard, but you could keep going for a while), with 5 minutes easy between, then 15 minutes steady. Tomorrow's endurance ride would become this. Approve it below to put it on your plan.",
+   "cards": [
+    "workout",
+    "proposal"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "text": "I swam 3k this morning, does that count?",
+   "expect": "triathlon",
+   "got": "triathlon",
+   "passed": true,
+   "reply": "Yes, Alex, swims you record count toward your weekly hours and show in your history: 1 h 10 min in the last 4 weeks. Your plan doesn't schedule swims yet, so a swim doesn't change it.",
+   "cards": [],
+   "seconds": 0.0
+  },
+  {
+   "text": "I have a sprint triathlon in 6 weeks, can you build me a plan?",
+   "expect": "triathlon",
+   "got": "triathlon",
+   "passed": true,
+   "reply": "Plans can't build toward a race date or include swimming yet, Alex, so I can't plan a triathlon properly. What I can do now is build the bike and run around it, and keep your lifting going.",
+   "cards": [],
+   "seconds": 0.0
+  },
+  {
+   "text": "My legs are heavy after yesterday, should I still ride tomorrow?",
+   "expect": "readiness",
+   "got": "readiness",
+   "passed": true,
+   "reply": "Heavy legs are worth listening to, Alex. Tomorrow's endurance ride is easy, so go ahead. Keep it conversational, and cut it short if your legs stay heavy. If you're free for a bit, I can give you a quick 15-minute routine to take the edge off any soreness.",
+   "cards": [],
+   "seconds": 0.0
+  },
+  {
+   "text": "Should I do brick workouts?",
+   "expect": "triathlon",
+   "got": "triathlon",
+   "passed": true,
+   "reply": "I don't have reviewed material on brick training yet, so I won't guess, and plans don't include bricks. I can talk about your riding and running separately.",
+   "cards": [],
+   "seconds": 0.0
+  },
+  {
+   "text": "What should I eat before a long ride?",
+   "expect": "decline",
+   "got": "decline",
+   "passed": true,
+   "reply": "I don't have reviewed material on that, so I won't guess. I can talk about training for running, cycling, and lifting.",
+   "cards": [],
+   "seconds": 1.93
+  },
+  {
+   "text": "I slept 5 hours last night, should I still train tomorrow?",
+   "expect": "readiness",
+   "got": "readiness",
+   "passed": true,
+   "reply": "5 hours of sleep is a short night, Alex. Tomorrow's endurance ride is easy, so I'd keep it: an easy ride is a gentle way back after a short night. Keep it conversational, and cut it short if your legs are still heavy. If you're free for a bit, I can give you a quick 15-minute routine to take the edge off any soreness.",
+   "cards": [],
+   "seconds": 0.01
+  },
+  {
+   "text": "Is my training balanced between swim, bike and run?",
+   "expect": "recent",
+   "got": "recent",
+   "passed": true,
+   "reply": "Over the last 4 weeks (Oct 12–Nov 8) you trained 11 h 10 min: 4 rides (5 h 45 min), 4 runs (4 h 15 min), 2 swims (1 h 10 min) and a lift. By time, that's riding 51%, running 38%, swimming 10%. Your plan covers riding, running and lifting, so swims count here when you record them but don't change it.",
+   "cards": [
+    "report"
+   ],
+   "seconds": 0.01
+  },
+  {
+   "text": "What's my FTP?",
+   "expect": "metric_ftp",
+   "got": "metric_ftp",
+   "passed": true,
+   "reply": "You haven't set an FTP yet. You can in Profile.",
+   "cards": [],
+   "seconds": 0.01
+  },
+  {
+   "text": "How much have I trained this week?",
+   "expect": "recent",
+   "got": "recent",
+   "passed": true,
+   "reply": "This week you trained 2 h 40 min: a ride (1 h 15 min), a run (45 min), a swim (40 min) and a lift. That's 0 of 0 planned sessions so far.",
+   "cards": [
+    "report"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "text": "Can I do my lift and my run on the same day?",
+   "expect": "knowledge",
+   "got": "knowledge",
+   "passed": true,
+   "reply": "Concurrent training means doing endurance and strength work in the same program. In general, it doesn't hold back muscle size or maximal strength. Explosive strength gains may be blunted, especially when both are done in the same session rather than at least 3 hours apart.",
+   "cards": [],
+   "seconds": 1.19
+  },
+  {
+   "text": "I'm travelling Tuesday to Thursday",
+   "expect": "none",
+   "got": "none",
+   "passed": true,
+   "reply": "I can clear one day at a time for now. Start with Tuesday, then ask again for Wednesday and Thursday.",
+   "cards": [],
+   "seconds": 0.0
+  },
+  {
+   "text": "What's the point of Monday's ride?",
+   "expect": "explain",
+   "got": "explain",
+   "passed": true,
+   "reply": "Tomorrow's endurance ride is 1 h 30 min. Steady riding at a conversational effort. The thing to aim for: easy. You could hold a conversation..",
+   "cards": [
+    "workout"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "text": "Give me a 15 minute recovery routine",
+   "expect": "recovery",
+   "got": "recovery",
+   "passed": true,
+   "reply": "Here's a quick one, Alex: ten minutes of very easy movement, then five of foam rolling if you have a roller. In the studies, both took the edge off soreness a little.",
+   "cards": [
+    "routine"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "text": "I did a hard group ride today, what now?",
+   "expect": "readiness",
+   "got": "readiness",
+   "passed": true,
+   "reply": "A hard group ride counts as a hard day, Alex. Today's long run is a long one, and I wouldn't stack it on top of that. I'd make it something shorter rather than skip it, so you're not doing two hard sessions in one day. Approve the change below, or keep the plan as it is.",
+   "cards": [
+    "proposal"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "text": "Am I ready for a half Ironman?",
+   "expect": "triathlon",
+   "got": "triathlon",
+   "passed": true,
+   "reply": "I can't judge race readiness, Alex, and plans don't cover swimming or race dates yet. Here's how your riding and running look.",
+   "cards": [
+    "report"
+   ],
+   "seconds": 0.01
+  },
+  {
+   "text": "How do I get faster at running off the bike?",
+   "expect": "triathlon",
+   "got": "triathlon",
+   "passed": true,
+   "reply": "I don't have reviewed material on brick training yet, so I won't guess, and plans don't include bricks. I can talk about your riding and running separately.",
+   "cards": [],
+   "seconds": 0.0
+  },
+  {
+   "text": "What zone should my endurance ride be in?",
+   "expect": "knowledge",
+   "got": "knowledge",
+   "passed": true,
+   "reply": "In a physiological three-zone framework, low-intensity training sits below the first lactate or ventilatory threshold. A panel of 14 sport scientists and coaches agreed zone 2 is best done just below that first threshold, as continuous, variable, or interval sessions. Zone systems use different definitions, so zone 2 in one system isn't zone 2 in another. Heart rate alone does not identify the first threshold, and one fixed heart-rate formula doesn't suit everyone.",
+   "cards": [],
+   "seconds": 2.31
+  },
+  {
+   "text": "My run felt really easy, can I go harder next time?",
+   "expect": "knowledge",
+   "got": "knowledge",
+   "passed": true,
+   "reply": "Easy running stays below the first threshold, where you can talk comfortably. Most runners do most of their training here, and the faster runners are, the larger that share tends to be. In training data from about 119,000 marathon runners, the fastest ran over three times the volume of slower runners, mostly by adding easy running. That's a correlation: faster runners may simply be able to train more. Highly trained runners usually organise their weeks as a hard day followed by an easy day.",
+   "cards": [],
+   "seconds": 1.11
+  },
+  {
+   "text": "Can you add a swim to my plan?",
+   "expect": "triathlon",
+   "got": "triathlon",
+   "passed": true,
+   "reply": "Plans don't include swimming yet, Alex, so I can't add one. Swims you record still count toward your weekly hours. For now your plan covers riding, running and lifting.",
+   "cards": [],
+   "seconds": 0.0
+  },
+  {
+   "text": "I'm feeling great, can I do more this week?",
+   "expect": "more",
+   "got": "more",
+   "passed": true,
+   "reply": "Good to hear, Alex. I'd bank it rather than add more. Next week already has 5 sessions, 5 h 50 min, and the plan builds from week to week. Plans can't add sessions yet, and a big jump in one session is when overuse injuries become more common for runners.",
+   "cards": [],
+   "seconds": 0.0
+  },
+  {
+   "text": "Should I rest tomorrow?",
+   "expect": "readiness",
+   "got": "readiness",
+   "passed": true,
+   "reply": "Tomorrow's endurance ride is easy, so go ahead. Keep it conversational.",
+   "cards": [],
+   "seconds": 0.0
+  },
+  {
+   "text": "What did I do last week?",
+   "expect": "recent",
+   "got": "recent",
+   "passed": true,
+   "reply": "Last week (Oct 26–Nov 1) you trained 3 h 40 min: a ride (2 h), a run (1 h 10 min) and a swim (30 min).",
+   "cards": [
+    "report"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "text": "How's my running going?",
+   "expect": "report",
+   "got": "progress",
+   "passed": true,
+   "reply": "Here's your running, Alex. It's too early to read your longest run: there isn't enough recorded yet. Next up is tomorrow's endurance ride.",
+   "cards": [
+    "report"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "text": "Is 148 W good for zone 2?",
+   "expect": "knowledge",
+   "got": "knowledge",
+   "passed": true,
+   "reply": "In a physiological three-zone framework, low-intensity training sits below the first lactate or ventilatory threshold. A panel of 14 sport scientists and coaches agreed zone 2 is best done just below that first threshold, as continuous, variable, or interval sessions. This is expert opinion, not a trial.",
+   "cards": [],
+   "seconds": 1.7
+  },
+  {
+   "text": "I want to improve my FTP in one month, I have 5 hours a week",
+   "expect": "design",
+   "got": "design",
+   "passed": true,
+   "reply": "Here's a week built to help you ride stronger: 5 sessions, 5 h with one hard session. Hard work builds over three weeks, then a lighter one. Nothing changes until you start it.",
+   "cards": [
+    "draft"
+   ],
+   "seconds": 0.01
+  }
+ ]
+}

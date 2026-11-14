@@ -11,10 +11,13 @@ The plan and architecture are in [docs/BASELINE_2.md](docs/BASELINE_2.md).
 | Area | State |
 | --- | --- |
 | Goals and availability: sports, main and secondary goal, experience, days, weekly time, equipment; prefilled from your sports, usual week, and recorded training | Working, tested |
-| Training plan: running, cycling, and weightlifting, from a deterministic planner (`planner-1`). See the week before accepting; 4 weeks, the last one lighter; never over your time budget | Working, tested; **rules not reviewed by a coach**. Sessions can't be moved individually yet |
-| Today: a sky that turns from day to night when you finish, the week as a moon, today's session standing on a line, one action, and one real observation | Working, tested |
+| Training plan: running, cycling, and weightlifting, from a deterministic planner (`planner-2`) and a library of 24 sessions. Hard work builds over three weeks, then a lighter one; runs stay within 10% of your longest recent run; never over your time budget; every plan checked before it's saved | Working, tested on 180 invented athletes and 600 random setups; **rules not reviewed by a coach** |
+| Today: today's session and one action, the training block as a flowing path (real sessions only, no score), the next session, and one line on your goals | Working, tested |
 | Plan: a visual week, each session in full, done, skipped, missed, and moved. Hold and drag a block to move a session | Working, tested |
 | Coach, on every tab: say or type what's different, watch the week change, then approve or undo. Rules first, then `qwen3:8b` on Ollama, falling back to rules if the model can't be reached | Working, tested on 79 sentences written by one person |
+| Coach as a training partner: "I played soccer, should I still train?", "How am I doing?" as a report with charts, "Design a workout", a 15-minute recovery routine, what you did this week, how to improve, and honest answers about triathlon and swimming. Every reply comes from your plan and recordings; any change it suggests still needs your approval | Working, tested on 50 questions written by one person |
+| Coach knowledge: 39 entries from 47 papers, each checked against PubMed. Answers are the library's own words, picked by the model, with the papers one tap away; off-topic questions are declined | Working, tested on 92 questions written by one person; **entries written from abstracts, not reviewed by a person** |
+| A new plan from one sentence ("improve my FTP, four hours a week, I lift twice"): built, checked, and explained, then reviewed before anything is saved | Working, tested |
 | Progress opens with your goals: one measure per goal and a plain verdict | Working, tested |
 | Voice: push-to-talk, recognised on the iPhone, optional spoken replies | Built, **not yet proven**: only the refusal path has been seen, because the simulator can't recognise speech on-device |
 | Account: sign up, log in, log out, password reset, delete account | Working, tested |
@@ -36,7 +39,7 @@ The plan and architecture are in [docs/BASELINE_2.md](docs/BASELINE_2.md).
 | Garmin / Wahoo automatic sync | Unavailable: both require developer approval we don't have |
 | Deployment: Docker image, gunicorn, HTTPS settings, health check | Ready and checked locally; **not deployed** (runs only on the development Mac) |
 
-Docs: [Baseline 2.0 plan](docs/BASELINE_2.md) · [original product brief](docs/PRODUCT.md) · [metric definitions](docs/METRICS.md) · [next-workout engine](docs/NEXT_WORKOUT_ENGINE.md) · [roadmap](docs/ROADMAP.md) · [iPhone and deployment](docs/DEPLOYMENT.md) · [decision log](docs/DECISIONS.md)
+Docs: [Baseline 2.0 plan](docs/BASELINE_2.md) · [coach knowledge](docs/COACH_KNOWLEDGE.md) · [design rules](docs/DESIGN.md) · [original product brief](docs/PRODUCT.md) · [metric definitions](docs/METRICS.md) · [next-workout engine](docs/NEXT_WORKOUT_ENGINE.md) · [roadmap](docs/ROADMAP.md) · [iPhone and deployment](docs/DEPLOYMENT.md) · [decision log](docs/DECISIONS.md)
 
 ## Architecture
 
@@ -61,7 +64,9 @@ flowchart LR
 - **Authentication:** Django's password hashing and validators, plus per-device tokens from [django-rest-knox](https://github.com/jazzband/django-rest-knox). The server stores only a hash of each token; the app keeps the token in the iOS Keychain.
 - **Analytics** are pure Python functions (`training/progress.py`) with no HTTP or database code. Every response carries its definition, unit, time zone, week start, and calculation version. See [docs/METRICS.md](docs/METRICS.md).
 - **Imports** are parsed in memory with Garmin's FIT SDK and saved in one transaction: every session in a file, or none.
-- **Plans** are built by `training/planner.py`, pure Python that never touches the database, from sessions defined in `training/plan_templates.py`. `plan_service.py` handles saving. Rules are in [docs/METRICS.md](docs/METRICS.md#training-plan-planner-1-templates-1).
+- **Plans** are built by `training/planner.py`, pure Python that never touches the database, from sessions defined in `training/plan_templates.py`, and checked by `training/plan_checks.py`. `plan_service.py` handles saving. Rules are in [docs/METRICS.md](docs/METRICS.md#training-plan-planner-2-templates-2).
+- **Coach knowledge** lives in `coach/library/` as plain files, searched by `coach/knowledge.py`. See [docs/COACH_KNOWLEDGE.md](docs/COACH_KNOWLEDGE.md).
+- **Coach replies** beyond schedule changes (readiness, progress report, workouts, recovery, recent training) are written by `coach/conversation.py` from real data. The model only says which kind of question it is. See decision 058.
 
 ```
 backend/
@@ -106,6 +111,12 @@ Each activity is named "Synthetic …" and noted as invented. Remove them with `
 
 Open `ios/Baseline.xcodeproj` in Xcode, choose an iPhone simulator, and press **Run** (⌘R). The Debug build talks to `http://localhost:8000`, which the simulator can reach directly.
 
+To sign a simulator in without a password during development (Debug builds and `DJANGO_DEBUG=1` only; the token is an ordinary one, revoked by logging out):
+
+```bash
+TOKEN=$(cd backend && .venv/bin/python manage.py dev_token 5) && SIMCTL_CHILD_BASELINE_DEV_TOKEN="$TOKEN" xcrun simctl launch --terminate-running-process booted io.github.aryamanarora512.baseline
+```
+
 Or from the terminal:
 
 ```bash
@@ -136,6 +147,24 @@ To score understanding against the test sentences (add `--holdout` only to repor
 cd backend && .venv/bin/python manage.py coach_eval --model qwen3:8b
 ```
 
+To score answers from the knowledge library, with and without the model:
+
+```bash
+cd backend && .venv/bin/python manage.py knowledge_eval --model qwen3:8b
+```
+
+To score the kind of reply to questions a triathlete asked, for an invented athlete:
+
+```bash
+cd backend && .venv/bin/python manage.py conversation_eval --model qwen3:8b
+```
+
+To score whole plans against the rules from the library, for 180 invented athletes:
+
+```bash
+cd backend && .venv/bin/python manage.py plan_eval
+```
+
 The model's instructions are in `backend/coach/config/`. Settings: `COACH_PROVIDER` (`ollama` or `rules`), `COACH_MODEL`, and `OLLAMA_URL`.
 
 ## Tests
@@ -144,7 +173,12 @@ The model's instructions are in `backend/coach/config/`. Settings: `COACH_PROVID
 cd backend && .venv/bin/python manage.py test
 ```
 
-402 tests, including:
+477 tests, including:
+- **Coach as a training partner:** "2 hours of soccer" is about legs, not time, and sleep hours aren't training minutes; a rest day is named and recovery offered; a hard day right after a big game is eased only with approval, and one days later stays; a short night never claims a second session; a designed workout swaps in only with approval and keeps its sport; the report draws real recordings; swims count but never reach the plan.
+- **Knowledge library:** every entry and source loads and links up, a draft is never served, unknown sources and fields are refused, off-topic questions find nothing, a model's own words never reach the athlete (only the library's), and questions about their own plan or numbers skip the library.
+- **Session library and planner-2:** every session fills its time at every length and week, ladders only add work, alternatives end somewhere a beginner can go, hard work grows across a block, runs stay within 10% of the longest recent one, sweet spot without an FTP becomes tempo and says so, and 600 random setups all pass every whole-plan check.
+- **A plan from one sentence:** understood, built, and explained; nothing saved until it's started; the week it showed is the week that gets built.
+- **Training path:** every day once, matching saved sessions; rest on the line; done, missed, and skipped told apart; recordings count; other athletes' never appear; the coach line stays about a goal and under 20 words.
 - **Coach:** nothing changes until approved; approve then undo restores every field; a stale proposal is refused; invalid model output, impossible changes, and other athletes' sessions all change nothing; symptoms are handled before any model; invented numbers never reach the athlete; everything keeps working with the model down.
 - **Changing a week:** lost time is never made up, finished sessions never move, hard sessions stay apart unless asked for, a lift outlasts an easy ride, and `validate` catches every kind of bad edit.
 - **Goals:** each measure against known numbers, published thresholds, "too early" rather than a guess, and other athletes' data never counting.
@@ -168,7 +202,7 @@ cd backend && .venv/bin/python manage.py test
 xcodebuild test -project ios/Baseline.xcodeproj -scheme Baseline -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
 ```
 
-72 tests pin the app–server contract (including decoding responses recorded from the real API in `BaselineTests/Fixtures`), plus measurement validation, unit conversion, "Not sure" handling, per-account files, backup exclusion, and the dial's snapping and set suggestions.
+87 tests pin the app–server contract (including decoding responses recorded from the real API in `BaselineTests/Fixtures`), plus measurement validation, unit conversion, "Not sure" handling, per-account files, backup exclusion, the dial's snapping and set suggestions, and Today's greeting fitting the day.
 
 CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs the backend suite against PostgreSQL 16 and the iOS tests on a macOS runner on every push.
 
@@ -179,7 +213,7 @@ Build a plan first:
 1. **Today → Get started** → choose Running and Weightlifting → **Run further** → set Weightlifting to Improve → **I train regularly** → choose your days and 5 h → **Full gym**.
 2. **Your week** shows the sessions, the total (never over 5 h), and what was assumed. Nothing is saved yet: tap **Cancel**, and Today still offers to build a plan.
 3. Go through it again and tap **Start this plan**. **Plan** shows the week, and the last week is lighter. Open a session to see its blocks or lifts.
-4. On a day with a session, tap or hold a block in its shape to read it, then **Mark done**: day turns to night and the moon grows. **Undo** brings it back. **History** gains nothing, because marking done doesn't invent an activity. Log the session with **+** instead, and it counts as done, with a link to what you recorded.
+4. On a day with a session, tap or hold a block in its shape to read it, then **Mark done**: today's marker on the path fills in. Tap any marker to see that day, and swipe the path to see other weeks. **Undo** brings it back. **History** gains nothing, because marking done doesn't invent an activity. Log the session with **+** instead, and it counts as done, with a link to what you recorded.
 5. Tap the sphere and say or type "I have to work late on Friday. I can only train for 30 minutes." The blocks move, and nothing is saved until **Approve**. Hold **Hold to compare** to see the week as it is. **Plan** shows what moved, and **Undo** restores it exactly.
 6. On **Plan**, hold a block and drag it to another day: the same proposal, the same approval.
 7. **Your progress** opens with your goals. Every chart is still below, with **History** and **Analyze** one tap away.
@@ -215,10 +249,10 @@ All endpoints are under `/api/` and use JSON. Authenticated endpoints need `Auth
 | GET | `plan/proposal/` | ✓ | The week a new plan would have, with assumptions and notes. Saves nothing |
 | GET / POST | `plan/?start=` | ✓ | One week of the active plan; POST saves a new plan and keeps the old one |
 | POST | `plan/sessions/{id}/status/` | ✓ | `{status: completed\|skipped\|planned}`. Records what you said; never creates an activity |
-| GET | `today/` | ✓ | Day or night, today's sessions, what's next, the week's moon, the block, and one observation |
+| GET | `today/` | ✓ | Today's sessions, what's next, the block, every day of the training path, the primary goal, and one line on your goals |
 | GET | `progress/goals/` | ✓ | Each goal's measure and verdict, and the block's moons |
 | GET | `coach/` | ✓ | Whether the model is reachable, and suggestions. Loads the model in the background |
-| POST | `coach/message/` | ✓ | `{text}` → a reply, and a proposal if it's a change. Changes nothing |
+| POST | `coach/message/` | ✓ | `{text, context?}` → a reply, and a proposal if it's a change. Changes nothing. `context` is the line they tapped to open the coach |
 | POST | `coach/move/` | ✓ | `{session_id, date}` → a proposal for moving that session |
 | POST | `coach/proposals/{id}/approve/` | ✓ | Applies a proposal after checking it again (409 if the plan changed first) |
 | POST | `coach/proposals/{id}/decline/` | ✓ | Declines it |

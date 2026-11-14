@@ -1,186 +1,12 @@
 {
- "date": "2026-11-05",
- "greeting": "Good evening, Sam",
+ "date": "2026-11-07",
  "status": "ready",
- "date_label": "THURSDAY, NOV 5",
- "mode": "day",
- "sessions": [
-  {
-   "id": 53,
-   "date": "2026-11-05",
-   "weekday": 3,
-   "day_label": "Today",
-   "week_index": 0,
-   "recovery_week": false,
-   "state": "today",
-   "marked_done": false,
-   "activity_id": null,
-   "change_note": null,
-   "sport": "running",
-   "title": "Short intervals",
-   "template_key": "run_intervals",
-   "intensity": "hard",
-   "minutes": 40,
-   "duration": "40 min",
-   "purpose": "Short, quick efforts with plenty of recovery.",
-   "time_of_day": "morning",
-   "segments": [
-    {
-     "label": "Warm-up",
-     "minutes": 10,
-     "effort": 2,
-     "cue": "Jog gently.",
-     "target": null
-    },
-    {
-     "label": "Quick",
-     "minutes": 2,
-     "effort": 4,
-     "cue": "Controlled, not a sprint.",
-     "target": null
-    },
-    {
-     "label": "Recover",
-     "minutes": 2,
-     "effort": 1,
-     "cue": "Walk or jog until your breathing settles.",
-     "target": null
-    },
-    {
-     "label": "Quick",
-     "minutes": 2,
-     "effort": 4,
-     "cue": "Controlled, not a sprint.",
-     "target": null
-    },
-    {
-     "label": "Recover",
-     "minutes": 2,
-     "effort": 1,
-     "cue": "Walk or jog until your breathing settles.",
-     "target": null
-    },
-    {
-     "label": "Quick",
-     "minutes": 2,
-     "effort": 4,
-     "cue": "Controlled, not a sprint.",
-     "target": null
-    },
-    {
-     "label": "Recover",
-     "minutes": 2,
-     "effort": 1,
-     "cue": "Walk or jog until your breathing settles.",
-     "target": null
-    },
-    {
-     "label": "Quick",
-     "minutes": 2,
-     "effort": 4,
-     "cue": "Controlled, not a sprint.",
-     "target": null
-    },
-    {
-     "label": "Recover",
-     "minutes": 2,
-     "effort": 1,
-     "cue": "Walk or jog until your breathing settles.",
-     "target": null
-    },
-    {
-     "label": "Quick",
-     "minutes": 2,
-     "effort": 4,
-     "cue": "Controlled, not a sprint.",
-     "target": null
-    },
-    {
-     "label": "Recover",
-     "minutes": 2,
-     "effort": 1,
-     "cue": "Walk or jog until your breathing settles.",
-     "target": null
-    },
-    {
-     "label": "Quick",
-     "minutes": 2,
-     "effort": 4,
-     "cue": "Controlled, not a sprint.",
-     "target": null
-    },
-    {
-     "label": "Recover",
-     "minutes": 2,
-     "effort": 1,
-     "cue": "Walk or jog until your breathing settles.",
-     "target": null
-    },
-    {
-     "label": "Cool-down",
-     "minutes": 6,
-     "effort": 1,
-     "cue": "Slow to a walk.",
-     "target": null
-    }
-   ],
-   "exercises": [],
-   "cue": null,
-   "headline": "Controlled, not a sprint."
-  }
- ],
+ "date_label": "Saturday, November 7",
+ "mode": "night",
+ "sessions": [],
  "upcoming": [
   {
    "id": 54,
-   "date": "2026-11-06",
-   "weekday": 4,
-   "day_label": "Tomorrow",
-   "week_index": 0,
-   "recovery_week": false,
-   "state": "upcoming",
-   "marked_done": false,
-   "activity_id": null,
-   "change_note": null,
-   "sport": "strength",
-   "title": "Full body B",
-   "template_key": "lift_b",
-   "intensity": "moderate",
-   "minutes": 45,
-   "duration": "45 min",
-   "purpose": "Hinge, press, and pull.",
-   "time_of_day": "morning",
-   "segments": [],
-   "exercises": [
-    {
-     "key": "romanian_deadlift",
-     "name": "Romanian deadlift",
-     "sets": 3,
-     "reps": "6–8",
-     "target": null,
-     "based_on": null
-    },
-    {
-     "key": "shoulder_press",
-     "name": "Shoulder press",
-     "sets": 3,
-     "reps": "6–8",
-     "target": null,
-     "based_on": null
-    },
-    {
-     "key": "pull_up",
-     "name": "Pull-up",
-     "sets": 3,
-     "reps": "6–12",
-     "target": null,
-     "based_on": null
-    }
-   ],
-   "cue": "Stop each set with about 2 reps left in you.",
-   "headline": null
-  },
-  {
-   "id": 55,
    "date": "2026-11-09",
    "weekday": 0,
    "day_label": "Monday",
@@ -210,7 +36,7 @@
      "label": "Steady",
      "minutes": 25,
      "effort": 2,
-     "cue": "Easy. You could hold a conversation. Walk breaks are fine.",
+     "cue": "Easy. You could hold a conversation.",
      "target": null
     },
     {
@@ -223,10 +49,10 @@
    ],
    "exercises": [],
    "cue": null,
-   "headline": "Easy. You could hold a conversation. Walk breaks are fine."
+   "headline": "Easy. You could hold a conversation."
   },
   {
-   "id": 56,
+   "id": 55,
    "date": "2026-11-10",
    "weekday": 1,
    "day_label": "Tuesday",
@@ -237,12 +63,12 @@
    "activity_id": null,
    "change_note": null,
    "sport": "strength",
-   "title": "Full body A",
-   "template_key": "lift_a",
+   "title": "Strength for endurance",
+   "template_key": "lift_endurance",
    "intensity": "moderate",
-   "minutes": 45,
-   "duration": "45 min",
-   "purpose": "Squat, push, and pull.",
+   "minutes": 40,
+   "duration": "40 min",
+   "purpose": "Heavy lower-body lifts that support running and riding.",
    "time_of_day": "morning",
    "segments": [],
    "exercises": [
@@ -250,36 +76,103 @@
      "key": "squat",
      "name": "Squat",
      "sets": 3,
-     "reps": "6–8",
-     "target": "Squat 190 × 8",
-     "based_on": "190 lb × 7 on Nov 2"
+     "reps": "4–6",
+     "target": "Squat 200 × 5",
+     "based_on": "190 lb × 7 on Nov 4"
     },
     {
-     "key": "bench_press",
-     "name": "Bench press",
+     "key": "romanian_deadlift",
+     "name": "Romanian deadlift",
      "sets": 3,
-     "reps": "6–8",
+     "reps": "4–6",
      "target": null,
      "based_on": null
     },
     {
-     "key": "row",
-     "name": "Row",
+     "key": "split_squat",
+     "name": "Split squat",
      "sets": 3,
-     "reps": "6–8",
+     "reps": "4–12",
      "target": null,
      "based_on": null
     }
    ],
    "cue": "Stop each set with about 2 reps left in you.",
-   "headline": "Squat 190 × 8"
+   "headline": "Squat 200 × 5"
+  },
+  {
+   "id": 56,
+   "date": "2026-11-11",
+   "weekday": 2,
+   "day_label": "Wednesday",
+   "week_index": 1,
+   "recovery_week": false,
+   "state": "upcoming",
+   "marked_done": false,
+   "activity_id": null,
+   "change_note": null,
+   "sport": "cycling",
+   "title": "Steady maintenance ride",
+   "template_key": "ride_maintain",
+   "intensity": "moderate",
+   "minutes": 45,
+   "duration": "45 min",
+   "purpose": "Short, steady blocks that hold your riding fitness on little time.",
+   "time_of_day": "morning",
+   "segments": [
+    {
+     "label": "Warm-up",
+     "minutes": 10,
+     "effort": 1,
+     "cue": "Spin lightly.",
+     "target": "99–121 W"
+    },
+    {
+     "label": "Tempo",
+     "minutes": 8,
+     "effort": 3,
+     "cue": "Steady pressure. Talking takes effort.",
+     "target": "167–198 W"
+    },
+    {
+     "label": "Recover",
+     "minutes": 4,
+     "effort": 1,
+     "cue": "Spin lightly.",
+     "target": "99–121 W"
+    },
+    {
+     "label": "Tempo",
+     "minutes": 8,
+     "effort": 3,
+     "cue": "Steady pressure. Talking takes effort.",
+     "target": "167–198 W"
+    },
+    {
+     "label": "Recover",
+     "minutes": 4,
+     "effort": 1,
+     "cue": "Spin lightly.",
+     "target": "99–121 W"
+    },
+    {
+     "label": "Cool-down",
+     "minutes": 11,
+     "effort": 1,
+     "cue": "Spin lightly.",
+     "target": "99–121 W"
+    }
+   ],
+   "exercises": [],
+   "cue": null,
+   "headline": "167–198 W"
   }
  ],
  "week": {
   "done": 0,
-  "planned": 2,
+  "planned": 0,
   "phase": 0.0,
-  "left_label": "1 h 25 min"
+  "left_label": null
  },
  "block": {
   "week": 1,
@@ -287,7 +180,7 @@
   "weeks": [
    {
     "done": 0,
-    "planned": 2,
+    "planned": 0,
     "phase": 0.0,
     "number": 1,
     "current": true,
@@ -319,8 +212,1337 @@
    }
   ],
   "done": 0,
-  "planned": 17
+  "planned": 15
  },
- "coach_prompt": "Want to change today's session? Tell me what's different.",
- "observation": null
+ "path": [
+  {
+   "date": "2026-11-02",
+   "date_label": "Mon, Nov 2",
+   "letter": "M",
+   "number": 2,
+   "week": 1,
+   "is_today": false,
+   "state": "before_plan",
+   "status_label": "Before this plan",
+   "planned": false,
+   "sport": null,
+   "title": null,
+   "duration": null,
+   "recovery": false,
+   "session": null,
+   "activity_id": null,
+   "height": 0.0
+  },
+  {
+   "date": "2026-11-03",
+   "date_label": "Tue, Nov 3",
+   "letter": "T",
+   "number": 3,
+   "week": 1,
+   "is_today": false,
+   "state": "before_plan",
+   "status_label": "Before this plan",
+   "planned": false,
+   "sport": null,
+   "title": null,
+   "duration": null,
+   "recovery": false,
+   "session": null,
+   "activity_id": null,
+   "height": 0.0
+  },
+  {
+   "date": "2026-11-04",
+   "date_label": "Wed, Nov 4",
+   "letter": "W",
+   "number": 4,
+   "week": 1,
+   "is_today": false,
+   "state": "completed",
+   "status_label": "Recorded",
+   "planned": false,
+   "sport": "strength",
+   "title": "Synthetic gym",
+   "duration": null,
+   "recovery": false,
+   "session": null,
+   "activity_id": 761,
+   "height": 0.28
+  },
+  {
+   "date": "2026-11-05",
+   "date_label": "Thu, Nov 5",
+   "letter": "T",
+   "number": 5,
+   "week": 1,
+   "is_today": false,
+   "state": "before_plan",
+   "status_label": "Before this plan",
+   "planned": false,
+   "sport": null,
+   "title": null,
+   "duration": null,
+   "recovery": false,
+   "session": null,
+   "activity_id": null,
+   "height": 0.0
+  },
+  {
+   "date": "2026-11-06",
+   "date_label": "Fri, Nov 6",
+   "letter": "F",
+   "number": 6,
+   "week": 1,
+   "is_today": false,
+   "state": "before_plan",
+   "status_label": "Before this plan",
+   "planned": false,
+   "sport": null,
+   "title": null,
+   "duration": null,
+   "recovery": false,
+   "session": null,
+   "activity_id": null,
+   "height": 0.0
+  },
+  {
+   "date": "2026-11-07",
+   "date_label": "Sat, Nov 7",
+   "letter": "S",
+   "number": 7,
+   "week": 1,
+   "is_today": true,
+   "state": "rest",
+   "status_label": "Rest day",
+   "planned": false,
+   "sport": null,
+   "title": null,
+   "duration": null,
+   "recovery": false,
+   "session": null,
+   "activity_id": null,
+   "height": 0.0
+  },
+  {
+   "date": "2026-11-08",
+   "date_label": "Sun, Nov 8",
+   "letter": "S",
+   "number": 8,
+   "week": 1,
+   "is_today": false,
+   "state": "rest",
+   "status_label": "Rest day",
+   "planned": false,
+   "sport": null,
+   "title": null,
+   "duration": null,
+   "recovery": false,
+   "session": null,
+   "activity_id": null,
+   "height": 0.0
+  },
+  {
+   "date": "2026-11-09",
+   "date_label": "Mon, Nov 9",
+   "letter": "M",
+   "number": 9,
+   "week": 2,
+   "is_today": false,
+   "state": "upcoming",
+   "status_label": "Upcoming",
+   "planned": true,
+   "sport": "running",
+   "title": "Easy run",
+   "duration": "35 min",
+   "recovery": false,
+   "session": {
+    "id": 54,
+    "date": "2026-11-09",
+    "weekday": 0,
+    "day_label": "Monday",
+    "week_index": 1,
+    "recovery_week": false,
+    "state": "upcoming",
+    "marked_done": false,
+    "activity_id": null,
+    "change_note": null,
+    "sport": "running",
+    "title": "Easy run",
+    "template_key": "run_easy",
+    "intensity": "easy",
+    "minutes": 35,
+    "duration": "35 min",
+    "purpose": "Easy time on your feet.",
+    "time_of_day": "morning",
+    "segments": [
+     {
+      "label": "Warm-up",
+      "minutes": 5,
+      "effort": 1,
+      "cue": "Walk, then jog gently.",
+      "target": null
+     },
+     {
+      "label": "Steady",
+      "minutes": 25,
+      "effort": 2,
+      "cue": "Easy. You could hold a conversation.",
+      "target": null
+     },
+     {
+      "label": "Cool-down",
+      "minutes": 5,
+      "effort": 1,
+      "cue": "Slow to a walk.",
+      "target": null
+     }
+    ],
+    "exercises": [],
+    "cue": null,
+    "headline": "Easy. You could hold a conversation."
+   },
+   "activity_id": null,
+   "height": 0.616
+  },
+  {
+   "date": "2026-11-10",
+   "date_label": "Tue, Nov 10",
+   "letter": "T",
+   "number": 10,
+   "week": 2,
+   "is_today": false,
+   "state": "upcoming",
+   "status_label": "Upcoming",
+   "planned": true,
+   "sport": "strength",
+   "title": "Strength for endurance",
+   "duration": "40 min",
+   "recovery": false,
+   "session": {
+    "id": 55,
+    "date": "2026-11-10",
+    "weekday": 1,
+    "day_label": "Tuesday",
+    "week_index": 1,
+    "recovery_week": false,
+    "state": "upcoming",
+    "marked_done": false,
+    "activity_id": null,
+    "change_note": null,
+    "sport": "strength",
+    "title": "Strength for endurance",
+    "template_key": "lift_endurance",
+    "intensity": "moderate",
+    "minutes": 40,
+    "duration": "40 min",
+    "purpose": "Heavy lower-body lifts that support running and riding.",
+    "time_of_day": "morning",
+    "segments": [],
+    "exercises": [
+     {
+      "key": "squat",
+      "name": "Squat",
+      "sets": 3,
+      "reps": "4–6",
+      "target": "Squat 200 × 5",
+      "based_on": "190 lb × 7 on Nov 4"
+     },
+     {
+      "key": "romanian_deadlift",
+      "name": "Romanian deadlift",
+      "sets": 3,
+      "reps": "4–6",
+      "target": null,
+      "based_on": null
+     },
+     {
+      "key": "split_squat",
+      "name": "Split squat",
+      "sets": 3,
+      "reps": "4–12",
+      "target": null,
+      "based_on": null
+     }
+    ],
+    "cue": "Stop each set with about 2 reps left in you.",
+    "headline": "Squat 200 × 5"
+   },
+   "activity_id": null,
+   "height": 0.722
+  },
+  {
+   "date": "2026-11-11",
+   "date_label": "Wed, Nov 11",
+   "letter": "W",
+   "number": 11,
+   "week": 2,
+   "is_today": false,
+   "state": "upcoming",
+   "status_label": "Upcoming",
+   "planned": true,
+   "sport": "cycling",
+   "title": "Steady maintenance ride",
+   "duration": "45 min",
+   "recovery": false,
+   "session": {
+    "id": 56,
+    "date": "2026-11-11",
+    "weekday": 2,
+    "day_label": "Wednesday",
+    "week_index": 1,
+    "recovery_week": false,
+    "state": "upcoming",
+    "marked_done": false,
+    "activity_id": null,
+    "change_note": null,
+    "sport": "cycling",
+    "title": "Steady maintenance ride",
+    "template_key": "ride_maintain",
+    "intensity": "moderate",
+    "minutes": 45,
+    "duration": "45 min",
+    "purpose": "Short, steady blocks that hold your riding fitness on little time.",
+    "time_of_day": "morning",
+    "segments": [
+     {
+      "label": "Warm-up",
+      "minutes": 10,
+      "effort": 1,
+      "cue": "Spin lightly.",
+      "target": "99–121 W"
+     },
+     {
+      "label": "Tempo",
+      "minutes": 8,
+      "effort": 3,
+      "cue": "Steady pressure. Talking takes effort.",
+      "target": "167–198 W"
+     },
+     {
+      "label": "Recover",
+      "minutes": 4,
+      "effort": 1,
+      "cue": "Spin lightly.",
+      "target": "99–121 W"
+     },
+     {
+      "label": "Tempo",
+      "minutes": 8,
+      "effort": 3,
+      "cue": "Steady pressure. Talking takes effort.",
+      "target": "167–198 W"
+     },
+     {
+      "label": "Recover",
+      "minutes": 4,
+      "effort": 1,
+      "cue": "Spin lightly.",
+      "target": "99–121 W"
+     },
+     {
+      "label": "Cool-down",
+      "minutes": 11,
+      "effort": 1,
+      "cue": "Spin lightly.",
+      "target": "99–121 W"
+     }
+    ],
+    "exercises": [],
+    "cue": null,
+    "headline": "167–198 W"
+   },
+   "activity_id": null,
+   "height": 0.777
+  },
+  {
+   "date": "2026-11-12",
+   "date_label": "Thu, Nov 12",
+   "letter": "T",
+   "number": 12,
+   "week": 2,
+   "is_today": false,
+   "state": "upcoming",
+   "status_label": "Upcoming",
+   "planned": true,
+   "sport": "running",
+   "title": "Threshold run",
+   "duration": "50 min",
+   "recovery": false,
+   "session": {
+    "id": 57,
+    "date": "2026-11-12",
+    "weekday": 3,
+    "day_label": "Thursday",
+    "week_index": 1,
+    "recovery_week": false,
+    "state": "upcoming",
+    "marked_done": false,
+    "activity_id": null,
+    "change_note": null,
+    "sport": "running",
+    "title": "Threshold run",
+    "template_key": "run_threshold",
+    "intensity": "hard",
+    "minutes": 50,
+    "duration": "50 min",
+    "purpose": "Comfortably hard blocks with short recoveries.",
+    "time_of_day": "morning",
+    "segments": [
+     {
+      "label": "Warm-up",
+      "minutes": 10,
+      "effort": 2,
+      "cue": "Jog gently.",
+      "target": null
+     },
+     {
+      "label": "Comfortably hard",
+      "minutes": 10,
+      "effort": 4,
+      "cue": "A pace you could hold for about an hour.",
+      "target": null
+     },
+     {
+      "label": "Recover",
+      "minutes": 3,
+      "effort": 1,
+      "cue": "Jog easily.",
+      "target": null
+     },
+     {
+      "label": "Comfortably hard",
+      "minutes": 10,
+      "effort": 4,
+      "cue": "A pace you could hold for about an hour.",
+      "target": null
+     },
+     {
+      "label": "Recover",
+      "minutes": 3,
+      "effort": 1,
+      "cue": "Jog easily.",
+      "target": null
+     },
+     {
+      "label": "Cool-down",
+      "minutes": 14,
+      "effort": 1,
+      "cue": "Slow to a walk.",
+      "target": null
+     }
+    ],
+    "exercises": [],
+    "cue": null,
+    "headline": "A pace you could hold for about an hour."
+   },
+   "activity_id": null,
+   "height": 1.0
+  },
+  {
+   "date": "2026-11-13",
+   "date_label": "Fri, Nov 13",
+   "letter": "F",
+   "number": 13,
+   "week": 2,
+   "is_today": false,
+   "state": "upcoming",
+   "status_label": "Upcoming",
+   "planned": true,
+   "sport": "strength",
+   "title": "Full body B",
+   "duration": "45 min",
+   "recovery": false,
+   "session": {
+    "id": 58,
+    "date": "2026-11-13",
+    "weekday": 4,
+    "day_label": "Friday",
+    "week_index": 1,
+    "recovery_week": false,
+    "state": "upcoming",
+    "marked_done": false,
+    "activity_id": null,
+    "change_note": null,
+    "sport": "strength",
+    "title": "Full body B",
+    "template_key": "lift_b",
+    "intensity": "moderate",
+    "minutes": 45,
+    "duration": "45 min",
+    "purpose": "Hinge, press, and pull.",
+    "time_of_day": "morning",
+    "segments": [],
+    "exercises": [
+     {
+      "key": "romanian_deadlift",
+      "name": "Romanian deadlift",
+      "sets": 3,
+      "reps": "6–8",
+      "target": null,
+      "based_on": null
+     },
+     {
+      "key": "shoulder_press",
+      "name": "Shoulder press",
+      "sets": 3,
+      "reps": "6–8",
+      "target": null,
+      "based_on": null
+     },
+     {
+      "key": "pull_up",
+      "name": "Pull-up",
+      "sets": 3,
+      "reps": "6–12",
+      "target": null,
+      "based_on": null
+     }
+    ],
+    "cue": "Stop each set with about 2 reps left in you.",
+    "headline": null
+   },
+   "activity_id": null,
+   "height": 0.777
+  },
+  {
+   "date": "2026-11-14",
+   "date_label": "Sat, Nov 14",
+   "letter": "S",
+   "number": 14,
+   "week": 2,
+   "is_today": false,
+   "state": "rest",
+   "status_label": "Rest day",
+   "planned": false,
+   "sport": null,
+   "title": null,
+   "duration": null,
+   "recovery": false,
+   "session": null,
+   "activity_id": null,
+   "height": 0.0
+  },
+  {
+   "date": "2026-11-15",
+   "date_label": "Sun, Nov 15",
+   "letter": "S",
+   "number": 15,
+   "week": 2,
+   "is_today": false,
+   "state": "rest",
+   "status_label": "Rest day",
+   "planned": false,
+   "sport": null,
+   "title": null,
+   "duration": null,
+   "recovery": false,
+   "session": null,
+   "activity_id": null,
+   "height": 0.0
+  },
+  {
+   "date": "2026-11-16",
+   "date_label": "Mon, Nov 16",
+   "letter": "M",
+   "number": 16,
+   "week": 3,
+   "is_today": false,
+   "state": "upcoming",
+   "status_label": "Upcoming",
+   "planned": true,
+   "sport": "running",
+   "title": "Easy run",
+   "duration": "35 min",
+   "recovery": false,
+   "session": {
+    "id": 59,
+    "date": "2026-11-16",
+    "weekday": 0,
+    "day_label": "Monday",
+    "week_index": 2,
+    "recovery_week": false,
+    "state": "upcoming",
+    "marked_done": false,
+    "activity_id": null,
+    "change_note": null,
+    "sport": "running",
+    "title": "Easy run",
+    "template_key": "run_easy",
+    "intensity": "easy",
+    "minutes": 35,
+    "duration": "35 min",
+    "purpose": "Easy time on your feet.",
+    "time_of_day": "morning",
+    "segments": [
+     {
+      "label": "Warm-up",
+      "minutes": 5,
+      "effort": 1,
+      "cue": "Walk, then jog gently.",
+      "target": null
+     },
+     {
+      "label": "Steady",
+      "minutes": 25,
+      "effort": 2,
+      "cue": "Easy. You could hold a conversation.",
+      "target": null
+     },
+     {
+      "label": "Cool-down",
+      "minutes": 5,
+      "effort": 1,
+      "cue": "Slow to a walk.",
+      "target": null
+     }
+    ],
+    "exercises": [],
+    "cue": null,
+    "headline": "Easy. You could hold a conversation."
+   },
+   "activity_id": null,
+   "height": 0.616
+  },
+  {
+   "date": "2026-11-17",
+   "date_label": "Tue, Nov 17",
+   "letter": "T",
+   "number": 17,
+   "week": 3,
+   "is_today": false,
+   "state": "upcoming",
+   "status_label": "Upcoming",
+   "planned": true,
+   "sport": "strength",
+   "title": "Strength for endurance",
+   "duration": "40 min",
+   "recovery": false,
+   "session": {
+    "id": 60,
+    "date": "2026-11-17",
+    "weekday": 1,
+    "day_label": "Tuesday",
+    "week_index": 2,
+    "recovery_week": false,
+    "state": "upcoming",
+    "marked_done": false,
+    "activity_id": null,
+    "change_note": null,
+    "sport": "strength",
+    "title": "Strength for endurance",
+    "template_key": "lift_endurance",
+    "intensity": "moderate",
+    "minutes": 40,
+    "duration": "40 min",
+    "purpose": "Heavy lower-body lifts that support running and riding.",
+    "time_of_day": "morning",
+    "segments": [],
+    "exercises": [
+     {
+      "key": "squat",
+      "name": "Squat",
+      "sets": 3,
+      "reps": "4–6",
+      "target": "Squat 200 × 5",
+      "based_on": "190 lb × 7 on Nov 4"
+     },
+     {
+      "key": "romanian_deadlift",
+      "name": "Romanian deadlift",
+      "sets": 3,
+      "reps": "4–6",
+      "target": null,
+      "based_on": null
+     },
+     {
+      "key": "split_squat",
+      "name": "Split squat",
+      "sets": 3,
+      "reps": "4–12",
+      "target": null,
+      "based_on": null
+     }
+    ],
+    "cue": "Stop each set with about 2 reps left in you.",
+    "headline": "Squat 200 × 5"
+   },
+   "activity_id": null,
+   "height": 0.722
+  },
+  {
+   "date": "2026-11-18",
+   "date_label": "Wed, Nov 18",
+   "letter": "W",
+   "number": 18,
+   "week": 3,
+   "is_today": false,
+   "state": "upcoming",
+   "status_label": "Upcoming",
+   "planned": true,
+   "sport": "cycling",
+   "title": "Steady maintenance ride",
+   "duration": "45 min",
+   "recovery": false,
+   "session": {
+    "id": 61,
+    "date": "2026-11-18",
+    "weekday": 2,
+    "day_label": "Wednesday",
+    "week_index": 2,
+    "recovery_week": false,
+    "state": "upcoming",
+    "marked_done": false,
+    "activity_id": null,
+    "change_note": null,
+    "sport": "cycling",
+    "title": "Steady maintenance ride",
+    "template_key": "ride_maintain",
+    "intensity": "moderate",
+    "minutes": 45,
+    "duration": "45 min",
+    "purpose": "Short, steady blocks that hold your riding fitness on little time.",
+    "time_of_day": "morning",
+    "segments": [
+     {
+      "label": "Warm-up",
+      "minutes": 10,
+      "effort": 1,
+      "cue": "Spin lightly.",
+      "target": "99–121 W"
+     },
+     {
+      "label": "Tempo",
+      "minutes": 10,
+      "effort": 3,
+      "cue": "Steady pressure. Talking takes effort.",
+      "target": "167–198 W"
+     },
+     {
+      "label": "Recover",
+      "minutes": 5,
+      "effort": 1,
+      "cue": "Spin lightly.",
+      "target": "99–121 W"
+     },
+     {
+      "label": "Tempo",
+      "minutes": 10,
+      "effort": 3,
+      "cue": "Steady pressure. Talking takes effort.",
+      "target": "167–198 W"
+     },
+     {
+      "label": "Recover",
+      "minutes": 5,
+      "effort": 1,
+      "cue": "Spin lightly.",
+      "target": "99–121 W"
+     },
+     {
+      "label": "Cool-down",
+      "minutes": 5,
+      "effort": 1,
+      "cue": "Spin lightly.",
+      "target": "99–121 W"
+     }
+    ],
+    "exercises": [],
+    "cue": null,
+    "headline": "167–198 W"
+   },
+   "activity_id": null,
+   "height": 0.777
+  },
+  {
+   "date": "2026-11-19",
+   "date_label": "Thu, Nov 19",
+   "letter": "T",
+   "number": 19,
+   "week": 3,
+   "is_today": false,
+   "state": "upcoming",
+   "status_label": "Upcoming",
+   "planned": true,
+   "sport": "running",
+   "title": "Threshold run",
+   "duration": "50 min",
+   "recovery": false,
+   "session": {
+    "id": 62,
+    "date": "2026-11-19",
+    "weekday": 3,
+    "day_label": "Thursday",
+    "week_index": 2,
+    "recovery_week": false,
+    "state": "upcoming",
+    "marked_done": false,
+    "activity_id": null,
+    "change_note": null,
+    "sport": "running",
+    "title": "Threshold run",
+    "template_key": "run_threshold",
+    "intensity": "hard",
+    "minutes": 50,
+    "duration": "50 min",
+    "purpose": "Comfortably hard blocks with short recoveries.",
+    "time_of_day": "morning",
+    "segments": [
+     {
+      "label": "Warm-up",
+      "minutes": 10,
+      "effort": 2,
+      "cue": "Jog gently.",
+      "target": null
+     },
+     {
+      "label": "Comfortably hard",
+      "minutes": 8,
+      "effort": 4,
+      "cue": "A pace you could hold for about an hour.",
+      "target": null
+     },
+     {
+      "label": "Recover",
+      "minutes": 3,
+      "effort": 1,
+      "cue": "Jog easily.",
+      "target": null
+     },
+     {
+      "label": "Comfortably hard",
+      "minutes": 8,
+      "effort": 4,
+      "cue": "A pace you could hold for about an hour.",
+      "target": null
+     },
+     {
+      "label": "Recover",
+      "minutes": 3,
+      "effort": 1,
+      "cue": "Jog easily.",
+      "target": null
+     },
+     {
+      "label": "Comfortably hard",
+      "minutes": 8,
+      "effort": 4,
+      "cue": "A pace you could hold for about an hour.",
+      "target": null
+     },
+     {
+      "label": "Recover",
+      "minutes": 3,
+      "effort": 1,
+      "cue": "Jog easily.",
+      "target": null
+     },
+     {
+      "label": "Cool-down",
+      "minutes": 7,
+      "effort": 1,
+      "cue": "Slow to a walk.",
+      "target": null
+     }
+    ],
+    "exercises": [],
+    "cue": null,
+    "headline": "A pace you could hold for about an hour."
+   },
+   "activity_id": null,
+   "height": 1.0
+  },
+  {
+   "date": "2026-11-20",
+   "date_label": "Fri, Nov 20",
+   "letter": "F",
+   "number": 20,
+   "week": 3,
+   "is_today": false,
+   "state": "upcoming",
+   "status_label": "Upcoming",
+   "planned": true,
+   "sport": "strength",
+   "title": "Full body B",
+   "duration": "45 min",
+   "recovery": false,
+   "session": {
+    "id": 63,
+    "date": "2026-11-20",
+    "weekday": 4,
+    "day_label": "Friday",
+    "week_index": 2,
+    "recovery_week": false,
+    "state": "upcoming",
+    "marked_done": false,
+    "activity_id": null,
+    "change_note": null,
+    "sport": "strength",
+    "title": "Full body B",
+    "template_key": "lift_b",
+    "intensity": "moderate",
+    "minutes": 45,
+    "duration": "45 min",
+    "purpose": "Hinge, press, and pull.",
+    "time_of_day": "morning",
+    "segments": [],
+    "exercises": [
+     {
+      "key": "romanian_deadlift",
+      "name": "Romanian deadlift",
+      "sets": 3,
+      "reps": "6–8",
+      "target": null,
+      "based_on": null
+     },
+     {
+      "key": "shoulder_press",
+      "name": "Shoulder press",
+      "sets": 3,
+      "reps": "6–8",
+      "target": null,
+      "based_on": null
+     },
+     {
+      "key": "pull_up",
+      "name": "Pull-up",
+      "sets": 3,
+      "reps": "6–12",
+      "target": null,
+      "based_on": null
+     }
+    ],
+    "cue": "Stop each set with about 2 reps left in you.",
+    "headline": null
+   },
+   "activity_id": null,
+   "height": 0.777
+  },
+  {
+   "date": "2026-11-21",
+   "date_label": "Sat, Nov 21",
+   "letter": "S",
+   "number": 21,
+   "week": 3,
+   "is_today": false,
+   "state": "rest",
+   "status_label": "Rest day",
+   "planned": false,
+   "sport": null,
+   "title": null,
+   "duration": null,
+   "recovery": false,
+   "session": null,
+   "activity_id": null,
+   "height": 0.0
+  },
+  {
+   "date": "2026-11-22",
+   "date_label": "Sun, Nov 22",
+   "letter": "S",
+   "number": 22,
+   "week": 3,
+   "is_today": false,
+   "state": "rest",
+   "status_label": "Rest day",
+   "planned": false,
+   "sport": null,
+   "title": null,
+   "duration": null,
+   "recovery": false,
+   "session": null,
+   "activity_id": null,
+   "height": 0.0
+  },
+  {
+   "date": "2026-11-23",
+   "date_label": "Mon, Nov 23",
+   "letter": "M",
+   "number": 23,
+   "week": 4,
+   "is_today": false,
+   "state": "upcoming",
+   "status_label": "Upcoming",
+   "planned": true,
+   "sport": "running",
+   "title": "Easy run",
+   "duration": "20 min",
+   "recovery": true,
+   "session": {
+    "id": 64,
+    "date": "2026-11-23",
+    "weekday": 0,
+    "day_label": "Monday",
+    "week_index": 3,
+    "recovery_week": true,
+    "state": "upcoming",
+    "marked_done": false,
+    "activity_id": null,
+    "change_note": null,
+    "sport": "running",
+    "title": "Easy run",
+    "template_key": "run_easy",
+    "intensity": "easy",
+    "minutes": 20,
+    "duration": "20 min",
+    "purpose": "Easy time on your feet.",
+    "time_of_day": "morning",
+    "segments": [
+     {
+      "label": "Warm-up",
+      "minutes": 5,
+      "effort": 1,
+      "cue": "Walk, then jog gently.",
+      "target": null
+     },
+     {
+      "label": "Steady",
+      "minutes": 12,
+      "effort": 2,
+      "cue": "Easy. You could hold a conversation.",
+      "target": null
+     },
+     {
+      "label": "Cool-down",
+      "minutes": 3,
+      "effort": 1,
+      "cue": "Slow to a walk.",
+      "target": null
+     }
+    ],
+    "exercises": [],
+    "cue": null,
+    "headline": "Easy. You could hold a conversation."
+   },
+   "activity_id": null,
+   "height": 0.472
+  },
+  {
+   "date": "2026-11-24",
+   "date_label": "Tue, Nov 24",
+   "letter": "T",
+   "number": 24,
+   "week": 4,
+   "is_today": false,
+   "state": "upcoming",
+   "status_label": "Upcoming",
+   "planned": true,
+   "sport": "strength",
+   "title": "Strength for endurance",
+   "duration": "30 min",
+   "recovery": true,
+   "session": {
+    "id": 65,
+    "date": "2026-11-24",
+    "weekday": 1,
+    "day_label": "Tuesday",
+    "week_index": 3,
+    "recovery_week": true,
+    "state": "upcoming",
+    "marked_done": false,
+    "activity_id": null,
+    "change_note": null,
+    "sport": "strength",
+    "title": "Strength for endurance",
+    "template_key": "lift_endurance",
+    "intensity": "moderate",
+    "minutes": 30,
+    "duration": "30 min",
+    "purpose": "Heavy lower-body lifts that support running and riding.",
+    "time_of_day": "morning",
+    "segments": [],
+    "exercises": [
+     {
+      "key": "squat",
+      "name": "Squat",
+      "sets": 1,
+      "reps": "4–6",
+      "target": "Squat 200 × 5",
+      "based_on": "190 lb × 7 on Nov 4"
+     },
+     {
+      "key": "romanian_deadlift",
+      "name": "Romanian deadlift",
+      "sets": 1,
+      "reps": "4–6",
+      "target": null,
+      "based_on": null
+     },
+     {
+      "key": "split_squat",
+      "name": "Split squat",
+      "sets": 1,
+      "reps": "4–12",
+      "target": null,
+      "based_on": null
+     }
+    ],
+    "cue": "Stop each set with about 2 reps left in you.",
+    "headline": "Squat 200 × 5"
+   },
+   "activity_id": null,
+   "height": 0.611
+  },
+  {
+   "date": "2026-11-25",
+   "date_label": "Wed, Nov 25",
+   "letter": "W",
+   "number": 25,
+   "week": 4,
+   "is_today": false,
+   "state": "upcoming",
+   "status_label": "Upcoming",
+   "planned": true,
+   "sport": "cycling",
+   "title": "Steady maintenance ride",
+   "duration": "40 min",
+   "recovery": true,
+   "session": {
+    "id": 66,
+    "date": "2026-11-25",
+    "weekday": 2,
+    "day_label": "Wednesday",
+    "week_index": 3,
+    "recovery_week": true,
+    "state": "upcoming",
+    "marked_done": false,
+    "activity_id": null,
+    "change_note": null,
+    "sport": "cycling",
+    "title": "Steady maintenance ride",
+    "template_key": "ride_maintain",
+    "intensity": "moderate",
+    "minutes": 40,
+    "duration": "40 min",
+    "purpose": "Short, steady blocks that hold your riding fitness on little time.",
+    "time_of_day": "morning",
+    "segments": [
+     {
+      "label": "Warm-up",
+      "minutes": 10,
+      "effort": 1,
+      "cue": "Spin lightly.",
+      "target": "99–121 W"
+     },
+     {
+      "label": "Tempo",
+      "minutes": 8,
+      "effort": 3,
+      "cue": "Steady pressure. Talking takes effort.",
+      "target": "167–198 W"
+     },
+     {
+      "label": "Recover",
+      "minutes": 4,
+      "effort": 1,
+      "cue": "Spin lightly.",
+      "target": "99–121 W"
+     },
+     {
+      "label": "Tempo",
+      "minutes": 8,
+      "effort": 3,
+      "cue": "Steady pressure. Talking takes effort.",
+      "target": "167–198 W"
+     },
+     {
+      "label": "Recover",
+      "minutes": 4,
+      "effort": 1,
+      "cue": "Spin lightly.",
+      "target": "99–121 W"
+     },
+     {
+      "label": "Cool-down",
+      "minutes": 6,
+      "effort": 1,
+      "cue": "Spin lightly.",
+      "target": "99–121 W"
+     }
+    ],
+    "exercises": [],
+    "cue": null,
+    "headline": "167–198 W"
+   },
+   "activity_id": null,
+   "height": 0.722
+  },
+  {
+   "date": "2026-11-26",
+   "date_label": "Thu, Nov 26",
+   "letter": "T",
+   "number": 26,
+   "week": 4,
+   "is_today": false,
+   "state": "upcoming",
+   "status_label": "Upcoming",
+   "planned": true,
+   "sport": "running",
+   "title": "Easy run",
+   "duration": "35 min",
+   "recovery": true,
+   "session": {
+    "id": 67,
+    "date": "2026-11-26",
+    "weekday": 3,
+    "day_label": "Thursday",
+    "week_index": 3,
+    "recovery_week": true,
+    "state": "upcoming",
+    "marked_done": false,
+    "activity_id": null,
+    "change_note": null,
+    "sport": "running",
+    "title": "Easy run",
+    "template_key": "run_easy",
+    "intensity": "easy",
+    "minutes": 35,
+    "duration": "35 min",
+    "purpose": "Easy time on your feet.",
+    "time_of_day": "morning",
+    "segments": [
+     {
+      "label": "Warm-up",
+      "minutes": 5,
+      "effort": 1,
+      "cue": "Walk, then jog gently.",
+      "target": null
+     },
+     {
+      "label": "Steady",
+      "minutes": 25,
+      "effort": 2,
+      "cue": "Easy. You could hold a conversation.",
+      "target": null
+     },
+     {
+      "label": "Cool-down",
+      "minutes": 5,
+      "effort": 1,
+      "cue": "Slow to a walk.",
+      "target": null
+     }
+    ],
+    "exercises": [],
+    "cue": null,
+    "headline": "Easy. You could hold a conversation."
+   },
+   "activity_id": null,
+   "height": 0.616
+  },
+  {
+   "date": "2026-11-27",
+   "date_label": "Fri, Nov 27",
+   "letter": "F",
+   "number": 27,
+   "week": 4,
+   "is_today": false,
+   "state": "upcoming",
+   "status_label": "Upcoming",
+   "planned": true,
+   "sport": "strength",
+   "title": "Full body B",
+   "duration": "30 min",
+   "recovery": true,
+   "session": {
+    "id": 68,
+    "date": "2026-11-27",
+    "weekday": 4,
+    "day_label": "Friday",
+    "week_index": 3,
+    "recovery_week": true,
+    "state": "upcoming",
+    "marked_done": false,
+    "activity_id": null,
+    "change_note": null,
+    "sport": "strength",
+    "title": "Full body B",
+    "template_key": "lift_b",
+    "intensity": "moderate",
+    "minutes": 30,
+    "duration": "30 min",
+    "purpose": "Hinge, press, and pull.",
+    "time_of_day": "morning",
+    "segments": [],
+    "exercises": [
+     {
+      "key": "romanian_deadlift",
+      "name": "Romanian deadlift",
+      "sets": 1,
+      "reps": "6–8",
+      "target": null,
+      "based_on": null
+     },
+     {
+      "key": "shoulder_press",
+      "name": "Shoulder press",
+      "sets": 1,
+      "reps": "6–8",
+      "target": null,
+      "based_on": null
+     },
+     {
+      "key": "pull_up",
+      "name": "Pull-up",
+      "sets": 1,
+      "reps": "6–12",
+      "target": null,
+      "based_on": null
+     }
+    ],
+    "cue": "Stop each set with about 2 reps left in you.",
+    "headline": null
+   },
+   "activity_id": null,
+   "height": 0.611
+  },
+  {
+   "date": "2026-11-28",
+   "date_label": "Sat, Nov 28",
+   "letter": "S",
+   "number": 28,
+   "week": 4,
+   "is_today": false,
+   "state": "rest",
+   "status_label": "Rest day",
+   "planned": false,
+   "sport": null,
+   "title": null,
+   "duration": null,
+   "recovery": false,
+   "session": null,
+   "activity_id": null,
+   "height": 0.0
+  },
+  {
+   "date": "2026-11-29",
+   "date_label": "Sun, Nov 29",
+   "letter": "S",
+   "number": 29,
+   "week": 4,
+   "is_today": false,
+   "state": "rest",
+   "status_label": "Rest day",
+   "planned": false,
+   "sport": null,
+   "title": null,
+   "duration": null,
+   "recovery": false,
+   "session": null,
+   "activity_id": null,
+   "height": 0.0
+  }
+ ],
+ "primary_goal": {
+  "label": "Run faster",
+  "sport": "running"
+ },
+ "insight": {
+  "text": "Squat estimated 1RM is 234.3 lb so far. It's too early to call a trend.",
+  "goal_label": "Get stronger",
+  "sport": "strength",
+  "suggestions": [
+   "How am I doing?",
+   "What's next?"
+  ]
+ }
 }

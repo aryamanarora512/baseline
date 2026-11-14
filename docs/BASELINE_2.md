@@ -26,7 +26,7 @@ The first migration (`training/0006_training_plans`) only creates tables. It was
 | --- | --- | --- |
 | M0 | Audit, plan, checkpoint | Done: this document, commit `b2dd13d`, database copy |
 | M1 | Today, navigation, goal onboarding, availability, time budget, workout visualization, analytics preserved | Mostly done. Still to do: motion polish, Profile sections for goals and equipment, event dates in the flow |
-| M2 | A real planner. Acceptance: running and lifting at 5 h/week gives a saved plan within budget | Passes with `planner-1`. Moves, one-off unavailable days, and short days work. Still to do: progression across weeks, upper/lower lifting, moves between weeks |
+| M2 | A real planner. Acceptance: running and lifting at 5 h/week gives a saved plan within budget | Passes with `planner-2`, which builds across the weeks of a block (decision 057). Moves, one-off unavailable days, and short days work. Still to do: upper/lower lifting, moves between weeks |
 | M3 | Conversational coach, local model, tool calls, proposals, approval, undo. Acceptance: "I cannot train Thursday; move my workout" changes the schedule only after approval | **Passes.** Rules, then `qwen3:8b` on Ollama. Open: deciding where the model runs once deployed |
 | M4 | Voice. Acceptance: on the intended device a spoken request becomes an actionable proposal | Built, **not yet proven**: the simulator can't recognise speech on-device, so this needs your iPhone |
 | M5 | Adaptive progression | Lifting targets already come from logged sets. The rest isn't started |
@@ -36,7 +36,7 @@ The first migration (`training/0006_training_plans`) only creates tables. It was
 
 | New tab | Built from | Notes |
 | --- | --- | --- |
-| **Today** (new, opens first) | `TodayScreen`, `PlanSessionSummary`, `WorkoutShape`, the first sentence of `overview.py` | Without a plan, it offers to build one and keeps `NextSessionCard` if a usual week exists |
+| **Today** (new, opens first) | `TodayScreen`, `TrainingPathView`, `WorkoutShape`, `LiftBars`, `CoachInsightRow` | Compact focus, the block as a path, the next session, and one line on your goals. Without a plan, it offers to build one and keeps `NextSessionCard` if a usual week exists |
 | **Plan** (new) | `PlanScreen`, `WeekBoard`, `PlanSessionDetail`, `PlanSetupFlow` | Hold and drag a block to move a session. Replaces `WeeklyScheduleEditor` as the main way to schedule; the editor still works until a plan exists |
 | **Progress** | `GoalProgressSection`, `ProgressScreen`, `TrainingConstellation`, `SportProgress`, and every chart | Opens with your goals. Same analytics below, with **History** and **Analyze** one tap away |
 | **Profile** | `ProfileScreen`, `TrainingZonesView`, `SportPickerView`, `MeasurementsForm`, `DataSourcesView` | Gains "Change goals or days". Still to come: units and preferences grouped, AI and privacy settings |

@@ -4,6 +4,121 @@ Each entry records what we chose, why, and what would make us change it. Newest 
 
 ---
 
+### 059 · One design system, motion that answers actions, and a lamp for the coach
+**Chose (athlete's request, 13 Nov 2026):** a pass over every screen against the [avoid-ai-design](https://github.com/funboy322/avoid-ai-design) checklist. The rules are written down in `docs/DESIGN.md`.
+- **Today:**
+  - "Your day." became a line that fits the day, such as "Tempo ride today. You've got this, Aryaman." It changes to a different set of lines once the session is done.
+  - The date is in sentence case.
+  - Today's session no longer sits in an icon-in-a-square chip.
+- **The coach** is a warm glass lamp instead of a spinning globe. It moves only when something is happening: it brightens when pressed, breathes while working, and follows your voice while listening.
+- **Mark done** closes into a circle while saving, then draws a tick. Only after that does the screen move on. On Today the tick stays, and tapping it offers "Mark as not done".
+- **Workout callouts** close on a tap anywhere else, and taps on another block still go to that block.
+- **Shared fixes:**
+  - Labels are in sentence case without letter spacing.
+  - Bold is replaced by semibold, and there's no italic anywhere.
+  - One page margin (20) and one card radius (12).
+  - Cards have no outline. Alerts have no colored stripe; plan rows have sport dots instead of stripes.
+  - Springs no longer overshoot.
+  - Chart labels use Inter instead of the system font.
+  - The sparkles icon is gone.
+- **Cues** lost their reassurance clauses, such as "Walk breaks are fine." Saved sessions keep the old words, so the server reads them as the new ones (`CUE_WORDING`) instead of rewriting stored plans.
+
+**Why:**
+- The athlete asked for tighter details: padding, consistent weights, a lively greeting, a calmer coach button, and feedback that shows an action worked.
+- The checklist names the same tells this app had: tracked all-caps eyebrows, icon chips, colored stripes, bouncy springs, two page margins, and sparkles for AI.
+- Inter, the night sky, cream, and coral stay. They were the athlete's choices, and the checklist says a chosen design is the contract.
+
+**Revisit:**
+- Pace targets for runs, so run callouts can show numbers the way rides do.
+- Whether the coach's line on Today should also change after Mark done.
+- A second typeface for the greeting, if Inter alone feels flat at that size.
+
+---
+
+### 058 · The coach answers like a training partner, and code writes the words
+**Chose (athlete's testing, 8 Nov 2026):** the coach now handles seven kinds of question beyond changing the week:
+- "I played soccer, should I still train?"
+- "How am I doing?", as a report with charts
+- "Design a workout"
+- "Help me recover"
+- "What did I do this week?"
+- "How do I improve my FTP?"
+- triathlon and swimming
+
+Each reply leads with the answer, says what the plan already does, and offers one next step. It uses the athlete's first name from Profile (`coach/conversation.py`).
+**Why:** asked as a triathlete, 30 everyday questions got about 8 useful replies (my reading, not a score). "I just played soccer for 2 hours" was read as "I only have 2 hours" and answered "Nothing is planned on Saturday, so 120 minutes is plenty." "How am I doing?" got one dry line. "Design a workout" became "a new goal means a new plan."
+**How:** rules, then the model as before (051), now recognise the new kinds of question. The model is only ever asked which kind it is, and for a readiness question only the day. Code writes every sentence from the athlete's plan, recordings, and the knowledge library, so a number is always one Baseline worked out (056).
+
+The coach should seem to notice things, and it does, from real data:
+- tomorrow is actually an endurance ride, not the threshold session they named
+- Friday's tempo is 6 days after the basketball, so it can stay
+- the longest run is slipping, so Sunday's long run is the one to protect
+- a rest day is a rest day "anyway", with a 15-minute recovery routine offered
+
+A suggested change, such as easing tomorrow or swapping in a designed workout, is a proposal through `plan_changes` like any other, checked and approved. The new `swap_session` keeps the sport and the day and says what it costs ("That makes 2 hard sessions this week instead of 1").
+**The recovery routine comes from evidence:** 10 minutes of easy movement and 5 of foam rolling, a new entry (`shared.active_recovery`) from two meta-analyses. Light movement and rolling eased soreness a little; stretching didn't, so it isn't in the routine, and the app says why. Those studies measured soreness and blood markers, not the next day's training.
+**Measured:** `manage.py conversation_eval` asks each question of an invented athlete inside a transaction that's rolled back, and checks the kind of reply.
+
+| | Tuning (30) | Held back (20, written before the work, run once) |
+| --- | --- | --- |
+| Rules alone | 29 | 20 |
+| Rules, then `qwen3:8b` | 30 | 19 |
+
+With the model, "Is it okay to run the day after a hard ride?" was declined although the library has an answer. The understanding benchmarks didn't move: 48/48, 31/31, 13/13, 8/8. After a prompt change briefly cost one tuning sentence, a general rule restored it (only part of a day being out changes nothing).
+
+Reading the held-back replies found four wording bugs a score can't see, all fixed since:
+- a reason claiming two sessions in one day after a short night
+- a stray capital mid-sentence
+- silence when a requested workout was already on the plan
+- "0 of 0 planned sessions"
+
+**That set is now spent:** the next report needs a new one. Both sets were written by one person.
+**Not done:**
+- "yes" to an offer isn't understood. Follow-ups are chips, because nothing is remembered between messages.
+- A trip of several days is cleared one day at a time, and the coach says so.
+- Plans can't add a session, schedule swims, or aim at a race date. The coach says that rather than pretending.
+- What counts as a big day (90 minutes, or hard effort) is a coaching convention, not a measured threshold.
+- The name is whatever Profile holds. The test account is called "Test Lifter".
+
+### 057 · Plans come from a session library, and build across a block (planner-2, templates-2)
+**Chose (athlete's writeup, 7 Nov 2026):** a library of 24 sessions, each with its purpose, a main set that can grow (repeats, work, and recovery minutes), what an athlete needs before it suits them, what to use instead, and the knowledge entries it rests on (`training/plan_templates.py`). The planner picks from it by sport, goal, and experience, and every plan passes `training/plan_checks.py` before it's shown or saved, the way every edit passes `plan_changes.validate`.
+**Why, from the evidence:** reading the sources showed three gaps in planner-1. Its first three weeks were identical, so nothing progressed (`lifting.progressive_overload`, `cycling.vo2_intervals`). It could plan a run far beyond anything recent, and a cohort of 5,205 runners linked a single run more than 10% past the longest of the last 30 days to more overuse injuries (`running.long_run`). And a sport kept "for maintenance" got only easy time, while the maintenance evidence says intensity is what holds fitness (`shared.endurance_maintenance`).
+**What changed:** hard sessions use a smaller main set in week 1, more in week 2, and the most that fits in week 3, in the same time. Long sessions grow from 90% to full length. Runs stay within 10% of the longest recorded in the last 30 days. Maintenance gets short steady blocks for experienced athletes. Recreational athletes get tempo or sweet spot as their hard session (`shared.intensity_distribution`: pyramidal may suit them), and only experienced athletes going faster get a second, harder one. Sweet spot needs an FTP and otherwise becomes tempo, and the plan says so. A runner's or rider's lifting is heavier (4–6 reps) when strength is secondary.
+**Measured:** `manage.py plan_eval` builds plans for 180 invented athletes with both planners. Hard work grows across the block: 0 of 88 → 88 of 88. Maintenance keeps intensity: 0 of 48 → 48 of 48. Runs within 10% of the recent longest: 151 of 180 → 180 of 180. The hard rules (budget, no hard days side by side, blocks that add up, a lighter last week) stay 180 of 180, and 600 random setups all pass every check. **These checks were written after reading planner-1, from the same sources, so they show the planner follows the rules we chose, not that anyone gets fitter.** Only months of real training could show that.
+**Not fixed:** new athletes with three days and two goals still get one session each, so "get stronger" gets one lift a week (the evidence says two), and a new runner's 25-minute run can be shorter than a 30-minute maintenance ride. Both come from limiting new athletes to two or three sessions, which is deliberate.
+**Count:** the writeup suggested about 45 templates. There are 24, because each one is reachable: the planner picks it, or it's the alternative when another doesn't suit. More would be dead weight until there are rules that use them.
+**Saved plans don't change.** Old sessions keep their stored structure. An edit to an old session rebuilds it at the most that fits, as before.
+
+### 056 · The coach learns from a reviewed library, not by training the model
+**Chose (athlete's writeup, 7 Nov 2026):** a versioned knowledge library, `backend/coach/library/`, with 38 entries across cycling, running, lifting, and both. Each has a definition, its purpose, important notes including the limits of the evidence, how Baseline applies it, and its sources: 45 papers, each checked against its PubMed record (`manage.py knowledge_check --online`). Entries are TOML, not YAML as in the writeup, because Python reads TOML without adding a package. The fields are the writeup's.
+**How answers work now:** keyword search (BM25) finds up to three entries. The model is shown them and picks one entry and one or two of its notes, or says none fit. The athlete reads the library's own words, with the papers one tap away. With no model, the best-matching entry answers by itself. Questions about their own plan or numbers still go where they did, and when an entry applies to their data, one line uses it, such as their zone 2 watts from their FTP.
+**Why the model picks rather than writes:** that's what scored best on questions it had never seen (40 answerable, 8 off-topic, written before the fixes they led to):
+
+| | Answers right | Off-topic declined | Median |
+| --- | --- | --- | --- |
+| The model alone (the coach before this) | 9 of 40 | 1 of 8 | 1.5 s |
+| The library alone, no model | 36 of 40 | 4 of 8 | instant |
+| The library, the model writing its own sentences | 34 of 40 | 5 of 8 | 3.3 s |
+| **The library, the model picking passages** | **39 of 40** | **7 of 8** | 1.9 s |
+
+Writing lost conditions ("Muscle confusion is a real concept" from an entry saying random variation may hurt), and the model alone was sometimes plainly wrong ("RIR stands for Rate of Perceived Exertion"). Picking also means what a person reviews is exactly what an athlete reads.
+**Also measured:** the first held-back set (34 + 6) found routing problems, such as a question about soreness becoming a request to ease a session. It was used up fixing them, then a new held-back set was written before the fixes. The understanding benchmark is unchanged with the model behind the rules: 48 of 48 and 31 of 31.
+**Embeddings weren't tried:** `qwen3:8b` can't produce them through Ollama, and a dedicated embedding model is a new download. Keyword search found an acceptable entry in its top three for 39 of the 40 held-back questions, so it isn't the weak point yet.
+**Status:** every entry is "source_checked", meaning written from the abstract. None is "reviewed": only a person can mark that, and the app says so under every answer. Only abstracts were read, and no paper text is stored.
+**Not training on conversations:** nothing an athlete says is kept for training, as agreed. Fine-tuning comes last, if ever: see [COACH_KNOWLEDGE.md](COACH_KNOWLEDGE.md#training-the-ai) for the order.
+**One sentence to a plan:** "I want to improve my cycling FTP, but I only have four hours a week and I also lift twice" is now understood as goals and a weekly time. The planner builds the week, `plan_checks` checks it, and the coach says why each kind of session is there and what had to give. Nothing is saved until the athlete reviews it and taps Start. The rules read 13 of 13 tuning and 8 of 8 held-back requests; both sets are small and written by one person.
+**Revisit:** a coach or sports scientist reviewing the entries; adding real outcome data before anything that could be called learning.
+
+### 055 · Today is built around a training path, not a streak
+**Chose (athlete's brief, 7 Nov 2026):** Today is now a compact focus, a flowing path across the block, the next session, and one line from the coach. It replaces the moon over the Done / Left / Block rows, which read like something covering the information, and the duplicate "Ask Baseline" field. The globe is the only way into the coach.
+**Inspired by Gentler Streak, with one deliberate difference.** Its Activity Path is a fatigue-balance model (training stress balance) over about 60 days, so its height is a score. Here, height is each day's planned work (minutes × a weight for how hard it is), and rest days sit on the line. So the block's shape is the plan's real shape, and the lighter last week looks lighter. The cost is that this path can't say "you're doing too much", which Gentler's can. That would take a labelled fatigue model, and it should be added on top rather than replacing this.
+**What was taken from it:** one visual instead of many metrics; rest as part of the line; the future one swipe away.
+**What was left out on purpose:** points, badges, a streak count, and a mascot. A missed session is a dashed ring and the line carries on, because a plan that punishes a missed day pushes people to train when they shouldn't. Most evidence that streaks work comes from vendors, and the harms are mostly argued rather than measured, so this is a design judgement, not a proven result.
+**The reward moved:** finishing a session now fills its marker, which glows, and Up Next takes over. The sky still deepens a little, but decision 049's bright day-to-night change is gone, because the brief asked for midnight throughout with fainter stars behind text.
+**Recordings count:** training on a day with nothing planned fills in as "Recorded", including swims, which plans don't include.
+**The coach line is about goals only:** it's built from the primary goal's own measure, or the next goal with data, in under 20 words. It no longer uses the sport overview, which could bring in advice unrelated to the goal. Tapping it opens the coach starting from that line.
+**Revisit:** a way to mark illness or travel so the path pauses, which Gentler does well. And guided workouts, the biggest gap against "during training".
+
 ### 054 · Progress answers "Am I moving toward my goals?" first
 **Chose (athlete's request, 5 Nov 2026):** the page opens with the training block as a row of moons, then one measure per goal with a plain verdict: improving, holding, slipping, maintained, or too early to say. The calendar, History, Analyze, and every sport chart follow. Each kind of goal gets the measure that answers it, such as pace at the same heart rate for running faster, or a lift at the same reps for maintaining.
 **Why:** Baseline now knows what the athlete is trying to do, so a sport-by-sport dashboard makes them work out the answer themselves.
@@ -57,6 +172,7 @@ Each entry records what we chose, why, and what would make us change it. Newest 
 **Revisit:** moves between weeks, and undoing a replaced plan.
 
 ### 049 · The design: everything rises from a line, and the sky is the state
+**Since changed (see 055):** the large moon and the bright day-to-night change have gone from Today. Workouts on a line, and the sphere, remain.
 **Chose (athlete's concepts and the tides reference, 5 Nov 2026):** Today has one sky. It's day while training is left and night once it's done or on a rest day. Marking a session done turns day into night. The week is a moon whose phase is sessions done ÷ sessions planned, so it's full when the week is. Workouts stand on a thin line, which is also the brand: a baseline. Labels and hairlines follow the reference, with the moon sitting over the lines. The coach is a turning wireframe sphere that's one tap away on every tab.
 **Why:** these are the moments people remember, and each one is real data. Nothing here is decoration: the sky, the moon, and the shape all come from the plan. Marking something done gets a change you can feel, without a streak to protect or a score to chase.
 **Accessibility:** every animation respects Reduce Motion, and colour is never the only cue.

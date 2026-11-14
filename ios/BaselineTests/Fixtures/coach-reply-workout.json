@@ -1,0 +1,127 @@
+{
+ "reply": "Here's a 60-minute threshold ride. The main set is 2 × 10 minutes threshold (hard, but you could keep going for a while), with 5 minutes easy between, then 15 minutes steady.",
+ "proposal": null,
+ "suggestions": [
+  "Put a 60 minute threshold ride on Friday",
+  "Give me a 15 minute recovery routine"
+ ],
+ "action": null,
+ "source": "rules",
+ "model_available": null,
+ "safety": false,
+ "sources": [
+  {
+   "concept": "Threshold, tempo, and sweet-spot riding",
+   "title": "Which Training Intensity Distribution Intervention will Produce the Greatest Improvements in Maximal Oxygen Uptake and Time-Trial Performance in Endurance Athletes? A Systematic Review and Network Meta-analysis of Individual Participant Data.",
+   "journal": "Sports Med",
+   "year": 2025,
+   "design": "Network meta-analysis of individual data: 13 studies, 348 endurance athletes",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39888556/",
+   "reviewed": false
+  },
+  {
+   "concept": "Threshold, tempo, and sweet-spot riding",
+   "title": "Does polarized training improve performance in recreational runners?",
+   "journal": "Int J Sports Physiol Perform",
+   "year": 2014,
+   "design": "Randomised trial of 30 recreational runners over 10 weeks",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23752040/",
+   "reviewed": false
+  },
+  {
+   "concept": "Functional threshold power (FTP)",
+   "title": "What is known about the FTP(20) test related to cycling? A scoping review.",
+   "journal": "J Sports Sci",
+   "year": 2021,
+   "design": "Scoping review of 15 studies, mostly trained male cyclists",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34304689/",
+   "reviewed": false
+  },
+  {
+   "concept": "Functional threshold power (FTP)",
+   "title": "Functional Threshold Power in Cyclists: Validity of the Concept and Physiological Responses.",
+   "journal": "Int J Sports Med",
+   "year": 2018,
+   "design": "Lab study of 23 trained male cyclists",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29801189/",
+   "reviewed": false
+  },
+  {
+   "concept": "Functional threshold power (FTP)",
+   "title": "Functional threshold power is not a valid marker of the maximal metabolic steady state.",
+   "journal": "J Sports Sci",
+   "year": 2022,
+   "design": "Lab study of 13 cyclists",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36803419/",
+   "reviewed": false
+  }
+ ],
+ "draft": null,
+ "report": null,
+ "workout": {
+  "sport": "cycling",
+  "title": "Threshold ride",
+  "template_key": "ride_threshold",
+  "intensity": "hard",
+  "minutes": 60,
+  "duration": "1 h",
+  "purpose": "Hard, sustained blocks with short recoveries.",
+  "time_of_day": "",
+  "segments": [
+   {
+    "label": "Warm-up",
+    "minutes": 10,
+    "effort": 1,
+    "cue": "Spin lightly.",
+    "target": null
+   },
+   {
+    "label": "Threshold",
+    "minutes": 10,
+    "effort": 4,
+    "cue": "Hard, but you could keep going for a while.",
+    "target": null
+   },
+   {
+    "label": "Recover",
+    "minutes": 5,
+    "effort": 1,
+    "cue": "Spin lightly.",
+    "target": null
+   },
+   {
+    "label": "Threshold",
+    "minutes": 10,
+    "effort": 4,
+    "cue": "Hard, but you could keep going for a while.",
+    "target": null
+   },
+   {
+    "label": "Recover",
+    "minutes": 5,
+    "effort": 1,
+    "cue": "Spin lightly.",
+    "target": null
+   },
+   {
+    "label": "Steady",
+    "minutes": 15,
+    "effort": 2,
+    "cue": "Easy. You could hold a conversation.",
+    "target": null
+   },
+   {
+    "label": "Cool-down",
+    "minutes": 5,
+    "effort": 1,
+    "cue": "Spin lightly.",
+    "target": null
+   }
+  ],
+  "exercises": [],
+  "cue": null,
+  "headline": "Hard, but you could keep going for a while."
+ },
+ "routine": null,
+ "topic": "workout"
+}

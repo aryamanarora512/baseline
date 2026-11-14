@@ -5,6 +5,8 @@ import SwiftUI
 /// plan until "Start this plan". Recorded training is never touched.
 struct PlanSetupFlow: View {
     @Environment(Session.self) private var session
+    /// A week the coach already built. The flow opens on it, and starting it saves its answers first.
+    var prefill: CoachPlanDraft? = nil
     let close: () -> Void
 
     @State private var state: TrainingSetupState?
@@ -35,7 +37,7 @@ struct PlanSetupFlow: View {
             }
             .pageBackground()
             .toolbar {
-                if step > 0 {
+                if step > 0 && prefill == nil {
                     ToolbarItem(placement: .topBarLeading) { Button("Back") { move(-1) } }
                 }
                 ToolbarItem(placement: .topBarTrailing) { Button("Cancel", action: close) }
@@ -106,6 +108,10 @@ struct PlanSetupFlow: View {
         do {
             let loaded = try await session.trainingSetup()
             draft = PlanDraft(from: loaded)
+            if let prefill {
+                proposal = prefill.proposal
+                step = draft.questions.count - 1
+            }
             state = loaded
         } catch {
             problem = (error as? APIError ?? .unreachable).errorDescription
@@ -135,6 +141,7 @@ struct PlanSetupFlow: View {
         busy = true
         problem = nil
         do {
+            if let prefill { try await session.saveTrainingSetup(prefill.input) }
             try await session.startPlan()
             close()
         } catch {

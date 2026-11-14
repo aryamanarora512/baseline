@@ -2,7 +2,7 @@
  "status": "ready",
  "plan": {
   "id": 4,
-  "start_date": "2026-11-05",
+  "start_date": "2026-11-07",
   "end_date": "2026-11-29",
   "budget_minutes": 300,
   "budget_label": "5 h",
@@ -13,15 +13,15 @@
   "notes": [
    "3 h 35 min planned. The other 1 h 25 min of your week stays free."
   ],
-  "planner_version": "planner-1"
+  "planner_version": "planner-2"
  },
  "week": {
   "start": "2026-11-23",
   "end": "2026-11-29",
   "title": "Week of Nov 23",
-  "planned_minutes": 140,
-  "planned_label": "2 h 20 min",
-  "free_label": "2 h 40 min",
+  "planned_minutes": 155,
+  "planned_label": "2 h 35 min",
+  "free_label": "2 h 25 min",
   "previous": "2026-11-16",
   "next": null,
   "recovery_week": true,
@@ -35,7 +35,7 @@
     "limit_minutes": null,
     "sessions": [
      {
-      "id": 65,
+      "id": 64,
       "date": "2026-11-23",
       "weekday": 0,
       "day_label": "Monday",
@@ -65,7 +65,7 @@
         "label": "Steady",
         "minutes": 12,
         "effort": 2,
-        "cue": "Easy. You could hold a conversation. Walk breaks are fine.",
+        "cue": "Easy. You could hold a conversation.",
         "target": null
        },
        {
@@ -78,7 +78,7 @@
       ],
       "exercises": [],
       "cue": null,
-      "headline": "Easy. You could hold a conversation. Walk breaks are fine."
+      "headline": "Easy. You could hold a conversation."
      }
     ]
    },
@@ -91,7 +91,7 @@
     "limit_minutes": null,
     "sessions": [
      {
-      "id": 66,
+      "id": 65,
       "date": "2026-11-24",
       "weekday": 1,
       "day_label": "Tuesday",
@@ -102,12 +102,12 @@
       "activity_id": null,
       "change_note": null,
       "sport": "strength",
-      "title": "Full body A",
-      "template_key": "lift_a",
+      "title": "Strength for endurance",
+      "template_key": "lift_endurance",
       "intensity": "moderate",
       "minutes": 30,
       "duration": "30 min",
-      "purpose": "Squat, push, and pull.",
+      "purpose": "Heavy lower-body lifts that support running and riding.",
       "time_of_day": "morning",
       "segments": [],
       "exercises": [
@@ -115,29 +115,29 @@
         "key": "squat",
         "name": "Squat",
         "sets": 1,
-        "reps": "6–8",
-        "target": "Squat 190 × 8",
-        "based_on": "190 lb × 7 on Nov 2"
+        "reps": "4–6",
+        "target": "Squat 200 × 5",
+        "based_on": "190 lb × 7 on Nov 4"
        },
        {
-        "key": "bench_press",
-        "name": "Bench press",
+        "key": "romanian_deadlift",
+        "name": "Romanian deadlift",
         "sets": 1,
-        "reps": "6–8",
+        "reps": "4–6",
         "target": null,
         "based_on": null
        },
        {
-        "key": "row",
-        "name": "Row",
+        "key": "split_squat",
+        "name": "Split squat",
         "sets": 1,
-        "reps": "6–8",
+        "reps": "4–12",
         "target": null,
         "based_on": null
        }
       ],
       "cue": "Stop each set with about 2 reps left in you.",
-      "headline": "Squat 190 × 8"
+      "headline": "Squat 200 × 5"
      }
     ]
    },
@@ -150,7 +150,7 @@
     "limit_minutes": null,
     "sessions": [
      {
-      "id": 67,
+      "id": 66,
       "date": "2026-11-25",
       "weekday": 2,
       "day_label": "Wednesday",
@@ -161,31 +161,52 @@
       "activity_id": null,
       "change_note": null,
       "sport": "cycling",
-      "title": "Endurance ride",
-      "template_key": "ride_endurance",
-      "intensity": "easy",
-      "minutes": 35,
-      "duration": "35 min",
-      "purpose": "Steady riding at a conversational effort.",
+      "title": "Steady maintenance ride",
+      "template_key": "ride_maintain",
+      "intensity": "moderate",
+      "minutes": 40,
+      "duration": "40 min",
+      "purpose": "Short, steady blocks that hold your riding fitness on little time.",
       "time_of_day": "morning",
       "segments": [
        {
         "label": "Warm-up",
-        "minutes": 5,
+        "minutes": 10,
         "effort": 1,
         "cue": "Spin lightly.",
         "target": "99–121 W"
        },
        {
-        "label": "Steady",
-        "minutes": 25,
-        "effort": 2,
-        "cue": "Easy. You could hold a conversation.",
-        "target": "123–165 W"
+        "label": "Tempo",
+        "minutes": 8,
+        "effort": 3,
+        "cue": "Steady pressure. Talking takes effort.",
+        "target": "167–198 W"
+       },
+       {
+        "label": "Recover",
+        "minutes": 4,
+        "effort": 1,
+        "cue": "Spin lightly.",
+        "target": "99–121 W"
+       },
+       {
+        "label": "Tempo",
+        "minutes": 8,
+        "effort": 3,
+        "cue": "Steady pressure. Talking takes effort.",
+        "target": "167–198 W"
+       },
+       {
+        "label": "Recover",
+        "minutes": 4,
+        "effort": 1,
+        "cue": "Spin lightly.",
+        "target": "99–121 W"
        },
        {
         "label": "Cool-down",
-        "minutes": 5,
+        "minutes": 6,
         "effort": 1,
         "cue": "Spin lightly.",
         "target": "99–121 W"
@@ -193,7 +214,7 @@
       ],
       "exercises": [],
       "cue": null,
-      "headline": "123–165 W"
+      "headline": "167–198 W"
      }
     ]
    },
@@ -206,7 +227,7 @@
     "limit_minutes": null,
     "sessions": [
      {
-      "id": 68,
+      "id": 67,
       "date": "2026-11-26",
       "weekday": 3,
       "day_label": "Thursday",
@@ -220,8 +241,8 @@
       "title": "Easy run",
       "template_key": "run_easy",
       "intensity": "easy",
-      "minutes": 25,
-      "duration": "25 min",
+      "minutes": 35,
+      "duration": "35 min",
       "purpose": "Easy time on your feet.",
       "time_of_day": "morning",
       "segments": [
@@ -234,14 +255,14 @@
        },
        {
         "label": "Steady",
-        "minutes": 17,
+        "minutes": 25,
         "effort": 2,
-        "cue": "Easy. You could hold a conversation. Walk breaks are fine.",
+        "cue": "Easy. You could hold a conversation.",
         "target": null
        },
        {
         "label": "Cool-down",
-        "minutes": 3,
+        "minutes": 5,
         "effort": 1,
         "cue": "Slow to a walk.",
         "target": null
@@ -249,7 +270,7 @@
       ],
       "exercises": [],
       "cue": null,
-      "headline": "Easy. You could hold a conversation. Walk breaks are fine."
+      "headline": "Easy. You could hold a conversation."
      }
     ]
    },
@@ -262,7 +283,7 @@
     "limit_minutes": null,
     "sessions": [
      {
-      "id": 69,
+      "id": 68,
       "date": "2026-11-27",
       "weekday": 4,
       "day_label": "Friday",

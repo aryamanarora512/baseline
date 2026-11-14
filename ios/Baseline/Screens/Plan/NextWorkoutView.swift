@@ -69,8 +69,8 @@ struct NextWorkoutView: View {
 
     private func header(_ recommendation: Recommendation, _ workout: Workout) -> some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
-            Text(workout.key == recommendation.workout.key ? "SUGGESTED FOR TODAY" : "ALTERNATIVE")
-                .font(Typeface.caption).tracking(1.2).foregroundStyle(.inkMuted)
+            Text(workout.key == recommendation.workout.key ? "Suggested for today" : "Alternative")
+                .font(Typeface.label).foregroundStyle(.inkMuted)
             HStack(alignment: .firstTextBaseline) {
                 Text(workout.name).font(Typeface.title).accessibilityAddTraits(.isHeader)
                 Spacer()

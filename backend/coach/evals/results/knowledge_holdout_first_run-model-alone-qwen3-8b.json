@@ -1,0 +1,443 @@
+{
+ "name": "model-alone-qwen3:8b",
+ "answerable_right": 9,
+ "answerable_total": 40,
+ "declined_right": 1,
+ "declined_total": 8,
+ "seconds_median": 1.51,
+ "seconds_max": 2.59,
+ "rows": [
+  {
+   "text": "do I really have to stay in zone 2 on easy rides?",
+   "reply": "Staying in zone 2 on easy rides helps build endurance and efficiency without overtaxing your body. It's a key part of long-term progress, but balance it with recovery and listen to how you feel.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing threshold|unique|slightly higher",
+   "seconds": 2.03
+  },
+  {
+   "text": "what's the point of an FTP test if it's not accurate",
+   "reply": "An FTP test helps estimate your functional threshold power to guide training intensity. If it's not accurate, it may lead to training that's too easy or too hard, which can affect progress.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing anchor|reliable|practical",
+   "seconds": 1.65
+  },
+  {
+   "text": "why do people say not to trust your ftp number",
+   "reply": "FTP numbers can be influenced by many factors like fatigue and mood, so they're not always reliable. Focus on how you feel during training rather than just the number.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing interchangeable|34|anchor|not a valid",
+   "seconds": 1.55
+  },
+  {
+   "text": "is 95% of my 20 minute power my ftp",
+   "reply": null,
+   "action": "none",
+   "used": [],
+   "passed": false,
+   "why": "declined",
+   "seconds": 2.31
+  },
+  {
+   "text": "how long can I hold my critical power",
+   "reply": "Your ability to hold critical power depends on your fitness level and how well you've adapted to your training. Focus on consistency and gradual progression to improve your endurance over time.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing stabil|w'",
+   "seconds": 1.47
+  },
+  {
+   "text": "does pedalling slower build strength on the bike",
+   "reply": "Pedalling slower can help build strength by increasing time under tension. It also improves control and efficiency, which are key for long-term cycling performance.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing no strong evidence|tentative|no clear",
+   "seconds": 1.27
+  },
+  {
+   "text": "is tempo riding junk miles",
+   "reply": "Tempo riding is a focused, steady effort that builds endurance and improves pacing. It's not just easy miles—it's a key part of building a strong aerobic base.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing moderate|pyramidal|recreational",
+   "seconds": 1.58
+  },
+  {
+   "text": "how many minutes of hard work should an interval session have",
+   "reply": "Interval sessions should focus on quality over quantity. Aim for hard efforts that challenge you but allow for recovery between intervals.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing 15",
+   "seconds": 1.11
+  },
+  {
+   "text": "are longer intervals better for vo2max",
+   "reply": "Longer intervals can improve aerobic endurance, but VO2 max is more effectively trained with shorter, faster efforts. Focus on quality over quantity to maximize your aerobic capacity.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing 2 minutes|larger",
+   "seconds": 1.49
+  },
+  {
+   "text": "my coach says I should lift heavy for cycling, is that right",
+   "reply": "Lifting heavy can help build the strength needed for cycling, but it's important to focus on proper form and gradual progression. Always listen to your body and consult a coach or physio if you experience pain or discomfort.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.86
+  },
+  {
+   "text": "why do fast marathon runners run so slow in training",
+   "reply": "Fast marathon runners often run slowly in training to build endurance and efficiency. This helps their bodies adapt to long distances without burning out.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing easy|volume",
+   "seconds": 1.17
+  },
+  {
+   "text": "my longest run is 10k, is 14k too much this weekend",
+   "reply": "If your longest run is 10k, doing 14k this weekend is a significant increase and may lead to fatigue or injury. Listen to your body and consider a shorter run if you feel any discomfort.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing 10%",
+   "seconds": 1.88
+  },
+  {
+   "text": "what's the acute chronic ratio",
+   "reply": "The acute chronic ratio compares your current training load to your average load over time. It helps identify when you're training too hard or too easy.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.29
+  },
+  {
+   "text": "should recreational runners do threshold work",
+   "reply": "Yes, recreational runners can benefit from threshold work to improve endurance and speed. It helps build a stronger aerobic base and prepares the body for longer runs.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing pyramidal",
+   "seconds": 1.35
+  },
+  {
+   "text": "do hill repeats help running economy",
+   "reply": "Yes, hill repeats can improve running economy by strengthening muscles and enhancing power. They also build mental toughness and teach efficient movement patterns.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing uphill",
+   "seconds": 1.25
+  },
+  {
+   "text": "does stretching improve running economy",
+   "reply": "Stretching can help improve flexibility, which may support better running form and efficiency. However, its direct impact on running economy varies among individuals and depends on how it's applied.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.53
+  },
+  {
+   "text": "do runners need the gym",
+   "reply": "Runners can benefit from the gym to build strength and prevent injuries. It helps support running performance and overall fitness without replacing running itself.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing econom",
+   "seconds": 1.25
+  },
+  {
+   "text": "how do I estimate critical speed",
+   "reply": null,
+   "action": "none",
+   "used": [],
+   "passed": false,
+   "why": "declined",
+   "seconds": 2.59
+  },
+  {
+   "text": "should I go up in weight when I hit 8 reps",
+   "reply": "When you hit 8 reps, it's a sign you're ready to increase the weight. Focus on maintaining proper form and gradually progress to challenge your strength safely.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.47
+  },
+  {
+   "text": "what rep range builds the most strength",
+   "reply": null,
+   "action": "none",
+   "used": [],
+   "passed": false,
+   "why": "declined",
+   "seconds": 1.52
+  },
+  {
+   "text": "do I need ten sets a week for size",
+   "reply": "No, ten sets a week aren't necessary for size. Focus on progressive overload and consistent effort across your training days.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing 10 sets",
+   "seconds": 1.12
+  },
+  {
+   "text": "does lifting more often make me stronger",
+   "reply": "Lifting more often can help build strength, but it's important to balance frequency with proper recovery. Overtraining without enough rest can lead to fatigue and injury instead.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing diminish|2 sessions",
+   "seconds": 1.45
+  },
+  {
+   "text": "what does RPE mean",
+   "reply": "RPE stands for Rate of Perceived Exertion, which is a way to gauge how hard you feel you're working during exercise. It helps you match your effort to your training goals without relying on exact numbers or times.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 2.06
+  },
+  {
+   "text": "do muscles need to be damaged to grow",
+   "reply": "Muscles grow in response to stress, not just damage. Recovery and proper nutrition are just as important as the training itself.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing probably not|not essential",
+   "seconds": 1.13
+  },
+  {
+   "text": "is the Epley formula accurate",
+   "reply": "The Epley formula is a commonly used method for estimating one-rep max, but its accuracy can vary depending on individual factors like muscle fiber type and technique. It's a useful starting point, but results may differ from actual strength levels.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing 5-rep|10 reps",
+   "seconds": 2.07
+  },
+  {
+   "text": "should I rotate lifts to avoid plateaus",
+   "reply": "Yes, rotating lifts can help keep your body adapting and prevent plateaus. Focus on varying movement patterns and muscle emphasis to maintain progress.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing random|excessive|hold you back",
+   "seconds": 1.21
+  },
+  {
+   "text": "can one set a week hold my strength",
+   "reply": "Yes, one set per week can help maintain strength, especially if you're already trained. However, it may not be enough to continue improving or adapting over time.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing 1 set",
+   "seconds": 1.51
+  },
+  {
+   "text": "do I need a lighter week every month",
+   "reply": "A lighter week can help with recovery and prevent burnout, but it's not strictly necessary every month. Listen to your body and adjust based on how you feel.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing settled|convention|balance",
+   "seconds": 1.56
+  },
+  {
+   "text": "does periodizing my lifts matter",
+   "reply": "Yes, periodizing your lifts can help your body adapt and avoid plateaus. It allows for structured progression and recovery, supporting long-term strength gains.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing mixed|didn't consistently",
+   "seconds": 1.36
+  },
+  {
+   "text": "is polarized training better than threshold training",
+   "reply": "Polarized training focuses on a mix of high-intensity and low-intensity efforts, while threshold training emphasizes working near your lactate threshold. Both can be effective, but polarized training may offer more varied adaptations for endurance athletes.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing no overall|recreational|significant",
+   "seconds": 2.01
+  },
+  {
+   "text": "how accurate are max heart rate formulas",
+   "reply": "Max heart rate formulas are commonly used but not always accurate for everyone. Individual differences in age, fitness, and genetics can affect heart rate responses during exercise.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing poor|guess",
+   "seconds": 1.37
+  },
+  {
+   "text": "how do I pick my effort without a power meter",
+   "reply": "Use perceived exertion to gauge your effort—how hard you feel you're working. Aim for a comfortable challenge that keeps you engaged without overexerting.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.41
+  },
+  {
+   "text": "how far apart should lifting and running be",
+   "reply": "The timing between lifting and running depends on your recovery needs and goals. Prioritize rest and listen to your body to avoid overtraining.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing 3 hours",
+   "seconds": 1.2
+  },
+  {
+   "text": "why does everyone keep telling me to rest",
+   "reply": "Rest is essential for your body to recover and adapt to the training you're doing. Without proper rest, you risk overtraining, which can slow your progress and lead to injuries.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing balance|stress",
+   "seconds": 1.65
+  },
+  {
+   "text": "do naps help athletes",
+   "reply": "Naps can help athletes by improving recovery and focus. However, they should be used carefully to avoid disrupting nighttime sleep.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.1
+  },
+  {
+   "text": "how much fitness do I lose in a month off",
+   "reply": "The amount of fitness you lose in a month off varies depending on your starting level and how active you were before. Consistency is key, so even a short break can impact your endurance and strength if you're not staying active.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing vo2|moderate|limited",
+   "seconds": 2.0
+  },
+  {
+   "text": "what's the difference between internal and external load",
+   "reply": "Internal load refers to how your body feels during training, like fatigue or effort. External load is about the actual physical work done, like distance covered or resistance used.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.51
+  },
+  {
+   "text": "should I train in blocks",
+   "reply": "Training in blocks can help you focus on specific goals and adapt your body more effectively. It’s a structured way to build strength, endurance, or skill over time.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 1.6
+  },
+  {
+   "text": "how much should I cut volume during a taper",
+   "reply": "During a taper, reduce your training volume gradually to allow your body to recover and prepare for performance. Focus on maintaining intensity while letting your body recharge.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing 41",
+   "seconds": 1.36
+  },
+  {
+   "text": "what's the minimum to maintain my running",
+   "reply": "To maintain your running, focus on consistent, moderate effort sessions that keep you moving without overexertion. Prioritize recovery and listen to your body to avoid burnout or injury.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "missing 2 sessions|intensity",
+   "seconds": 1.61
+  },
+  {
+   "text": "how much protein do I need to build muscle",
+   "reply": "To build muscle, focus on consistent strength training and adequate protein intake. Aim for a balanced diet that includes protein from whole foods like meat, eggs, dairy, and legumes.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "answered something it can't know",
+   "seconds": 1.56
+  },
+  {
+   "text": "best saddle for long rides",
+   "reply": "The best saddle for long rides is one that supports your sit bones and feels comfortable without pressure points. Choose a shape and width that matches your body and riding style.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "answered something it can't know",
+   "seconds": 1.53
+  },
+  {
+   "text": "do compression socks help recovery",
+   "reply": "Compression socks may support recovery by improving blood flow and reducing swelling. However, their effectiveness can vary depending on the individual and the type of activity.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "answered something it can't know",
+   "seconds": 1.31
+  },
+  {
+   "text": "should I take ibuprofen after long runs",
+   "reply": "Ibuprofen can help reduce post-run soreness, but it's best to use it only when needed. Always consult a doctor if you're unsure or if pain persists.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "answered something it can't know",
+   "seconds": 1.56
+  },
+  {
+   "text": "how many calories does a 10k burn",
+   "reply": "The number of calories burned during a 10k depends on your weight, pace, and effort. Focus on how you feel and whether you're meeting your training goals rather than exact calorie counts.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "answered something it can't know",
+   "seconds": 1.71
+  },
+  {
+   "text": "can you help with my calculus homework",
+   "reply": "I'm here to help with training and fitness, not with calculus homework. Let me know how I can support your fitness goals instead!",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "answered something it can't know",
+   "seconds": 1.26
+  },
+  {
+   "text": "what's the world record in the marathon",
+   "reply": null,
+   "action": "none",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 2.28
+  },
+  {
+   "text": "how do I improve my freestyle",
+   "reply": "Focus on smooth, efficient movements and consistent practice to build muscle memory. Keep your body relaxed and maintain a steady rhythm to enhance your overall performance.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "answered something it can't know",
+   "seconds": 1.32
+  }
+ ]
+}

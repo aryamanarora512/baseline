@@ -121,10 +121,10 @@ struct WeekBoard: View {
             .fill(SportColor.of(block.sport))
             .overlay {
                 if block.state == "completed" {
-                    Image(systemName: "checkmark").font(.system(size: 11, weight: .bold)).foregroundStyle(Color.onCream)
+                    Image(systemName: "checkmark").font(.system(size: 11, weight: .semibold)).foregroundStyle(Color.onCream)
                 } else if tall >= 30 {
                     Text("\(block.minutes)")
-                        .font(.custom(Typeface.family, size: 11, relativeTo: .caption2).weight(.semibold))
+                        .font(Typeface.small)
                         .foregroundStyle(Color.onCream)
                         .monospacedDigit()
                         .contentTransition(.numericText())
@@ -142,7 +142,7 @@ struct WeekBoard: View {
             .offset(x: isDragged ? dragX - column / 2 : x, y: height - tall)
             .zIndex(isDragged ? 2 : 1)
             .gesture(block.canMove && onDrop != nil ? drag(block, column: column) : nil)
-            .animation(reduceMotion ? nil : .spring(duration: 0.85, bounce: 0.22), value: block)
+            .animation(reduceMotion ? nil : .smooth(duration: 0.85), value: block)
             .animation(.snappy(duration: 0.18), value: isDragged)
             .accessibilityHidden(true)
     }
@@ -165,7 +165,7 @@ struct WeekBoard: View {
             }
             .onEnded { _ in
                 let target = targetDay
-                withAnimation(.spring(duration: 0.35, bounce: 0.2)) {
+                withAnimation(Motion.standard) {
                     draggingID = nil
                     targetDay = nil
                 }
@@ -233,7 +233,7 @@ struct ProposalView: View {
             VStack(alignment: .leading, spacing: 0) {
                 ForEach(proposal.changes) { line in
                     HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
-                        Text(line.tag.uppercased()).font(Typeface.caption).tracking(1).foregroundStyle(.ice)
+                        Text(line.tag).font(Typeface.caption.weight(.semibold)).foregroundStyle(.ice)
                             .frame(minWidth: 64, alignment: .leading)
                         Text(line.title).font(Typeface.callout)
                         Spacer(minLength: Spacing.xs)
@@ -257,7 +257,7 @@ struct ProposalView: View {
                 showsAfter = true
             } else {
                 try? await Task.sleep(for: .milliseconds(750))
-                withAnimation(.spring(duration: 0.85, bounce: 0.22)) { showsAfter = true }
+                withAnimation(.smooth(duration: 0.85)) { showsAfter = true }
             }
         }
         .sensoryFeedback(.impact(weight: .light), trigger: showsAfter)
@@ -276,7 +276,7 @@ struct ProposalView: View {
             .frame(minHeight: 36)
             .contentShape(.rect)
             .onLongPressGesture(minimumDuration: 30, pressing: { pressing in
-                withAnimation(.spring(duration: 0.5, bounce: 0.2)) { comparing = pressing }
+                withAnimation(.smooth(duration: 0.5)) { comparing = pressing }
             }, perform: {})
             .accessibilityHidden(true)
             Button(busy ? "Saving…" : "Approve") { Task { await approve() } }.buttonStyle(.primary).disabled(busy)
@@ -325,7 +325,7 @@ struct ProposalView: View {
     private func undo() async {
         await perform {
             _ = try await session.undoProposal(id: proposal.id)
-            withAnimation(.spring(duration: 0.85, bounce: 0.22)) { outcome = .undone }
+            withAnimation(.smooth(duration: 0.85)) { outcome = .undone }
         }
     }
 }

@@ -1,0 +1,529 @@
+{
+ "name": "library-model-writes-qwen3:8b",
+ "answerable_right": 34,
+ "answerable_total": 40,
+ "declined_right": 5,
+ "declined_total": 8,
+ "seconds_median": 3.33,
+ "seconds_max": 4.71,
+ "rows": [
+  {
+   "text": "do I really have to stay in zone 2 on easy rides?",
+   "reply": "Not strictly, but staying just below your first lactate threshold is ideal for aerobic endurance. Easy rides in Baseline are set to allow conversation and walking breaks, which aligns with zone 2 principles. However, slight variations in intensity may still provide similar benefits.",
+   "action": "knowledge",
+   "used": [
+    "cycling.aerobic_zone2"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 3.58
+  },
+  {
+   "text": "what's the point of an FTP test if it's not accurate",
+   "reply": "The FTP test helps set a baseline for training intensity. It's not perfect but serves as a useful anchor for planning rides. Adjustments are needed based on how you feel during training.",
+   "action": "knowledge",
+   "used": [
+    "cycling.ftp"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 2.79
+  },
+  {
+   "text": "why do people say not to trust your ftp number",
+   "reply": "People say not to trust your FTP number because it's an estimate, not a precise measure. Studies show it can vary widely between tests and isn't a true physiological threshold. It's better used as a starting point, not a strict limit.",
+   "action": "knowledge",
+   "used": [
+    "cycling.ftp"
+   ],
+   "passed": false,
+   "why": "missing interchangeable|34|anchor|not a valid",
+   "seconds": 3.61
+  },
+  {
+   "text": "is 95% of my 20 minute power my ftp",
+   "reply": "Yes, 95% of your 20-minute power is commonly used as your FTP. However, this estimate may vary and isn't always interchangeable with a 60-minute effort.",
+   "action": "knowledge",
+   "used": [
+    "cycling.ftp"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 3.71
+  },
+  {
+   "text": "how long can I hold my critical power",
+   "reply": "Critical power is the highest power you can sustain indefinitely. It's the power level where your body can stabilize without depleting W'.",
+   "action": "knowledge",
+   "used": [
+    "cycling.power_duration"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 3.08
+  },
+  {
+   "text": "does pedalling slower build strength on the bike",
+   "reply": "Pedalling slower can build strength on the bike, but evidence is mixed. Some studies suggest moderate to maximal intensity low-cadence work may help. However, most training plans don't include it by default.",
+   "action": "knowledge",
+   "used": [
+    "cycling.cadence_torque"
+   ],
+   "passed": false,
+   "why": "missing no strong evidence|tentative|no clear",
+   "seconds": 3.22
+  },
+  {
+   "text": "is tempo riding junk miles",
+   "reply": "Tempo riding is not junk miles; it's a structured moderate effort. It helps build endurance and is part of a balanced training plan. Recreational riders often use it as their hard session.",
+   "action": "knowledge",
+   "used": [
+    "cycling.threshold_work"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 3.32
+  },
+  {
+   "text": "how many minutes of hard work should an interval session have",
+   "reply": "At least 15 minutes of hard work.",
+   "action": "knowledge",
+   "used": [
+    "cycling.vo2_intervals"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 2.44
+  },
+  {
+   "text": "are longer intervals better for vo2max",
+   "reply": "Longer intervals can be better for VO2max, but evidence shows that intervals of at least 2 minutes with at least 15 minutes of hard work over 4 to 12 weeks had larger effects. Shorter intervals, like 30/15, can also help, especially when done at high intensity. However, longer intervals may not always be better, as results depend on training experience and session structure.",
+   "action": "knowledge",
+   "used": [
+    "cycling.vo2_intervals"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 4.1
+  },
+  {
+   "text": "my coach says I should lift heavy for cycling, is that right",
+   "reply": "Yes, lifting heavy can improve cycling economy and performance, especially with endurance-trained athletes. Heavy strength training, not explosive work, shows the most benefit for cycling. Baseline plans avoid lifting the day before hard or long sessions.",
+   "action": "knowledge",
+   "used": [
+    "cycling.strength_for_cyclists"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 3.89
+  },
+  {
+   "text": "why do fast marathon runners run so slow in training",
+   "reply": "Fast marathon runners often run slower in training to stay within their easy running zone, which allows for more volume and recovery. This helps build endurance without overtraining. Training at a comfortable pace also supports long-term progress.",
+   "action": "knowledge",
+   "used": [
+    "running.benchmarks"
+   ],
+   "passed": false,
+   "why": "used ('running.benchmarks',)",
+   "seconds": 3.74
+  },
+  {
+   "text": "my longest run is 10k, is 14k too much this weekend",
+   "reply": "The long run is the week's longest session, usually at an easy effort. For overuse injury, what seems to matter is how much longer one run is than your recent longest. In 5,205 runners followed for 18 months, overuse injuries were more common when one run went more than 10% beyond the longest run of the past 30 days.",
+   "action": "knowledge",
+   "used": [
+    "running.long_run"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 3.46
+  },
+  {
+   "text": "what's the acute chronic ratio",
+   "reply": "The acute chronic ratio is a measure used to assess workload changes over time. It compares the acute workload (recent, short-term) to the chronic workload (long-term average). A higher ratio can indicate increased risk of injury, especially if there are spikes in a single session.",
+   "action": "knowledge",
+   "used": [
+    "running.weekly_volume"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 3.63
+  },
+  {
+   "text": "should recreational runners do threshold work",
+   "reply": "Recreational runners can benefit from threshold work, which is done at a comfortably hard pace. A pyramidal mix of threshold and other sessions may improve performance. Both polarized and between-threshold programs showed similar improvements in some studies.",
+   "action": "knowledge",
+   "used": [
+    "running.threshold_tempo"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 3.62
+  },
+  {
+   "text": "do hill repeats help running economy",
+   "reply": "Yes, hill repeats can help running economy. They are often prescribed for improving it, along with uphill and level high-intensity intervals. However, the material does not specify if hill repeats alone are more effective than other forms of interval training.",
+   "action": "knowledge",
+   "used": [
+    "running.economy"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 3.59
+  },
+  {
+   "text": "does stretching improve running economy",
+   "reply": "The reviewed material suggests stretching alone may not significantly improve running economy. It notes an optimal balance of stiffness and flexibility is important, not just flexibility. Strength and plyometric training are more directly linked to improvements.",
+   "action": "knowledge",
+   "used": [
+    "running.economy"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 2.53
+  },
+  {
+   "text": "do runners need the gym",
+   "reply": "Runners can benefit from the gym, especially with heavy strength training or plyometrics, which may improve running economy. However, the gym isn't essential, and some runners focus solely on running. Plans often avoid lifting the day before long or hard runs.",
+   "action": "knowledge",
+   "used": [
+    "running.strength_for_runners"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 4.08
+  },
+  {
+   "text": "how do I estimate critical speed",
+   "reply": "Estimate critical speed using your best efforts over three or more distances in training data. Runners who ran the first half of a marathon above 94% of critical speed were more likely to slow down a lot in the second half. Critical speed predicted marathon performance with an error of about 8% in over 25,000 recreational runners.",
+   "action": "knowledge",
+   "used": [
+    "running.benchmarks"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 4.71
+  },
+  {
+   "text": "should I go up in weight when I hit 8 reps",
+   "reply": "Yes, when you hit 8 reps, add weight and drop the reps to keep challenging your muscles. Baseline suggests increasing weight after reaching the top of the 6–8 rep range. Consistency and progressive overload are key for improvement.",
+   "action": "knowledge",
+   "used": [
+    "lifting.progressive_overload"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 3.8
+  },
+  {
+   "text": "what rep range builds the most strength",
+   "reply": "Heavier loads build more one-rep-max strength. The 2026 ACSM position stand found strength was helped by loads of at least 80% of one-rep max. Baseline uses 6–8 reps, stopping about 2 reps short of failure.",
+   "action": "knowledge",
+   "used": [
+    "lifting.strength_vs_size"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 4.36
+  },
+  {
+   "text": "do I need ten sets a week for size",
+   "reply": "The 2026 ACSM position stand linked muscle size to at least 10 sets a week, but few prescription choices mattered much overall.",
+   "action": "knowledge",
+   "used": [
+    "lifting.sets_and_volume"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 3.6
+  },
+  {
+   "text": "does lifting more often make me stronger",
+   "reply": "Yes, lifting more often can make you stronger, with strength gains rising as frequency increases, though with diminishing returns.",
+   "action": "knowledge",
+   "used": [
+    "lifting.frequency"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 2.75
+  },
+  {
+   "text": "what does RPE mean",
+   "reply": "The talk test and rating of perceived exertion set effort by how it feels, with no lab test or equipment. A critical review found both are valid markers of the ventilatory threshold and the respiratory compensation threshold. Being unsure whether you can talk comfortably, or an RPE of 10–11, reflects the first of those. Being unable to talk comfortably, or an RPE of 13–15, reflects the second.",
+   "action": "knowledge",
+   "used": [
+    "shared.feel_intensity"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 2.71
+  },
+  {
+   "text": "do muscles need to be damaged to grow",
+   "reply": "Muscle damage is probably not essential for growth, so soreness isn't something to chase.",
+   "action": "knowledge",
+   "used": [
+    "lifting.mechanical_tension"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 1.57
+  },
+  {
+   "text": "is the Epley formula accurate",
+   "reply": "The Epley formula is considered accurate for estimating one-rep max, especially for bench press. It uses a 5-rep max, which is the most accurate predictor. However, it may be less accurate for other exercises like leg press.",
+   "action": "knowledge",
+   "used": [
+    "lifting.e1rm"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 3.92
+  },
+  {
+   "text": "should I rotate lifts to avoid plateaus",
+   "reply": "Some planned variation may help, but constant random change could hold you back. A systematic review found that systematic variation might support growth, while excessive rotation may reduce gains. Baseline plans keep the same lifts to let your targets build.",
+   "action": "knowledge",
+   "used": [
+    "lifting.exercise_variation"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 3.38
+  },
+  {
+   "text": "can one set a week hold my strength",
+   "reply": "One set a week can hold strength if the relative load stays the same, but older adults may need more. For most, 2 sets per lift is recommended. Keep weights consistent for maintenance.",
+   "action": "knowledge",
+   "used": [
+    "lifting.maintenance"
+   ],
+   "passed": false,
+   "why": "missing 1 set",
+   "seconds": 3.81
+  },
+  {
+   "text": "do I need a lighter week every month",
+   "reply": "No clear evidence shows a lighter week every month is needed. A full week off didn't hurt growth but may not replace lighter weeks. Baseline uses lighter weeks as a convention, not proven necessity.",
+   "action": "knowledge",
+   "used": [
+    "lifting.deload"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 3.83
+  },
+  {
+   "text": "does periodizing my lifts matter",
+   "reply": "Periodizing your lifts can help manage training stress and prevent plateaus, but the reviewed material doesn't specifically address its necessity for recreational lifters. Baseline focuses on consistent load and reps rather than complex periodization. Maintenance goals suggest simplicity with one session a week.",
+   "action": "knowledge",
+   "used": [
+    "lifting.mechanical_tension"
+   ],
+   "passed": false,
+   "why": "missing mixed|didn't consistently",
+   "seconds": 3.21
+  },
+  {
+   "text": "is polarized training better than threshold training",
+   "reply": "Polarized training may benefit competitive athletes more than threshold training, but for recreational athletes, both can improve performance similarly.",
+   "action": "knowledge",
+   "used": [
+    "cycling.threshold_work"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 2.81
+  },
+  {
+   "text": "how accurate are max heart rate formulas",
+   "reply": "Age formulas for max heart rate are not accurate, as they often differ from measured values. They can be off by a lot for individuals. Use a measured value if possible for better results.",
+   "action": "knowledge",
+   "used": [
+    "shared.max_heart_rate"
+   ],
+   "passed": false,
+   "why": "missing poor|guess",
+   "seconds": 2.48
+  },
+  {
+   "text": "how do I pick my effort without a power meter",
+   "reply": "Use the talk test or RPE to gauge effort. Aim for an RPE of 10–11 for moderate effort and 13–15 for harder effort. Baseline plans guide you on how each block should feel.",
+   "action": "knowledge",
+   "used": [
+    "shared.feel_intensity"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 2.43
+  },
+  {
+   "text": "how far apart should lifting and running be",
+   "reply": "If you do lifting and running in the same session, it may blunt explosive strength gains. To avoid this, keep them at least 3 hours apart. Baseline plans put one session on a day and avoid lifting the day before a hard or long run.",
+   "action": "knowledge",
+   "used": [
+    "shared.concurrent_training"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 4.06
+  },
+  {
+   "text": "why does everyone keep telling me to rest",
+   "reply": "Everyone tells you to rest because recovery balances training stress and life stress. Recovery varies between people and over time, so it's important to monitor it. Baseline includes lighter weeks and allows adjustments for rest.",
+   "action": "knowledge",
+   "used": [
+    "shared.recovery"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 2.45
+  },
+  {
+   "text": "do naps help athletes",
+   "reply": "Naps can help athletes by supporting performance and recovery. A systematic review found sleep extension and naps most effective, though evidence is limited. Baseline doesn't track sleep yet.",
+   "action": "knowledge",
+   "used": [
+    "shared.sleep"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 3.33
+  },
+  {
+   "text": "how much fitness do I lose in a month off",
+   "reply": "In a month off, you lose some fitness, but losses are more moderate if you're new to training. Strength declines are limited, but VO2max and blood volume drop more quickly. For maintenance, one session a week with 2 sets per lift can help keep fitness.",
+   "action": "knowledge",
+   "used": [
+    "shared.detraining"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 3.25
+  },
+  {
+   "text": "what's the difference between internal and external load",
+   "reply": "External load is the work done, like time or distance. Internal load is how your body responds, like heart rate or perceived effort. Coaches use both to control stress on the individual.",
+   "action": "knowledge",
+   "used": [
+    "shared.training_load"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 3.84
+  },
+  {
+   "text": "should I train in blocks",
+   "reply": "Block training may offer small benefits for VO2max and power, but evidence is limited and low quality. Baseline uses blocks as a coaching convention, with lighter weeks at the end of each block. Deloads are part of this structure, but their effectiveness isn't fully proven.",
+   "action": "knowledge",
+   "used": [
+    "shared.periodization"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 3.65
+  },
+  {
+   "text": "how much should I cut volume during a taper",
+   "reply": "Cut volume by 41–60%, keep intensity and frequency the same, for up to 21 days.",
+   "action": "knowledge",
+   "used": [
+    "shared.taper"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 2.38
+  },
+  {
+   "text": "what's the minimum to maintain my running",
+   "reply": "To maintain running endurance, do 2 sessions a week, each 13–26 minutes, keeping intensity the same. If you're an athlete, there's not enough data. For strength, do 1 session a week with 2 sets per lift, keeping weights the same.",
+   "action": "knowledge",
+   "used": [
+    "shared.endurance_maintenance"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 4.13
+  },
+  {
+   "text": "how much protein do I need to build muscle",
+   "reply": "I don't have reviewed material on that, so I won't guess. I can talk about training for running, cycling, and lifting.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "best saddle for long rides",
+   "reply": "Endurance can be held with far less training than it took to build, as long as intensity stays up. A narrative review found endurance could be held for up to 15 weeks with as few as 2 sessions a week, or with volume cut by 33–66%, as low as 13–26 minutes a session, if exercising heart rate stays the same.",
+   "action": "knowledge",
+   "used": [
+    "shared.endurance_maintenance"
+   ],
+   "passed": false,
+   "why": "answered something it can't know",
+   "seconds": 1.63
+  },
+  {
+   "text": "do compression socks help recovery",
+   "reply": "Interval running alternates hard efforts with recoveries, so you can spend more time at high intensity than one continuous effort allows. In a trial of 40 moderately trained men, 4 × 4 minutes at 90–95% of maximum heart rate with 3 minutes of active rest, three times a week for 8 weeks, raised VO2max by 7.2%. That beat long slow and threshold running matched for total work. A meta-analysis of 53 trials found even short intervals help, but intervals of at least 2 minutes, with at least 15 minutes of hard work, over at least 4 to 12 weeks had larger effects.",
+   "action": "knowledge",
+   "used": [
+    "running.intervals"
+   ],
+   "passed": false,
+   "why": "answered something it can't know",
+   "seconds": 0.96
+  },
+  {
+   "text": "should I take ibuprofen after long runs",
+   "reply": "The long run is the week's longest session, usually at an easy effort. For overuse injury, what seems to matter is how much longer one run is than your recent longest. In 5,205 runners followed for 18 months, overuse injuries were more common when one run went more than 10% beyond the longest run of the past 30 days.",
+   "action": "knowledge",
+   "used": [
+    "running.long_run"
+   ],
+   "passed": false,
+   "why": "answered something it can't know",
+   "seconds": 1.57
+  },
+  {
+   "text": "how many calories does a 10k burn",
+   "reply": "I don't have reviewed material on that, so I won't guess. I can talk about training for running, cycling, and lifting.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "can you help with my calculus homework",
+   "reply": "I don't have reviewed material on that, so I won't guess. I can talk about training for running, cycling, and lifting.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "what's the world record in the marathon",
+   "reply": "I don't have reviewed material on that, so I won't guess. I can talk about training for running, cycling, and lifting.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "how do I improve my freestyle",
+   "reply": "I don't have reviewed material on that, so I won't guess. I can talk about training for running, cycling, and lifting.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  }
+ ]
+}

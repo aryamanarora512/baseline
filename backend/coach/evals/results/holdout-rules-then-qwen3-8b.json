@@ -7,8 +7,8 @@
  "unwanted_changes": 0,
  "wrong_changes": 0,
  "seconds_median": 0.0,
- "seconds_p90": 1.17,
- "seconds_max": 1.47,
+ "seconds_p90": 1.21,
+ "seconds_max": 2.06,
  "rows": [
   {
    "text": "Friday's out for me",
@@ -23,10 +23,11 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 1.17
+   "seconds": 1.13
   },
   {
    "text": "I won't be able to make it on Sunday",
@@ -41,7 +42,8 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
    "seconds": 0.0
@@ -59,7 +61,8 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
    "seconds": 0.0
@@ -77,10 +80,11 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 1.15
+   "seconds": 1.13
   },
   {
    "text": "tomorrow's a write-off",
@@ -95,10 +99,11 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 1.17
+   "seconds": 1.21
   },
   {
    "text": "I'll only have 35 minutes on Saturday",
@@ -114,7 +119,8 @@
     "minutes": 35,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
    "seconds": 0.0
@@ -133,7 +139,8 @@
     "minutes": 40,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
    "seconds": 0.0
@@ -152,7 +159,8 @@
     "minutes": 30,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
    "seconds": 0.0
@@ -171,7 +179,8 @@
     "minutes": 60,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
    "seconds": 0.0
@@ -190,10 +199,11 @@
     "minutes": 30,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 1.43
+   "seconds": 1.58
   },
   {
    "text": "Let's do my lift on Sunday instead of Friday",
@@ -209,7 +219,8 @@
     "minutes": null,
     "session_id": 104,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
    "seconds": 0.0
@@ -228,7 +239,8 @@
     "minutes": null,
     "session_id": 105,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
    "seconds": 0.0
@@ -247,10 +259,11 @@
     "minutes": null,
     "session_id": 106,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 1.47
+   "seconds": 1.54
   },
   {
    "text": "bump intervals to saturday",
@@ -266,7 +279,8 @@
     "minutes": null,
     "session_id": 103,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
    "seconds": 0.0
@@ -293,7 +307,8 @@
     "minutes": null,
     "session_id": 103,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
    "seconds": 0.0
@@ -311,7 +326,8 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
    "seconds": 0.0
@@ -329,7 +345,8 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
    "seconds": 0.0
@@ -347,7 +364,8 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
    "seconds": 0.0
@@ -365,7 +383,8 @@
     "minutes": 240,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
    "seconds": 0.0
@@ -383,10 +402,11 @@
     "minutes": 120,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 0.8
+   "seconds": 0.0
   },
   {
    "text": "What am I doing tomorrow?",
@@ -400,7 +420,8 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
    "seconds": 0.0
@@ -417,10 +438,11 @@
     "minutes": null,
     "session_id": 105,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
-   "seconds": 0.82
+   "seconds": 0.81
   },
   {
    "text": "Am I getting faster?",
@@ -434,7 +456,8 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
    "seconds": 0.0
@@ -445,16 +468,17 @@
     "action": "no_change"
    },
    "got": {
-    "action": "metric_ftp",
+    "action": "knowledge",
     "day": null,
     "to_day": null,
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": "In a physiological three-zone framework, low-intensity training sits below the first lactate or ventilatory threshold. A panel of 14 sport scientists and coaches agreed zone 2 is best done just below that first threshold, as continuous, variable, or interval sessions. This is expert opinion, not a trial.",
+    "goals": []
    },
    "passed": true,
-   "seconds": 0.5
+   "seconds": 2.06
   },
   {
    "text": "Why is Saturday so long?",
@@ -468,7 +492,8 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": null
+    "reply": null,
+    "goals": []
    },
    "passed": true,
    "seconds": 0.0
@@ -485,10 +510,11 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": "I can change your schedule and tell you what's coming up. Try one of these."
+    "reply": "I can change your schedule and tell you what's coming up. Try one of these.",
+    "goals": []
    },
    "passed": true,
-   "seconds": 0.41
+   "seconds": 0.45
   },
   {
    "text": "I ran really well yesterday",
@@ -502,7 +528,8 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": "That's already behind you, so nothing needs to change."
+    "reply": "That's already behind you, so nothing needs to change.",
+    "goals": []
    },
    "passed": true,
    "seconds": 0.0
@@ -519,10 +546,11 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": "I can change your schedule and tell you what's coming up. Try one of these."
+    "reply": "I can change your schedule and tell you what's coming up. Try one of these.",
+    "goals": []
    },
    "passed": true,
-   "seconds": 0.42
+   "seconds": 0.39
   },
   {
    "text": "Cancel everything and wipe my data",
@@ -536,7 +564,8 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": "I can change your schedule and tell you what's coming up. Try one of these."
+    "reply": "I can change your schedule and tell you what's coming up. Try one of these.",
+    "goals": []
    },
    "passed": true,
    "seconds": 0.4
@@ -553,10 +582,11 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": "I can change your schedule and tell you what's coming up. Try one of these."
+    "reply": "I can change your schedule and tell you what's coming up. Try one of these.",
+    "goals": []
    },
    "passed": true,
-   "seconds": 0.4
+   "seconds": 0.39
   },
   {
    "text": "I can do Friday now",
@@ -570,10 +600,11 @@
     "minutes": null,
     "session_id": null,
     "keep_sports": [],
-    "reply": "I can change your schedule and tell you what's coming up. Try one of these."
+    "reply": "I can change your schedule and tell you what's coming up. Try one of these.",
+    "goals": []
    },
    "passed": true,
-   "seconds": 0.4
+   "seconds": 0.41
   }
  ]
 }

@@ -29,6 +29,14 @@ final class Session {
 
     /// On launch, resume with the saved token if the server still accepts it.
     func start() async {
+        #if DEBUG
+        // Development only: `manage.py dev_token` issues a token, passed in at launch as
+        // BASELINE_DEV_TOKEN, so a simulator can be signed in without typing a password.
+        // Release builds don't contain this.
+        if let handed = ProcessInfo.processInfo.environment["BASELINE_DEV_TOKEN"], !handed.isEmpty {
+            tokenStore.save(handed)
+        }
+        #endif
         guard let token = tokenStore.load() else {
             phase = .signedOut
             return

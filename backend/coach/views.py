@@ -20,6 +20,8 @@ class CoachStatusView(APIView):
 
 class MessageInput(serializers.Serializer):
     text = serializers.CharField(max_length=service.MAX_TEXT, trim_whitespace=True)
+    # What the athlete tapped to open the coach, such as an insight on Today.
+    context = serializers.CharField(max_length=service.MAX_CONTEXT, required=False, allow_blank=True, default="")
 
 
 class CoachMessageView(APIView):
@@ -28,7 +30,7 @@ class CoachMessageView(APIView):
     def post(self, request):
         serializer = MessageInput(data=request.data)
         serializer.is_valid(raise_exception=True)
-        return Response(service.handle_message(request.user, serializer.validated_data["text"]))
+        return Response(service.handle_message(request.user, serializer.validated_data["text"], note=serializer.validated_data["context"]))
 
 
 class MoveInput(serializers.Serializer):

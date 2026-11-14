@@ -1,31 +1,24 @@
 import SwiftUI
 
-/// Today's background. While there's training left to do it's day: slate with a soft
-/// glow at the horizon, warmer before a hard session. When the day's work is done, or
-/// on a rest day, it's night, with stars. The change is the reward for finishing.
+/// Today's background: midnight, with a faint field of stars. It deepens once the day's
+/// training is done. Nothing in it glows, so it never competes with what's on top.
 struct Sky: View {
     enum Mode: Equatable { case day, night }
 
     var mode: Mode
-    var warm = false
 
     var body: some View {
         ZStack {
-            AppBackground()
-            LinearGradient(colors: [Color(hex: 0x2B3F4C), Color(hex: 0x2C363D)], startPoint: .top, endPoint: .center)
-                .opacity(0.9)
-                .ignoresSafeArea()
-            RadialGradient(colors: [(warm ? Color.chartLine : Color.ice).opacity(warm ? 0.16 : 0.1), .clear],
-                           center: UnitPoint(x: 0.5, y: 0.52), startRadius: 10, endRadius: 320)
-                .ignoresSafeArea()
-                .opacity(mode == .day ? 1 : 0)
             LinearGradient(colors: [Color(hex: 0x05080C), Color(hex: 0x0D141B), Color(hex: 0x141D25)], startPoint: .top, endPoint: .bottom)
-                .ignoresSafeArea()
-                .opacity(mode == .night ? 1 : 0)
+            LinearGradient(colors: [Color(hex: 0x0E1C27), Color(hex: 0x121E27), Color(hex: 0x17222B)], startPoint: .top, endPoint: .bottom)
+                .opacity(mode == .day ? 1 : 0)
             Stars()
-                .ignoresSafeArea()
-                .opacity(mode == .night ? 1 : 0)
+                .opacity(mode == .night ? 1 : 0.6)
+                // Strongest above the header, and faint behind everything you read.
+                .mask(LinearGradient(stops: [.init(color: .black, location: 0), .init(color: .black.opacity(0.32), location: 0.2),
+                                             .init(color: .black.opacity(0.32), location: 1)], startPoint: .top, endPoint: .bottom))
         }
+        .ignoresSafeArea()
         .accessibilityHidden(true)
     }
 }

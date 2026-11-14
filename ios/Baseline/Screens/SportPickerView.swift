@@ -166,7 +166,7 @@ private struct SportCard: View {
             )
             .overlay(alignment: .topTrailing) {
                 if selected {
-                    Text("MAIN").font(Typeface.caption).tracking(1).padding(Spacing.s)
+                    Text("Main").font(Typeface.label).padding(Spacing.s)
                 }
             }
             .contentShape(.rect)

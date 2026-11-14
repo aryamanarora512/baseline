@@ -5,6 +5,8 @@ import Foundation
 
 struct CoachMessage: Encodable, Sendable {
     var text: String
+    /// What the athlete tapped to open the coach, such as an insight on Today.
+    var context: String?
 }
 
 struct CoachMove: Encodable, Sendable {
@@ -31,6 +33,121 @@ struct CoachReply: Decodable, Sendable {
     /// Nil when no model was involved; false when one was expected and couldn't be reached.
     var modelAvailable: Bool?
     var safety: Bool
+    /// The papers behind an answer from Baseline's knowledge library.
+    var sources: [CoachSource]?
+    /// A new plan from one sentence, to review before anything is saved.
+    var draft: CoachPlanDraft?
+    /// How they're doing, or what they did: the block, weekly time by sport, and each goal's trend.
+    var report: CoachReport?
+    /// One session to look at: a workout designed for them, or a planned session explained.
+    var workout: PlanSession?
+    /// A short routine, such as 15 minutes of recovery.
+    var routine: CoachRoutine?
+    /// What kind of reply this is, such as readiness or progress.
+    var topic: String?
+}
+
+/// "How am I doing?" as numbers to draw. Everything in it comes from recorded training.
+struct CoachReport: Decodable, Sendable {
+    struct Block: Decodable, Sendable {
+        struct Week: Decodable, Identifiable, Sendable {
+            var number: Int
+            var done: Int
+            var planned: Int
+            var current: Bool
+            var recovery: Bool
+            var id: Int { number }
+        }
+
+        var week: Int
+        var of: Int
+        var weeks: [Week]
+    }
+
+    struct Volume: Decodable, Sendable {
+        struct Entry: Decodable, Identifiable, Sendable {
+            var week: String
+            var label: String
+            var sport: String
+            var minutes: Int
+            var id: String { week + sport }
+        }
+
+        var entries: [Entry]
+        var sports: [String]
+        var averageLabel: String?
+        /// Lifts recorded without a time count as sessions, not minutes.
+        var untimedSessions: Int
+    }
+
+    struct Goal: Decodable, Identifiable, Sendable {
+        struct Point: Decodable, Sendable {
+            var week: String
+            var value: Double
+            var display: String?
+        }
+
+        var label: String
+        var sport: String
+        var measure: String
+        var value: String?
+        var change: String?
+        var verdict: String
+        var verdictLabel: String
+        var lowerIsBetter: Bool
+        var points: [Point]
+        var id: String { label }
+    }
+
+    var block: Block?
+    var volume: Volume
+    var goals: [Goal]
+}
+
+struct CoachRoutine: Decodable, Sendable {
+    struct Step: Decodable, Identifiable, Sendable {
+        var label: String
+        var minutes: Int
+        var detail: String
+        var id: String { label }
+    }
+
+    var title: String
+    var minutes: Int
+    var steps: [Step]
+    var note: String
+}
+
+/// One paper an answer rests on. The answer's words are the library's, written from its abstract.
+struct CoachSource: Decodable, Identifiable, Sendable {
+    var concept: String
+    var title: String
+    var journal: String
+    var year: Int
+    var design: String
+    var url: String
+    /// False until a person has signed off the library entry.
+    var reviewed: Bool
+    var id: String { url }
+}
+
+/// A week the coach built from what the athlete asked for. Starting it saves `input`, the
+/// same way the setup flow does, and the server builds the plan again from scratch.
+struct CoachPlanDraft: Decodable, Identifiable, Sendable {
+    struct Reason: Decodable, Identifiable, Sendable {
+        var title: String
+        var reason: String
+        /// "studied" or "convention".
+        var evidence: String
+        var concept: String
+        var id: String { title }
+    }
+
+    var input: TrainingSetupInput
+    var proposal: PlanProposal
+    var reasons: [Reason]
+    var tradeoffs: [String]
+    var id: String { input.goals.map { "\($0.sport)-\($0.role)" }.joined(separator: ",") + "-\(input.weeklyMinutes)" }
 }
 
 /// A change waiting for approval: the week before, the week after, and what differs.
@@ -57,7 +174,7 @@ struct CoachProposal: Decodable, Identifiable, Sendable {
 
     struct Line: Decodable, Identifiable, Sendable {
         var sessionId: Int
-        /// moved, shortened, eased, or dropped.
+        /// moved, shortened, eased, swapped, or dropped.
         var kind: String
         var title: String
         var detail: String
@@ -68,6 +185,7 @@ struct CoachProposal: Decodable, Identifiable, Sendable {
             case "moved": "Moved"
             case "shortened": "Shorter"
             case "eased": "Easier"
+            case "swapped": "Swapped"
             default: "Dropped"
             }
         }

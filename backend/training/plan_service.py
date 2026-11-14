@@ -10,7 +10,7 @@ from django.utils import timezone
 
 from accounts.models import Profile
 
-from . import cycling_trend, goal_progress, plan_templates, planner, planning, running, schedule, strength
+from . import cycling_trend, goal_progress, plan_checks, plan_templates, planner, planning, running, schedule, strength
 from .exercises import EXERCISES
 from .models import (Activity, FtpRecord, PlannedSession, ScheduleAvailability, ScheduleConstraint, TrainingGoal, TrainingPlan,
                      TrainingSetup, WeeklySession)
@@ -18,6 +18,7 @@ from .progress import local_date, week_of
 from .views_strength import exercise_sessions
 
 RECENT_WINDOW_DAYS = 28
+LONGEST_WINDOW_DAYS = 30  # running.long_run: the cohort compared each run with the longest of the past 30 days
 TRAINING_SPORTS = ("cycling", "running", "swimming", "strength")
 
 GOAL_OPTIONS = [
@@ -50,6 +51,16 @@ def recorded_sessions_per_week(user) -> int | None:
     since = timezone.now() - timedelta(days=RECENT_WINDOW_DAYS)
     count = Activity.objects.filter(owner=user, sport__in=TRAINING_SPORTS, started_at__gte=since).count()
     return round(count / (RECENT_WINDOW_DAYS / 7)) if count else None
+
+
+def longest_recent(user) -> dict[str, int]:
+    """Each sport's longest recorded session in the last 30 days, in minutes. Only real recordings count."""
+    since = timezone.now() - timedelta(days=LONGEST_WINDOW_DAYS)
+    longest: dict[str, int] = {}
+    for sport, seconds in Activity.objects.filter(owner=user, sport__in=plan_templates.PLANNABLE_SPORTS, started_at__gte=since,
+                                                  timer_seconds__isnull=False).values_list("sport", "timer_seconds"):
+        longest[sport] = max(longest.get(sport, 0), round(seconds / 60))
+    return {sport: minutes for sport, minutes in longest.items() if minutes > 0}
 
 
 def _suggested_goals(profile) -> list[dict]:
@@ -149,6 +160,7 @@ def planner_setup(user) -> planner.Setup | None:
         longest_session_minutes=setup.longest_session_minutes,
         has_ftp=FtpRecord.objects.filter(owner=user).exists(),
         has_lifts=Activity.objects.filter(owner=user, sport="strength").exists(),
+        longest_recent=longest_recent(user),
     )
 
 
@@ -164,7 +176,7 @@ def _inputs(setup: planner.Setup) -> dict:
             "days": [{"weekday": d.weekday, "time_of_day": d.time_of_day} for d in setup.days],
             "equipment": setup.equipment, "recent_sessions_per_week": setup.recent_sessions_per_week,
             "recent_source": setup.recent_source, "longest_session_minutes": setup.longest_session_minutes,
-            "has_ftp": setup.has_ftp, "has_lifts": setup.has_lifts}
+            "has_ftp": setup.has_ftp, "has_lifts": setup.has_lifts, "longest_recent": setup.longest_recent}
 
 
 def visible_sessions(user):
@@ -182,6 +194,10 @@ def commit_plan(user, today: date, week_start: int) -> TrainingPlan:
     result = planner.build(setup)
     if result.status != "ready":
         raise PlanNotPossible(result.message)
+    sessions = planner.expand(result, setup, today, week_start)
+    broken = plan_checks.problems(setup, sessions)
+    if broken:
+        raise PlanNotPossible(f"This plan broke one of Baseline's rules, so it wasn't saved: {broken[0]}")
     old = list(TrainingPlan.objects.select_for_update().filter(owner=user, status=TrainingPlan.Status.ACTIVE))
     finished = set(PlannedSession.objects.filter(owner=user, status=PlannedSession.Status.COMPLETED, date__gte=today)
                    .values_list("date", "sport"))
@@ -197,7 +213,7 @@ def commit_plan(user, today: date, week_start: int) -> TrainingPlan:
                        template_key=s.template.key, title=s.template.title, focus=s.template.focus,
                        intensity=s.template.intensity, minutes=s.minutes, week_index=s.week_index,
                        recovery_week=s.recovery_week, structure=s.structure)
-        for s in planner.expand(result, setup, today, week_start) if (s.date, s.template.sport) not in finished])
+        for s in sessions if (s.date, s.template.sport) not in finished])
     return plan
 
 
@@ -232,8 +248,24 @@ def _power_label(power: list[float] | None, ftp: int | None) -> str | None:
     return f"{round(power[0] * ftp)}–{round(power[1] * ftp)} W" if power and ftp else None
 
 
+# Sessions keep a copy of their structure, so a saved plan still holds the cue wording of the
+# day it was built. These read older wordings as the current, shorter ones (13 Nov 2026) without
+# rewriting what was saved. Deleting an entry shows the saved words again.
+CUE_WORDING = {
+    "Easy. You could hold a conversation. Walk breaks are fine.": plan_templates.TALK,
+    "Slower than feels natural. Walk whenever you like.": "Slower than feels natural.",
+    "4–6 relaxed 20-second pick-ups, walking back between. Quick, not sprinting.": "4–6 relaxed 20-second pick-ups. Quick, not sprinting.",
+    "Steady and strong. Talking takes effort, but you're in control.": "Steady and strong. Talking takes effort.",
+    "Hard but even: a pace you could hold for about 4 minutes and no longer.": "A pace you could hold for about 4 minutes.",
+    "Very light pressure. You should finish fresher than you started.": "Very light pressure. Finish fresher than you started.",
+    "Just below threshold: hard, steady, and sustainable.": "Just below threshold. Hard but sustainable.",
+    "Hard but even: you could hold it for about 4 minutes and no longer.": "As hard as you could hold for about 4 minutes.",
+    "30 seconds hard, 15 seconds easy, repeated for the whole set.": "30 seconds hard, 15 seconds easy, repeated.",
+}
+
+
 def _segments(structure: dict, facts: Facts) -> list[dict]:
-    return [{"label": s["label"], "minutes": s["minutes"], "effort": s["effort"], "cue": s["cue"],
+    return [{"label": s["label"], "minutes": s["minutes"], "effort": s["effort"], "cue": CUE_WORDING.get(s["cue"], s["cue"]),
              "target": _power_label(s.get("power"), facts.ftp)} for s in structure.get("segments", [])]
 
 
@@ -244,7 +276,8 @@ def _exercises(structure: dict, facts: Facts) -> list[dict]:
         history = facts.lift_sessions().get(item["key"])
         target = None
         if history:
-            target = strength.next_target(exercise, max(history, key=lambda s: s.started_at), facts.today, facts.settings.weight_unit)
+            target = strength.next_target(exercise, max(history, key=lambda s: s.started_at), facts.today, facts.settings.weight_unit,
+                                          rep_range=tuple(item.get("rep_range") or strength.REP_RANGE))
         out.append({"key": item["key"], "name": exercise.name.split(" (")[0], "sets": item["sets"], "reps": item["reps"],
                     "target": target["display"] if target else None, "based_on": target["based_on"] if target else None})
     return out
@@ -302,6 +335,11 @@ def proposal_payload(user, settings, today: date) -> dict:
     setup = planner_setup(user)
     if setup is None:
         return {"status": "no_setup", "message": "Set your goals and available days first.", "days": [], "assumptions": [], "notes": []}
+    return proposal_for(user, setup, settings, today)
+
+
+def proposal_for(user, setup: planner.Setup, settings, today: date) -> dict:
+    """A week from any setup, checked like a saved plan. Reads only."""
     result = planner.build(setup)
     facts = Facts(user, settings, today, today, today)
     days = []
@@ -310,8 +348,9 @@ def proposal_payload(user, settings, today: date) -> dict:
         days.append({"weekday": slot.weekday, "name": planner.WEEKDAYS[slot.weekday], "session": _described(
             sport=slot.sport, title=template.title, template_key=template.key, intensity=template.intensity,
             minutes=minutes, structure=built, time_of_day=slot.time_of_day, facts=facts)})
-    return {"status": result.status, "message": result.message, "days": days,
-            "planned_minutes": result.planned_minutes, "planned_label": planner.hours_label(result.planned_minutes),
+    broken = plan_checks.problems(setup, planner.expand(result, setup, today, settings.week_start)) if result.status == "ready" else []
+    return {"status": result.status if not broken else "not_possible", "message": result.message or (broken[0] if broken else None),
+            "days": days, "planned_minutes": result.planned_minutes, "planned_label": planner.hours_label(result.planned_minutes),
             "budget_minutes": result.budget_minutes, "budget_label": planner.hours_label(result.budget_minutes),
             "weeks": planner.WEEKS, "assumptions": list(result.assumptions), "notes": list(result.notes),
             "planner_version": planner.VERSION, "templates_version": plan_templates.LIBRARY_VERSION}
@@ -386,23 +425,91 @@ def block_payload(user, settings, today: date, plan: TrainingPlan) -> dict:
             "planned": sum(w["planned"] for w in weeks)}
 
 
-def _coach_prompt(sessions: list[dict], later: list[dict]) -> str:
-    if any(p["state"] == "today" for p in sessions):
-        return "Want to change today's session? Tell me what's different."
-    if later:
-        label = later[0]["day_label"]
-        name = label.lower() if label == "Tomorrow" else label
-        return f"Want to change {name}'s session? Tell me what's different this week."
-    return "Anything different coming up? Tell me what's changed."
+PATH_EFFORT = {"easy": 1.0, "moderate": 1.15, "hard": 1.5}
+PATH_LOWEST = 0.28  # the height of the smallest session, so it's clearly above a rest day
+PATH_STATE_ORDER = ("today", "upcoming", "missed", "completed", "skipped")
+PATH_LABELS = {"today": "Planned for today", "upcoming": "Upcoming", "missed": "Missed", "completed": "Done", "skipped": "Skipped",
+               "rest": "Rest day", "before_plan": "Before this plan"}
+
+
+def _path_day(day: date, first: date, today: date, plan: TrainingPlan, sessions: list[dict], recorded: list[Activity], settings) -> dict:
+    """One day on the training path: what was planned, and what really happened."""
+    # A dropped or skipped session only speaks for the day if nothing else is on it.
+    active = [p for p in sessions if p["state"] != "skipped"] or sessions
+    state = next((s for s in PATH_STATE_ORDER if s in {p["state"] for p in active}), None)
+    title = sport = activity_id = session = None
+    minutes, effort = 0, 1.0
+    if active:
+        session = active[0]
+        title = " + ".join(p["title"] for p in active)
+        minutes = sum(p["minutes"] for p in active)
+        sport, activity_id = session["sport"], session["activity_id"]
+        effort = max(PATH_EFFORT.get(p["intensity"], 1.0) for p in active)
+    elif recorded:  # training nobody planned still counts: it's real
+        state = "completed"
+        title = " + ".join(a.name for a in recorded)
+        minutes = round(sum(a.timer_seconds or 0 for a in recorded) / 60)
+        sport, activity_id = recorded[0].sport, recorded[0].id
+    else:
+        state = "before_plan" if day < plan.start_date else "rest"
+    label = PATH_LABELS[state]
+    if recorded and not sessions:
+        label = "Recorded"
+    elif state == "skipped" and any(p["change_note"] for p in active):
+        label = "Dropped from this week"
+    # Skipped and rest days carry no work, so the path dips. Everything else rises with its planned load.
+    load = 0.0 if state in ("rest", "before_plan", "skipped") else minutes * effort
+    return {"date": day.isoformat(), "date_label": f"{day:%a, %b} {day.day}", "letter": planner.WEEKDAYS[day.weekday()][0], "number": day.day,
+            "week": (day - first).days // 7 + 1, "is_today": day == today, "state": state, "status_label": label, "planned": bool(active),
+            "sport": sport, "title": title, "duration": planner.hours_label(minutes) if minutes else None,
+            "recovery": any(p["recovery_week"] for p in active), "load": load, "session": session, "activity_id": activity_id}
+
+
+def training_path(user, settings, today: date, plan: TrainingPlan) -> list[dict]:
+    """Every day of the block, from real sessions and recordings. Height is planned work and
+    nothing else: there's no fitness score in it, and it isn't a judgement of the athlete."""
+    first = week_of(plan.start_date, settings.week_start)
+    last = week_of(plan.end_date, settings.week_start) + timedelta(days=6)
+    facts = Facts(user, settings, today, first, last)
+    by_date: dict[str, list[dict]] = defaultdict(list)
+    for row in _ordered(visible_sessions(user).filter(date__gte=first, date__lte=last)):
+        payload = session_payload(row, facts)
+        by_date[payload["date"]].append(payload)
+    used = {p["activity_id"] for sessions in by_date.values() for p in sessions}
+    zone = settings.time_zone
+    recorded: dict[str, list[Activity]] = defaultdict(list)
+    for activity in Activity.objects.filter(owner=user, started_at__gte=datetime.combine(first, time.min, zone),
+                                            started_at__lt=datetime.combine(last + timedelta(days=1), time.min, zone)
+                                            ).exclude(sport="transition").order_by("started_at"):
+        if activity.id not in used:
+            recorded[local_date(activity, settings).isoformat()].append(activity)
+    days = [_path_day(first + timedelta(days=n), first, today, plan, by_date.get((first + timedelta(days=n)).isoformat(), []),
+                      recorded.get((first + timedelta(days=n)).isoformat(), []), settings) for n in range((last - first).days + 1)]
+    heaviest = max((d["load"] for d in days), default=0) or 1
+    for day in days:
+        load = day.pop("load")
+        # A session with no recorded duration, such as a lift, still stands above the line.
+        day["height"] = round(PATH_LOWEST + (1 - PATH_LOWEST) * load / heaviest, 3) if load else PATH_LOWEST if day["state"] == "completed" else 0.0
+    return days
+
+
+def goal_insight(user, settings, today: date) -> dict | None:
+    """One short line about the athlete's own goals, most important first. Never anything else."""
+    goals = goals_payload(user, settings, today)["goals"]
+    if not goals:
+        return None
+    goal = next((g for g in goals if g["value"]), goals[0])
+    return {"text": goal_progress.insight(goal), "goal_label": goal["goal_label"], "sport": goal["sport"],
+            "suggestions": ["How am I doing?", "What's next?"]}
 
 
 def today_sessions(user, settings, today: date) -> dict:
     """Today's sessions, what's next, and how this week is going."""
     plan = active_plan(user)
-    date_label = f"{planner.WEEKDAYS[today.weekday()]}, {today:%b} {today.day}".upper()
+    date_label = f"{planner.WEEKDAYS[today.weekday()]}, {today:%B} {today.day}"
     if plan is None:
         return {"status": "no_plan", "date_label": date_label, "mode": "night", "sessions": [], "upcoming": [], "week": None,
-                "block": None, "coach_prompt": None}
+                "block": None, "path": [], "primary_goal": None}
     first = week_of(today, settings.week_start)
     horizon = today + timedelta(days=14)
     last = max(first + timedelta(days=6), horizon)
@@ -423,7 +530,9 @@ def today_sessions(user, settings, today: date) -> dict:
         "upcoming": later[:3],
         "week": {**_moon([p["state"] for p in this_week]), "left_label": planner.hours_label(left) if left else None},
         "block": block_payload(user, settings, today, plan),
-        "coach_prompt": _coach_prompt(sessions, later),
+        "path": training_path(user, settings, today, plan),
+        "primary_goal": next(({"label": goal_label(g), "sport": g.sport} for g in TrainingGoal.objects.filter(
+            owner=user, active=True, role=TrainingGoal.Role.PRIMARY)), None),
     }
 
 
@@ -439,13 +548,13 @@ def goals_payload(user, settings, today: date) -> dict:
     out = []
     for goal in goals:
         out.append({"sport": goal.sport, "role": goal.role, "kind": goal.kind, "goal_label": goal_label(goal),
-                    "role_label": f"{goal.get_role_display().upper()} · {_SPORT_LABELS[goal.sport]}",
+                    "role_label": f"{goal.get_role_display()} · {_SPORT_LABELS[goal.sport]}",
                     **_goal_measure(user, settings, today, goal, activities, recorded)})
     return {"status": "ready", "goals": out, "block": block_payload(user, settings, today, plan) if plan else None,
             "calculation_version": goal_progress.CALCULATION_VERSION}
 
 
-_SPORT_LABELS = {"running": "RUNNING", "cycling": "CYCLING", "strength": "WEIGHTLIFTING"}
+_SPORT_LABELS = {"running": "Running", "cycling": "Cycling", "strength": "Weightlifting"}
 
 
 def _goal_measure(user, settings, today, goal, activities, recorded) -> dict:

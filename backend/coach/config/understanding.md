@@ -9,10 +9,15 @@ Choose exactly one intent:
 - limit_week_minutes: they give a total time for this week. Set minutes.
 - question_today: what they're doing today.
 - question_next: what's coming next, or what they're doing on a coming day.
-- question_progress: how they're doing, or whether they're improving.
+- question_progress: how they're doing, or whether they're improving. Set sport if they name one.
+- question_readiness: they did something (a game, a hike, a hard session) or feel tired, sore, or slept badly, and ask whether to train, rest, or skip. Set date to the day they ask about, if they name one.
+- design_workout: they want a single workout or session designed for them, not a whole plan. Set sport, kind, minutes, and date if they say.
+- recovery_routine: they want something to help them recover, such as a routine or stretches.
+- question_improve: how to improve a measure such as FTP, pace, or strength. Set sport.
+- question_triathlon: anything about triathlons, swimming in their plan, or brick sessions.
 - question_session: about one listed session, such as why it's there or how long it is. Set session_id.
 - question_ftp: their FTP.
-- question_recent_training: how much they've trained lately.
+- question_recent_training: how much they've trained, or what they did. Set period: this_week, last_week, or month.
 - change_goal: they want a new goal or a different plan.
 - general_question: a general question about training that isn't about their own data.
 - nothing: anything else. They take something back, share news, chat, ask for something unrelated, or ask about deleting anything.
@@ -21,6 +26,7 @@ Rules:
 - Use only dates and session ids from the facts. A day's name means the date listed for it this week.
 - A day in the past, such as "last Thursday", changes nothing: use nothing.
 - Being free or able to train on a day changes nothing: use nothing.
+- Only part of a day being out, such as the morning when the evening is fine, changes nothing: use nothing.
 - Set keep_sports only if they ask to leave a sport alone.
 - Leave every field that doesn't apply as null.
 
@@ -34,3 +40,8 @@ Examples, for a week where Tuesday is 2031-03-04, Friday is 2031-03-07, and sess
 "Only about 5 hours for me this week" -> {"intent": "limit_week_minutes", "minutes": 300}
 "Actually Tuesday's fine" -> {"intent": "nothing"}
 "Why do I need easy days?" -> {"intent": "general_question"}
+"Had a big night of salsa dancing, still ok to ride Tuesday?" -> {"intent": "question_readiness", "date": "2031-03-04"}
+"Could you whip up a 40 minute tempo run for me?" -> {"intent": "design_workout", "sport": "running", "kind": "tempo", "minutes": 40}
+"My calves are tight, anything that helps?" -> {"intent": "recovery_routine"}
+"What can I do to push my threshold power up?" -> {"intent": "question_improve", "sport": "cycling"}
+"How many km did I log last week?" -> {"intent": "question_recent_training", "period": "last_week"}

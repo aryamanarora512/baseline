@@ -64,7 +64,7 @@ private struct GoalRow: View {
             Button(action: open) {
                 VStack(alignment: .leading, spacing: Spacing.s) {
                     HStack(alignment: .firstTextBaseline) {
-                        Text(goal.roleLabel).font(Typeface.caption).tracking(1.2).foregroundStyle(.inkMuted)
+                        Text(goal.roleLabel).font(Typeface.callout).foregroundStyle(.inkMuted)
                         Spacer(minLength: Spacing.s)
                         Text(goal.change ?? goal.verdictLabel)
                             .font(goal.change == nil ? Typeface.callout : Typeface.title2)

@@ -42,7 +42,7 @@ struct MainTabView: View {
         .ignoresSafeArea(.keyboard, edges: .bottom)  // the bar stays put instead of riding up on the keyboard
         .environment(coach)
         .fullScreenCover(isPresented: $coach.isPresented) {
-            CoachScreen(startsListening: coach.startsListening) { coach.isPresented = false }
+            CoachScreen(opening: coach.opening) { coach.isPresented = false }
                 .zoomDestination(id: "coach", in: coachZoom)
         }
     }
@@ -138,7 +138,7 @@ struct Page<Content: View, Accessory: View, Trailing: View>: View {
         if let title {
             ScrollView {
                 BlurStack(spacing: Spacing.xl, content: content)
-                    .padding(.horizontal, Spacing.l)
+                    .padding(.horizontal, Spacing.page)
                     .padding(.top, Spacing.l)
                     .padding(.bottom, Spacing.l)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -161,7 +161,7 @@ struct Page<Content: View, Accessory: View, Trailing: View>: View {
         } else {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.xl, content: content)
-                    .padding(.horizontal, Spacing.l)
+                    .padding(.horizontal, Spacing.page)
                     .padding(.top, Spacing.m)
                     .padding(.bottom, Spacing.l)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -194,7 +194,7 @@ struct Page<Content: View, Accessory: View, Trailing: View>: View {
             accessory()
                 .padding(.top, Accessory.self == EmptyView.self ? 0 : Spacing.l)
         }
-        .padding(.horizontal, Spacing.l)
+        .padding(.horizontal, Spacing.page)
         .padding(.top, Spacing.m)
         .padding(.bottom, Spacing.xs)
         .frame(maxWidth: .infinity, alignment: .leading)

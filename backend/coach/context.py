@@ -1,12 +1,14 @@
 """One athlete's facts for one coach message. Everything starts from the signed-in
 athlete, so nothing here can reach anyone else's data."""
 
+import re
+from dataclasses import replace
 from datetime import date, timedelta
 
 from django.utils import timezone
 
 from accounts.models import Profile
-from training import plan_changes, plan_service, planner, planning
+from training import plan_changes, plan_service, plan_templates, planner, planning
 from training.models import Activity, FtpRecord, PlannedSession, ScheduleAvailability, ScheduleConstraint, TrainingGoal
 from training.progress import week_of
 from training.views import settings_for
@@ -43,6 +45,7 @@ class CoachContext:
     def __init__(self, user, today: date | None = None, also_day: date | None = None):
         """Loads this week and next, plus the week holding `also_day` when asked."""
         self.user = user
+        self.note = ""  # what they tapped to open the coach, if anything
         self.settings = settings_for(user)
         self.today = today or timezone.now().astimezone(self.settings.time_zone).date()
         self.plan = plan_service.active_plan(user)
@@ -86,9 +89,36 @@ class CoachContext:
 
     def summary(self) -> str:
         goals = TrainingGoal.objects.filter(owner=self.user, active=True)
-        return describe(self.today, self.this_week, self.items if self.plan else None,
-                        [f"{plan_service.goal_label(g)} ({g.role})" for g in goals],
-                        sorted(a.weekday for a in ScheduleAvailability.objects.filter(owner=self.user)))
+        facts = describe(self.today, self.this_week, self.items if self.plan else None,
+                         [f"{plan_service.goal_label(g)} ({g.role})" for g in goals],
+                         sorted(a.weekday for a in ScheduleAvailability.objects.filter(owner=self.user)))
+        return f"{facts}\nThey opened the coach from this line: {self.note}" if self.note else facts
+
+    def personal_line(self, concept_id: str, text: str = "") -> str | None:
+        """One line applying a knowledge entry to this athlete, from their own data. None when there's nothing to add."""
+        if concept_id in ("cycling.aerobic_zone2", "cycling.power_zones", "cycling.ftp"):
+            ftp = self.read_metric("ftp").get("ftp_watts")
+            if not ftp:
+                return None
+            if concept_id == "cycling.aerobic_zone2":
+                low, high = plan_templates.ZONE_2
+                line = f"With your FTP of {ftp} W, Baseline sets easy riding at {round(low * ftp)}–{round(high * ftp)} W."
+                asked = re.search(r"\b(\d{2,4})\s*(?:w|watts)\b", text.lower())
+                if asked:
+                    watts = int(asked.group(1))
+                    where = ("inside that range" if round(low * ftp) <= watts <= round(high * ftp)
+                             else "below that range" if watts < round(low * ftp) else "above that range")
+                    line += f" {watts} W is {where}."
+                return line
+            return f"Your FTP in Baseline is {ftp} W."
+        if concept_id in ("running.long_run", "running.weekly_volume"):
+            longest = plan_service.longest_recent(self.user).get("running")
+            if not longest:
+                return None
+            cap = planner.spike_cap("running", replace(planner.Setup((), "some", 0, ()), longest_recent={"running": longest}))
+            return (f"Your longest run in the last 30 days was {planner.hours_label(longest)}, "
+                    f"so Baseline keeps runs to {planner.hours_label(cap)} or less.")
+        return None
 
     # Facts for answers from real data -----------------------------------------------
 

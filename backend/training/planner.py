@@ -6,30 +6,41 @@ order, are the rules a person could check by hand:
 1. How many sessions: limited by the days available, experience, and how often
    they train now (at most one more than recently).
 2. Which sessions: one per sport first, then shared by goal. Hard sessions are
-   limited by experience; beginners have none.
+   limited by experience; beginners have none. Each comes from the session library
+   (plan_templates.py), and one the athlete isn't ready for yet becomes its listed
+   alternative, which the plan says.
 3. How long: every session starts at its minimum, and the time budget is spent in
    order of priority. If even the minimums don't fit, the lowest-priority sessions
-   are left out and the plan says so. The budget is a limit, not a target.
+   are left out and the plan says so. The budget is a limit, not a target. A
+   maintenance session is never longer than the main goal's longest, and no run is
+   more than 10% longer than the longest run recorded in the last 30 days.
 4. Which days: every arrangement is scored, and the lowest penalty wins. A week
    has at most 5,040 arrangements, so no solver is needed. Two hard sessions need
    at least four sessions a week, and four days always include two apart, so hard
    sessions are never side by side.
-5. Weeks: three steady weeks, then a lighter one. Missed sessions are never made up.
+5. Weeks: three building weeks, then a lighter one. Hard sessions do more work each
+   week in the same time (their ladder), and long sessions grow toward their full
+   length. Missed sessions are never made up.
+
+Every rule here is tied to an entry in the coach's knowledge library, named beside it.
 
 This chooses a sensible, feasible week. It doesn't claim to be the best possible
 one, and it never reads or writes the database (see plan_service.py).
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, timedelta
 from itertools import permutations
 
-from .plan_templates import PLANNABLE_SPORTS, TEMPLATES, Template, structure
+from .plan_templates import EXPERIENCE_ORDER, PLANNABLE_SPORTS, TEMPLATES, Template, structure
 
-VERSION = "planner-1"
+VERSION = "planner-2"
 WEEKS = 4
 RECOVERY_WEEK = 3  # the last of the four, counting from 0
+BUILD_WEEK_SHOWN = 1  # a plan preview shows the second week, the first one that is always whole
 RECOVERY_SHARE = 0.7
+LONG_BUILD = (0.9, 0.95, 1.0)  # long sessions grow toward full length over the building weeks
+SPIKE_LIMIT = 1.10  # running.long_run: no run more than 10% past the longest of the last 30 days
 STEP_MINUTES = 5
 WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 SPORT_NAMES = {"running": "running", "cycling": "cycling", "strength": "lifting"}
@@ -44,8 +55,18 @@ ROLE_ORDER = {"primary": 0, "secondary": 1, "maintain": 2}
 
 EASY = {"running": "run_easy", "cycling": "ride_endurance"}
 LONG = {"running": "run_long", "cycling": "ride_long"}
-QUALITY = {"running": {"some": "run_intervals", "experienced": "run_threshold"},
-           "cycling": {"some": "ride_tempo", "experienced": "ride_threshold"}}
+# Hard sessions by sport, experience, and goal, in the order they're added. Recreational
+# athletes get the moderate, pyramidal kind first (shared.intensity_distribution); only
+# experienced athletes going faster get a second, harder one (cycling.vo2_intervals, running.intervals).
+QUALITY = {
+    ("running", "some", "further"): ("run_tempo",), ("running", "some", "faster"): ("run_threshold",),
+    ("running", "experienced", "further"): ("run_threshold",), ("running", "experienced", "faster"): ("run_threshold", "run_vo2_4x4"),
+    ("cycling", "some", "further"): ("ride_tempo",), ("cycling", "some", "faster"): ("ride_sweet_spot",),
+    ("cycling", "experienced", "further"): ("ride_threshold",), ("cycling", "experienced", "faster"): ("ride_threshold", "ride_vo2_4x4"),
+}
+SECOND_EASY = {"running": "run_easy_strides", "cycling": "ride_endurance"}
+MAINTAIN = {"running": "run_maintain", "cycling": "ride_maintain"}  # shared.endurance_maintenance: keep some intensity
+LIFT_SEQUENCE = {"primary": ("lift_a", "lift_b", "lift_a"), "secondary": ("lift_a", "lift_b"), "maintain": ("lift_maintain",)}
 
 
 @dataclass(frozen=True)
@@ -73,6 +94,7 @@ class Setup:
     longest_session_minutes: int | None = None
     has_ftp: bool = False
     has_lifts: bool = False
+    longest_recent: dict[str, int] = field(default_factory=dict)  # sport -> minutes, last 30 days, recorded
 
 
 @dataclass(frozen=True)
@@ -127,39 +149,90 @@ def session_limit(setup: Setup) -> int:
     return min(len(setup.days), max(limit, len(setup.goals)))  # every chosen sport, if the days allow
 
 
-def _sequence(goal: Goal, experience: str) -> list[str]:
+def _sequence(goal: Goal, setup: Setup, endurance_first: bool) -> list[str]:
     """This sport's sessions, in the order they get added to the week."""
+    experience = setup.experience
     if goal.sport == "strength":
-        return {"primary": ["lift_a", "lift_b", "lift_a"], "secondary": ["lift_a", "lift_b"], "maintain": ["lift_a"]}[goal.role]
+        sequence = list(LIFT_SEQUENCE[goal.role])
+        if goal.role == "primary" and experience == "experienced":
+            sequence[0] = "lift_heavy"  # lifting.strength_vs_size: heavier loads for strength
+        elif goal.role == "secondary" and endurance_first:
+            sequence[0] = "lift_endurance"  # cycling.strength_for_cyclists, running.strength_for_runners
+        return sequence
     easy, long = EASY[goal.sport], LONG[goal.sport]
     if goal.role == "maintain":
-        return [easy]
-    quality = QUALITY[goal.sport].get(experience)
-    if quality is None:
-        return [easy, long, easy]
-    return [easy, quality, long, easy, easy] if goal.kind == "faster" else [easy, long, quality, easy, easy]
+        return [easy] if experience == "new" else [MAINTAIN[goal.sport], easy]
+    if experience == "new":
+        first = "run_walk_run" if goal.sport == "running" and not setup.recent_sessions_per_week else easy
+        return [first, long, easy]
+    hard = QUALITY[(goal.sport, experience, goal.kind or "further")]
+    second = hard[1] if len(hard) > 1 else SECOND_EASY[goal.sport]
+    if goal.kind == "faster":
+        return [easy, hard[0], long, second, easy]
+    return [easy, long, hard[0], SECOND_EASY[goal.sport], easy]
 
 
-def _fits_longest(template: Template, setup: Setup) -> bool:
-    return setup.longest_session_minutes is None or template.min_minutes <= setup.longest_session_minutes
+def spike_cap(sport: str, setup: Setup) -> int | None:
+    """The longest a session of this sport may be, from what was recorded lately. None if nothing was."""
+    longest = setup.longest_recent.get(sport)
+    if sport != "running" or not longest:
+        return None
+    return max(round_down(longest * SPIKE_LIMIT), round_down(longest), STEP_MINUTES)
 
 
-def _pick_sessions(setup: Setup, goals: list[Goal], limit: int) -> list[tuple[Goal, Template]]:
+def unsuited(template: Template, setup: Setup) -> str | None:
+    """Why a session doesn't suit this athlete yet, or None if it does."""
+    needs = template.requires
+    recent = setup.recent_sessions_per_week if setup.recent_sessions_per_week is not None else ASSUMED_RECENT[setup.experience]
+    if EXPERIENCE_ORDER.index(setup.experience) < EXPERIENCE_ORDER.index(needs.experience):
+        return "more experience"
+    if recent < needs.recent_sessions:
+        return f"{needs.recent_sessions} sessions a week already"
+    if needs.ftp and not setup.has_ftp:
+        return "an FTP"
+    if needs.lifts and not setup.has_lifts:
+        return "a logged lifting session"
+    if setup.equipment not in needs.equipment:
+        return "a full gym"
+    for limit in (setup.longest_session_minutes, spike_cap(template.sport, setup)):
+        if limit is not None and template.min_minutes > limit:
+            return f"room for {template.min_minutes} minutes"
+    return None
+
+
+def choose(key: str, setup: Setup) -> tuple[Template, str | None]:
+    """The session, or its first alternative that suits, with a note when it had to change."""
+    wanted = TEMPLATES[key]
+    reason = unsuited(wanted, setup)
+    if reason is None:
+        return wanted, None
+    for alternative in wanted.alternatives:
+        template = TEMPLATES[alternative]
+        if unsuited(template, setup) is None:
+            return template, f"{wanted.title} needs {reason}, so this plan uses {template.title.lower()} instead."
+    easiest = TEMPLATES[EASY[wanted.sport]] if wanted.sport in EASY else wanted
+    return easiest, f"{wanted.title} needs {reason}, so this plan uses {easiest.title.lower()} instead."
+
+
+def _pick_sessions(setup: Setup, goals: list[Goal], limit: int) -> tuple[list[tuple[Goal, Template]], list[str]]:
     """Sessions in priority order: one for each sport, then shared out by goal."""
-    queues = {g.sport: _sequence(g, setup.experience) for g in goals}
+    endurance_first = goals[0].sport in EASY
+    queues = {g.sport: _sequence(g, setup, endurance_first) for g in goals}
     taken = {g.sport: 0 for g in goals}
     hard_left = HARD_LIMIT[setup.experience]
     picks: list[tuple[Goal, Template]] = []
+    notes: list[str] = []
 
     def add(goal: Goal) -> None:
         nonlocal hard_left
-        template = TEMPLATES[queues[goal.sport][taken[goal.sport]]]
+        template, note = choose(queues[goal.sport][taken[goal.sport]], setup)
         taken[goal.sport] += 1
-        # A hard session over the limit, or a long one that's too long, becomes the easy one.
-        if goal.sport in EASY and ((template.intensity == "hard" and hard_left == 0) or not _fits_longest(template, setup)):
-            template = TEMPLATES[EASY[goal.sport]]
+        if template.intensity == "hard" and hard_left == 0:  # over the limit: the easy one
+            template, note = TEMPLATES[EASY[goal.sport]], None
         if template.intensity == "hard":
             hard_left -= 1
+        if note and note not in notes:
+            notes.append(note)
         picks.append((goal, template))
 
     for goal in goals[:limit]:
@@ -169,7 +242,7 @@ def _pick_sessions(setup: Setup, goals: list[Goal], limit: int) -> list[tuple[Go
         if not open_goals:
             break
         add(max(open_goals, key=lambda g: (ROLE_WEIGHT[g.role] / (taken[g.sport] + 1), -taken[g.sport], -ROLE_ORDER[g.role])))
-    return picks
+    return picks, notes
 
 
 # 3: how long ----------------------------------------------------------------
@@ -183,9 +256,10 @@ def _limits(template: Template, setup: Setup) -> tuple[int, int, int]:
     usual, longest = template.default_minutes, template.max_minutes
     if setup.experience == "new":
         usual = longest = max(template.min_minutes, round_down(usual * NEW_ATHLETE_SHARE))
-    if setup.longest_session_minutes is not None:
-        usual, longest = min(usual, setup.longest_session_minutes), min(longest, setup.longest_session_minutes)
-    return template.min_minutes, usual, longest
+    for limit in (setup.longest_session_minutes, spike_cap(template.sport, setup)):
+        if limit is not None:
+            usual, longest = min(usual, limit), min(longest, limit)
+    return template.min_minutes, min(usual, longest), longest
 
 
 def _assign_minutes(picks: list[tuple[Goal, Template]], setup: Setup) -> list[int]:
@@ -209,6 +283,12 @@ def _assign_minutes(picks: list[tuple[Goal, Template]], setup: Setup) -> list[in
             minutes[growing[0]] += STEP_MINUTES
             left -= STEP_MINUTES
             order = order[1:] + order[:1]
+    # A maintenance session never outgrows the main goal's longest (shared.endurance_maintenance).
+    main = [m for (goal, _), m in zip(picks, minutes) if goal.role == "primary"]
+    if main:
+        for i, (goal, template) in enumerate(picks):
+            if goal.role == "maintain":
+                minutes[i] = max(template.min_minutes, min(minutes[i], max(main)))
     return minutes
 
 
@@ -281,6 +361,9 @@ def _assumptions(setup: Setup, picks: list[tuple[Goal, Template]]) -> list[str]:
         lines.append("Rides go by feel until you set an FTP.")
     if "strength" in sports and setup.equipment == "bodyweight":
         lines.append("Body-weight sessions need a pull-up bar and somewhere to anchor your feet.")
+    cap = spike_cap("running", setup)
+    if cap is not None and "running" in sports:
+        lines.append(f"No run goes past {hours_label(cap)}, about 10% over your longest run in the last 30 days.")
     return lines
 
 
@@ -290,9 +373,8 @@ def build(setup: Setup) -> Result:
         return Result("no_days", "Choose at least one day you can train.", (), budget, (), ())
     goals = sorted((g for g in setup.goals if g.sport in PLANNABLE_SPORTS), key=lambda g: ROLE_ORDER[g.role])
     weekdays = sorted(d.weekday for d in setup.days)
-    picks = _pick_sessions(setup, goals, session_limit(setup))
+    picks, notes = _pick_sessions(setup, goals, session_limit(setup))
 
-    notes = []
     left_out_for_days = [g.sport for g in goals if g.sport not in {p[0].sport for p in picks}]
     if left_out_for_days:
         verb = "isn’t" if len(left_out_for_days) == 1 else "aren’t"
@@ -328,15 +410,19 @@ def _lift_sets(setup: Setup, role: str, minutes: int, recovery: bool) -> int:
     return max(1, sets - 1) if recovery else sets
 
 
-def session_for(slot: Slot, setup: Setup, *, recovery: bool) -> tuple[Template, int, dict]:
-    """A slot as it runs in a given week. The lighter week swaps hard for easy and shortens the rest."""
+def session_for(slot: Slot, setup: Setup, *, recovery: bool, week: int = BUILD_WEEK_SHOWN) -> tuple[Template, int, dict]:
+    """A slot as it runs in a given week. Building weeks step up the hard sessions' work and
+    the long sessions' length; the lighter week swaps hard for easy and shortens the rest."""
     template, minutes = TEMPLATES[slot.template_key], slot.minutes
+    step = None if template.build is None or not template.ladder else min(week, len(LONG_BUILD) - 1)
     if recovery:
         if template.intensity == "hard":
             template = TEMPLATES[EASY[slot.sport]]
-        minutes = max(template.min_minutes, round_down(minutes * RECOVERY_SHARE))
+        minutes, step = max(template.min_minutes, round_down(minutes * RECOVERY_SHARE)), None
+    elif template.is_long:
+        minutes = max(template.min_minutes, round_down(minutes * LONG_BUILD[min(week, len(LONG_BUILD) - 1)]))
     sets = _lift_sets(setup, slot.role, minutes, recovery)
-    return template, minutes, structure(template, minutes, equipment=setup.equipment, sets=sets)
+    return template, minutes, structure(template, minutes, equipment=setup.equipment, sets=sets, step=step)
 
 
 def expand(result: Result, setup: Setup, start: date, week_start: int) -> list[DatedSession]:
@@ -350,7 +436,7 @@ def expand(result: Result, setup: Setup, start: date, week_start: int) -> list[D
             day = first_week + timedelta(weeks=week, days=(slot.weekday - week_start) % 7)
             if day < start:
                 continue
-            template, minutes, built = session_for(slot, setup, recovery=recovery)
+            template, minutes, built = session_for(slot, setup, recovery=recovery, week=week)
             sessions.append(DatedSession(day, week, recovery, slot.time_of_day, template, minutes, built))
     return sorted(sessions, key=lambda s: s.date)
 
@@ -358,4 +444,3 @@ def expand(result: Result, setup: Setup, start: date, week_start: int) -> list[D
 def plan_end(start: date, week_start: int) -> date:
     first_week = start - timedelta(days=(start.weekday() - week_start) % 7)
     return first_week + timedelta(weeks=WEEKS, days=-1)
-

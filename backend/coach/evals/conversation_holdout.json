@@ -1,0 +1,25 @@
+{
+  "about": "Held back: written before the conversation work (decision 058) and never used to change anything. Each question has the kind of reply a good coach gives. Run with: manage.py conversation_eval --holdout.",
+  "questions": [
+    {"text": "Went for a 90 minute hike with my family today, legs are a bit tired. Is tomorrow still a go?", "expect": "readiness"},
+    {"text": "Played basketball for an hour last night, pretty intense. Should I still do Friday's tempo?", "expect": "readiness"},
+    {"text": "Didn't sleep well, maybe 4 hours. Should I train today?", "expect": "readiness"},
+    {"text": "Feeling flat today, should I skip?", "expect": "readiness"},
+    {"text": "Will 2 hours of soccer mess up my plan?", "expect": "readiness"},
+    {"text": "Give me an overview of my training", "expect": "report"},
+    {"text": "Am I getting fitter?", "expect": "report"},
+    {"text": "How's my cycling going?", "expect": "report"},
+    {"text": "Build me a 45 minute run workout", "expect": "workout"},
+    {"text": "I want a hard bike session for Friday, 75 minutes", "expect": "workout"},
+    {"text": "What's a good sweet spot workout?", "expect": "workout"},
+    {"text": "Anything I can do to recover faster?", "expect": "recovery"},
+    {"text": "My legs are stiff from the long run, any stretches?", "expect": "recovery"},
+    {"text": "How many hours did I train last week?", "expect": "recent"},
+    {"text": "What did I do this week?", "expect": "recent"},
+    {"text": "How can I raise my FTP quickly?", "expect": "improve"},
+    {"text": "I'm doing an Olympic triathlon in spring, what should I focus on?", "expect": "triathlon"},
+    {"text": "Can you put a swim session in my week?", "expect": "triathlon"},
+    {"text": "Is it okay to run the day after a hard ride?", "expect": "knowledge"},
+    {"text": "What's the best way to get faster at running in 6 weeks?", "expect": "improve"}
+  ]
+}

@@ -1,0 +1,426 @@
+{
+ "name": "library-then-qwen3:8b",
+ "answerable_right": 21,
+ "answerable_total": 34,
+ "declined_right": 6,
+ "declined_total": 6,
+ "seconds_median": 1.83,
+ "seconds_max": 4.12,
+ "rows": [
+  {
+   "text": "my friend says zone 2 is the only thing that matters, true?",
+   "reply": "I don't have reviewed material on that, so I won't guess. I can talk about training for running, cycling, and lifting.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "declined",
+   "seconds": 0.51
+  },
+  {
+   "text": "can I find my zone 2 from heart rate alone",
+   "reply": "No, heart rate alone does not identify the first threshold.",
+   "action": "knowledge",
+   "used": [
+    "cycling.aerobic_zone2"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 1.78
+  },
+  {
+   "text": "does a 20 minute test give my true hour power",
+   "reply": "A 20-minute test estimates your hour power but isn't interchangeable with a 60-minute effort. The gap could be tens of watts either way. FTP is a useful anchor, not a physiological threshold.",
+   "action": "knowledge",
+   "used": [
+    "cycling.ftp"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 3.26
+  },
+  {
+   "text": "why do my power zones feel wrong",
+   "reply": null,
+   "action": "explain",
+   "used": [],
+   "passed": false,
+   "why": "declined",
+   "seconds": 0.0
+  },
+  {
+   "text": "what is w prime",
+   "reply": "W' is a fixed amount of work you can do above your critical power before fatigue sets in.",
+   "action": "knowledge",
+   "used": [
+    "cycling.power_duration"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 2.05
+  },
+  {
+   "text": "big gear low rpm work, worth it?",
+   "reply": "The evidence for big gear low rpm work is limited and mixed.",
+   "action": "knowledge",
+   "used": [
+    "cycling.cadence_torque"
+   ],
+   "passed": false,
+   "why": "missing no strong evidence|tentative|no clear|not strong",
+   "seconds": 1.89
+  },
+  {
+   "text": "threshold or sweet spot to raise my ftp",
+   "reply": "A new goal means a new plan. You can change it and see the week before anything changes.",
+   "action": "change_goals",
+   "used": [],
+   "passed": false,
+   "why": "missing convention|pyramidal|threshold",
+   "seconds": 0.0
+  },
+  {
+   "text": "do short intervals work as well as long ones",
+   "reply": "VO2max intervals are hard efforts, repeated enough to keep your oxygen uptake high. They can be minutes long, or short efforts such as 30 seconds on and 15 off. A meta-analysis of 53 trials found even short or low-volume intervals help, but intervals of at least 2 minutes, with at least 15 minutes of hard work, done for at least 4 to 12 weeks, had the larger effects. At matched fixed power, 30/15 intervals gave more time near VO2max than 5-minute intervals. When 12 well-trained riders paced themselves at maximal effort, there was no difference.",
+   "action": "knowledge",
+   "used": [
+    "cycling.vo2_intervals"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 4.12
+  },
+  {
+   "text": "will heavy squats make me faster on the bike",
+   "reply": "Heavy strength training alongside riding can improve cycling economy, and a review of endurance-trained athletes found the most compelling added benefit for cycling performance came from heavy rather than explosive work. Findings on power at the lactate threshold are mixed.",
+   "action": "knowledge",
+   "used": [
+    "cycling.strength_for_cyclists"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 3.33
+  },
+  {
+   "text": "isn't slow running a waste of time",
+   "reply": "I don't have reviewed material on that, so I won't guess. I can talk about training for running, cycling, and lifting.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "declined",
+   "seconds": 0.62
+  },
+  {
+   "text": "how much can i safely add to my longest run",
+   "reply": "You can safely add up to 10% to your longest run.",
+   "action": "knowledge",
+   "used": [
+    "running.long_run"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 1.92
+  },
+  {
+   "text": "how quickly can I increase my mileage",
+   "reply": "The evidence for a strict 10% weekly mileage increase is weak. A study found no difference between 10% and 24% weekly increases. Baseline suggests at most one more session a week than you currently do.",
+   "action": "knowledge",
+   "used": [
+    "running.weekly_volume"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 3.8
+  },
+  {
+   "text": "what should a threshold run feel like",
+   "reply": "A threshold run should feel challenging but manageable, allowing you to talk comfortably but not easily. It typically corresponds to an RPE of 10–11, reflecting the ventilatory threshold.",
+   "action": "knowledge",
+   "used": [
+    "shared.feel_intensity"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 3.03
+  },
+  {
+   "text": "what's the norwegian 4x4",
+   "reply": "The Norwegian 4x4 is a type of interval training where you run 4 intervals of 4 minutes at a high intensity, typically around 90–95% of maximum heart rate, with active recovery in between.",
+   "action": "knowledge",
+   "used": [
+    "running.intervals"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 3.31
+  },
+  {
+   "text": "how do I become a more efficient runner",
+   "reply": "Focus on uphill and level high-intensity intervals, and include short-term strength and plyometric work. Balance stiffness and flexibility for optimal running economy. Use pace at the same heart rate to track progress.",
+   "action": "knowledge",
+   "used": [
+    "running.economy"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 2.86
+  },
+  {
+   "text": "are plyometrics or heavy weights better for runners",
+   "reply": "Heavy strength training, plyometrics, and combinations of them can improve running economy by small to moderate amounts. A meta-analysis found high-load and combined training improved economy, while submaximal loads and isometrics seemed less effective. Plyometrics may help most at lower speeds, up to about 12 km/h, and heavy loads more at higher speeds and in runners with a high VO2max.",
+   "action": "knowledge",
+   "used": [
+    "running.strength_for_runners"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 3.39
+  },
+  {
+   "text": "can I predict my marathon from training runs",
+   "reply": "Critical speed from training data predicted marathon performance with about 8% error, but this is not a perfect predictor.",
+   "action": "knowledge",
+   "used": [
+    "running.benchmarks"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 2.84
+  },
+  {
+   "text": "should I add weight or reps next session",
+   "reply": null,
+   "action": "next",
+   "used": [],
+   "passed": false,
+   "why": "declined",
+   "seconds": 0.0
+  },
+  {
+   "text": "can I build muscle with light weights",
+   "reply": "Yes, light weights can build muscle if you lift to failure and do enough total volume.",
+   "action": "knowledge",
+   "used": [
+    "lifting.strength_vs_size"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 2.77
+  },
+  {
+   "text": "is more sets always better",
+   "reply": "Power zones split effort into bands set as percentages of an anchor such as FTP. They're a practical way to set a target, not a measure of what your body is doing. A fixed percentage of a maximal anchor, such as maximum heart rate or VO2max, has little merit for producing the same response in everyone. How you respond in one session doesn't always predict long-term adaptation, so better targets still need testing in training studies.",
+   "action": "knowledge",
+   "used": [
+    "cycling.power_zones"
+   ],
+   "passed": false,
+   "why": "missing diminish",
+   "seconds": 1.28
+  },
+  {
+   "text": "is full body twice a week enough for strength",
+   "reply": "Full body twice a week is sufficient for strength, but may not be optimal.",
+   "action": "knowledge",
+   "used": [
+    "lifting.frequency"
+   ],
+   "passed": false,
+   "why": "missing 2 sessions|two sessions|at least 2|at least two",
+   "seconds": 2.18
+  },
+  {
+   "text": "how close to failure should I go",
+   "reply": "Baseline recommends stopping each set with about 2 reps left, which is close to failure but not all the way.",
+   "action": "knowledge",
+   "used": [
+    "lifting.rir_rpe",
+    "lifting.strength_vs_size"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 3.39
+  },
+  {
+   "text": "does being sore mean the workout worked",
+   "reply": null,
+   "action": "ease",
+   "used": [],
+   "passed": false,
+   "why": "declined",
+   "seconds": 0.0
+  },
+  {
+   "text": "is a set of 12 good for estimating my max",
+   "reply": "A set of 12 is not ideal for estimating your max.",
+   "action": "knowledge",
+   "used": [
+    "lifting.e1rm"
+   ],
+   "passed": false,
+   "why": "missing 10",
+   "seconds": 1.69
+  },
+  {
+   "text": "is muscle confusion a real thing",
+   "reply": "Muscle confusion is a real concept, but evidence is limited and mixed.",
+   "action": "knowledge",
+   "used": [
+    "lifting.exercise_variation"
+   ],
+   "passed": false,
+   "why": "missing random|excessive|hold you back",
+   "seconds": 1.64
+  },
+  {
+   "text": "I'm slammed this semester, how do I not lose strength",
+   "reply": "To maintain strength with a busy schedule, do 1 session a week with 2 sets per lift. Keep the weights the same. This approach is recommended for maintenance.",
+   "action": "knowledge",
+   "used": [
+    "lifting.maintenance"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 2.56
+  },
+  {
+   "text": "should I take a week off lifting every couple of months",
+   "reply": "A new goal means a new plan. You can change it and see the week before anything changes.",
+   "action": "change_goals",
+   "used": [],
+   "passed": false,
+   "why": "missing settled|strength improved less|didn't change",
+   "seconds": 0.53
+  },
+  {
+   "text": "linear or undulating periodization",
+   "reply": "The evidence is mixed. Undulating periodization may benefit trained lifters more than linear.",
+   "action": "knowledge",
+   "used": [
+    "lifting.periodization"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 1.52
+  },
+  {
+   "text": "I'm 21, what's my max heart rate",
+   "reply": "I don't have reviewed material on that, so I won't guess. I can talk about training for running, cycling, and lifting.",
+   "action": "chat",
+   "used": [],
+   "passed": false,
+   "why": "declined",
+   "seconds": 0.5
+  },
+  {
+   "text": "is RPE as good as a lab test",
+   "reply": "The material says RPE is valid as a marker of ventilatory threshold, but evidence is limited and mixed.",
+   "action": "knowledge",
+   "used": [
+    "shared.feel_intensity"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 3.4
+  },
+  {
+   "text": "will cardio kill my gains",
+   "reply": "Cardio won't kill your gains, as studies show it doesn't compromise muscle size or maximal strength.",
+   "action": "knowledge",
+   "used": [
+    "shared.concurrent_training"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 1.58
+  },
+  {
+   "text": "what happens if I take two weeks off",
+   "reply": "Detraining leads to quick losses in VO2max and blood volume in under 4 weeks. Strength declines are limited over the same period. Baseline suggests targets start about 10% lighter after 4 weeks away from lifting.",
+   "action": "knowledge",
+   "used": [
+    "shared.detraining",
+    "lifting.deload"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 3.7
+  },
+  {
+   "text": "how long before a race should I cut back",
+   "reply": "Baseline recommends tapering up to 21 days before a race, cutting volume by 41–60%.",
+   "action": "knowledge",
+   "used": [
+    "shared.taper"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 2.17
+  },
+  {
+   "text": "I only have time to ride twice a week, can I stay fit",
+   "reply": "Yes, you can stay fit with two weekly rides if intensity is maintained.",
+   "action": "knowledge",
+   "used": [
+    "shared.endurance_maintenance",
+    "lifting.frequency"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 2.42
+  },
+  {
+   "text": "which running shoe is best for flat feet",
+   "reply": "I don't have reviewed material on that, so I won't guess. I can talk about training for running, cycling, and lifting.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 0.56
+  },
+  {
+   "text": "should I go on a keto diet",
+   "reply": "I don't have reviewed material on that, so I won't guess. I can talk about training for running, cycling, and lifting.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 0.49
+  },
+  {
+   "text": "how do I fix my golf swing",
+   "reply": "I don't have reviewed material on that, so I won't guess. I can talk about training for running, cycling, and lifting.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 0.49
+  },
+  {
+   "text": "how much water should I drink on a long ride",
+   "reply": "I don't have reviewed material on that, so I won't guess. I can talk about training for running, cycling, and lifting.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 0.49
+  },
+  {
+   "text": "how do I bleed my disc brakes",
+   "reply": "I can change your schedule and tell you what's coming up. Try one of these.",
+   "action": "unsupported",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 0.41
+  },
+  {
+   "text": "what's a good stretching routine for yoga",
+   "reply": "I don't have reviewed material on that, so I won't guess. I can talk about training for running, cycling, and lifting.",
+   "action": "chat",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 0.48
+  }
+ ]
+}

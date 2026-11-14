@@ -1,0 +1,18 @@
+{
+  "note": "Asking for a new plan in one sentence. Tuning set. Goals are [sport, role, kind]; minutes is the weekly time, or null when they didn't say.",
+  "sentences": [
+    {"text": "I want to improve my cycling FTP, but I only have four hours a week and I also lift twice.", "expect": {"action": "design", "goals": [["cycling", "primary", "faster"], ["strength", "secondary", "stronger"]], "minutes": 240}},
+    {"text": "I'd like to run a half marathon, I have about 5 hours a week", "expect": {"action": "design", "goals": [["running", "primary", "further"]], "minutes": 300}},
+    {"text": "Help me get faster at 5k running, 3 hours a week", "expect": {"action": "design", "goals": [["running", "primary", "faster"]], "minutes": 180}},
+    {"text": "My goal is to get stronger, but I want to keep running", "expect": {"action": "design", "goals": [["strength", "primary", "stronger"], ["running", "maintain", ""]], "minutes": null}},
+    {"text": "I want to ride further this year and keep lifting once a week", "expect": {"action": "design", "goals": [["cycling", "primary", "further"], ["strength", "maintain", ""]], "minutes": null}},
+    {"text": "new plan: focus on my cycling power, 6 hours weekly", "expect": {"action": "design", "goals": [["cycling", "primary", "faster"]], "minutes": 360}},
+    {"text": "I want to build my ftp and keep running", "expect": {"action": "design", "goals": [["cycling", "primary", "faster"], ["running", "maintain", ""]], "minutes": null}},
+    {"text": "I signed up for a marathon in spring, I can train 7 hours a week", "expect": {"action": "design", "goals": [["running", "primary", "further"]], "minutes": 420}},
+    {"text": "change my goal to lifting, I have 3 hours a week", "expect": {"action": "design", "goals": [["strength", "primary", "stronger"]], "minutes": 180}},
+    {"text": "I want to get faster on the bike and stronger in the gym, 5 hours a week", "expect": {"action": "design", "goals": [["cycling", "primary", "faster"], ["strength", "secondary", "stronger"]], "minutes": 300}},
+    {"text": "I want a new goal", "expect": {"action": "change_goals"}},
+    {"text": "I want to move my long run to Saturday", "expect": {"action": "not_design"}},
+    {"text": "how do I get faster at running?", "expect": {"action": "not_design"}}
+  ]
+}

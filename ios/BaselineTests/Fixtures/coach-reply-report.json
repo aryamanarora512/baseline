@@ -1,0 +1,224 @@
+{
+ "reply": "Here's where you are, Alex. You're in week 1 of 4. It's too early to read your power, longest run and strength: there isn't enough recorded yet. Next up is tomorrow's endurance ride.",
+ "proposal": null,
+ "suggestions": [
+  "Design a workout",
+  "What's next?"
+ ],
+ "action": null,
+ "source": "rules",
+ "model_available": null,
+ "safety": false,
+ "sources": [],
+ "draft": null,
+ "report": {
+  "block": {
+   "week": 1,
+   "of": 4,
+   "weeks": [
+    {
+     "done": 0,
+     "planned": 1,
+     "phase": 0.0,
+     "number": 1,
+     "current": true,
+     "recovery": false
+    },
+    {
+     "done": 0,
+     "planned": 5,
+     "phase": 0.0,
+     "number": 2,
+     "current": false,
+     "recovery": false
+    },
+    {
+     "done": 0,
+     "planned": 5,
+     "phase": 0.0,
+     "number": 3,
+     "current": false,
+     "recovery": false
+    },
+    {
+     "done": 0,
+     "planned": 5,
+     "phase": 0.0,
+     "number": 4,
+     "current": false,
+     "recovery": true
+    }
+   ],
+   "done": 0,
+   "planned": 16
+  },
+  "volume": {
+   "entries": [
+    {
+     "week": "2026-09-28",
+     "label": "Sep 28",
+     "sport": "cycling",
+     "minutes": 0
+    },
+    {
+     "week": "2026-09-28",
+     "label": "Sep 28",
+     "sport": "running",
+     "minutes": 0
+    },
+    {
+     "week": "2026-09-28",
+     "label": "Sep 28",
+     "sport": "swimming",
+     "minutes": 0
+    },
+    {
+     "week": "2026-10-05",
+     "label": "Oct 5",
+     "sport": "cycling",
+     "minutes": 100
+    },
+    {
+     "week": "2026-10-05",
+     "label": "Oct 5",
+     "sport": "running",
+     "minutes": 50
+    },
+    {
+     "week": "2026-10-05",
+     "label": "Oct 5",
+     "sport": "swimming",
+     "minutes": 0
+    },
+    {
+     "week": "2026-10-12",
+     "label": "Oct 12",
+     "sport": "cycling",
+     "minutes": 60
+    },
+    {
+     "week": "2026-10-12",
+     "label": "Oct 12",
+     "sport": "running",
+     "minutes": 80
+    },
+    {
+     "week": "2026-10-12",
+     "label": "Oct 12",
+     "sport": "swimming",
+     "minutes": 0
+    },
+    {
+     "week": "2026-10-19",
+     "label": "Oct 19",
+     "sport": "cycling",
+     "minutes": 90
+    },
+    {
+     "week": "2026-10-19",
+     "label": "Oct 19",
+     "sport": "running",
+     "minutes": 60
+    },
+    {
+     "week": "2026-10-19",
+     "label": "Oct 19",
+     "sport": "swimming",
+     "minutes": 0
+    },
+    {
+     "week": "2026-10-26",
+     "label": "Oct 26",
+     "sport": "cycling",
+     "minutes": 120
+    },
+    {
+     "week": "2026-10-26",
+     "label": "Oct 26",
+     "sport": "running",
+     "minutes": 70
+    },
+    {
+     "week": "2026-10-26",
+     "label": "Oct 26",
+     "sport": "swimming",
+     "minutes": 30
+    },
+    {
+     "week": "2026-11-02",
+     "label": "Nov 2",
+     "sport": "cycling",
+     "minutes": 75
+    },
+    {
+     "week": "2026-11-02",
+     "label": "Nov 2",
+     "sport": "running",
+     "minutes": 45
+    },
+    {
+     "week": "2026-11-02",
+     "label": "Nov 2",
+     "sport": "swimming",
+     "minutes": 40
+    }
+   ],
+   "sports": [
+    "cycling",
+    "running",
+    "swimming"
+   ],
+   "labels": {
+    "cycling": "Riding",
+    "running": "Running",
+    "swimming": "Swimming"
+   },
+   "average_label": "2 h 45 min",
+   "untimed_sessions": 1,
+   "sessions": {
+    "cycling": 5,
+    "running": 5,
+    "swimming": 2,
+    "strength": 1
+   }
+  },
+  "goals": [
+   {
+    "label": "Ride stronger",
+    "sport": "cycling",
+    "measure": "Power",
+    "value": null,
+    "change": null,
+    "verdict": "too_early",
+    "verdict_label": "Too early to say",
+    "lower_is_better": false,
+    "points": []
+   },
+   {
+    "label": "Run further",
+    "sport": "running",
+    "measure": "Longest run",
+    "value": null,
+    "change": null,
+    "verdict": "too_early",
+    "verdict_label": "Too early to say",
+    "lower_is_better": false,
+    "points": []
+   },
+   {
+    "label": "Keep lifting",
+    "sport": "strength",
+    "measure": "Strength",
+    "value": null,
+    "change": null,
+    "verdict": "too_early",
+    "verdict_label": "Too early to say",
+    "lower_is_better": false,
+    "points": []
+   }
+  ]
+ },
+ "workout": null,
+ "routine": null,
+ "topic": "progress"
+}

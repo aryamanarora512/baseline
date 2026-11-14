@@ -49,7 +49,7 @@ struct NextSessionCard: View {
     private var card: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
             HStack(alignment: .center) {
-                Text(eyebrow).font(Typeface.caption).tracking(1).foregroundStyle(.inkMuted)
+                Text(eyebrow).font(Typeface.label).foregroundStyle(.inkMuted)
                     .accessibilityAddTraits(.isHeader)
                 Spacer()
                 NavigationLink(value: ScheduleRoute.editWeek) {
@@ -72,12 +72,11 @@ struct NextSessionCard: View {
         .padding(.vertical, Spacing.m)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.surface, in: .rect(cornerRadius: Metrics.cardRadius))
-        .overlay(RoundedRectangle(cornerRadius: Metrics.cardRadius).stroke(.cardBorder, lineWidth: 1))
     }
 
     private var eyebrow: String {
-        let day = state?.session?.dayLabel.map { " · \($0)" } ?? ""
-        return ("Next session" + day).uppercased()
+        let day = state?.session?.dayLabel.map { ", \($0.lowercased())" } ?? ""
+        return "Next session" + day
     }
 
     @ViewBuilder
@@ -132,8 +131,8 @@ struct OverviewCard: View {
             if let overview {
                 VStack(alignment: .leading, spacing: Spacing.s) {
                     HStack(spacing: Spacing.xs) {
-                        Image(systemName: "sparkles").font(.system(size: 12, weight: .semibold)).foregroundStyle(Color.action)
-                        Text("OVERVIEW").font(Typeface.caption).tracking(1.1).foregroundStyle(.inkMuted)
+                        CoachLampDot(size: 9)
+                        Text("Overview").font(Typeface.label).foregroundStyle(.inkMuted)
                     }
                     ForEach(Array(overview.sentences.enumerated()), id: \.offset) { index, sentence in
                         Text(sentence)

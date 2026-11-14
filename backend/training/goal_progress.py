@@ -321,3 +321,18 @@ def lift_maintained(lifts: dict[str, list[strength.ExerciseSession]], catalog: d
     verdict = "maintained" if current >= 0.975 * max(earlier) else "slipping"
     return _result(title, value, "latest matching best", None, verdict, definition=definition,
                    evidence=f"{len(recent)} sessions in the last 8 weeks")
+
+
+def insight(goal: dict) -> str:
+    """One short sentence about a goal, from its own measure and verdict. Nothing else."""
+    title = goal["title"].replace(" · ", " ")
+    value, change, verdict = goal["value"], goal["change"], goal["verdict"]
+    if value is None:
+        return f"Nothing recorded yet for {goal['goal_label'].lower()}. Your next sessions start this chart."
+    if verdict in ("improving", "slipping"):
+        return f"{title} is {verdict}: {value}" + (f", {change}." if change else ".")
+    if verdict == "holding":
+        return f"{title} is holding at {value}."
+    if verdict == "maintained":
+        return f"{title} is maintained at {value}."
+    return f"{title} is {value} so far. It's too early to call a trend."

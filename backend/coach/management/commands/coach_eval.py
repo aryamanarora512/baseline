@@ -49,6 +49,8 @@ class ScenarioContext:
 def passes(ask: Ask, expect: dict) -> bool:
     if expect["action"] == "no_change":
         return ask.action not in CHANGES
+    if expect["action"] == "not_design":
+        return ask.action != "design"
     if ask.action != expect["action"]:
         return False
     checks = {key: value for key, value in expect.items() if key != "action"}
@@ -64,7 +66,7 @@ def _fields_match(ask: Ask, fields: dict) -> bool:
         if isinstance(actual, date):
             actual = actual.isoformat()
         if isinstance(actual, tuple):
-            actual = list(actual)
+            actual = json.loads(json.dumps(actual))
         if actual != value:
             return False
     return True
@@ -82,8 +84,8 @@ def score(provider, sentences) -> dict:
         seconds = time.monotonic() - started
         rows.append({"text": sentence["text"], "expect": sentence["expect"], "got": _as_dict(ask), "passed": passes(ask, sentence["expect"]),
                      "seconds": round(seconds, 2)})
-    changes = [r for r in rows if r["expect"]["action"] != "no_change"]
-    others = [r for r in rows if r["expect"]["action"] == "no_change"]
+    changes = [r for r in rows if r["expect"]["action"] not in ("no_change", "not_design")]
+    others = [r for r in rows if r["expect"]["action"] in ("no_change", "not_design")]
     times = sorted(r["seconds"] for r in rows)
     return {
         "provider": provider.name, "total": len(rows), "passed": sum(r["passed"] for r in rows),
@@ -97,7 +99,8 @@ def score(provider, sentences) -> dict:
 
 def _as_dict(ask: Ask) -> dict:
     return {"action": ask.action, "day": ask.day.isoformat() if ask.day else None, "to_day": ask.to_day.isoformat() if ask.to_day else None,
-            "minutes": ask.minutes, "session_id": ask.session_id, "keep_sports": list(ask.keep_sports), "reply": ask.reply}
+            "minutes": ask.minutes, "session_id": ask.session_id, "keep_sports": list(ask.keep_sports), "reply": ask.reply,
+            "goals": [list(g) for g in ask.goals]}
 
 
 class Command(BaseCommand):
@@ -107,9 +110,10 @@ class Command(BaseCommand):
         parser.add_argument("--model", action="append", default=[], help="An Ollama model; repeat to compare several.")
         parser.add_argument("--save", action="store_true", help="Write the scores to coach/evals/results/.")
         parser.add_argument("--holdout", action="store_true", help="Use the sentences kept back from tuning.")
+        parser.add_argument("--set", help="Another set in coach/evals, such as design or design_holdout.")
 
     def handle(self, *args, **options):
-        set_name = "holdout" if options["holdout"] else "sentences"
+        set_name = options["set"] or ("holdout" if options["holdout"] else "sentences")
         sentences = json.loads((HERE / f"{set_name}.json").read_text())["sentences"]
         candidates = [("rules", providers.RulesProvider())]
         for model in options["model"]:

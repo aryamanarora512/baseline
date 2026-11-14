@@ -4,10 +4,11 @@ import SwiftUI
 @MainActor @Observable
 final class CoachPresenter {
     var isPresented = false
-    var startsListening = false
+    /// What the athlete tapped to get here, so the coach can start from it.
+    var opening: TodayState.Insight?
 
-    func open(listening: Bool = false) {
-        startsListening = listening
+    func open(from insight: TodayState.Insight? = nil) {
+        opening = insight
         isPresented = true
     }
 }
@@ -15,7 +16,7 @@ final class CoachPresenter {
 /// Talk to Baseline: say what's different, watch the week change, approve it.
 struct CoachScreen: View {
     @Environment(Session.self) private var session
-    let startsListening: Bool
+    var opening: TodayState.Insight?
     let close: () -> Void
 
     private struct Exchange {
@@ -31,38 +32,42 @@ struct CoachScreen: View {
     @State private var voice = VoiceCapture()
     @State private var speaker = CoachSpeaker()
     @State private var buildingPlan = false
+    @State private var reviewing: CoachPlanDraft?
     @AppStorage("coach.speaksReplies") private var speaksReplies = false
     @FocusState private var typing: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private static let background = Color(hex: 0x1B2730)
-    private static let sphereSize: CGFloat = 268
+    private static let lampSize: CGFloat = 176
 
-    private var mood: CoachSphere.Mood {
+    private var mood: CoachLamp.Mood {
         if voice.isListening { return .listening }
         if thinking || voice.phase == .finishing { return .thinking }
         return .idle
     }
 
-    /// The sphere steps back once there's something to read.
-    private var sphereScale: CGFloat { exchange == nil ? 1 : 0.3 }
+    /// The lamp steps back once there's something to read.
+    private var lampScale: CGFloat { exchange == nil && opening == nil ? 1 : 0.3 }
 
     var body: some View {
         VStack(spacing: 0) {
             header
             ScrollView {
                 VStack(spacing: Spacing.l) {
-                    CoachSphere(mood: mood, level: voice.level, size: Self.sphereSize)
-                        .scaleEffect(sphereScale)
-                        .frame(width: Self.sphereSize * sphereScale, height: Self.sphereSize * sphereScale)
-                        .padding(.top, exchange == nil ? Spacing.xxl : 0)
+                    CoachLamp(mood: mood, level: voice.level, size: Self.lampSize)
+                        .scaleEffect(lampScale)
+                        .frame(width: Self.lampSize * lampScale, height: Self.lampSize * lampScale)
+                        .padding(.top, exchange == nil && opening == nil ? Spacing.xxxl + Spacing.m : Spacing.m)
+                        .padding(.bottom, exchange == nil && opening == nil ? Spacing.l : 0)
                     if let exchange {
                         conversation(exchange)
+                    } else if let opening {
+                        openedFrom(opening)
                     } else {
                         welcome
                     }
                 }
-                .padding(.horizontal, Spacing.l)
+                .padding(.horizontal, Spacing.page)
                 .padding(.bottom, Spacing.l)
                 .frame(maxWidth: .infinity)
             }
@@ -74,9 +79,6 @@ struct CoachScreen: View {
         .font(Typeface.body)
         .tint(.ink)
         .task { await loadStatus() }
-        .task {
-            if startsListening { await toggleVoice() }
-        }
         .onChange(of: voice.transcript) { _, new in
             if !new.isEmpty { text = new }
         }
@@ -90,11 +92,17 @@ struct CoachScreen: View {
                 close()
             }
         }
+        .fullScreenCover(item: $reviewing) { draft in
+            PlanSetupFlow(prefill: draft) {
+                reviewing = nil
+                close()
+            }
+        }
     }
 
     private var header: some View {
         HStack {
-            Text("BASELINE / COACH").font(Typeface.caption).tracking(1.4).foregroundStyle(.inkMuted)
+            Text("Coach").font(Typeface.headline)
                 .accessibilityAddTraits(.isHeader)
             Spacer()
             Button {
@@ -112,15 +120,26 @@ struct CoachScreen: View {
             .buttonStyle(.plain)
             .accessibilityLabel("Close")
         }
-        .padding(.leading, Spacing.l)
+        .padding(.leading, Spacing.page)
         .padding(.trailing, Spacing.s)
         .padding(.top, Spacing.xs)
+    }
+
+    /// Opened from a line on Today: start from it, not from a blank question.
+    private func openedFrom(_ insight: TodayState.Insight) -> some View {
+        VStack(alignment: .leading, spacing: Spacing.l) {
+            Eyebrow(insight.goalLabel)
+            Text(insight.text).font(Typeface.lead).fixedSize(horizontal: false, vertical: true)
+            suggestions(insight.suggestions)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var welcome: some View {
         VStack(spacing: Spacing.m) {
             Text(voice.isListening ? "Listening…" : "What can I help with?").font(Typeface.title2).accessibilityAddTraits(.isHeader)
-            Text("Your training, your schedule, your goals.").font(Typeface.callout).foregroundStyle(.inkMuted)
+            Text("Ask about a session, move a day, or check how you're doing.").font(Typeface.callout).foregroundStyle(.inkMuted)
+                .multilineTextAlignment(.center)
             if let status, status.modelAvailable == false {
                 Text("The local model isn't reachable, so I'm using Baseline's rules. I can still change your schedule.")
                     .font(Typeface.caption).foregroundStyle(.inkMuted).multilineTextAlignment(.center)
@@ -154,16 +173,28 @@ struct CoachScreen: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             if let reply = exchange.reply {
+                // A change asked for directly is explained on its board; a reply that suggests one
+                // (after soccer, say) has its own words first.
+                if reply.proposal == nil || reply.reply != reply.proposal?.explanation {
+                    Text(reply.reply).font(Typeface.lead).fixedSize(horizontal: false, vertical: true)
+                }
+                if let report = reply.report { CoachReportCard(report: report) }
+                if let workout = reply.workout { CoachWorkoutCard(session: workout) }
+                if let routine = reply.routine { CoachRoutineCard(routine: routine) }
                 if let proposal = reply.proposal {
                     ProposalView(proposal: proposal)
-                } else {
-                    Text(reply.reply).font(Typeface.lead).fixedSize(horizontal: false, vertical: true)
-                    if reply.action == "build_plan" || reply.action == "change_goals" {
-                        Button(reply.action == "build_plan" ? "Build your plan" : "Change goals") { buildingPlan = true }
-                            .buttonStyle(.primary)
-                    }
-                    if !reply.suggestions.isEmpty { suggestions(reply.suggestions) }
                 }
+                if let draft = reply.draft {
+                    DraftCard(draft: draft) { reviewing = draft }
+                }
+                if let sources = reply.sources, !sources.isEmpty {
+                    SourcesNote(sources: sources)
+                }
+                if reply.action == "build_plan" || reply.action == "change_goals" {
+                    Button(reply.action == "build_plan" ? "Build your plan" : "Change goals") { buildingPlan = true }
+                        .buttonStyle(.primary)
+                }
+                if !reply.suggestions.isEmpty { suggestions(reply.suggestions) }
                 if reply.modelAvailable == false {
                     Text("The local model isn't reachable, so this used Baseline's rules.")
                         .font(Typeface.caption).foregroundStyle(.inkMuted)
@@ -222,7 +253,7 @@ struct CoachScreen: View {
             .frame(minHeight: 54)
             .overlay(RoundedRectangle(cornerRadius: 27).stroke(Color.white.opacity(0.28), lineWidth: 1))
         }
-        .padding(.horizontal, Spacing.l)
+        .padding(.horizontal, Spacing.page)
         .padding(.top, Spacing.s)
         .padding(.bottom, Spacing.s)
         .sensoryFeedback(.impact(weight: .light), trigger: voice.isListening)
@@ -250,18 +281,18 @@ struct CoachScreen: View {
         text = ""
         problem = nil
         speaker.stop()
-        withAnimation(reduceMotion ? nil : .spring(duration: 0.55, bounce: 0.18)) {
+        withAnimation(reduceMotion ? nil : Motion.standard) {
             exchange = Exchange(asked: trimmed, reply: nil)
             thinking = true
         }
         Task {
             do {
-                let reply = try await session.sendToCoach(trimmed)
-                withAnimation(reduceMotion ? nil : .smooth(duration: 0.4)) {
+                let reply = try await session.sendToCoach(trimmed, context: opening?.text)
+                withAnimation(reduceMotion ? nil : Motion.standard) {
                     exchange?.reply = reply
                     thinking = false
                 }
-                if speaksReplies { speaker.say(reply.proposal?.explanation ?? reply.reply) }
+                if speaksReplies { speaker.say(reply.reply) }
             } catch {
                 problem = (error as? APIError ?? .unreachable).errorDescription
                 exchange?.reply = CoachReply(reply: "That didn't reach Baseline. Nothing changed.", proposal: nil, suggestions: [],
@@ -272,62 +303,129 @@ struct CoachScreen: View {
     }
 }
 
-/// The small sphere beside the tab bar: the coach, on every screen.
+/// The lamp beside the tab bar: the coach, on every screen. It brightens under your finger.
 struct CoachOrbButton: View {
     @Environment(CoachPresenter.self) private var coach
 
     var body: some View {
-        Button { coach.open() } label: {
-            CoachSphere(size: 44, compact: true)
-                .frame(width: 66, height: 66)
-                .background {
-                    Circle().fill(.ultraThinMaterial)
-                    Circle().fill(Color(hex: 0x16303F).opacity(0.92))
-                }
-                .overlay(Circle().stroke(Color.white.opacity(0.14), lineWidth: 1))
-                .shadow(color: .black.opacity(0.25), radius: 12, y: 4)
-                .contentShape(.circle)
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("Coach")
-        .accessibilityHint("Say or type what's different this week")
+        Button { coach.open() } label: { EmptyView() }
+            .buttonStyle(LampButtonStyle())
+            .accessibilityLabel("Coach")
+            .accessibilityHint("Say or type what's different this week")
     }
 }
 
-/// On Today: the coach, with a question that fits the day.
-struct CoachPrompt: View {
+private struct LampButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        CoachLamp(size: 52, isPressed: configuration.isPressed)
+            .scaleEffect(configuration.isPressed ? 0.94 : 1)
+            .animation(Motion.quick, value: configuration.isPressed)
+            .frame(width: 66, height: 66)
+            .contentShape(.circle)
+            .sensoryFeedback(.impact(weight: .light), trigger: configuration.isPressed) { _, pressed in pressed }
+    }
+}
+
+/// On Today: one short line about your goals. Tapping it opens the coach, starting from that line.
+struct CoachInsightRow: View {
     @Environment(CoachPresenter.self) private var coach
-    let prompt: String
-    /// One short observation from recorded training, when there is one.
-    var observation: String?
+    let insight: TodayState.Insight
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.s + 2) {
-            HStack(spacing: Spacing.s) {
-                CoachSphere(size: 22, compact: true)
-                Text("Your coach").font(Typeface.headline)
-            }
-            if let observation {
-                Text(observation).font(Typeface.callout).fixedSize(horizontal: false, vertical: true)
-            }
-            Text(prompt).font(Typeface.callout).foregroundStyle(.inkMuted).fixedSize(horizontal: false, vertical: true)
-            HStack(spacing: Spacing.s) {
-                Button { coach.open() } label: {
-                    Text("Ask Baseline…").foregroundStyle(.inkMuted).frame(maxWidth: .infinity, alignment: .leading).contentShape(.rect)
+        Button { coach.open(from: insight) } label: {
+            HStack(alignment: .center, spacing: Spacing.m) {
+                VStack(alignment: .leading, spacing: Spacing.xs) {
+                    HStack(spacing: Spacing.s) {
+                        CoachLampDot(size: 9)
+                        Text("Coach").font(Typeface.label).foregroundStyle(.inkMuted)
+                    }
+                    Text(insight.text).font(Typeface.callout).fixedSize(horizontal: false, vertical: true)
                 }
-                .buttonStyle(.plain)
-                .frame(minHeight: 44)
-                Button { coach.open(listening: true) } label: {
-                    Image(systemName: "mic").font(.system(size: 18)).foregroundStyle(.ice).frame(width: 40, height: 40).contentShape(.rect)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Speak to your coach")
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.inkFaint).accessibilityHidden(true)
             }
-            .padding(.leading, Spacing.l)
-            .padding(.trailing, Spacing.xs)
-            .overlay(RoundedRectangle(cornerRadius: 25).stroke(Color.white.opacity(0.28), lineWidth: 1))
+            .padding(.horizontal, Spacing.l)
+            .padding(.vertical, Spacing.m)
+            .background(.surface, in: .rect(cornerRadius: Metrics.cardRadius))
+            .contentShape(.rect)
         }
-        .padding(Spacing.l)
-        .background(Color.white.opacity(0.07), in: .rect(cornerRadius: 18))
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityHint("Opens your coach, starting from this")
+    }
+}
+
+/// A plan the coach built from one sentence: why each kind of session is there, what had to
+/// give, and the way to look at the whole week before anything changes.
+private struct DraftCard: View {
+    let draft: CoachPlanDraft
+    let review: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.m) {
+            ForEach(draft.reasons) { reason in
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(reason.title).font(Typeface.headline)
+                    Text(reason.reason).font(Typeface.callout).foregroundStyle(.inkMuted).fixedSize(horizontal: false, vertical: true)
+                }
+                .accessibilityElement(children: .combine)
+            }
+            if !draft.tradeoffs.isEmpty {
+                VStack(alignment: .leading, spacing: Spacing.xs) {
+                    Eyebrow("Worth knowing")
+                    ForEach(draft.tradeoffs, id: \.self) { line in
+                        Text(line).font(Typeface.callout).foregroundStyle(.inkMuted).fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+            }
+            Button("Review this plan", action: review).buttonStyle(.primary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+/// The papers behind an answer, folded away until asked for. Each opens on PubMed.
+private struct SourcesNote: View {
+    let sources: [CoachSource]
+    @State private var isOpen = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.s) {
+            Button {
+                withAnimation(reduceMotion ? nil : .smooth(duration: 0.22)) { isOpen.toggle() }
+            } label: {
+                HStack(spacing: 6) {
+                    Image(systemName: "book.closed")
+                    Text(sources.count == 1 ? "From 1 source in Baseline's library" : "From \(sources.count) sources in Baseline's library")
+                    Image(systemName: isOpen ? "chevron.up" : "chevron.down").imageScale(.small)
+                }
+                .font(Typeface.caption)
+                .foregroundStyle(.inkMuted)
+                .frame(minHeight: 32)
+                .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint(isOpen ? "Hides the sources" : "Shows the sources")
+            if isOpen {
+                ForEach(sources) { source in
+                    if let url = URL(string: source.url) {
+                        Link(destination: url) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(source.title).font(Typeface.caption).multilineTextAlignment(.leading)
+                                Text("\(source.journal), \(String(source.year)). \(source.design).")
+                                    .font(Typeface.caption).foregroundStyle(.inkMuted).multilineTextAlignment(.leading)
+                            }
+                            .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                }
+                if sources.contains(where: { !$0.reviewed }) {
+                    Text("Written from each paper's abstract. Not yet reviewed by a person.")
+                        .font(Typeface.caption).foregroundStyle(.inkMuted)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }

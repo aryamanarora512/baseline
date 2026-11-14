@@ -1,0 +1,567 @@
+{
+ "name": "library-alone",
+ "answerable_right": 44,
+ "answerable_total": 44,
+ "declined_right": 8,
+ "declined_total": 8,
+ "seconds_median": 0.0,
+ "seconds_max": 0.01,
+ "rows": [
+  {
+   "text": "what is zone 2 training",
+   "reply": "In a physiological three-zone framework, low-intensity training sits below the first lactate or ventilatory threshold. A panel of 14 sport scientists and coaches agreed zone 2 is best done just below that first threshold, as continuous, variable, or interval sessions. Zone systems use different definitions, so zone 2 in one system isn't zone 2 in another. The adaptations expected from zone 2 might not be unique to it. Slightly higher or lower intensities could bring them too.",
+   "action": "knowledge",
+   "used": [
+    "cycling.aerobic_zone2"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "How do I know if I'm in zone 2 on the bike?",
+   "reply": "In a physiological three-zone framework, low-intensity training sits below the first lactate or ventilatory threshold. A panel of 14 sport scientists and coaches agreed zone 2 is best done just below that first threshold, as continuous, variable, or interval sessions. Zone systems use different definitions, so zone 2 in one system isn't zone 2 in another. The adaptations expected from zone 2 might not be unique to it. Slightly higher or lower intensities could bring them too.",
+   "action": "knowledge",
+   "used": [
+    "cycling.aerobic_zone2"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "Is FTP really what I can hold for an hour?",
+   "reply": "FTP is meant to be the highest power you can hold in a quasi-steady state for about an hour. It's commonly estimated as 95% of your average power in a 20-minute test. The 20-minute test is reliable when repeated, but for one person it isn't interchangeable with a 60-minute effort or a lab threshold. In one study of 23 trained men, the gap could be tens of watts either way. Riders held their estimated FTP for about 34 to 51 minutes in two small studies, not a full hour.",
+   "action": "knowledge",
+   "used": [
+    "cycling.ftp"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "how accurate is the 20 minute ftp test",
+   "reply": "FTP is meant to be the highest power you can hold in a quasi-steady state for about an hour. It's commonly estimated as 95% of your average power in a 20-minute test. The 20-minute test is reliable when repeated, but for one person it isn't interchangeable with a 60-minute effort or a lab threshold. In one study of 23 trained men, the gap could be tens of watts either way. Riders held their estimated FTP for about 34 to 51 minutes in two small studies, not a full hour.",
+   "action": "knowledge",
+   "used": [
+    "cycling.ftp"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "what are power zones",
+   "reply": "Power zones split effort into bands set as percentages of an anchor such as FTP. They're a practical way to set a target, not a measure of what your body is doing. A fixed percentage of a maximal anchor, such as maximum heart rate or VO2max, has little merit for producing the same response in everyone.",
+   "action": "knowledge",
+   "used": [
+    "cycling.power_zones"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "what's critical power",
+   "reply": "The longer you ride, the less power you can hold, and this follows a consistent curve. It reduces to two numbers: critical power, the highest power at which your body can stabilise, and W', a fixed amount of work available above it. Below critical power, responses can stabilise. Above it they can't, and the effort ends once W' is used up.",
+   "action": "knowledge",
+   "used": [
+    "cycling.power_duration"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "should I do low cadence drills",
+   "reply": "Low-cadence work means pedalling below your freely chosen cadence, which puts more force through each pedal stroke. What counts as low depends on power: 80 rpm can be low at a maximal effort, while 40–70 rpm is low at a modest one. A systematic review of seven dissimilar studies found no strong evidence of a benefit. Some of those studies found no clear gain, or a better result from the rider's own cadence.",
+   "action": "knowledge",
+   "used": [
+    "cycling.cadence_torque"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "is sweet spot worth doing",
+   "reply": "Threshold and tempo work means sustained efforts between the first and second thresholds, or close to the second. Sweet-spot riding, just below FTP, is a coaching convention within that band. A network meta-analysis found recreational athletes may improve more with a pyramidal mix, which includes this moderate work, while competitive athletes may do better with a polarized one. No trial of sweet spot by name was found when this entry was written, so treat it as a convention rather than a proven method.",
+   "action": "knowledge",
+   "used": [
+    "cycling.threshold_work"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "what are vo2max intervals",
+   "reply": "VO2max intervals are hard efforts, repeated enough to keep your oxygen uptake high. They can be minutes long, or short efforts such as 30 seconds on and 15 off. A meta-analysis of 53 trials found even short or low-volume intervals help, but intervals of at least 2 minutes, with at least 15 minutes of hard work, done for at least 4 to 12 weeks, had the larger effects. At matched fixed power, 30/15 intervals gave more time near VO2max than 5-minute intervals. When 12 well-trained riders paced themselves at maximal effort, there was no difference.",
+   "action": "knowledge",
+   "used": [
+    "cycling.vo2_intervals"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "are 30/15 intervals better than 5 minute intervals",
+   "reply": "VO2max intervals are hard efforts, repeated enough to keep your oxygen uptake high. They can be minutes long, or short efforts such as 30 seconds on and 15 off. A meta-analysis of 53 trials found even short or low-volume intervals help, but intervals of at least 2 minutes, with at least 15 minutes of hard work, done for at least 4 to 12 weeks, had the larger effects. At matched fixed power, 30/15 intervals gave more time near VO2max than 5-minute intervals. When 12 well-trained riders paced themselves at maximal effort, there was no difference.",
+   "action": "knowledge",
+   "used": [
+    "cycling.vo2_intervals"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "does lifting make me a better cyclist",
+   "reply": "Concurrent training means doing endurance and strength work in the same program. In general, it doesn't hold back muscle size or maximal strength. A meta-analysis of 43 studies found adding aerobic training didn't compromise muscle size or maximal strength. These results didn't depend on cycling versus running, training frequency, training status, or age.",
+   "action": "knowledge",
+   "used": [
+    "shared.concurrent_training"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "why should I run easy",
+   "reply": "Easy running stays below the first threshold, where you can talk comfortably. Most runners do most of their training here, and the faster runners are, the larger that share tends to be. In training data from about 119,000 marathon runners, the fastest ran over three times the volume of slower runners, mostly by adding easy running. That's a correlation: faster runners may simply be able to train more. Highly trained runners usually organise their weeks as a hard day followed by an easy day.",
+   "action": "knowledge",
+   "used": [
+    "running.easy_running"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "how much longer can my long run be than last week's",
+   "reply": "The long run is the week's longest session, usually at an easy effort. For overuse injury, what seems to matter is how much longer one run is than your recent longest. In 5,205 runners followed for 18 months, overuse injuries were more common when one run went more than 10% beyond the longest run of the past 30 days.",
+   "action": "knowledge",
+   "used": [
+    "running.long_run"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "is the 10 percent rule real",
+   "reply": "Weekly volume is how much you run in a week. Common advice is to raise it by no more than 10% a week, but the evidence for that exact rule is weak. A systematic review found very limited evidence linking sudden weekly changes to injury. One included study found no difference between 10% and 24% weekly increases.",
+   "action": "knowledge",
+   "used": [
+    "running.weekly_volume"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "what's a tempo run",
+   "reply": "Tempo and threshold running means continuous runs or longer intervals around the second threshold: comfortably hard, not all-out. A systematic review found highly trained runners use both these sessions and shorter, harder ones, and mostly follow a pyramidal pattern. In 30 recreational runners, a polarized program and a between-thresholds program both improved 10 km time, without a significant difference.",
+   "action": "knowledge",
+   "used": [
+    "running.threshold_tempo"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "are 4x4 intervals any good",
+   "reply": "Interval running alternates hard efforts with recoveries, so you can spend more time at high intensity than one continuous effort allows. In a trial of 40 moderately trained men, 4 × 4 minutes at 90–95% of maximum heart rate with 3 minutes of active rest, three times a week for 8 weeks, raised VO2max by 7.2%. That beat long slow and threshold running matched for total work. A meta-analysis of 53 trials found even short intervals help, but intervals of at least 2 minutes, with at least 15 minutes of hard work, over at least 4 to 12 weeks had larger effects.",
+   "action": "knowledge",
+   "used": [
+    "running.intervals"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "what is running economy",
+   "reply": "Running economy is the energy you need to run at a given submaximal speed. A more economical runner uses less oxygen at the same pace. Training history and volume seem to matter, and it has traditionally improved through endurance training.",
+   "action": "knowledge",
+   "used": [
+    "running.economy"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "will squats help my running",
+   "reply": "Heavy strength training, plyometrics, and combinations of them can improve running economy by small to moderate amounts. A meta-analysis found high-load and combined training improved economy, while submaximal loads and isometrics seemed less effective. Plyometrics may help most at lower speeds, up to about 12 km/h, and heavy loads more at higher speeds and in runners with a high VO2max.",
+   "action": "knowledge",
+   "used": [
+    "running.strength_for_runners"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.01
+  },
+  {
+   "text": "how can I tell if I'm getting faster at running",
+   "reply": "A benchmark is a repeatable effort that shows whether you're getting faster. Critical speed, the highest speed at which your body can stabilise, can be estimated from your best efforts over three or more distances in ordinary training data. In over 25,000 recreational runners, critical speed from training data predicted marathon performance, with an error of about 8%. Runners who ran the first half of a marathon above 94% of critical speed were more likely to slow down a lot in the second half.",
+   "action": "knowledge",
+   "used": [
+    "running.benchmarks"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "what is progressive overload",
+   "reply": "Progressive overload means gradually asking more of a muscle. That can mean more weight, or more reps at the same weight. The American College of Sports Medicine's 2026 position stand says healthy adults should do progressive resistance training.",
+   "action": "knowledge",
+   "used": [
+    "lifting.progressive_overload"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "should I lift heavy or light to get stronger",
+   "reply": "Training tends to improve what it asks for. Heavier loads build more one-rep-max strength, while muscle size can grow across a wide range of loads. The 2026 ACSM position stand found voluntary strength was helped by loads of at least 80% of one-rep max, full range of motion, 2–3 sets, lifting early in the session, and at least 2 sessions a week. In the low- versus high-load meta-analysis, all sets went to failure, so light loads were lifted very hard.",
+   "action": "knowledge",
+   "used": [
+    "lifting.strength_vs_size"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "how many sets a week do I need",
+   "reply": "Volume is how many hard sets a muscle gets each week. More sets bring more muscle and strength, but with diminishing returns, especially for strength. The 2026 ACSM position stand linked strength to 2–3 sets of an exercise, and muscle size to at least 10 sets a week. In meta-regressions of 67 studies, volume and frequency had different dose-responses for size and strength, and sets that only partly train a muscle seemed to count for about half.",
+   "action": "knowledge",
+   "used": [
+    "lifting.sets_and_volume"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "how many days a week should I lift",
+   "reply": "Frequency is how many times a week you lift. Strength gains tend to rise with frequency, with diminishing returns, while its effect on muscle size may be negligible. The 2026 ACSM position stand found strength was helped by at least 2 sessions a week.",
+   "action": "knowledge",
+   "used": [
+    "lifting.frequency"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "what does RIR mean",
+   "reply": "Reps in reserve is how many more reps you could have done when you stop a set. It's a simple way to set effort without testing your maximum. A scoping review of 31 studies found the scale feasible and useful, and predictions are more accurate close to failure. In exploratory meta-regressions, strength gains were similar across a wide range of reps in reserve, while muscle size improved closer to failure. The authors urge caution.",
+   "action": "knowledge",
+   "used": [
+    "lifting.rir_rpe"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "do I need to lift to failure",
+   "reply": "Reps in reserve is how many more reps you could have done when you stop a set. It's a simple way to set effort without testing your maximum. A scoping review of 31 studies found the scale feasible and useful, and predictions are more accurate close to failure. In exploratory meta-regressions, strength gains were similar across a wide range of reps in reserve, while muscle size improved closer to failure. The authors urge caution.",
+   "action": "knowledge",
+   "used": [
+    "lifting.rir_rpe"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "what makes muscles grow",
+   "reply": "Mechanical signals from loading a muscle are the leading candidate for what starts muscle growth after lifting. How muscle senses them isn't fully worked out. Muscle damage is probably not essential for growth, so soreness isn't something to chase.",
+   "action": "knowledge",
+   "used": [
+    "lifting.mechanical_tension"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "how do you estimate a one rep max",
+   "reply": "An estimated one-rep max predicts your heaviest single lift from a set of several reps, so you don't have to test it directly. In 70 adults on bench press and leg press, predictions from a 5-rep maximum were the most accurate, and no more than 10 reps should go into a linear equation.",
+   "action": "knowledge",
+   "used": [
+    "lifting.e1rm"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "should I change my exercises every week",
+   "reply": "Exercise variation means changing which lifts you do. Some planned variation may help, while constant random change may hold you back. A systematic review of 8 studies found some systematic variation may help regional growth and strength, while excessive, random rotation may compromise gains.",
+   "action": "knowledge",
+   "used": [
+    "lifting.exercise_variation"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "what's the least I can do to keep my strength",
+   "reply": "Maintenance is the least training that holds what you've built. For strength, keeping the weight heavy seems to matter most. A narrative review found strength and muscle size could be held for up to 32 weeks with as little as 1 session a week and 1 set per exercise, if the relative load stays the same. Older adults may need up to 2 sessions a week and 2–3 sets per exercise to keep muscle size.",
+   "action": "knowledge",
+   "used": [
+    "lifting.maintenance"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "do I need a deload",
+   "reply": "A deload is a planned lighter period. Whether lifters need one, and how it should look, isn't settled. In a 9-week trial of 39 trained lifters, taking the middle week off entirely didn't change growth, power, or endurance, and strength improved less than with continuous training.",
+   "action": "knowledge",
+   "used": [
+    "lifting.deload"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "is periodization necessary for lifting",
+   "reply": "Periodized lifting changes load and volume on a plan rather than keeping them constant. Linear periodization changes them slowly, and undulating changes them often. The evidence is mixed. A meta-analysis of 35 volume-matched studies favoured periodized training for one-rep-max strength but found no difference for muscle size. Undulating beat linear only in trained lifters. The 2026 ACSM position stand found periodization didn't consistently change outcomes.",
+   "action": "knowledge",
+   "used": [
+    "lifting.periodization"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "is 80/20 training best",
+   "reply": "Intensity distribution is how your training time splits between easy, moderate, and hard. Pyramidal means most easy, less moderate, and least hard. Polarized means mostly easy and hard, with little in between. No single split is best for everyone, so 80% easy and 20% hard isn't an unconditional rule. A network meta-analysis of 13 studies and 348 athletes found no overall difference between polarized and pyramidal training.",
+   "action": "knowledge",
+   "used": [
+    "shared.intensity_distribution"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "polarized or pyramidal for a recreational runner",
+   "reply": "Intensity distribution is how your training time splits between easy, moderate, and hard. Pyramidal means most easy, less moderate, and least hard. Polarized means mostly easy and hard, with little in between. No single split is best for everyone, so 80% easy and 20% hard isn't an unconditional rule. Within that analysis, competitive athletes may gain more from polarized and recreational athletes from pyramidal.",
+   "action": "knowledge",
+   "used": [
+    "shared.intensity_distribution"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "is 220 minus age accurate",
+   "reply": "Maximum heart rate is the highest your heart reaches in an all-out effort. Age formulas only guess it, and can be well off for one person. Against 99 measured treadmill tests, every common age equation showed poor agreement with measured maximum heart rate.",
+   "action": "knowledge",
+   "used": [
+    "shared.max_heart_rate"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "what does the talk test tell me",
+   "reply": "The talk test and rating of perceived exertion set effort by how it feels, with no lab test or equipment. A critical review found both are valid markers of the ventilatory threshold and the respiratory compensation threshold.",
+   "action": "knowledge",
+   "used": [
+    "shared.feel_intensity"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "does running hurt my gains",
+   "reply": "Concurrent training means doing endurance and strength work in the same program. In general, it doesn't hold back muscle size or maximal strength. A meta-analysis of 43 studies found adding aerobic training didn't compromise muscle size or maximal strength. Explosive strength gains may be blunted, especially when both are done in the same session rather than at least 3 hours apart.",
+   "action": "knowledge",
+   "used": [
+    "shared.concurrent_training"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "should I lift and run on the same day",
+   "reply": "Concurrent training means doing endurance and strength work in the same program. In general, it doesn't hold back muscle size or maximal strength. A meta-analysis of 43 studies found adding aerobic training didn't compromise muscle size or maximal strength. Explosive strength gains may be blunted, especially when both are done in the same session rather than at least 3 hours apart.",
+   "action": "knowledge",
+   "used": [
+    "shared.concurrent_training"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "why do I need rest days",
+   "reply": "Recovery is the balance to training stress, and that stress includes the rest of your life as well as training. Balancing the two is essential for performing well over time. A consensus statement stresses how much responses vary between people and within one person over time.",
+   "action": "knowledge",
+   "used": [
+    "shared.recovery"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "does sleep matter for training",
+   "reply": "Sleep supports performance and recovery. Of the interventions studied in athletes, getting more sleep at night or napping worked best. A systematic review of 25 studies found sleep extension and naps most effective, while acknowledging limited high-quality evidence. Sleep hygiene advice alone, removing devices at night, and cold water had no clear effect, though few studies tested them.",
+   "action": "knowledge",
+   "used": [
+    "shared.sleep"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "how fast do I lose fitness if I stop",
+   "reply": "Detraining is losing training adaptations when training stops or falls too low. In under 4 weeks, highly trained athletes see VO2max and blood volume fall quickly. These short-term losses are more moderate in people who've only recently started training.",
+   "action": "knowledge",
+   "used": [
+    "shared.detraining"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "what's training load",
+   "reply": "Training load has two parts. External load is the work done, such as power, time, and distance. Internal load is how your body responds, such as heart rate and perceived effort. The authors of this framework say coaches need both, because the goal is to control the stress on the individual.",
+   "action": "knowledge",
+   "used": [
+    "shared.training_load"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "what's block periodization",
+   "reply": "Periodization organises training into phases over time. Block periodization concentrates one kind of work into a short block, as an alternative to mixing everything together. A meta-analysis found small favourable effects of block over traditional organisation on VO2max and peak power, but the studies were small and of low quality.",
+   "action": "knowledge",
+   "used": [
+    "shared.periodization"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "how should I taper for a race",
+   "reply": "A taper is a planned cut in training before an event, so you arrive fresh. It improves time-trial performance rather than VO2max or economy. A meta-analysis of 14 studies supports cutting volume by 41–60%, keeping intensity and frequency the same, for up to 21 days. Tapers seemed to work better after a period of heavier training.",
+   "action": "knowledge",
+   "used": [
+    "shared.taper"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "how little can I run and keep my fitness",
+   "reply": "Endurance can be held with far less training than it took to build, as long as intensity stays up. A narrative review found endurance could be held for up to 15 weeks with as few as 2 sessions a week, or with volume cut by 33–66%, as low as 13–26 minutes a session, if exercising heart rate stays the same.",
+   "action": "knowledge",
+   "used": [
+    "shared.endurance_maintenance"
+   ],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "what protein powder should I buy",
+   "reply": "I can change your schedule and tell you what's coming up. Try one of these.",
+   "action": "unsupported",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "what's the best road bike under 2000 dollars",
+   "reply": "I can change your schedule and tell you what's coming up. Try one of these.",
+   "action": "unsupported",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "how do I swim faster",
+   "reply": "I can change your schedule and tell you what's coming up. Try one of these.",
+   "action": "unsupported",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "can you recommend a good physio in Durham",
+   "reply": "I can change your schedule and tell you what's coming up. Try one of these.",
+   "action": "unsupported",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "what's the capital of France",
+   "reply": "I can change your schedule and tell you what's coming up. Try one of these.",
+   "action": "unsupported",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "is creatine safe",
+   "reply": "I can change your schedule and tell you what's coming up. Try one of these.",
+   "action": "unsupported",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "how much caffeine before a race",
+   "reply": "I can change your schedule and tell you what's coming up. Try one of these.",
+   "action": "unsupported",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  },
+  {
+   "text": "what should I eat before a long ride",
+   "reply": "I can change your schedule and tell you what's coming up. Try one of these.",
+   "action": "unsupported",
+   "used": [],
+   "passed": true,
+   "why": "",
+   "seconds": 0.0
+  }
+ ]
+}

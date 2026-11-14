@@ -17,7 +17,9 @@ class Ask:
     action: str
     # Changes: block_day, limit_day, limit_week, move, ease.
     # Answers: today, next, progress, explain, metric_ftp, metric_hours.
-    # Others: change_goals, clarify, unsupported, chat, general, none, invalid.
+    # Conversation: readiness, workout, recovery, recent, improve, triathlon (see `conversation`).
+    # A new plan: design (goals, and minutes a week when they said).
+    # Others: knowledge, change_goals, clarify, unsupported, chat, general, none, invalid.
     day: date | None = None
     to_day: date | None = None
     minutes: int | None = None
@@ -27,6 +29,18 @@ class Ask:
     reply: str | None = None  # a model's words, or the question to ask back
     suggestions: tuple[str, ...] = ()
     decided_by: str | None = None  # "rules" or the model, when more than one could have
+    used: tuple[str, ...] = ()  # the knowledge entries an answer relies on
+    goals: tuple[tuple[str, str, str], ...] = ()  # a plan request: (sport, role, kind), main goal first
+    # Conversation (readiness, progress, workout, recovery, recent, improve, triathlon):
+    sport: str | None = None  # the sport a question or workout is about
+    kind: str | None = None  # a workout's kind (threshold, easy...) or a goal's (faster, further, stronger)
+    activity: str | None = None  # something they did outside the plan, such as "soccer"
+    effort: str | None = None  # how hard it was: light, mixed, or hard
+    cues: tuple[str, ...] = ()  # how they feel: sleep, sore, tired
+    sleep_hours: float | None = None
+    period: str | None = None  # this_week, last_week, or month
+    weeks: int | None = None  # a time frame they gave, such as "in a month"
+    ago: int = 0  # how many days ago what they did happened: 0 today, 1 yesterday or last night
 
 
 # Safety comes first and never depends on a model -------------------------------
@@ -88,6 +102,9 @@ def mentioned_days(text: str, today: date) -> list[DayMention]:
     return out
 
 
+NUMBER_WORDS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10, "twelve": 12}
+
+
 def mentioned_minutes(text: str) -> int | None:
     if re.search(r"\b(an )?hour and a half\b|\bhour and half\b", text):
         return 90
@@ -106,6 +123,9 @@ def mentioned_minutes(text: str) -> int | None:
         return int(minutes.group(1))
     if re.search(r"\b(an|one) hour\b", text):
         return 60
+    worded = re.search(r"\b(" + "|".join(NUMBER_WORDS) + r")\s+hours?\b", text)
+    if worded:
+        return NUMBER_WORDS[worded.group(1)] * 60
     return None
 
 
@@ -151,12 +171,260 @@ GOAL = re.compile(r"\b(goal|goals|improve my|get faster|get stronger|train for|s
 GREETING = re.compile(r"^(hi|hey|hello|yo|thanks|thank you|cheers|ok|okay|cool|great)\b[\s!.]*$")
 TODAY_Q = re.compile(r"\b(today'?s?|tonight)\b.*\b(workout|session|training|plan|doing|do)\b|\b(what|what'?s).*\b(today|tonight)\b")
 NEXT_Q = re.compile(r"\b(what'?s|what is|when'?s|when is)\b.*\bnext\b|\bnext (workout|session)\b|\bwhat'?s up next\b|\btomorrow'?s (workout|session)\b|\bwhat.*\btomorrow\b")
-PROGRESS_Q = re.compile(r"\bhow am i (doing|going|progressing)\b|\bam i (improving|getting|on track|moving)\b|\bmy progress\b|\bhow'?s my\b")
 WHY_Q = re.compile(r"\bwhy\b|\bwhat('?s| is) the (point|purpose)\b|\bexplain\b")
+
+
+# A question about training in general, rather than about this athlete's own plan or data.
+GENERAL_START = re.compile(r"^(what|what'?s|whats|how|why|is|isn'?t|are|do|does|did|should|which|when|will|would|can i)\b")
+GENERAL_ANYWHERE = re.compile(r"\b(how do i|how can i|how much|how many|should i|can i|what'?s the|what happens|is it|does it)\b|\?$")
+OWN_DATA = re.compile(r"\b(what|what'?s|whats|when|when'?s|how (long|far|hard|big|much))( is| are| was)? my (ftp|threshold|plan|schedule|next|session|"
+                      r"workout|goals?|week|hours|progress|long|easy|hard|run|ride|lift)\b|\bhave i\b|\bhow am i\b|\bdid i\b|\bam i (improving|getting|on track)\b")
+NAMES_A_SESSION = re.compile(r"\b(this|that|today'?s?|tonight|tomorrow'?s?|next|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b|"
+                             r"\bmy (next |long |easy |hard |tempo |threshold |interval )*(session|workout|run|ride|lift|intervals?|tempo|threshold)\b")
+STATES_A_GOAL = re.compile(r"\b(i want|i'?d like|i would like|i wanna|i'?m trying|i am trying|help me|my goal|new goal|change my goal|different goal|"
+                           r"new plan|different plan|signed up|sign up|rebuild|build me|train for|training for)\b")
+
+
+def is_general_question(text: str) -> bool:
+    lowered = _clean(text)
+    return not OWN_DATA.search(lowered) and bool(GENERAL_START.search(lowered) or GENERAL_ANYWHERE.search(lowered))
+
+
+def asks_own_data(text: str) -> bool:
+    return bool(OWN_DATA.search(_clean(text)))
+
+
+def names_a_session(text: str) -> bool:
+    """"Why is my long run so long?" is about their plan. "Why do I need easy days?" isn't."""
+    return bool(NAMES_A_SESSION.search(_clean(text)))
+
+
+def mentions_schedule(text: str) -> bool:
+    """A day, this week, or time they have: about their plan, not about training in general."""
+    lowered = _clean(text)
+    return bool(DAY_WORD.search(lowered) or re.search(r"\b(this|next) week\b|\bweekend\b", lowered)
+                or (mentioned_minutes(lowered) and LIMIT.search(lowered)))
+
+
+def states_a_goal(text: str) -> bool:
+    return bool(STATES_A_GOAL.search(_clean(text)))
 
 
 def _first_open_day(items, today: date) -> date | None:
     return min((i.date for i in items if i.open and i.date >= today), default=None)
+
+
+# A new plan in one sentence ---------------------------------------------------------
+
+DESIGN_TRIGGER = re.compile(r"\b(improve|raise|build|increase|boost|faster|stronger|further|farther|longer|focus on|train(ing)? for|"
+                            r"signed up|sign up|goal|new plan|personal best|pr|pb|century|marathon|half marathon|5k|10k)\b")
+INTENT = re.compile(r"\b(i want|i'?d like|i would like|i wanna|i'?m trying|i am trying|help me|my goal|new goal|change my goal|"
+                    r"new plan|signed up|training for|train for)\b")
+SPORT_WORDS = (
+    ("cycling", r"\b(cycl\w*|bike|biking|rid(?:e|es|ing|er)|ftp|watts|century|gran fondo)\b"),
+    ("running", r"\b(run|runs|running|runner|jog\w*|marathon|5k|10k|ultra)\b"),
+    ("strength", r"\b(lift\w*|strength|stronger|gym|weights|squat\w*|deadlift\w*)\b"),
+)
+STRONGER_ON_BIKE = re.compile(r"\b(ride|riding) stronger\b|\bstronger (on the bike|rider|cyclist)\b")
+FASTER = re.compile(r"\b(ftp|power|watts|faster|quicker|speed|pace|pr|pb|personal best|5k|10k)\b")
+FURTHER = re.compile(r"\b(further|farther|longer|distance|marathon|half marathon|century|ultra|endurance|gran fondo)\b")
+MAINTAIN = re.compile(r"\b(keep|still|maintain\w*|hold on to)\s+(?:\w+\s+){0,2}?$")
+ONCE = re.compile(r"\b(once|one (session|time|day))\b")
+WEEKLY = re.compile(r"\b(a|per|each|every) week\b|\bweekly\b")
+
+
+def plan_request(lowered: str, days) -> Ask | None:
+    """"I want to improve my FTP with four hours a week and I lift twice" as goals and a
+    weekly time. None unless it's clearly a new goal: about a sport, not a question, and
+    not about one day."""
+    if days or GENERAL_START.search(lowered) or not (INTENT.search(lowered) and DESIGN_TRIGGER.search(lowered)):
+        return None
+    text = STRONGER_ON_BIKE.sub("riding faster", lowered)
+    mentions = []
+    for sport, pattern in SPORT_WORDS:
+        found = re.search(pattern, text)
+        if found:
+            mentions.append((found.start(), sport, found))
+    if not mentions:
+        return None
+    goals, primary_kind = [], None
+    for _, sport, found in sorted(mentions):
+        before, after = text[:found.start()], text[found.end():found.end() + 30]
+        if MAINTAIN.search(before) or (sport == "strength" and ONCE.search(after)):
+            goals.append((sport, "maintain", ""))
+            continue
+        if sport == "strength":
+            kind = "stronger"
+        else:
+            nearby = text[max(0, found.start() - 40):found.end() + 40]
+            fast, far = FASTER.search(nearby), FURTHER.search(nearby)
+            kind = "faster" if fast and (not far or fast.start() < far.start()) else "further"
+        role = "primary" if not any(g[1] == "primary" for g in goals) else "secondary" if not any(g[1] == "secondary" for g in goals) else "maintain"
+        goals.append((sport, role, "" if role == "maintain" else kind))
+        primary_kind = primary_kind or kind
+    if not any(g[1] == "primary" for g in goals):
+        return None
+    goals.sort(key=lambda g: ("primary", "secondary", "maintain").index(g[1]))
+    weekly = mentioned_minutes(lowered) if WEEKLY.search(lowered) else None
+    return Ask("design", goals=tuple(goals), minutes=weekly if weekly and weekly >= 30 else None)
+
+
+# Conversation: how they are, what they did, and what to do about it ------------------
+# These come before the scheduling rules, because "I just played soccer for 2 hours" is
+# about their legs, not about having only 2 hours.
+
+ACTIVITY = re.compile(r"\b(soccer|football|futsal|basketball|tennis|squash|padel|pickleball|badminton|volleyball|rugby|hockey|"
+                      r"lacrosse|ultimate|frisbee|hik(?:e|ed|ing)|climb(?:ed|ing)|boulder(?:ed|ing)|surf(?:ed|ing)|ski(?:ed|ing)|"
+                      r"danc(?:ed|ing)|yoga|swam|swim(?:ming)?|group ride|race|raced|crossfit|spin class|played)\b")
+ACTIVITY_NAMES = {"hike": "hiking", "hiked": "hiking", "hiking": "hiking", "climbed": "climbing", "climbing": "climbing",
+                  "bouldered": "bouldering", "bouldering": "bouldering", "surfed": "surfing", "surfing": "surfing",
+                  "skied": "skiing", "skiing": "skiing", "danced": "dancing", "dancing": "dancing", "swam": "swimming",
+                  "swim": "swimming", "swimming": "swimming", "raced": "race", "race": "race", "group ride": "group ride",
+                  "played": "sport", "frisbee": "ultimate", "futsal": "futsal"}
+FATIGUE = re.compile(r"\b(slept|sleep|didn'?t sleep|no sleep|rough night|tired|exhausted|wiped|drained|fatigued|sore|stiff|"
+                     r"knackered|feel(?:ing)? flat|sluggish|stressed|hungover|run down|burnt out|burned out|no energy|low energy|"
+                     r"heavy legs|dead legs|legs (?:are|feel|felt|were) (?:\w+ )?(?:heavy|dead|toast|cooked|fried|shot|gone))\b")
+READY_Q = re.compile(r"\b(should i|shall i|do i still|can i still|is it (?:ok|okay|fine|smart|wise|safe) to|still a go|"
+                     r"what now|what should i do|mess (?:up|with)|ruin|throw off|affect my|is (?:\w+'?s? ){1,3}still (?:a go|on|ok|okay|happening))\b")
+REST_Q = re.compile(r"\bshould i (rest|skip|train|take (?:a|the) day off|still|ride|run|lift|go (?:ahead|easy))\b")
+HARD_EFFORT = re.compile(r"\b(hard|intense|tough|brutal|all[- ]out|full gas|max effort|flat out|race pace)\b")
+NOT_HARD = re.compile(r"\bnot (?:\w+ ){0,5}?(?:super |very |that |too |really |all that )?(intense|hard|tough)\b")
+LIGHT_EFFORT = re.compile(r"\b(easy|light|chill|casual|gentle|relaxed|leisurely|kickabout|kick about|slow)\b")
+SLEEP_HOURS = re.compile(r"\b(?:slept|sleep\w*|got)\b[^.?!\d]{0,25}?(\d+(?:\.\d+)?)\s*(?:h|hrs?|hours?)\b|"
+                         r"\b(\d+(?:\.\d+)?)\s*(?:h|hrs?|hours?) (?:of )?sleep\b")
+
+RECOVERY_Q = re.compile(r"\brecovery (routine|session|exercises?|workout|stretch\w*|tips?)\b|\brecover (faster|quicker|better|quickly)\b|"
+                        r"\bspeed up (?:my )?recovery\b|\bhelp (?:me )?recover\b|\bany stretch(?:es|ing)?\b|\bstretch(?:es|ing)? (?:for|after)\b|"
+                        r"\bfoam roll\w*\b|\bmobility (routine|session|work)\b|\bwhat (?:can|should) i do (?:to|for) recover\w*\b")
+
+WORKOUT_Q = re.compile(r"\b(design|build|make|create|write|suggest|recommend|give)\b(?: me| us)?(?: an?| another| one| some)?"
+                       r"(?: [\w/'-]+){0,6}? (workout|session|intervals|interval session)s?\b|"
+                       r"\bput an? (?:[\w/'-]+ ){0,5}?(ride|run|workout|session)\b|"
+                       r"\bwhat'?s an? (?:good|great|solid|decent|quick|effective|hard)(?: [\w/'-]+){0,4} (workout|session)\b|"
+                       r"\b(?:i want|i'?d like|i need|can i (?:get|have)) (?:an?|another|one) (?:[\w/'-]+ ){0,5}?(workout|session)\b")
+PLAN_WORDS = re.compile(r"\b(my|our|this|that|the|next|today'?s|tomorrow'?s)\b")
+WORKOUT_KINDS = (
+    ("recovery", r"\brecovery\b"), ("vo2", r"\b(vo2\s?max|vo2|4\s?x\s?4|30/15|30-15|short intervals|hiit)\b"),
+    ("threshold", r"\bthreshold\b|\b2\s?x\s?20\b|\bover[- ]?unders?\b"), ("sweet_spot", r"\bsweet ?spot\b"),
+    ("tempo", r"\btempo\b"), ("long", r"\blong\b"), ("strides", r"\bstrides\b"),
+    ("heavy", r"\bheavy\b"), ("easy", r"\b(easy|endurance|zone 2|z2|aerobic|base|steady|chill)\b"),
+    ("hard", r"\b(hard|intervals?|tough|quality|intense|speed|fast|ftp)\b"),
+)
+
+RECENT_Q = re.compile(r"\bwhat (?:did|have) i (?:do|done|train\w*|ridden|run)\b|"
+                      r"\bhow (?:much|many hours|many sessions|long|far|many km|many kilometres|many miles)\b[^?]{0,30}?\b(?:have i|did i|i'?ve)\b|"
+                      r"\bhow much (?:training|riding|running|lifting|swimming)\b|\b(?:is|was) my training balanced\b|"
+                      r"\bbalance[ds]? between\b|\bsplit between\b|\bhow (?:is|was) my (?:week|training week)\b")
+PROGRESS_Q = re.compile(r"\bhow am i (doing|going|progressing|tracking|getting on)\b|"
+                        r"\bam i (improving|getting (fitter|faster|stronger|better)|on track|making progress|progressing)\b|"
+                        r"\bmy progress\b|\bhow'?s my (training|running|cycling|riding|lifting|swimming|progress|fitness|ftp|bike|run)\b|"
+                        r"\bhow (is|are) my (training|goals?|running|cycling|riding|lifting|fitness)\b|"
+                        r"\b(overview|summary|report|recap|rundown) of (my|how)\b|\bhow (has|have) my (training|week|month)\b")
+IMPROVE_Q = re.compile(r"\b(how|what)\b[^?]{0,30}?\b(improve|raise|increase|boost|build|bump up|lift)\b[^?]{0,30}?"
+                       r"\b(ftp|power|watts|pace|speed|endurance|vo2\s?max|running|riding|cycling|squat|bench|deadlift|strength)\b|"
+                       r"\b(how|what)\b[^?]{0,30}?\b(?:get|become) (faster|stronger|fitter|quicker)\b|"
+                       r"\bbest way to (improve|raise|get faster|get stronger|build|increase)\b")
+TRIATHLON_Q = re.compile(r"\b(triathlon|triathlete|ironman|70\.3|half iron\w*|olympic distance|sprint distance|brick\w*|off the bike)\b|"
+                         r"\b(add|put|include|schedule|plan|fit)\b[^?]{0,25}?\bswim\w*\b|\b(swim\w*|swam)\b[^?]{0,40}?\b(count|counts|counted)\b")
+SPORT_OF = (("cycling", r"\b(cycl\w*|bike|biking|rid(?:e|es|ing|er)|ftp|watts|power|sweet ?spot)\b"),
+            ("running", r"\b(run|runs|running|runner|jog\w*|pace|marathon|5k|10k|strides)\b"),
+            ("strength", r"\b(lift\w*|strength|gym|weights|squat\w*|deadlift\w*|bench)\b"))
+MORE_Q = re.compile(r"\b(can|could|should) i (do|add|train|ride|run) (a bit |a little |some )?(more|extra|longer)\b|"
+                    r"\b(add|give me) (more|extra) (training|sessions?|work|volume)\b")
+DAY_RANGE = re.compile(r"\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)\b\s*"
+                       r"(?:to|through|thru|until|till|-|–)\s*(?:next\s+)?\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)\b")
+WEEKS = re.compile(r"\b(?:in|within|over|for|next)\s+(?:the next\s+)?(\d+|a|one|two|three|four|five|six|eight|ten|twelve)\s+(weeks?|months?)\b")
+
+
+def sport_in(text: str) -> str | None:
+    found = [(m.start(), sport) for sport, pattern in SPORT_OF for m in [re.search(pattern, text)] if m]
+    return min(found)[1] if found else None
+
+
+def workout_kind(text: str) -> str | None:
+    return next((kind for kind, pattern in WORKOUT_KINDS if re.search(pattern, text)), None)
+
+
+def _weeks(text: str) -> int | None:
+    match = WEEKS.search(text)
+    if not match:
+        return None
+    count = match.group(1)
+    number = int(count) if count.isdigit() else 1 if count in ("a", "one") else NUMBER_WORDS.get(count, 1)
+    return number * 4 if match.group(2).startswith("month") else number
+
+
+def _asked_day(days: list[DayMention], today: date, question_at: int, has_activity: bool) -> date | None:
+    """The day a readiness question is about: one named after the question, any later day,
+    or today when they only said how they feel today. None means their next session."""
+    after = [d.day for d in days if d.start >= question_at and d.day >= today]
+    if after:
+        return after[0]
+    later = [d.day for d in days if d.day > today]
+    if later:
+        return later[0]
+    if not has_activity and any(d.day == today for d in days):
+        return today
+    return None
+
+
+def readiness(lowered: str, days: list[DayMention], today: date) -> Ask | None:
+    """"I played soccer for 2 hours, should I skip tomorrow?" or "slept 4 hours, should I train?"."""
+    activity, fatigue = ACTIVITY.search(lowered), FATIGUE.search(lowered)
+    question = READY_Q.search(lowered) or REST_Q.search(lowered)
+    if question is None:
+        return None
+    if not (activity or fatigue or (REST_Q.search(lowered) and days and re.search(r"\b(rest|skip|day off)\b", lowered))):
+        return None
+    sleep = SLEEP_HOURS.search(lowered)
+    sleep_hours = float(sleep.group(1) or sleep.group(2)) if sleep else None
+    rest_of_text = lowered[:sleep.start()] + lowered[sleep.end():] if sleep else lowered
+    minutes = mentioned_minutes(rest_of_text) if activity else None
+    effort = None
+    if activity:
+        effort = "mixed" if NOT_HARD.search(lowered) else "hard" if HARD_EFFORT.search(lowered) else "light" if LIGHT_EFFORT.search(lowered) else None
+    cues = tuple(dict.fromkeys(
+        "sleep" if re.search(r"sleep|slept|rough night", c) else "sore" if re.search(r"sore|stiff", c)
+        else "heavy" if re.search(r"heavy|dead|toast|cooked|fried|shot|gone", c) else "flat" if "flat" in c else "tired"
+        for c in (m.group(0) for m in FATIGUE.finditer(lowered))))
+    named = [m.group(1) for m in ACTIVITY.finditer(lowered) if m.group(1) != "played"]
+    word = (named or [activity.group(1)])[0] if activity else None
+    return Ask("readiness", day=_asked_day(days, today, question.start(), bool(activity)), minutes=minutes,
+               session_hint=session_hint(lowered[question.start():]), kind=workout_kind(lowered[question.start():]), activity=ACTIVITY_NAMES.get(word, word) if word else None,
+               effort=effort, cues=cues, sleep_hours=sleep_hours,
+               ago=1 if re.search(r"\b(yesterday|last night)\b", lowered[:question.start()]) else 0)
+
+
+def conversation(lowered: str, days: list[DayMention], today: date) -> Ask | None:
+    """Questions a coach answers in words and cards rather than by changing the week."""
+    if TRIATHLON_Q.search(lowered):
+        return Ask("triathlon", sport=sport_in(lowered))
+    if RECOVERY_Q.search(lowered):
+        return Ask("recovery")
+    ready = readiness(lowered, days, today)
+    if ready:
+        return ready
+    workout = WORKOUT_Q.search(lowered)
+    if workout and not PLAN_WORDS.search(workout.group(0)) and not EASE.search(lowered):
+        return Ask("workout", sport=sport_in(lowered), kind=workout_kind(lowered), minutes=mentioned_minutes(lowered),
+                   day=days[0].day if days else None)
+    if RECENT_Q.search(lowered):
+        period = ("last_week" if re.search(r"\blast week\b", lowered) else "month" if re.search(
+            r"\b(month|4 weeks|four weeks|lately|recently|balanced?|split)\b", lowered) else "this_week")
+        balance = re.search(r"\b(balanced?|split)\b", lowered)
+        return Ask("recent", period=period, sport=None if balance else sport_in(lowered))
+    if PROGRESS_Q.search(lowered):
+        return Ask("progress", sport=sport_in(lowered))
+    if MORE_Q.search(lowered):
+        return Ask("more")
+    if re.search(r"\b(what'?s|what is|whats) my (current )?ftp\b", lowered):
+        return Ask("metric_ftp")
+    if IMPROVE_Q.search(lowered):
+        sport = sport_in(lowered)
+        kind = ("stronger" if sport == "strength" or re.search(r"\bstronger\b", lowered) else
+                "further" if re.search(r"\b(endurance|further|farther|longer|distance)\b", lowered) else "faster")
+        return Ask("improve", sport=sport, kind=kind, weeks=_weeks(lowered))
+    return None
 
 
 def interpret(text: str, today: date, items=()) -> Ask:
@@ -170,13 +438,31 @@ def interpret(text: str, today: date, items=()) -> Ask:
     if NEVER_MIND.search(lowered):
         return Ask("none", reply="OK, nothing changes.")
 
-    if re.search(r"\blast (monday|tuesday|wednesday|thursday|friday|saturday|sunday|week|night)\b|\byesterday\b(?!'s)", lowered):
+    days = mentioned_days(lowered, today)
+    talked = conversation(lowered, days, today)
+    if talked:
+        return talked
+
+    if re.search(r"\blast (monday|tuesday|wednesday|thursday|friday|saturday|sunday|week|night)\b(?!'s)|\byesterday\b(?!'s)", lowered):
         return Ask("none", reply="That's already behind you, so nothing needs to change.")
 
-    days = mentioned_days(lowered, today)
+    design = plan_request(lowered, days)
+    if design:
+        return design
     minutes = mentioned_minutes(lowered)
     hint = session_hint(lowered)
     keep = kept_sports(lowered)
+
+    # Several days away: plans clear one day at a time, so say so and offer each day.
+    span = DAY_RANGE.search(lowered)
+    if span and BLOCK.search(lowered) or span and re.search(r"\b(travel\w*|away|trip|vacation|holiday|out of town)\b", lowered):
+        first, last = (d.day for d in mentioned_days(span.group(0), today)[:2]) if len(mentioned_days(span.group(0), today)) >= 2 else (None, None)
+        if first and last and first <= last:
+            covered = [first + timedelta(days=n) for n in range((last - first).days + 1)]
+            names = [d.strftime("%A") for d in covered]
+            return Ask("none", reply=f"I can clear one day at a time for now. Start with {names[0]}, then ask again for "
+                                        f"{' and '.join(names[1:]) if len(names) > 1 else 'the next day'}.",
+                       suggestions=tuple(f"I can't train {n}" for n in names[:4]))
 
     # Move: "move my intervals to Saturday", "push Thursday's run to Friday", "swap Saturday and Sunday".
     to_match = re.search(r"\b(?:to|on|until|till|for)\s+(?:next\s+|this\s+)?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|tues|thurs|thur|mon|tue|wed|thu|fri|sat|sun|today|tomorrow)", lowered)
@@ -222,7 +508,7 @@ def interpret(text: str, today: date, items=()) -> Ask:
         return Ask("clarify", reply="Which day can't you train?", suggestions=_day_suggestions(None, today))
 
     # Easier: "make tomorrow easier", "I'm wiped".
-    if EASE.search(lowered):
+    if EASE.search(lowered) and (days or not GENERAL_START.search(lowered)):
         day = days[0].day if days and "next session" not in lowered else _first_open_day(items, today)
         if day:
             return Ask("ease", day=day)
@@ -237,8 +523,9 @@ def interpret(text: str, today: date, items=()) -> Ask:
     if PROGRESS_Q.search(lowered):
         return Ask("progress")
     if WHY_Q.search(lowered):
-        return Ask("explain", session_hint=hint)
-    return Ask("unsupported", reply="I can change your schedule and tell you what's coming up. Try one of these.")
+        return Ask("explain", session_hint=hint, day=days[0].day if days else None)
+    return Ask("unsupported", reply="I didn't quite follow that one. I can help with your week, how you're doing, a workout, "
+                                    "or a training question.")
 
 
 def resolve_session(items, hint: str | None, day: date | None, today: date):
@@ -257,8 +544,8 @@ def _matches(item, hint: str | None) -> bool:
     template = item.template
     return {
         None: True,
-        "long_run": item.template_key == "run_long",
-        "long_ride": item.template_key == "ride_long",
+        "long_run": template.is_long and item.sport == "running",
+        "long_ride": template.is_long and item.sport == "cycling",
         "long": template.is_long,
         "hard": template.intensity == "hard",
         "easy": template.intensity == "easy" and not template.is_long,

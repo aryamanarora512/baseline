@@ -145,7 +145,8 @@ class ExperienceTests(SimpleTestCase):
         further = planner.build(setup((Goal("running", "primary", "further"),), recent=1, on=(0, 5)))
         faster = planner.build(setup((Goal("running", "primary", "faster"),), recent=1, on=(0, 5)))
         self.assertEqual({s.template_key for s in further.slots}, {"run_easy", "run_long"})
-        self.assertEqual({s.template_key for s in faster.slots}, {"run_easy", "run_intervals"})
+        # Threshold running needs 3 sessions a week already, so this athlete gets its tempo alternative.
+        self.assertEqual({s.template_key for s in faster.slots}, {"run_easy", "run_tempo"})
 
     def test_assumed_training_is_labelled(self):
         result = planner.build(setup(recent=None))
@@ -513,6 +514,108 @@ class SessionContentTests(TestCase):
         put_setup(self.client, {**SETUP_BODY, "equipment": "bodyweight", "goals": [{"sport": "strength", "role": "primary", "kind": "stronger"}]})
         session = self.client.get("/api/plan/proposal/").json()["days"][0]["session"]
         self.assertTrue(all(EXERCISES[e["key"]].bodyweight for e in session["exercises"]))
+
+
+class TrainingPathTests(TestCase):
+    """The path on Today: real sessions and recordings, and no invented score."""
+
+    def setUp(self):
+        self.user = make_user("path@example.com")
+        self.client = client_for(self.user)
+        put_setup(self.client, {**SETUP_BODY, "days": [{"weekday": d, "time_of_day": ""} for d in (0, 2, 4, 5)], "recent_sessions_per_week": 3})
+        self.client.post("/api/plan/")
+        self.plan = TrainingPlan.objects.get(owner=self.user)
+
+    def _path(self):
+        return self.client.get("/api/today/").json()["path"]
+
+    def test_every_day_of_the_block_is_there_once(self):
+        path = self._path()
+        self.assertEqual(len(path) % 7, 0)
+        self.assertEqual([d["date"] for d in path], sorted({d["date"] for d in path}))
+        self.assertEqual(sum(d["is_today"] for d in path), 1)
+        self.assertEqual({d["week"] for d in path}, set(range(1, len(path) // 7 + 1)))
+
+    def test_it_matches_the_saved_sessions(self):
+        path = {d["date"]: d for d in self._path()}
+        for session in PlannedSession.objects.filter(owner=self.user):
+            day = path[session.date.isoformat()]
+            self.assertEqual(day["title"], session.title)
+            self.assertEqual(day["session"]["id"], session.id)
+            self.assertGreater(day["height"], 0)
+
+    def test_rest_days_sit_on_the_line(self):
+        for day in self._path():
+            if day["state"] in ("rest", "before_plan"):
+                self.assertEqual(day["height"], 0)
+                self.assertIsNone(day["title"])
+
+    def test_heights_come_only_from_planned_work(self):
+        path = self._path()
+        self.assertEqual(max(d["height"] for d in path), 1.0)
+        hard = [d for d in path if d["session"] and d["session"]["intensity"] == "hard" and not d["recovery"]]
+        lighter_week = [d for d in path if d["recovery"] and d["session"]]
+        if hard and lighter_week:
+            self.assertLess(max(d["height"] for d in lighter_week), max(d["height"] for d in path))
+
+    def test_done_missed_and_skipped_are_told_apart(self):
+        rows = list(PlannedSession.objects.filter(owner=self.user).order_by("date"))
+        rows[0].status = "completed"
+        rows[0].save()
+        rows[1].status = "skipped"
+        rows[1].save()
+        rows[2].date = local_today() - timedelta(days=1)
+        rows[2].save()
+        path = {d["date"]: d for d in self._path()}
+        self.assertEqual(path[rows[0].date.isoformat()]["state"], "completed")
+        self.assertEqual(path[rows[1].date.isoformat()]["state"], "skipped")
+        self.assertEqual(path[rows[1].date.isoformat()]["height"], 0, "a skipped session did no work")
+        if rows[2].date >= self.plan.start_date - timedelta(days=(self.plan.start_date.weekday())):
+            self.assertEqual(path[rows[2].date.isoformat()]["state"], "missed")
+
+    def test_a_dropped_session_doesnt_speak_for_a_day_with_another_session(self):
+        first, second = PlannedSession.objects.filter(owner=self.user, week_index=2).order_by("date")[:2]
+        first.status, first.change_note = "skipped", "Dropped this week"
+        first.save()
+        second.date = first.date
+        second.save()
+        day = next(d for d in self._path() if d["date"] == first.date.isoformat())
+        self.assertEqual((day["title"], day["state"], day["session"]["id"]), (second.title, "upcoming", second.id))
+
+    def test_a_recording_on_a_rest_day_counts_as_real_training(self):
+        rest = next(d for d in self._path() if d["state"] == "rest")
+        day = date.fromisoformat(rest["date"])
+        activity = Activity.objects.create(owner=self.user, sport="swimming", name="Evening swim", source="manual", timer_seconds=1800, started_at=noon(day))
+        shown = next(d for d in self._path() if d["date"] == rest["date"])
+        self.assertEqual((shown["state"], shown["status_label"], shown["title"]), ("completed", "Recorded", "Evening swim"))
+        self.assertEqual((shown["activity_id"], shown["planned"], shown["duration"]), (activity.id, False, "30 min"))
+
+    def test_someone_elses_recording_never_appears(self):
+        other = make_user("not-me@example.com")
+        rest = next(d for d in self._path() if d["state"] == "rest")
+        Activity.objects.create(owner=other, sport="running", name="Theirs", source="manual", timer_seconds=1800, started_at=noon(date.fromisoformat(rest["date"])))
+        self.assertEqual(next(d for d in self._path() if d["date"] == rest["date"])["state"], "rest")
+
+    def test_no_plan_no_path(self):
+        client = client_for(make_user("empty-path@example.com"))
+        today_state = client.get("/api/today/").json()
+        self.assertEqual(today_state["path"], [])
+        self.assertIsNone(today_state["primary_goal"])
+        self.assertIsNone(today_state["insight"])
+
+
+class TodayInsightTests(TestCase):
+    def test_it_is_about_the_goal_and_short(self):
+        user = make_user("insight@example.com")
+        client = client_for(user)
+        Activity.objects.create(owner=user, sport="running", name="Run", started_at=days_ago(3), source="manual", timer_seconds=3600, distance_m=10000)
+        put_setup(client, SETUP_BODY)
+        client.post("/api/plan/")
+        state = client.get("/api/today/").json()
+        self.assertEqual(state["primary_goal"], {"label": "Run further", "sport": "running"})
+        self.assertEqual(state["insight"]["goal_label"], "Run further")
+        self.assertIn("Longest run", state["insight"]["text"])
+        self.assertLess(len(state["insight"]["text"].split()), 20)
 
 
 class ExistingDataTests(TestCase):
