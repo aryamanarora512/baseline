@@ -15,7 +15,9 @@ The code is the same in production. What changes is where it runs: a hosted serv
 
 ## Put the app on your iPhone (development)
 
-The Debug build on a real iPhone connects to `http://Aryamans-MacBook-Pro-8.local:8000`, the Mac's Bonjour name. That name comes from the `BASELINE_DEV_HOST` build setting; change it if you build on a different Mac (`scutil --get LocalHostName` prints it). The simulator still uses `http://localhost:8000`.
+The Debug build on a real iPhone connects to `http://Aryamans-MacBook-Pro-9.local:8000`, the Mac's Bonjour name. That name comes from the `BASELINE_DEV_HOST` build setting; `scutil --get LocalHostName` prints the current one. The simulator still uses `http://localhost:8000`.
+
+macOS renames the Mac (`-8` became `-9` in November 2026) when it sees another device using the same name on a network, and the iPhone then can't find it. To stop that, give the Mac a name of its own in **System Settings → General → Sharing → Local hostname → Edit**, then set `BASELINE_DEV_HOST` to match.
 
 **1. Serve the API to your network** (stop `runserver` first; this also serves `localhost`, so the simulator keeps working):
 
@@ -33,7 +35,7 @@ This runs the production server (gunicorn) with DEBUG **off**, so a stranger on 
 4. The first launch may fail with "Untrusted Developer". On the iPhone, open **Settings → General → VPN & Device Management**, tap your Apple ID, and choose **Trust**.
 5. When Baseline asks to find devices on your local network, tap **Allow**. Without it, the app can't reach the Mac. You can change it later in **Settings → Privacy & Security → Local Network**.
 
-**3. Same network.** The phone and Mac must be on the same network, and that network must let devices talk to each other. University and public Wi-Fi often blocks this ("client isolation"), and then the app reports that it can't reach the server. Instead, join the Mac to the iPhone's **Personal Hotspot**, which usually works, or use home Wi-Fi. To check from the phone, open Safari at `http://Aryamans-MacBook-Pro-8.local:8000/healthz`; it should show `{"status": "ok"}`.
+**3. Same network.** The phone and Mac must be on the same network, and that network must let devices talk to each other. University and public Wi-Fi often blocks this ("client isolation"), and then the app reports that it can't reach the server. Instead, join the Mac to the iPhone's **Personal Hotspot**, which usually works, or use home Wi-Fi. To check from the phone, open Safari at `http://Aryamans-MacBook-Pro-9.local:8000/healthz`; it should show `{"status": "ok"}`.
 
 **Limits of a free Apple ID:** the app stops opening after 7 days, so run it again from Xcode. TestFlight and the App Store need the paid Apple Developer Program.
 
