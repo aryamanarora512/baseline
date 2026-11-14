@@ -151,7 +151,7 @@ struct TrainingPathView: View {
         .buttonStyle(.plain)
         .scaleEffect(drawn ? 1 : 0.4)
         .opacity(drawn ? 1 : 0)
-        .animation(reduceMotion ? nil : .spring(duration: 0.5, bounce: 0.35).delay(0.1 + Double(order % 7) * 0.05), value: drawn)
+        .animation(reduceMotion ? nil : Motion.entrance.delay(0.1 + Double(order % 7) * 0.05), value: drawn)
         .position(point)
         .accessibilityLabel(day.dateLabel)
         .accessibilityValue([day.title, day.duration, day.statusLabel].compactMap { $0 }.joined(separator: ", "))
@@ -162,7 +162,7 @@ struct TrainingPathView: View {
             Text(day.letter)
             Text("\(day.number)").monospacedDigit()
         }
-        .font(day.isToday ? Typeface.caption.weight(.bold) : Typeface.caption)
+        .font(day.isToday ? Typeface.caption.weight(.semibold) : Typeface.caption)
         .foregroundStyle(day.isToday ? Color.ink : Color.inkFaint)
         .position(x: x, y: PathLayout.lineY + 26)
         .accessibilityHidden(true)

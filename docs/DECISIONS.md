@@ -4,6 +4,37 @@ Each entry records what we chose, why, and what would make us change it. Newest 
 
 ---
 
+### 059 · One design system, motion that answers actions, and a lamp for the coach
+**Chose (athlete's request, 13 Nov 2026):** a pass over every screen against the [avoid-ai-design](https://github.com/funboy322/avoid-ai-design) checklist. The rules are written down in `docs/DESIGN.md`.
+- **Today:**
+  - "Your day." became a line that fits the day, such as "Tempo ride today. You've got this, Aryaman." It changes to a different set of lines once the session is done.
+  - The date is in sentence case.
+  - Today's session no longer sits in an icon-in-a-square chip.
+- **The coach** is a warm glass lamp instead of a spinning globe. It moves only when something is happening: it brightens when pressed, breathes while working, and follows your voice while listening.
+- **Mark done** closes into a circle while saving, then draws a tick. Only after that does the screen move on. On Today the tick stays, and tapping it offers "Mark as not done".
+- **Workout callouts** close on a tap anywhere else, and taps on another block still go to that block.
+- **Shared fixes:**
+  - Labels are in sentence case without letter spacing.
+  - Bold is replaced by semibold, and there's no italic anywhere.
+  - One page margin (20) and one card radius (12).
+  - Cards have no outline. Alerts have no colored stripe; plan rows have sport dots instead of stripes.
+  - Springs no longer overshoot.
+  - Chart labels use Inter instead of the system font.
+  - The sparkles icon is gone.
+- **Cues** lost their reassurance clauses, such as "Walk breaks are fine." Saved sessions keep the old words, so the server reads them as the new ones (`CUE_WORDING`) instead of rewriting stored plans.
+
+**Why:**
+- The athlete asked for tighter details: padding, consistent weights, a lively greeting, a calmer coach button, and feedback that shows an action worked.
+- The checklist names the same tells this app had: tracked all-caps eyebrows, icon chips, colored stripes, bouncy springs, two page margins, and sparkles for AI.
+- Inter, the night sky, cream, and coral stay. They were the athlete's choices, and the checklist says a chosen design is the contract.
+
+**Revisit:**
+- Pace targets for runs, so run callouts can show numbers the way rides do.
+- Whether the coach's line on Today should also change after Mark done.
+- A second typeface for the greeting, if Inter alone feels flat at that size.
+
+---
+
 ### 058 · The coach answers like a training partner, and code writes the words
 **Chose (athlete's testing, 8 Nov 2026):** the coach now handles seven kinds of question beyond changing the week:
 - "I played soccer, should I still train?"

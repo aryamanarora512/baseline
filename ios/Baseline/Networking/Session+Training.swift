@@ -223,11 +223,13 @@ extension Session {
         try await authorized { try await api.get("/api/plan/", query: start.map { ["start": $0] } ?? [:]) }
     }
 
-    func setPlanSession(id: Int, status: String) async throws -> PlanSession {
+    /// With `announce` off, the caller tells other screens itself once its own feedback has
+    /// played, such as the tick after "Mark done".
+    func setPlanSession(id: Int, status: String, announce: Bool = true) async throws -> PlanSession {
         let updated: PlanSession = try await authorized {
             try await api.send("POST", "/api/plan/sessions/\(id)/status/", body: PlanSessionStatus(status: status))
         }
-        trainingDataChanged()
+        if announce { trainingDataChanged() }
         return updated
     }
 

@@ -95,6 +95,8 @@ enum Typeface {
     static let label = Font.custom(family, size: 14, relativeTo: .callout).weight(.semibold)
     static let caption = Font.custom(family, size: 12, relativeTo: .caption)
     static let axis = Font.custom(family, size: 12, relativeTo: .caption)
+    /// Tiny labels inside dense charts, such as weekday letters. Never for sentences.
+    static let small = Font.custom(family, size: 11, relativeTo: .caption2).weight(.medium)
     /// Tab bar labels.
     static let tab = Font.custom(family, size: 12, relativeTo: .caption2).weight(.medium)
 
@@ -142,13 +144,30 @@ enum Spacing {
     static let xl: CGFloat = 24
     static let xxl: CGFloat = 32
     static let xxxl: CGFloat = 48
+    /// The left and right margin of every screen.
+    static let page: CGFloat = 20
 }
 
+/// Radius by role: form controls are nearly square, surfaces that hold content are softer,
+/// and things that float (the tab bar, the coach, small pill actions) are fully round.
 enum Metrics {
+    /// Buttons, fields, and chips.
     static let radius: CGFloat = 4
-    static let cardRadius: CGFloat = 6
+    /// Cards, callouts, and anything else that holds content.
+    static let cardRadius: CGFloat = 12
     /// Minimum touch target height.
     static let touch: CGFloat = 48
+}
+
+/// One motion language. Nothing overshoots, and motion answers something the person did
+/// (a tap, a save, a reply arriving), except the first draw of a screen.
+enum Motion {
+    /// Selection and small state changes.
+    static let quick = Animation.snappy(duration: 0.18)
+    /// Things appearing, moving, or changing size.
+    static let standard = Animation.smooth(duration: 0.35)
+    /// A screen's first draw: lines and blocks rising into place.
+    static let entrance = Animation.smooth(duration: 0.55)
 }
 
 // MARK: - Buttons

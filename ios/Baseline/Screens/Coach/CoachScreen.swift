@@ -38,26 +38,27 @@ struct CoachScreen: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private static let background = Color(hex: 0x1B2730)
-    private static let sphereSize: CGFloat = 268
+    private static let lampSize: CGFloat = 176
 
-    private var mood: CoachSphere.Mood {
+    private var mood: CoachLamp.Mood {
         if voice.isListening { return .listening }
         if thinking || voice.phase == .finishing { return .thinking }
         return .idle
     }
 
-    /// The sphere steps back once there's something to read.
-    private var sphereScale: CGFloat { exchange == nil && opening == nil ? 1 : 0.3 }
+    /// The lamp steps back once there's something to read.
+    private var lampScale: CGFloat { exchange == nil && opening == nil ? 1 : 0.3 }
 
     var body: some View {
         VStack(spacing: 0) {
             header
             ScrollView {
                 VStack(spacing: Spacing.l) {
-                    CoachSphere(mood: mood, level: voice.level, size: Self.sphereSize)
-                        .scaleEffect(sphereScale)
-                        .frame(width: Self.sphereSize * sphereScale, height: Self.sphereSize * sphereScale)
-                        .padding(.top, exchange == nil && opening == nil ? Spacing.xxl : 0)
+                    CoachLamp(mood: mood, level: voice.level, size: Self.lampSize)
+                        .scaleEffect(lampScale)
+                        .frame(width: Self.lampSize * lampScale, height: Self.lampSize * lampScale)
+                        .padding(.top, exchange == nil && opening == nil ? Spacing.xxxl + Spacing.m : Spacing.m)
+                        .padding(.bottom, exchange == nil && opening == nil ? Spacing.l : 0)
                     if let exchange {
                         conversation(exchange)
                     } else if let opening {
@@ -66,7 +67,7 @@ struct CoachScreen: View {
                         welcome
                     }
                 }
-                .padding(.horizontal, Spacing.l)
+                .padding(.horizontal, Spacing.page)
                 .padding(.bottom, Spacing.l)
                 .frame(maxWidth: .infinity)
             }
@@ -101,7 +102,7 @@ struct CoachScreen: View {
 
     private var header: some View {
         HStack {
-            Text("BASELINE / COACH").font(Typeface.caption).tracking(1.4).foregroundStyle(.inkMuted)
+            Text("Coach").font(Typeface.headline)
                 .accessibilityAddTraits(.isHeader)
             Spacer()
             Button {
@@ -119,7 +120,7 @@ struct CoachScreen: View {
             .buttonStyle(.plain)
             .accessibilityLabel("Close")
         }
-        .padding(.leading, Spacing.l)
+        .padding(.leading, Spacing.page)
         .padding(.trailing, Spacing.s)
         .padding(.top, Spacing.xs)
     }
@@ -137,7 +138,8 @@ struct CoachScreen: View {
     private var welcome: some View {
         VStack(spacing: Spacing.m) {
             Text(voice.isListening ? "Listening…" : "What can I help with?").font(Typeface.title2).accessibilityAddTraits(.isHeader)
-            Text("Your training, your schedule, your goals.").font(Typeface.callout).foregroundStyle(.inkMuted)
+            Text("Ask about a session, move a day, or check how you're doing.").font(Typeface.callout).foregroundStyle(.inkMuted)
+                .multilineTextAlignment(.center)
             if let status, status.modelAvailable == false {
                 Text("The local model isn't reachable, so I'm using Baseline's rules. I can still change your schedule.")
                     .font(Typeface.caption).foregroundStyle(.inkMuted).multilineTextAlignment(.center)
@@ -251,7 +253,7 @@ struct CoachScreen: View {
             .frame(minHeight: 54)
             .overlay(RoundedRectangle(cornerRadius: 27).stroke(Color.white.opacity(0.28), lineWidth: 1))
         }
-        .padding(.horizontal, Spacing.l)
+        .padding(.horizontal, Spacing.page)
         .padding(.top, Spacing.s)
         .padding(.bottom, Spacing.s)
         .sensoryFeedback(.impact(weight: .light), trigger: voice.isListening)
@@ -279,14 +281,14 @@ struct CoachScreen: View {
         text = ""
         problem = nil
         speaker.stop()
-        withAnimation(reduceMotion ? nil : .spring(duration: 0.55, bounce: 0.18)) {
+        withAnimation(reduceMotion ? nil : Motion.standard) {
             exchange = Exchange(asked: trimmed, reply: nil)
             thinking = true
         }
         Task {
             do {
                 let reply = try await session.sendToCoach(trimmed, context: opening?.text)
-                withAnimation(reduceMotion ? nil : .smooth(duration: 0.4)) {
+                withAnimation(reduceMotion ? nil : Motion.standard) {
                     exchange?.reply = reply
                     thinking = false
                 }
@@ -301,25 +303,26 @@ struct CoachScreen: View {
     }
 }
 
-/// The small sphere beside the tab bar: the coach, on every screen.
+/// The lamp beside the tab bar: the coach, on every screen. It brightens under your finger.
 struct CoachOrbButton: View {
     @Environment(CoachPresenter.self) private var coach
 
     var body: some View {
-        Button { coach.open() } label: {
-            CoachSphere(size: 44, compact: true)
-                .frame(width: 66, height: 66)
-                .background {
-                    Circle().fill(.ultraThinMaterial)
-                    Circle().fill(Color(hex: 0x16303F).opacity(0.92))
-                }
-                .overlay(Circle().stroke(Color.white.opacity(0.14), lineWidth: 1))
-                .shadow(color: .black.opacity(0.25), radius: 12, y: 4)
-                .contentShape(.circle)
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("Coach")
-        .accessibilityHint("Say or type what's different this week")
+        Button { coach.open() } label: { EmptyView() }
+            .buttonStyle(LampButtonStyle())
+            .accessibilityLabel("Coach")
+            .accessibilityHint("Say or type what's different this week")
+    }
+}
+
+private struct LampButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        CoachLamp(size: 52, isPressed: configuration.isPressed)
+            .scaleEffect(configuration.isPressed ? 0.94 : 1)
+            .animation(Motion.quick, value: configuration.isPressed)
+            .frame(width: 66, height: 66)
+            .contentShape(.circle)
+            .sensoryFeedback(.impact(weight: .light), trigger: configuration.isPressed) { _, pressed in pressed }
     }
 }
 
@@ -331,16 +334,19 @@ struct CoachInsightRow: View {
     var body: some View {
         Button { coach.open(from: insight) } label: {
             HStack(alignment: .center, spacing: Spacing.m) {
-                VStack(alignment: .leading, spacing: 3) {
-                    Text("YOUR COACH").font(Typeface.caption).tracking(1.2).foregroundStyle(.inkMuted)
+                VStack(alignment: .leading, spacing: Spacing.xs) {
+                    HStack(spacing: Spacing.s) {
+                        CoachLampDot(size: 9)
+                        Text("Coach").font(Typeface.label).foregroundStyle(.inkMuted)
+                    }
                     Text(insight.text).font(Typeface.callout).fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.inkFaint).accessibilityHidden(true)
             }
-            .padding(.horizontal, Spacing.m + 2)
+            .padding(.horizontal, Spacing.l)
             .padding(.vertical, Spacing.m)
-            .background(Color.white.opacity(0.065), in: .rect(cornerRadius: 14))
+            .background(.surface, in: .rect(cornerRadius: Metrics.cardRadius))
             .contentShape(.rect)
         }
         .buttonStyle(.plain)

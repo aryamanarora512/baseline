@@ -248,8 +248,24 @@ def _power_label(power: list[float] | None, ftp: int | None) -> str | None:
     return f"{round(power[0] * ftp)}–{round(power[1] * ftp)} W" if power and ftp else None
 
 
+# Sessions keep a copy of their structure, so a saved plan still holds the cue wording of the
+# day it was built. These read older wordings as the current, shorter ones (13 Nov 2026) without
+# rewriting what was saved. Deleting an entry shows the saved words again.
+CUE_WORDING = {
+    "Easy. You could hold a conversation. Walk breaks are fine.": plan_templates.TALK,
+    "Slower than feels natural. Walk whenever you like.": "Slower than feels natural.",
+    "4–6 relaxed 20-second pick-ups, walking back between. Quick, not sprinting.": "4–6 relaxed 20-second pick-ups. Quick, not sprinting.",
+    "Steady and strong. Talking takes effort, but you're in control.": "Steady and strong. Talking takes effort.",
+    "Hard but even: a pace you could hold for about 4 minutes and no longer.": "A pace you could hold for about 4 minutes.",
+    "Very light pressure. You should finish fresher than you started.": "Very light pressure. Finish fresher than you started.",
+    "Just below threshold: hard, steady, and sustainable.": "Just below threshold. Hard but sustainable.",
+    "Hard but even: you could hold it for about 4 minutes and no longer.": "As hard as you could hold for about 4 minutes.",
+    "30 seconds hard, 15 seconds easy, repeated for the whole set.": "30 seconds hard, 15 seconds easy, repeated.",
+}
+
+
 def _segments(structure: dict, facts: Facts) -> list[dict]:
-    return [{"label": s["label"], "minutes": s["minutes"], "effort": s["effort"], "cue": s["cue"],
+    return [{"label": s["label"], "minutes": s["minutes"], "effort": s["effort"], "cue": CUE_WORDING.get(s["cue"], s["cue"]),
              "target": _power_label(s.get("power"), facts.ftp)} for s in structure.get("segments", [])]
 
 
@@ -490,7 +506,7 @@ def goal_insight(user, settings, today: date) -> dict | None:
 def today_sessions(user, settings, today: date) -> dict:
     """Today's sessions, what's next, and how this week is going."""
     plan = active_plan(user)
-    date_label = f"{planner.WEEKDAYS[today.weekday()]}, {today:%b} {today.day}".upper()
+    date_label = f"{planner.WEEKDAYS[today.weekday()]}, {today:%B} {today.day}"
     if plan is None:
         return {"status": "no_plan", "date_label": date_label, "mode": "night", "sessions": [], "upcoming": [], "week": None,
                 "block": None, "path": [], "primary_goal": None}
@@ -532,13 +548,13 @@ def goals_payload(user, settings, today: date) -> dict:
     out = []
     for goal in goals:
         out.append({"sport": goal.sport, "role": goal.role, "kind": goal.kind, "goal_label": goal_label(goal),
-                    "role_label": f"{goal.get_role_display().upper()} · {_SPORT_LABELS[goal.sport]}",
+                    "role_label": f"{goal.get_role_display()} · {_SPORT_LABELS[goal.sport]}",
                     **_goal_measure(user, settings, today, goal, activities, recorded)})
     return {"status": "ready", "goals": out, "block": block_payload(user, settings, today, plan) if plan else None,
             "calculation_version": goal_progress.CALCULATION_VERSION}
 
 
-_SPORT_LABELS = {"running": "RUNNING", "cycling": "CYCLING", "strength": "WEIGHTLIFTING"}
+_SPORT_LABELS = {"running": "Running", "cycling": "Cycling", "strength": "Weightlifting"}
 
 
 def _goal_measure(user, settings, today, goal, activities, recorded) -> dict:

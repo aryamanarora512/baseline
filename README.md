@@ -39,7 +39,7 @@ The plan and architecture are in [docs/BASELINE_2.md](docs/BASELINE_2.md).
 | Garmin / Wahoo automatic sync | Unavailable: both require developer approval we don't have |
 | Deployment: Docker image, gunicorn, HTTPS settings, health check | Ready and checked locally; **not deployed** (runs only on the development Mac) |
 
-Docs: [Baseline 2.0 plan](docs/BASELINE_2.md) · [coach knowledge](docs/COACH_KNOWLEDGE.md) · [original product brief](docs/PRODUCT.md) · [metric definitions](docs/METRICS.md) · [next-workout engine](docs/NEXT_WORKOUT_ENGINE.md) · [roadmap](docs/ROADMAP.md) · [iPhone and deployment](docs/DEPLOYMENT.md) · [decision log](docs/DECISIONS.md)
+Docs: [Baseline 2.0 plan](docs/BASELINE_2.md) · [coach knowledge](docs/COACH_KNOWLEDGE.md) · [design rules](docs/DESIGN.md) · [original product brief](docs/PRODUCT.md) · [metric definitions](docs/METRICS.md) · [next-workout engine](docs/NEXT_WORKOUT_ENGINE.md) · [roadmap](docs/ROADMAP.md) · [iPhone and deployment](docs/DEPLOYMENT.md) · [decision log](docs/DECISIONS.md)
 
 ## Architecture
 
@@ -202,7 +202,7 @@ cd backend && .venv/bin/python manage.py test
 xcodebuild test -project ios/Baseline.xcodeproj -scheme Baseline -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
 ```
 
-83 tests pin the app–server contract (including decoding responses recorded from the real API in `BaselineTests/Fixtures`), plus measurement validation, unit conversion, "Not sure" handling, per-account files, backup exclusion, and the dial's snapping and set suggestions.
+87 tests pin the app–server contract (including decoding responses recorded from the real API in `BaselineTests/Fixtures`), plus measurement validation, unit conversion, "Not sure" handling, per-account files, backup exclusion, the dial's snapping and set suggestions, and Today's greeting fitting the day.
 
 CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs the backend suite against PostgreSQL 16 and the iOS tests on a macOS runner on every push.
 

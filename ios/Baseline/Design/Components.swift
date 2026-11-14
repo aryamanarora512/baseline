@@ -4,23 +4,23 @@ import SwiftUI
 struct Wordmark: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
-            Text("Baseline").font(Typeface.title2).tracking(0.4)
-            Text("PROTOTYPE").font(Typeface.caption).tracking(1).foregroundStyle(.inkMuted)
+            Text("Baseline").font(Typeface.title2)
+            Text("Prototype").font(Typeface.caption).foregroundStyle(.inkMuted)
         }
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Baseline, prototype")
     }
 }
 
-/// Small uppercase section label.
+/// A short section label, in sentence case. Use one only when it says something the
+/// content under it doesn't.
 struct Eyebrow: View {
     let text: String
     init(_ text: String) { self.text = text }
 
     var body: some View {
-        Text(text.uppercased())
-            .font(Typeface.callout)
-            .tracking(1.2)
+        Text(text)
+            .font(Typeface.label)
             .foregroundStyle(.inkMuted)
             .accessibilityAddTraits(.isHeader)
     }
@@ -84,16 +84,18 @@ struct FormAlert: View {
 
     var body: some View {
         if let message, !message.isEmpty {
-            HStack(spacing: 0) {
-                Rectangle().fill(tone == .error ? Color.danger : Color.info).frame(width: 3)
+            HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
+                Image(systemName: tone == .error ? "exclamationmark.circle.fill" : "info.circle.fill")
+                    .foregroundStyle(tone == .error ? Color.danger : Color.info)
+                    .accessibilityHidden(true)
                 Text(message)
                     .font(Typeface.callout)
-                    .padding(.horizontal, Spacing.l)
-                    .padding(.vertical, Spacing.m)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            .background(.surface)
+            .padding(.horizontal, Spacing.l)
+            .padding(.vertical, Spacing.m)
+            .background(.surface, in: .rect(cornerRadius: Metrics.cardRadius))
             .accessibilityElement(children: .combine)
             .onAppear { AccessibilityNotification.Announcement(message).post() }
             .onChange(of: message) { _, new in AccessibilityNotification.Announcement(new).post() }
@@ -177,13 +179,13 @@ struct EmptyStateCard<Actions: View>: View {
 }
 
 extension View {
-    /// Translucent card: the style of the selected-week panel.
+    /// Translucent card: the style of the selected-week panel. The fill sets it apart from
+    /// the sky, so it needs no outline.
     func card(padding: CGFloat = Spacing.xl) -> some View {
         self
             .padding(padding)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(.surface, in: .rect(cornerRadius: Metrics.cardRadius))
-            .overlay(RoundedRectangle(cornerRadius: Metrics.cardRadius).stroke(.cardBorder, lineWidth: 1))
     }
 }
 

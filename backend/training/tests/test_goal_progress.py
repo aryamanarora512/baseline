@@ -155,7 +155,7 @@ class GoalsApiTests(TestCase):
         payload = self.client.get("/api/progress/goals/").json()
         self.assertEqual(payload["status"], "ready")
         self.assertEqual([g["role"] for g in payload["goals"]], ["primary", "secondary"])
-        self.assertEqual(payload["goals"][0]["role_label"], "PRIMARY GOAL · RUNNING")
+        self.assertEqual(payload["goals"][0]["role_label"], "Primary goal · Running")
         self.assertEqual(payload["block"]["of"], len(payload["block"]["weeks"]))
         self.assertTrue(any(w["current"] for w in payload["block"]["weeks"]))
 

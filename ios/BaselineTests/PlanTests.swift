@@ -139,7 +139,7 @@ struct PlanTests {
     @Test func todayDecodes() throws {
         let today = try APIClient.decoder.decode(TodayState.self, from: fixture("today"))
         #expect(today.status == "ready")
-        #expect(today.dateLabel == today.dateLabel.uppercased())
+        #expect(today.dateLabel == "Saturday, November 7")  // sentence case, not a shouted eyebrow
         #expect(["day", "night"].contains(today.mode))
         #expect(today.sessions.count + today.upcoming.count > 0)
         #expect(today.primaryGoal?.label == "Run faster")
@@ -157,6 +157,40 @@ struct PlanTests {
     @MainActor @Test func onlyHardBlocksAreCoral() {
         #expect(WorkoutShape.color(effort: 4) == Color.chartLine)
         #expect(WorkoutShape.color(effort: 2) != Color.chartLine)
+    }
+
+    @Test func aRestDayIsGreetedAsARestDay() throws {
+        let today = try APIClient.decoder.decode(TodayState.self, from: fixture("today"))
+        #expect(today.sessions.isEmpty)
+        let lines = TodayGreeting.candidates(for: today)
+        #expect(lines.allSatisfy { !$0.contains("crush") && !$0.contains("Done for today") })
+        #expect(lines.map { TodayGreeting.fill($0, name: "Sam") }.contains(TodayGreeting.line(for: today, name: "Sam")))
+    }
+
+    @Test func theGreetingHoldsStillThroughTheDay() throws {
+        let today = try APIClient.decoder.decode(TodayState.self, from: fixture("today"))
+        #expect(TodayGreeting.line(for: today, name: "Sam") == TodayGreeting.line(for: today, name: "Sam"))
+    }
+
+    @Test func markingDoneMovesTheGreetingOn() throws {
+        var today = try APIClient.decoder.decode(TodayState.self, from: fixture("today"))
+        var session = try #require(today.upcoming.first)
+        session.state = "today"
+        session.intensity = "hard"
+        today.sessions = [session]
+        #expect(TodayGreeting.candidates(for: today).contains("You're going to crush it today{, name}."))
+        today.sessions[0].state = "completed"
+        let done = TodayGreeting.candidates(for: today)
+        #expect(done.contains("Done for today. Nice work{, name}."))
+        #expect(!done.contains("You're going to crush it today{, name}."))
+    }
+
+    @Test func theGreetingReadsWithOrWithoutAName() {
+        #expect(TodayGreeting.fill("Good work today{, name}. Rest up.", name: "Sam") == "Good work today, Sam. Rest up.")
+        #expect(TodayGreeting.fill("Good work today{, name}. Rest up.", name: nil) == "Good work today. Rest up.")
+        #expect(TodayGreeting.firstName("Sam Rivers") == "Sam")
+        #expect(TodayGreeting.firstName("") == nil)
+        #expect(TodayGreeting.firstName(nil) == nil)
     }
 }
 

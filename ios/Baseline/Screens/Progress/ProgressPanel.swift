@@ -120,7 +120,7 @@ struct ProgressPanel: View {
             HStack {
                 Text("Review this week").font(Typeface.headline)
                 Spacer()
-                Text("NOT AVAILABLE YET").font(Typeface.caption).tracking(0.8).foregroundStyle(.inkMuted)
+                Text("Not available yet").font(Typeface.caption).foregroundStyle(.inkMuted)
             }
             Text("Up to three observations about your week, each linked to its sessions, once check-ins exist.")
                 .font(Typeface.callout).foregroundStyle(.inkMuted).fixedSize(horizontal: false, vertical: true)
@@ -546,7 +546,7 @@ private struct SelectedWeekCard: View {
             HStack(alignment: .firstTextBaseline) {
                 Text(week.period).font(Typeface.headline)
                 if week.inProgress {
-                    Text("IN PROGRESS").font(Typeface.caption).tracking(1).foregroundStyle(.inkMuted)
+                    Text("In progress").font(Typeface.caption).foregroundStyle(.inkMuted)
                 }
                 Spacer()
                 Text(week.display).monospacedDigit()

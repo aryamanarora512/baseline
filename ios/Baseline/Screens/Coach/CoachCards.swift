@@ -97,7 +97,7 @@ private struct CoachGoalRow: View {
     var body: some View {
         HStack(alignment: .center, spacing: Spacing.m) {
             VStack(alignment: .leading, spacing: 3) {
-                Text(goal.label.uppercased()).font(Typeface.caption).tracking(1).foregroundStyle(.inkFaint)
+                Text(goal.label).font(Typeface.label).foregroundStyle(.inkMuted)
                 Text(goal.measure.replacingOccurrences(of: " · ", with: ", ")).font(Typeface.callout).foregroundStyle(.inkMuted)
                     .fixedSize(horizontal: false, vertical: true)
                 HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {

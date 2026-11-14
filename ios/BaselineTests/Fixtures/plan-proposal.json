@@ -26,7 +26,7 @@
       "label": "Steady",
       "minutes": 25,
       "effort": 2,
-      "cue": "Easy. You could hold a conversation. Walk breaks are fine.",
+      "cue": "Easy. You could hold a conversation.",
       "target": null
      },
      {
@@ -39,7 +39,7 @@
     ],
     "exercises": [],
     "cue": null,
-    "headline": "Easy. You could hold a conversation. Walk breaks are fine."
+    "headline": "Easy. You could hold a conversation."
    }
   },
   {

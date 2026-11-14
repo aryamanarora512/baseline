@@ -135,12 +135,12 @@ def _with_ladder(ladder: tuple[Rung, ...], **parts) -> tuple[Callable[[int, int 
 def _steady_run(minutes: int, step: int | None = None) -> list[Segment]:
     cool = 3 if minutes < 30 else 5
     return [Segment("Warm-up", 5, 1, "Walk, then jog gently."),
-            Segment("Steady", minutes - 5 - cool, 2, f"{TALK} Walk breaks are fine."),
+            Segment("Steady", minutes - 5 - cool, 2, TALK),
             Segment("Cool-down", cool, 1, "Slow to a walk.")]
 
 
 def _recovery_run(minutes: int, step: int | None = None) -> list[Segment]:
-    return [Segment("Easy jog", minutes - 3, 1, "Slower than feels natural. Walk whenever you like."),
+    return [Segment("Easy jog", minutes - 3, 1, "Slower than feels natural."),
             Segment("Walk", 3, 1, "Walk to finish.")]
 
 
@@ -153,7 +153,7 @@ def _walk_run(minutes: int, step: int | None = None) -> list[Segment]:
 def _strides_run(minutes: int, step: int | None = None) -> list[Segment]:
     return [Segment("Warm-up", 5, 1, "Walk, then jog gently."),
             Segment("Steady", minutes - 15, 2, TALK),
-            Segment("Strides", 5, 3, "4–6 relaxed 20-second pick-ups, walking back between. Quick, not sprinting."),
+            Segment("Strides", 5, 3, "4–6 relaxed 20-second pick-ups. Quick, not sprinting."),
             Segment("Cool-down", 5, 1, "Slow to a walk.")]
 
 
@@ -164,7 +164,7 @@ RUN_RECOVER = Segment("Recover", 0, 1, "Walk or jog until your breathing settles
 
 _run_tempo, TEMPO_RUN_LADDER = _with_ladder(
     tuple(Rung(1, m, 0) for m in (15, 20, 25, 30, 35, 40)), warm=RUN_WARM, cool=RUN_COOL, steady=RUN_STEADY, off=None,
-    on=Segment("Tempo", 0, 3, "Steady and strong. Talking takes effort, but you're in control."))
+    on=Segment("Tempo", 0, 3, "Steady and strong. Talking takes effort."))
 _run_threshold, THRESHOLD_RUN_LADDER = _with_ladder(
     (Rung(2, 8, 3), Rung(2, 9, 3), Rung(2, 10, 3), Rung(3, 8, 3), Rung(3, 10, 3), Rung(4, 8, 3), Rung(3, 12, 3), Rung(4, 10, 3)),
     warm=RUN_WARM, cool=RUN_COOL, steady=RUN_STEADY, off=replace(RUN_RECOVER, cue="Jog easily."),
@@ -175,7 +175,7 @@ _run_intervals, INTERVAL_RUN_LADDER = _with_ladder(
 _run_four_by_four, FOUR_BY_FOUR_RUN_LADDER = _with_ladder(
     (Rung(2, 4, 3), Rung(3, 4, 3), Rung(4, 4, 3)), warm=RUN_WARM, cool=RUN_COOL, steady=RUN_STEADY,
     off=replace(RUN_RECOVER, cue="Jog easily, keep moving."),
-    on=Segment("Hard", 0, 5, "Hard but even: a pace you could hold for about 4 minutes and no longer."))
+    on=Segment("Hard", 0, 5, "A pace you could hold for about 4 minutes."))
 _run_maintain, MAINTAIN_RUN_LADDER = _with_ladder(
     (Rung(2, 5, 3), Rung(3, 5, 3), Rung(3, 6, 3), Rung(4, 5, 3)), warm=RUN_WARM, cool=RUN_COOL, steady=RUN_STEADY,
     off=replace(RUN_RECOVER, cue="Jog easily."), on=Segment("Tempo", 0, 3, "Steady and strong. Talking takes effort."))
@@ -191,7 +191,7 @@ def _steady_ride(minutes: int, step: int | None = None) -> list[Segment]:
 
 
 def _recovery_ride(minutes: int, step: int | None = None) -> list[Segment]:
-    return [Segment("Easy spin", minutes, 1, "Very light pressure. You should finish fresher than you started.", SPIN)]
+    return [Segment("Easy spin", minutes, 1, "Very light pressure. Finish fresher than you started.", SPIN)]
 
 
 RIDE_WARM = Segment("Warm-up", 10, 1, "Spin lightly.", SPIN)
@@ -206,7 +206,7 @@ _ride_tempo, TEMPO_RIDE_LADDER = _with_ladder(
 _ride_sweet_spot, SWEET_SPOT_LADDER = _with_ladder(
     (Rung(2, 8, 4), Rung(2, 10, 5), Rung(3, 10, 5), Rung(2, 20, 5), Rung(3, 15, 5), Rung(3, 20, 5)),
     warm=RIDE_WARM, cool=RIDE_COOL, steady=RIDE_STEADY, off=RIDE_RECOVER,
-    on=Segment("Sweet spot", 0, 4, "Just below threshold: hard, steady, and sustainable.", SWEET_SPOT))
+    on=Segment("Sweet spot", 0, 4, "Just below threshold. Hard but sustainable.", SWEET_SPOT))
 _ride_threshold, THRESHOLD_RIDE_LADDER = _with_ladder(
     (Rung(2, 8, 4), Rung(2, 10, 5), Rung(3, 10, 5), Rung(3, 12, 5), Rung(3, 15, 5)),
     warm=RIDE_WARM, cool=RIDE_COOL, steady=RIDE_STEADY, off=RIDE_RECOVER,
@@ -215,12 +215,12 @@ _ride_four_by_four, FOUR_BY_FOUR_RIDE_LADDER = _with_ladder(
     (Rung(3, 4, 3), Rung(4, 4, 3), Rung(5, 4, 3), Rung(6, 4, 3)),
     warm=replace(RIDE_WARM, minutes=15, cue="Spin lightly, then a few short pick-ups."), cool=RIDE_COOL, steady=RIDE_STEADY,
     off=replace(RIDE_RECOVER, cue="Spin very easily."),
-    on=Segment("Hard", 0, 5, "Hard but even: you could hold it for about 4 minutes and no longer.", VO2))
+    on=Segment("Hard", 0, 5, "As hard as you could hold for about 4 minutes.", VO2))
 _ride_thirty_fifteen, THIRTY_FIFTEEN_LADDER = _with_ladder(
     (Rung(2, 6, 4), Rung(2, 8, 4), Rung(3, 8, 4), Rung(3, 10, 4)),
     warm=replace(RIDE_WARM, minutes=15, cue="Spin lightly, then a few short pick-ups."), cool=RIDE_COOL, steady=RIDE_STEADY,
     off=replace(RIDE_RECOVER, cue="Spin very easily between sets."),
-    on=Segment("30/15 set", 0, 5, "30 seconds hard, 15 seconds easy, repeated for the whole set."))
+    on=Segment("30/15 set", 0, 5, "30 seconds hard, 15 seconds easy, repeated."))
 _ride_maintain, MAINTAIN_RIDE_LADDER = _with_ladder(
     (Rung(2, 8, 4), Rung(2, 10, 5), Rung(3, 8, 4), Rung(3, 10, 5)),
     warm=RIDE_WARM, cool=RIDE_COOL, steady=RIDE_STEADY, off=RIDE_RECOVER,
