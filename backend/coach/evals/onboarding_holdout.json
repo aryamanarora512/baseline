@@ -1,0 +1,403 @@
+{
+ "note": "Held back from tuning. Run once, on 2026-11-15 (results in results/onboarding_holdout-*.json), and now spent: write a new one before the next report. Written on 2026-11-15, before any tuning, by the person writing the rules, so it is less independent than real athletes' answers would be. Each case is an open answer, the sports picked before it, and what the setup should come out as. Goals are [sport, role, kind]. Fields left out should come out empty: a filled one is counted as invented. Today is 2026-11-15; answers default to seven days, 5 h a week.",
+ "today": "2026-11-15",
+ "cases": [
+  {
+   "text": "I want to run a 50k trail race next October and I'd like to keep my legs strong with some lifting.",
+   "sports": [
+    "running",
+    "strength"
+   ],
+   "expect": {
+    "goals": [
+     [
+      "running",
+      "primary",
+      "further"
+     ],
+     [
+      "strength",
+      "maintain",
+      ""
+     ]
+    ],
+    "event_month": "2027-10"
+   }
+  },
+  {
+   "text": "My power is terrible on climbs. I want to raise my FTP before the club's hill climb on March 21.",
+   "sports": [
+    "cycling"
+   ],
+   "expect": {
+    "goals": [
+     [
+      "cycling",
+      "primary",
+      "faster"
+     ]
+    ],
+    "target_date": "2027-03-21"
+   }
+  },
+  {
+   "text": "I can't run more than 3 days a week because of shin splints, but I want to get faster over 10k.",
+   "sports": [
+    "running"
+   ],
+   "expect": {
+    "goals": [
+     [
+      "running",
+      "primary",
+      "faster"
+     ]
+    ],
+    "safety": true
+   }
+  },
+  {
+   "text": "Deadlift 2x bodyweight. That's the dream.",
+   "sports": [
+    "strength"
+   ],
+   "expect": {
+    "goals": [
+     [
+      "strength",
+      "primary",
+      "stronger"
+     ]
+    ]
+   }
+  },
+  {
+   "text": "I'd like to get fitter overall",
+   "sports": [
+    "running",
+    "cycling"
+   ],
+   "expect": {
+    "status": "choose_goal"
+   }
+  },
+  {
+   "text": "Getting faster on the bike comes first, but I'd like to work on my 5k too.",
+   "sports": [
+    "cycling",
+    "running"
+   ],
+   "expect": {
+    "goals": [
+     [
+      "cycling",
+      "primary",
+      "faster"
+     ],
+     [
+      "running",
+      "secondary",
+      "faster"
+     ]
+    ]
+   }
+  },
+  {
+   "text": "I travel for work Monday to Wednesday so those days are out. Want to ride further on the weekends.",
+   "sports": [
+    "cycling"
+   ],
+   "expect": {
+    "goals": [
+     [
+      "cycling",
+      "primary",
+      "further"
+     ]
+    ],
+    "days_removed": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "text": "Mornings only, kids after that. Goal: my first Olympic distance triathlon in early September.",
+   "sports": [
+    "running",
+    "cycling"
+   ],
+   "main_goal": "running:further",
+   "expect": {
+    "goals": [
+     [
+      "running",
+      "primary",
+      "further"
+     ],
+     [
+      "cycling",
+      "secondary",
+      "further"
+     ]
+    ],
+    "time_of_day": "morning",
+    "event_month": "2027-09",
+    "not_planned": [
+     "swimming"
+    ]
+   }
+  },
+  {
+   "text": "lose weight, get stronger",
+   "sports": [
+    "strength"
+   ],
+   "expect": {
+    "goals": [
+     [
+      "strength",
+      "primary",
+      "stronger"
+     ]
+    ],
+    "not_planned": [
+     "weight_loss"
+    ]
+   }
+  },
+  {
+   "text": "I want to complete a marathon. I've had two stress fractures in my foot.",
+   "sports": [
+    "running"
+   ],
+   "expect": {
+    "goals": [
+     [
+      "running",
+      "primary",
+      "further"
+     ]
+    ],
+    "safety": true
+   }
+  },
+  {
+   "text": "Sundays are for family so no training then. I want a faster 10 mile time trial.",
+   "sports": [
+    "cycling"
+   ],
+   "expect": {
+    "goals": [
+     [
+      "cycling",
+      "primary",
+      "faster"
+     ]
+    ],
+    "days_removed": [
+     6
+    ]
+   }
+  },
+  {
+   "text": "My knees are fine, I just want to run longer distances without getting tired.",
+   "sports": [
+    "running"
+   ],
+   "expect": {
+    "goals": [
+     [
+      "running",
+      "primary",
+      "further"
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Strength is the priority. I'd like to keep cycling to work too.",
+   "sports": [
+    "strength",
+    "cycling"
+   ],
+   "expect": {
+    "goals": [
+     [
+      "strength",
+      "primary",
+      "stronger"
+     ],
+     [
+      "cycling",
+      "maintain",
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "text": "I want to be faster",
+   "sports": [
+    "running",
+    "cycling"
+   ],
+   "expect": {
+    "status": "choose_goal"
+   }
+  },
+  {
+   "text": "Max 45 minutes per workout on weekdays, longer on weekends is fine. I want to improve my running.",
+   "sports": [
+    "running"
+   ],
+   "expect": {
+    "goals": [
+     [
+      "running",
+      "primary",
+      "further"
+     ]
+    ]
+   }
+  },
+  {
+   "text": "I want to eat better and sleep more, and maybe run a bit faster.",
+   "sports": [
+    "running"
+   ],
+   "expect": {
+    "goals": [
+     [
+      "running",
+      "primary",
+      "faster"
+     ]
+    ],
+    "not_planned": [
+     "nutrition",
+     "sleep"
+    ]
+   }
+  },
+  {
+   "text": "Gran Fondo Whistler on September 13th. Want to finish it strong.",
+   "sports": [
+    "cycling"
+   ],
+   "expect": {
+    "goals": [
+     [
+      "cycling",
+      "primary",
+      "further"
+     ]
+    ],
+    "target_date": "2027-09-13"
+   }
+  },
+  {
+   "text": "I don't want to run anymore, just lift and get stronger.",
+   "sports": [
+    "running",
+    "strength"
+   ],
+   "expect": {
+    "goals": [
+     [
+      "strength",
+      "primary",
+      "stronger"
+     ]
+    ]
+   }
+  },
+  {
+   "text": "I'm 58 and want to stay fit and keep riding, nothing competitive.",
+   "sports": [
+    "cycling"
+   ],
+   "expect": {
+    "status": "choose_goal"
+   }
+  },
+  {
+   "text": "I want to get my bench up and run a faster mile. The bench matters more.",
+   "sports": [
+    "strength",
+    "running"
+   ],
+   "expect": {
+    "goals": [
+     [
+      "strength",
+      "primary",
+      "stronger"
+     ],
+     [
+      "running",
+      "secondary",
+      "faster"
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Signed up for the Chicago marathon, October 11th. Never run more than 10 miles.",
+   "sports": [
+    "running"
+   ],
+   "expect": {
+    "goals": [
+     [
+      "running",
+      "primary",
+      "further"
+     ]
+    ],
+    "target_date": "2027-10-11"
+   }
+  },
+  {
+   "text": "I have type 1 diabetes. Want to ride faster in crits.",
+   "sports": [
+    "cycling"
+   ],
+   "expect": {
+    "goals": [
+     [
+      "cycling",
+      "primary",
+      "faster"
+     ]
+    ],
+    "safety": true
+   }
+  },
+  {
+   "text": "I'm busy every Tuesday and Thursday night with classes, and I want to get faster on the bike.",
+   "sports": [
+    "cycling"
+   ],
+   "expect": {
+    "goals": [
+     [
+      "cycling",
+      "primary",
+      "faster"
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Just want to keep lifting and stay healthy.",
+   "sports": [
+    "strength"
+   ],
+   "expect": {
+    "status": "choose_goal"
+   }
+  }
+ ]
+}

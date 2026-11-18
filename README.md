@@ -159,6 +159,12 @@ To score the kind of reply to questions a triathlete asked, for an invented athl
 cd backend && .venv/bin/python manage.py conversation_eval --model qwen3:8b
 ```
 
+To score how onboarding reads the open answer ("what are you really after?") into goals, dates, days, and limits:
+
+```bash
+cd backend && .venv/bin/python manage.py onboarding_eval --model qwen3:8b
+```
+
 To score whole plans against the rules from the library, for 180 invented athletes:
 
 ```bash
@@ -173,7 +179,8 @@ The model's instructions are in `backend/coach/config/`. Settings: `COACH_PROVID
 cd backend && .venv/bin/python manage.py test
 ```
 
-477 tests, including:
+516 tests, including:
+- **Onboarding as a conversation:** typed answers read by rules (a birth year works for an age, "4–5 hours" is 4, "weekdays except Wednesday"); under 13s are told Baseline isn't for them; the setup it reads is one the forms would accept, and saving it starts a plan; two goals and no favourite asks which matters most; a model's goal, date, day, or session length is dropped unless the athlete's own words back it, a month it didn't name never becomes a race day, and days they *can* train are never taken as days they can't; safety comes from rules even when the model says nothing; nothing is saved, and the open answer is in no table afterwards.
 - **Coach as a training partner:** "2 hours of soccer" is about legs, not time, and sleep hours aren't training minutes; a rest day is named and recovery offered; a hard day right after a big game is eased only with approval, and one days later stays; a short night never claims a second session; a designed workout swaps in only with approval and keeps its sport; the report draws real recordings; swims count but never reach the plan.
 - **Knowledge library:** every entry and source loads and links up, a draft is never served, unknown sources and fields are refused, off-topic questions find nothing, a model's own words never reach the athlete (only the library's), and questions about their own plan or numbers skip the library.
 - **Session library and planner-2:** every session fills its time at every length and week, ladders only add work, alternatives end somewhere a beginner can go, hard work grows across a block, runs stay within 10% of the longest recent one, sweet spot without an FTP becomes tempo and says so, and 600 random setups all pass every whole-plan check.
@@ -254,6 +261,9 @@ All endpoints are under `/api/` and use JSON. Authenticated endpoints need `Auth
 | GET | `coach/` | ✓ | Whether the model is reachable, and suggestions. Loads the model in the background |
 | POST | `coach/message/` | ✓ | `{text, context?}` → a reply, and a proposal if it's a change. Changes nothing. `context` is the line they tapped to open the coach |
 | POST | `coach/move/` | ✓ | `{session_id, date}` → a proposal for moving that session |
+| GET | `coach/onboarding/` | ✓ | The first conversation: its questions, tap answers, and the open question, and whether the model is running |
+| POST | `coach/onboarding/answer/` | ✓ | `{key, text, days?}` → a typed answer to one question, read by rules, or a question to ask again |
+| POST | `coach/onboarding/interpret/` | ✓ | `{answers, text, main_goal?}` → the setup and profile it comes to, what was heard with the athlete's words behind each part, and a follow-up if one is needed. Saves nothing, and the open answer isn't kept |
 | POST | `coach/proposals/{id}/approve/` | ✓ | Applies a proposal after checking it again (409 if the plan changed first) |
 | POST | `coach/proposals/{id}/decline/` | ✓ | Declines it |
 | POST | `coach/proposals/{id}/undo/` | ✓ | Restores every session it changed (409 if they've changed since) |

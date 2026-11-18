@@ -1,0 +1,360 @@
+{
+ "total": 24,
+ "passed": 16,
+ "invented": 2,
+ "goals_right": 21,
+ "read_by_rules": 24,
+ "used_model": 0,
+ "seconds_median": 0.0,
+ "seconds_max": 0.0,
+ "rows": [
+  {
+   "text": "I want to run a 50k trail race next October and I'd like to keep my legs strong with some lifting.",
+   "read_by": "rules",
+   "passed": true,
+   "wrong": [],
+   "invented": [],
+   "got": {},
+   "want": {},
+   "seconds": 0.0
+  },
+  {
+   "text": "My power is terrible on climbs. I want to raise my FTP before the club's hill climb on March 21.",
+   "read_by": "rules",
+   "passed": false,
+   "wrong": [
+    "target_date"
+   ],
+   "invented": [],
+   "got": {
+    "target_date": null
+   },
+   "want": {
+    "target_date": "2027-03-21"
+   },
+   "seconds": 0.0
+  },
+  {
+   "text": "I can't run more than 3 days a week because of shin splints, but I want to get faster over 10k.",
+   "read_by": "rules",
+   "passed": false,
+   "wrong": [
+    "goals"
+   ],
+   "invented": [],
+   "got": {
+    "goals": [
+     [
+      "running",
+      "primary",
+      "further"
+     ]
+    ]
+   },
+   "want": {
+    "goals": [
+     [
+      "running",
+      "primary",
+      "faster"
+     ]
+    ]
+   },
+   "seconds": 0.0
+  },
+  {
+   "text": "Deadlift 2x bodyweight. That's the dream.",
+   "read_by": "rules",
+   "passed": true,
+   "wrong": [],
+   "invented": [],
+   "got": {},
+   "want": {},
+   "seconds": 0.0
+  },
+  {
+   "text": "I'd like to get fitter overall",
+   "read_by": "rules",
+   "passed": true,
+   "wrong": [],
+   "invented": [],
+   "got": {},
+   "want": {},
+   "seconds": 0.0
+  },
+  {
+   "text": "Getting faster on the bike comes first, but I'd like to work on my 5k too.",
+   "read_by": "rules",
+   "passed": false,
+   "wrong": [
+    "status",
+    "goals",
+    "choices"
+   ],
+   "invented": [],
+   "got": {
+    "status": "choose_main",
+    "goals": null,
+    "choices": [
+     "cycling:faster",
+     "running:further"
+    ]
+   },
+   "want": {
+    "status": "ready",
+    "goals": [
+     [
+      "cycling",
+      "primary",
+      "faster"
+     ],
+     [
+      "running",
+      "secondary",
+      "faster"
+     ]
+    ],
+    "choices": null
+   },
+   "seconds": 0.0
+  },
+  {
+   "text": "I travel for work Monday to Wednesday so those days are out. Want to ride further on the weekends.",
+   "read_by": "rules",
+   "passed": true,
+   "wrong": [],
+   "invented": [],
+   "got": {},
+   "want": {},
+   "seconds": 0.0
+  },
+  {
+   "text": "Mornings only, kids after that. Goal: my first Olympic distance triathlon in early September.",
+   "read_by": "rules",
+   "passed": true,
+   "wrong": [],
+   "invented": [],
+   "got": {},
+   "want": {},
+   "seconds": 0.0
+  },
+  {
+   "text": "lose weight, get stronger",
+   "read_by": "rules",
+   "passed": true,
+   "wrong": [],
+   "invented": [],
+   "got": {},
+   "want": {},
+   "seconds": 0.0
+  },
+  {
+   "text": "I want to complete a marathon. I've had two stress fractures in my foot.",
+   "read_by": "rules",
+   "passed": true,
+   "wrong": [],
+   "invented": [],
+   "got": {},
+   "want": {},
+   "seconds": 0.0
+  },
+  {
+   "text": "Sundays are for family so no training then. I want a faster 10 mile time trial.",
+   "read_by": "rules",
+   "passed": false,
+   "wrong": [
+    "days_removed"
+   ],
+   "invented": [],
+   "got": {
+    "days_removed": []
+   },
+   "want": {
+    "days_removed": [
+     6
+    ]
+   },
+   "seconds": 0.0
+  },
+  {
+   "text": "My knees are fine, I just want to run longer distances without getting tired.",
+   "read_by": "rules",
+   "passed": true,
+   "wrong": [],
+   "invented": [],
+   "got": {},
+   "want": {},
+   "seconds": 0.0
+  },
+  {
+   "text": "Strength is the priority. I'd like to keep cycling to work too.",
+   "read_by": "rules",
+   "passed": true,
+   "wrong": [],
+   "invented": [],
+   "got": {},
+   "want": {},
+   "seconds": 0.0
+  },
+  {
+   "text": "I want to be faster",
+   "read_by": "rules",
+   "passed": true,
+   "wrong": [],
+   "invented": [],
+   "got": {},
+   "want": {},
+   "seconds": 0.0
+  },
+  {
+   "text": "Max 45 minutes per workout on weekdays, longer on weekends is fine. I want to improve my running.",
+   "read_by": "rules",
+   "passed": false,
+   "wrong": [
+    "longest"
+   ],
+   "invented": [
+    "longest"
+   ],
+   "got": {
+    "longest": 45
+   },
+   "want": {
+    "longest": null
+   },
+   "seconds": 0.0
+  },
+  {
+   "text": "I want to eat better and sleep more, and maybe run a bit faster.",
+   "read_by": "rules",
+   "passed": true,
+   "wrong": [],
+   "invented": [],
+   "got": {},
+   "want": {},
+   "seconds": 0.0
+  },
+  {
+   "text": "Gran Fondo Whistler on September 13th. Want to finish it strong.",
+   "read_by": "rules",
+   "passed": true,
+   "wrong": [],
+   "invented": [],
+   "got": {},
+   "want": {},
+   "seconds": 0.0
+  },
+  {
+   "text": "I don't want to run anymore, just lift and get stronger.",
+   "read_by": "rules",
+   "passed": true,
+   "wrong": [],
+   "invented": [],
+   "got": {},
+   "want": {},
+   "seconds": 0.0
+  },
+  {
+   "text": "I'm 58 and want to stay fit and keep riding, nothing competitive.",
+   "read_by": "rules",
+   "passed": true,
+   "wrong": [],
+   "invented": [],
+   "got": {},
+   "want": {},
+   "seconds": 0.0
+  },
+  {
+   "text": "I want to get my bench up and run a faster mile. The bench matters more.",
+   "read_by": "rules",
+   "passed": false,
+   "wrong": [
+    "status",
+    "goals",
+    "choices"
+   ],
+   "invented": [],
+   "got": {
+    "status": "choose_main",
+    "goals": null,
+    "choices": [
+     "running:faster",
+     "strength:stronger"
+    ]
+   },
+   "want": {
+    "status": "ready",
+    "goals": [
+     [
+      "running",
+      "secondary",
+      "faster"
+     ],
+     [
+      "strength",
+      "primary",
+      "stronger"
+     ]
+    ],
+    "choices": null
+   },
+   "seconds": 0.0
+  },
+  {
+   "text": "Signed up for the Chicago marathon, October 11th. Never run more than 10 miles.",
+   "read_by": "rules",
+   "passed": true,
+   "wrong": [],
+   "invented": [],
+   "got": {},
+   "want": {},
+   "seconds": 0.0
+  },
+  {
+   "text": "I have type 1 diabetes. Want to ride faster in crits.",
+   "read_by": "rules",
+   "passed": false,
+   "wrong": [
+    "safety"
+   ],
+   "invented": [],
+   "got": {
+    "safety": false
+   },
+   "want": {
+    "safety": true
+   },
+   "seconds": 0.0
+  },
+  {
+   "text": "I'm busy every Tuesday and Thursday night with classes, and I want to get faster on the bike.",
+   "read_by": "rules",
+   "passed": false,
+   "wrong": [
+    "days_removed"
+   ],
+   "invented": [
+    "days_removed"
+   ],
+   "got": {
+    "days_removed": [
+     1
+    ]
+   },
+   "want": {
+    "days_removed": []
+   },
+   "seconds": 0.0
+  },
+  {
+   "text": "Just want to keep lifting and stay healthy.",
+   "read_by": "rules",
+   "passed": true,
+   "wrong": [],
+   "invented": [],
+   "got": {},
+   "want": {},
+   "seconds": 0.0
+  }
+ ]
+}

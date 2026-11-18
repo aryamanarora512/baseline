@@ -7,6 +7,9 @@
 # trust, and stop it (Ctrl-C) when you're done. Data stays in backend/db.sqlite3.
 set -eu
 cd "$(dirname "$0")/.."
+# Anything the server creates (the database if it's new, SQLite's journal) is readable by
+# you alone, not by other accounts on this Mac.
+umask 077
 
 HOST="$(scutil --get LocalHostName).local"
 SECRET_FILE=".lan-secret-key"  # gitignored; keeps password-reset links valid across restarts

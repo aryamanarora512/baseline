@@ -75,6 +75,7 @@ Open access doesn't mean free to copy: only abstracts were read, and no paper te
 | `manage.py plan_eval [--snapshot]` | Whole plans for 180 invented athletes, against rules from the library |
 | `manage.py knowledge_check [--online]` | Every entry and citation |
 | `manage.py conversation_eval [--model qwen3:8b] [--holdout]` | The kind of reply to questions a triathlete asked, for an invented athlete, rolled back |
+| `manage.py onboarding_eval [--model qwen3:8b] [--holdout]` | The open answer in onboarding: goals and roles, race dates, days, time of day, longest session, safety, and what can't be planned, by rules, the model, and rules then the model |
 
 Each has a tuning set you can change things against and a held-back set used only to report. A held-back set that has been used to fix something is spent: write a new one before the next report. All the sets so far were written by one person.
 

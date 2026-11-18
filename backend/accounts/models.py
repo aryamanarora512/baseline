@@ -8,6 +8,11 @@ from django.utils import timezone
 from .sports import visible_views
 
 
+# Who Baseline is for. Under 13s need a parent's consent to have an account, which Baseline
+# doesn't collect, so they can't sign up.
+MIN_AGE, MAX_AGE = 13, 100
+
+
 def normalize_email(email: str) -> str:
     """Emails are matched case-insensitively, so store them lowercased."""
     return email.strip().lower()
@@ -93,6 +98,10 @@ class Profile(models.Model):
     threshold_hr = models.PositiveSmallIntegerField(null=True, blank=True)
     # Highest heart rate the athlete knows they reach. Shown as "% of max" beside the zones.
     max_hr = models.PositiveSmallIntegerField(null=True, blank=True)
+    # The year they were born, from the age they gave in onboarding. Only the year is kept.
+    # Nothing reads it to set training yet; it's there so age can count once reviewed
+    # evidence says how (decision 060).
+    birth_year = models.PositiveSmallIntegerField(null=True, blank=True)
 
     primary_sport = models.CharField(max_length=16, choices=Sport.choices, blank=True)
     additional_sports = models.JSONField(default=list, blank=True)

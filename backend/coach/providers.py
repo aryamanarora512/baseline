@@ -110,6 +110,15 @@ class OllamaProvider:
             raise ModelUnavailable(str(problem)) from problem
         return ((answer.get("message") or {}).get("content") or "").strip()
 
+    def fill(self, system: str, text: str, schema: dict, *, length: int = 400) -> dict | None:
+        """The model's answer to a fixed form, as parsed JSON. None when it isn't usable.
+        Whoever asks still checks every field; this only says the answer is a JSON object."""
+        try:
+            value = json.loads(self._chat(system, text, schema=schema, length=length))
+        except ValueError:
+            return None
+        return value if isinstance(value, dict) else None
+
     def decide(self, text: str, context) -> Ask:
         system = (CONFIG / "understanding.md").read_text() + "\n\nFacts:\n" + context.summary()
         content = self._chat(system, text, schema=tools.ACTION_SCHEMA)

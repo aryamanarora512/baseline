@@ -4,6 +4,56 @@ Each entry records what we chose, why, and what would make us change it. Newest 
 
 ---
 
+### 060 · Onboarding as a conversation with the coach (stage 1: the server)
+**Chose (athlete's request, 15 Nov 2026):** setup becomes a conversation instead of two forms.
+- **Fixed questions, asked by code:** name, age, sports, where they're starting from, sessions a week, days, weekly time, and equipment if they lift. Each has answers to tap. A typed answer is read by rules (`coach/onboarding.py`), which ask again rather than guess.
+- **One open question:** "Now tell me what you're really after." `coach/open_answer.py` reads the answer into a fixed form: goals with their roles, a race date, days that are out, time of day, longest session, and what Baseline can't plan.
+- **Rules first, then the model:** the rules read first and the model fills only what they left empty, the same order the coach uses.
+- **Checks on everything the model fills:** each field needs the athlete's own words, copied exactly, and the words must support it.
+  - A date needs its month in their words, and code works out the year, because the model put "26 April" in the past.
+  - A session length must be the number they wrote.
+  - "I can only train Tuesdays" can't make Tuesday a day that's out. The model did exactly that on the tuning set.
+- **Safety comes from rules alone.**
+- **A setup to check, not a saved one:**
+  - `coach/onboarding/interpret/` returns a setup that passes the setup form's own checks, plus what was heard, with a quote behind each part.
+  - Two goals and no clear favourite gets "Which matters most?"
+  - Nothing is saved. The app saves what the athlete confirms through `profile/` and `training-setup/`.
+  - The open answer is read once and dropped; a test checks that it's in no table afterwards.
+- **Age:** `Profile.birth_year` holds the year only (reversible migration). Under 13s can't sign up, because Baseline doesn't collect a parent's consent. Nothing reads the year to set training yet. The library's one age note (older lifters may need two sessions a week to keep muscle) could use it once reviewed.
+- **A race date** is saved on the main goal, and the athlete is told plans don't build toward a date yet.
+
+**Measured (`manage.py onboarding_eval`):**
+
+| | Tuning set, 32 cases | Held back, 24 cases (run once) |
+|---|---|---|
+| Rules alone | 32/32 | 16/24, 2 invented |
+| `qwen3:8b` alone, checked | 29/32 | 17/24, 1 invented |
+| Rules, then `qwen3:8b` (chosen) | 32/32 | 18/24, 2 invented |
+
+- The rules were written alongside the tuning cases, so 32/32 there shows fit, not skill.
+- The held-back cases are the honest number. One person wrote them, the same person who wrote the rules, before any tuning.
+- The order, rules then the model, was picked before the held-back run.
+- The model takes about 4–5 s on the development Mac.
+
+**What it still gets wrong (held back):**
+- A cap that holds only on weekdays is taken as every day's cap.
+- A busy Tuesday night removes all of Tuesday.
+- "Comes first" and "matters more" aren't read as priorities, so it asks which goal matters most instead.
+- Type 1 diabetes gets no safety note.
+- A 10k "getting faster" next to "3 days a week" reads as further.
+
+Everything it reads goes on the card for the athlete to correct, but these are what a new held-back set should test after fixes.
+
+**Why:**
+- The athlete wanted the opening to feel like talking to a coach: a few basic questions, then room to say anything.
+- The planner still needs exact inputs. So code asks what it must know, the model reads only the open part, and every reading is shown with the words it came from before anything is saved.
+- Keeping the open answer would mean storing private, often health-related writing that the plan doesn't need.
+
+**Revisit:**
+- Write a new held-back set before fixing the misses above.
+- Choose where the model runs once the API is hosted. The athlete's iPhone can't reach the Mac's model away from home.
+- Stage 2 is the app's conversation screen, and stage 3 is voice.
+
 ### 059 · One design system, motion that answers actions, and a lamp for the coach
 **Chose (athlete's request, 13 Nov 2026):** a pass over every screen against the [avoid-ai-design](https://github.com/funboy322/avoid-ai-design) checklist. The rules are written down in `docs/DESIGN.md`.
 - **Today:**
