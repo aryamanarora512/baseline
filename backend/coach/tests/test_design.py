@@ -1,16 +1,18 @@
 """A new plan from one sentence: understood, built, checked, explained, and never saved
 until the athlete starts it."""
 
-from django.test import TestCase
+from django.test import TestCase, override_settings
 
 from coach import service
 from training.models import PlannedSession, TrainingGoal, TrainingPlan
 from training.tests.test_planner import put_setup
 from training.tests.test_planning_api import client_for, make_user
 
-ASK = "I want to improve my cycling FTP, but I only have four hours a week and I also lift twice."
+ASK = "Build me a plan: I want to improve my cycling FTP, but I only have four hours a week and I also lift twice."
+GOAL_ONLY = "I want to improve my cycling FTP, but I only have four hours a week and I also lift twice."
 
 
+@override_settings(COACH_PROVIDER="rules")
 class DesignTests(TestCase):
     def setUp(self):
         self.user = make_user("design@example.com")
@@ -50,9 +52,18 @@ class DesignTests(TestCase):
 
     def test_a_sport_they_had_and_didnt_mention_stays_as_maintenance(self):
         put_setup(self.client)  # running and lifting
-        draft = service.handle_message(self.user, "I want to ride further, 5 hours a week")["draft"]
+        draft = service.handle_message(self.user, "Build me a plan to ride further, 5 hours a week")["draft"]
         self.assertIn({"sport": "running", "role": "maintain", "kind": ""}, draft["input"]["goals"])
         self.assertTrue(any("Running stays in as maintenance" in line for line in draft["tradeoffs"]))
+
+    def test_naming_a_goal_offers_a_plan_and_builds_nothing(self):
+        put_setup(self.client)
+        reply = service.handle_message(self.user, GOAL_ONLY)
+        self.assertIsNone(reply["draft"])
+        self.assertEqual(reply["topic"], "design_offer")
+        offer = reply["suggestions"][0]
+        self.assertTrue(offer.startswith("Build me a plan to "))
+        self.assertIsNotNone(service.handle_message(self.user, offer)["draft"], "tapping the offer builds the week")
 
     def test_without_saved_days_it_asks_for_them_first(self):
         reply = service.handle_message(self.user, ASK)

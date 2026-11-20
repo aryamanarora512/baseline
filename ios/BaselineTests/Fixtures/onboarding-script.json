@@ -1,0 +1,196 @@
+{
+ "intro": "Hi, I'm your coach. A few quick questions first, then you can tell me what you're after in your own words.",
+ "questions": [
+  {
+   "key": "name",
+   "prompt": "What should I call you?",
+   "placeholder": "Your first name",
+   "optional": true,
+   "options": []
+  },
+  {
+   "key": "age",
+   "prompt": "Good to meet you{, name}. How old are you?",
+   "placeholder": "Your age",
+   "detail": "It stays on this phone with your measurements, not on Baseline's servers.",
+   "options": []
+  },
+  {
+   "key": "sports",
+   "prompt": "What do you want to train?",
+   "multiple": true,
+   "detail": "Pick any. Swims aren't planned yet.",
+   "options": [
+    {
+     "value": "running",
+     "label": "Running"
+    },
+    {
+     "value": "cycling",
+     "label": "Cycling"
+    },
+    {
+     "value": "strength",
+     "label": "Weightlifting"
+    }
+   ]
+  },
+  {
+   "key": "experience",
+   "prompt": "Where are you starting from?",
+   "options": [
+    {
+     "value": "new",
+     "label": "Just starting",
+     "detail": "New, or back after a long break"
+    },
+    {
+     "value": "some",
+     "label": "I train regularly",
+     "detail": "Most weeks, without a formal plan"
+    },
+    {
+     "value": "experienced",
+     "label": "Years of structured training",
+     "detail": "Comfortable with hard sessions"
+    }
+   ]
+  },
+  {
+   "key": "sessions",
+   "prompt": "How many sessions do you do in a usual week right now?",
+   "options": [
+    {
+     "value": 0,
+     "label": "None yet"
+    },
+    {
+     "value": 1,
+     "label": "1"
+    },
+    {
+     "value": 2,
+     "label": "2"
+    },
+    {
+     "value": 3,
+     "label": "3"
+    },
+    {
+     "value": 4,
+     "label": "4"
+    },
+    {
+     "value": 5,
+     "label": "5"
+    },
+    {
+     "value": 6,
+     "label": "6 or more"
+    },
+    {
+     "value": null,
+     "label": "Not sure"
+    }
+   ]
+  },
+  {
+   "key": "days",
+   "prompt": "Which days can you usually train?",
+   "multiple": true,
+   "options": [
+    {
+     "value": 0,
+     "label": "Mon"
+    },
+    {
+     "value": 1,
+     "label": "Tue"
+    },
+    {
+     "value": 2,
+     "label": "Wed"
+    },
+    {
+     "value": 3,
+     "label": "Thu"
+    },
+    {
+     "value": 4,
+     "label": "Fri"
+    },
+    {
+     "value": 5,
+     "label": "Sat"
+    },
+    {
+     "value": 6,
+     "label": "Sun"
+    }
+   ]
+  },
+  {
+   "key": "time",
+   "prompt": "And how much time could you give it each week, at most?",
+   "placeholder": "For example, 5 hours",
+   "options": [
+    {
+     "value": 120,
+     "label": "2 h"
+    },
+    {
+     "value": 180,
+     "label": "3 h"
+    },
+    {
+     "value": 240,
+     "label": "4 h"
+    },
+    {
+     "value": 300,
+     "label": "5 h"
+    },
+    {
+     "value": 420,
+     "label": "7 h"
+    },
+    {
+     "value": 600,
+     "label": "10 h"
+    }
+   ]
+  },
+  {
+   "key": "equipment",
+   "prompt": "Where do you lift?",
+   "only_if": {
+    "sports": "strength"
+   },
+   "options": [
+    {
+     "value": "full_gym",
+     "label": "Full gym",
+     "detail": "Barbell, bench, and rack"
+    },
+    {
+     "value": "dumbbells",
+     "label": "Dumbbells",
+     "detail": "At home or a small gym"
+    },
+    {
+     "value": "bodyweight",
+     "label": "Body weight",
+     "detail": "A pull-up bar is enough"
+    }
+   ]
+  }
+ ],
+ "open_question": {
+  "key": "open",
+  "prompt": "Now tell me what you're really after.",
+  "detail": "A race, a time you want to hit, what's got in the way before, any injuries. Write as much as you like.",
+  "placeholder": "In your own words",
+  "note": "My language model isn't running right now, so I can only pick out simple phrases."
+ },
+ "model_available": false
+}

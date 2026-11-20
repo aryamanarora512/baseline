@@ -1,5 +1,5 @@
 {
-  "note": "Tuning set for the open answer at the end of onboarding. Each case is an open answer, the sports picked before it, and what the setup should come out as. Goals are [sport, role, kind]. Fields left out should come out empty: a filled one is counted as invented. main_goal is the athlete's answer to \"which matters most?\" when the case needs one. Today is 2026-11-15; answers default to seven days, 5 h a week.",
+  "note": "Tuning set for the open answer at the end of onboarding. Updated 2026-11-19 (decision 061): legs of one triathlon are one objective, not a choice, and \"Both equally\" is offered when two separate goals compete. Each case is an open answer, the sports picked before it, and what the setup should come out as. Goals are [sport, role, kind]. Fields left out should come out empty: a filled one is counted as invented. main_goal is the athlete's answer to \"which matters most?\" when the case needs one. Today is 2026-11-15; answers default to seven days, 5 h a week.",
   "today": "2026-11-15",
   "cases": [
     {"text": "I want to run my first half marathon in April. I'd also like to keep lifting twice a week.", "sports": ["running", "strength"],
@@ -7,7 +7,7 @@
     {"text": "Honestly I just want to get faster on the bike. My FTP has been stuck at 230 for a year.", "sports": ["cycling"],
      "expect": {"goals": [["cycling", "primary", "faster"]]}},
     {"text": "Training for Ironman 70.3 Lake Placid on July 12. Swim is my weakest but I know you can't plan that.", "sports": ["running", "cycling"],
-     "expect": {"status": "choose_main", "choices": ["cycling:further", "running:further"]}},
+     "expect": {"goals": [["cycling", "primary", "further"], ["running", "secondary", "further"]], "target_date": "2027-07-12", "not_planned": ["swimming"]}},
     {"text": "Training for Ironman 70.3 Lake Placid on July 12. Swim is my weakest but I know you can't plan that.", "sports": ["running", "cycling"], "main_goal": "cycling:further",
      "expect": {"goals": [["cycling", "primary", "further"], ["running", "secondary", "further"]], "target_date": "2027-07-12", "not_planned": ["swimming"]}},
     {"text": "I want to get stronger. Squat and deadlift mostly. I can only get to the gym 3 days a week, never on weekends.", "sports": ["strength"],
@@ -49,7 +49,7 @@
     {"text": "I want to run faster but I can only train Tuesdays, Thursdays and Saturdays.", "sports": ["running"],
      "expect": {"goals": [["running", "primary", "faster"]], "days_removed": [0, 2, 4, 6]}},
     {"text": "Get stronger and run a 5k", "sports": ["strength", "running"],
-     "expect": {"status": "choose_main", "choices": ["strength:stronger", "running:faster"]}},
+     "expect": {"status": "choose_main", "choices": ["strength:stronger", "running:faster", "both"]}},
     {"text": "I'd like to do the London marathon on 26 April", "sports": ["running"],
      "expect": {"goals": [["running", "primary", "further"]], "target_date": "2027-04-26"}},
     {"text": "I want to be able to swim a mile", "sports": ["running"],

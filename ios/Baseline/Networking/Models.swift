@@ -103,11 +103,12 @@ enum SetupStep: Hashable, Sendable {
 }
 
 extension Profile {
-    /// The first setup step this person hasn't finished, or nil when setup is done.
+    /// The first setup step this person hasn't finished, or nil when setup is done. Finished
+    /// setup wins: the conversation lets someone skip their name.
     var pendingSetupStep: SetupStep? {
+        if setupComplete { return nil }
         if displayName.isEmpty { return .profile }
         if primary == nil { return .sports }
-        if !setupComplete { return .data }
-        return nil
+        return .data
     }
 }

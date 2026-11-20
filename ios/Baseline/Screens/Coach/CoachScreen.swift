@@ -14,19 +14,24 @@ final class CoachPresenter {
 }
 
 /// Talk to Baseline: say what's different, watch the week change, approve it.
+///
+/// The conversation lasts while the screen is open. Each message carries the turns before it,
+/// so the coach can follow on from what was said; closing the screen ends it, and nothing of it
+/// is kept on the phone or the server.
 struct CoachScreen: View {
     @Environment(Session.self) private var session
     var opening: TodayState.Insight?
     let close: () -> Void
 
-    private struct Exchange {
+    private struct Exchange: Identifiable {
+        let id = UUID()
         var asked: String
         var reply: CoachReply?
     }
 
     @State private var text = ""
     @State private var status: CoachStatus?
-    @State private var exchange: Exchange?
+    @State private var exchanges: [Exchange] = []
     @State private var thinking = false
     @State private var problem: String?
     @State private var voice = VoiceCapture()
@@ -46,32 +51,53 @@ struct CoachScreen: View {
         return .idle
     }
 
+    private var started: Bool { !exchanges.isEmpty || opening != nil }
+
     /// The lamp steps back once there's something to read.
-    private var lampScale: CGFloat { exchange == nil && opening == nil ? 1 : 0.3 }
+    private var lampScale: CGFloat { started ? 0.3 : 1 }
+
+    /// What's been said so far, for the coach to read with the next message. A reply that never
+    /// reached Baseline isn't part of it.
+    private var history: [ConversationTurn] {
+        exchanges.flatMap { exchange -> [ConversationTurn] in
+            guard let reply = exchange.reply, reply.source != "app" else { return [] }
+            return [ConversationTurn(role: .athlete, text: exchange.asked), ConversationTurn(role: .coach, text: reply.reply)]
+        }
+    }
 
     var body: some View {
         VStack(spacing: 0) {
             header
-            ScrollView {
-                VStack(spacing: Spacing.l) {
-                    CoachLamp(mood: mood, level: voice.level, size: Self.lampSize)
-                        .scaleEffect(lampScale)
-                        .frame(width: Self.lampSize * lampScale, height: Self.lampSize * lampScale)
-                        .padding(.top, exchange == nil && opening == nil ? Spacing.xxxl + Spacing.m : Spacing.m)
-                        .padding(.bottom, exchange == nil && opening == nil ? Spacing.l : 0)
-                    if let exchange {
-                        conversation(exchange)
-                    } else if let opening {
-                        openedFrom(opening)
-                    } else {
-                        welcome
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(spacing: Spacing.l) {
+                        CoachLamp(mood: mood, level: voice.level, size: Self.lampSize)
+                            .scaleEffect(lampScale)
+                            .frame(width: Self.lampSize * lampScale, height: Self.lampSize * lampScale)
+                            .padding(.top, started ? Spacing.m : Spacing.xxxl + Spacing.m)
+                            .padding(.bottom, started ? 0 : Spacing.l)
+                        if !exchanges.isEmpty {
+                            VStack(alignment: .leading, spacing: Spacing.xxl) {
+                                ForEach(exchanges) { exchange in
+                                    conversation(exchange, latest: exchange.id == exchanges.last?.id)
+                                        .id(exchange.id)
+                                }
+                            }
+                        } else if let opening {
+                            openedFrom(opening)
+                        } else {
+                            welcome
+                        }
                     }
+                    .padding(.horizontal, Spacing.page)
+                    .padding(.bottom, Spacing.l)
+                    .frame(maxWidth: .infinity)
                 }
-                .padding(.horizontal, Spacing.page)
-                .padding(.bottom, Spacing.l)
-                .frame(maxWidth: .infinity)
+                .scrollDismissesKeyboard(.interactively)
+                // The newest exchange is read from its top: the question, then the reply under it.
+                .onChange(of: exchanges.last?.id) { _, _ in showLatest(proxy) }
+                .onChange(of: thinking) { _, _ in showLatest(proxy) }
             }
-            .scrollDismissesKeyboard(.interactively)
             inputBar
         }
         .background(Self.background.ignoresSafeArea())
@@ -165,8 +191,17 @@ struct CoachScreen: View {
         }
     }
 
+    private func showLatest(_ proxy: ScrollViewProxy) {
+        guard let id = exchanges.last?.id else { return }
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(120))
+            withAnimation(reduceMotion ? nil : Motion.standard) { proxy.scrollTo(id, anchor: .top) }
+        }
+    }
+
+    /// One question and its reply. Only the newest offers next steps; earlier ones stay as they were said.
     @ViewBuilder
-    private func conversation(_ exchange: Exchange) -> some View {
+    private func conversation(_ exchange: Exchange, latest: Bool) -> some View {
         VStack(alignment: .leading, spacing: Spacing.l) {
             if !exchange.asked.isEmpty {
                 Text("“\(exchange.asked)”").font(Typeface.callout).foregroundStyle(.inkMuted)
@@ -190,11 +225,11 @@ struct CoachScreen: View {
                 if let sources = reply.sources, !sources.isEmpty {
                     SourcesNote(sources: sources)
                 }
-                if reply.action == "build_plan" || reply.action == "change_goals" {
+                if latest && (reply.action == "build_plan" || reply.action == "change_goals") {
                     Button(reply.action == "build_plan" ? "Build your plan" : "Change goals") { buildingPlan = true }
                         .buttonStyle(.primary)
                 }
-                if !reply.suggestions.isEmpty { suggestions(reply.suggestions) }
+                if latest && !reply.suggestions.isEmpty { suggestions(reply.suggestions) }
                 if reply.modelAvailable == false {
                     Text("The local model isn't reachable, so this used Baseline's rules.")
                         .font(Typeface.caption).foregroundStyle(.inkMuted)
@@ -202,14 +237,14 @@ struct CoachScreen: View {
             } else {
                 Text("Working it out…").font(Typeface.callout).foregroundStyle(.inkMuted)
             }
-            FormAlert(message: problem)
+            if latest { FormAlert(message: problem) }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var inputBar: some View {
         VStack(spacing: Spacing.xs) {
-            if let message = voice.problem, exchange == nil {
+            if let message = voice.problem, exchanges.isEmpty {
                 Text(message).font(Typeface.caption).foregroundStyle(.inkMuted).multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.horizontal, Spacing.l)
@@ -281,25 +316,31 @@ struct CoachScreen: View {
         text = ""
         problem = nil
         speaker.stop()
+        let earlier = history
+        let asking = Exchange(asked: trimmed, reply: nil)
         withAnimation(reduceMotion ? nil : Motion.standard) {
-            exchange = Exchange(asked: trimmed, reply: nil)
+            exchanges.append(asking)
             thinking = true
         }
         Task {
             do {
-                let reply = try await session.sendToCoach(trimmed, context: opening?.text)
+                let reply = try await session.sendToCoach(trimmed, context: opening?.text, history: earlier)
                 withAnimation(reduceMotion ? nil : Motion.standard) {
-                    exchange?.reply = reply
+                    answer(asking.id, with: reply)
                     thinking = false
                 }
                 if speaksReplies { speaker.say(reply.reply) }
             } catch {
                 problem = (error as? APIError ?? .unreachable).errorDescription
-                exchange?.reply = CoachReply(reply: "That didn't reach Baseline. Nothing changed.", proposal: nil, suggestions: [],
-                                             action: nil, source: "app", modelAvailable: nil, safety: false)
+                answer(asking.id, with: CoachReply(reply: "That didn't reach Baseline. Nothing changed.", proposal: nil, suggestions: [],
+                                                   action: nil, source: "app", modelAvailable: nil, safety: false))
                 thinking = false
             }
         }
+    }
+
+    private func answer(_ id: UUID, with reply: CoachReply) {
+        if let index = exchanges.firstIndex(where: { $0.id == id }) { exchanges[index].reply = reply }
     }
 }
 

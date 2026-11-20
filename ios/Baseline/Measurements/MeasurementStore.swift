@@ -14,6 +14,9 @@ import Observation
 @Observable
 final class MeasurementStore {
     private(set) var current: BodyMeasurements?
+    /// The year of birth from the age given in onboarding, offered when the measurements are
+    /// first filled in so nobody is asked twice. Held in memory only; saving the form keeps it.
+    var suggestedBirthYear: Int?
     /// The account whose file has been read, so screens can wait for it.
     private(set) var loadedAccount: String?
 

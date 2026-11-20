@@ -13,7 +13,7 @@ from training.models import PlannedSession, TrainingSetup
 from training.views import settings_for
 from training.views_coach import _today
 
-from . import onboarding, service
+from . import dialogue, onboarding, service
 from .models import CoachActionProposal
 
 
@@ -22,10 +22,22 @@ class CoachStatusView(APIView):
         return Response(service.status(request.user))
 
 
+class TurnInput(serializers.Serializer):
+    role = serializers.ChoiceField(choices=["athlete", "coach"])
+    text = serializers.CharField(max_length=dialogue.MAX_TURN * 2, trim_whitespace=True)
+
+
 class MessageInput(serializers.Serializer):
     text = serializers.CharField(max_length=service.MAX_TEXT, trim_whitespace=True)
     # What the athlete tapped to open the coach, such as an insight on Today.
     context = serializers.CharField(max_length=service.MAX_CONTEXT, required=False, allow_blank=True, default="")
+    # The conversation so far, oldest first. It comes from the app with each message and is
+    # never stored: the server keeps no transcript.
+    history = serializers.ListField(child=TurnInput(), required=False, default=list, max_length=dialogue.MAX_HISTORY * 2)
+
+
+def turns(items) -> list[dialogue.Turn]:
+    return [dialogue.Turn(t["role"], t["text"][:dialogue.MAX_TURN]) for t in items][-dialogue.MAX_HISTORY:]
 
 
 class CoachMessageView(APIView):
@@ -34,7 +46,8 @@ class CoachMessageView(APIView):
     def post(self, request):
         serializer = MessageInput(data=request.data)
         serializer.is_valid(raise_exception=True)
-        return Response(service.handle_message(request.user, serializer.validated_data["text"], note=serializer.validated_data["context"]))
+        data = serializer.validated_data
+        return Response(service.handle_message(request.user, data["text"], note=data["context"], history=turns(data["history"])))
 
 
 class MoveInput(serializers.Serializer):
@@ -118,8 +131,10 @@ class OnboardingAnswers(serializers.Serializer):
 class OnboardingInterpretInput(serializers.Serializer):
     answers = OnboardingAnswers()
     text = serializers.CharField(max_length=onboarding.MAX_OPEN_TEXT, required=False, allow_blank=True, trim_whitespace=True, default="")
-    # The athlete's answer to "which matters most?", as "sport:kind".
+    # The athlete's answer to "which matters most?", as "sport:kind", or "both".
     main_goal = serializers.CharField(max_length=24, required=False, allow_blank=True, default="")
+    # The conversation since the open question, oldest first. Never stored.
+    history = serializers.ListField(child=TurnInput(), required=False, default=list, max_length=dialogue.MAX_HISTORY * 2)
 
 
 class OnboardingInterpretView(APIView):
@@ -132,4 +147,4 @@ class OnboardingInterpretView(APIView):
         data = serializer.validated_data
         today = _today(settings_for(request.user))
         return Response(onboarding.interpret(data["answers"], data["text"], today, model=onboarding.model(),
-                                             main_goal=data["main_goal"] or None))
+                                             main_goal=data["main_goal"] or None, history=turns(data["history"])))

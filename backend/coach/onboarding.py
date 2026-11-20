@@ -22,7 +22,7 @@ from accounts.models import MAX_AGE, MIN_AGE
 from training import plan_service, plan_templates, planner
 from training.models import TrainingSetup
 
-from . import open_answer, providers
+from . import dialogue, open_answer, providers, race_math
 from .open_answer import Goal, Reading
 from .understanding import NUMBER_WORDS, SPORT_WORDS, mentioned_minutes
 
@@ -39,7 +39,7 @@ INTRO = "Hi, I'm your coach. A few quick questions first, then you can tell me w
 QUESTIONS = [
     {"key": "name", "prompt": "What should I call you?", "placeholder": "Your first name", "optional": True, "options": []},
     {"key": "age", "prompt": "Good to meet you{, name}. How old are you?", "placeholder": "Your age",
-     "detail": "Only the year you were born is kept.", "options": []},
+     "detail": "It stays on this phone with your measurements, not on Baseline's servers.", "options": []},
     {"key": "sports", "prompt": "What do you want to train?", "multiple": True, "detail": "Pick any. Swims aren't planned yet.",
      "options": [{"value": "running", "label": "Running"}, {"value": "cycling", "label": "Cycling"},
                  {"value": "strength", "label": "Weightlifting"}]},
@@ -104,6 +104,7 @@ def _lower(text: str) -> str:
 
 
 def read_name(text: str) -> dict:
+    text = text.replace("’", "'").replace("‘", "'")  # the iPhone keyboard types curly apostrophes
     name = re.sub(r"(?i)^(hi|hey|hello)?[,!. ]*(i'?m|i am|it'?s|my name is|my name'?s|call me|this is)\s+", "", text.strip())
     name = re.sub(r"[.!]+$", "", name).strip()
     words = name.split()
@@ -352,13 +353,39 @@ def _choice(sport: str, kind: str) -> dict:
     return {"value": f"{sport}:{kind}", "label": GOAL_LABELS[(sport, kind)]}
 
 
-def interpret(answers: dict, text: str, today: date, *, model=None, main_goal: str | None = None, strategy: str = STRATEGY) -> dict:
-    """The setup an athlete's answers and open answer come to, for them to check. Reads only."""
+LEG_SPORT = {"bike": "cycling", "run": "running"}
+MAX_FOLLOW_UPS = 2  # rounds of the coach's questions before the summary shows anyway
+BOTH = re.compile(r"\b(both|equal(ly)?|the same|neither)\b")
+
+
+def _named_in(text: str, goals: list[Goal]) -> Goal | None:
+    """The one goal a short reply names, as in "the run" after "which should lead?"."""
+    lowered = text.lower()
+    named = [g for g in goals if open_answer.mentions_sport(g.sport, lowered)]
+    return named[0] if len(named) == 1 else None
+
+
+def interpret(answers: dict, text: str, today: date, *, model=None, main_goal: str | None = None, strategy: str = STRATEGY,
+              history: list | None = None) -> dict:
+    """The setup an athlete's answers and their own words come to, for them to check. Reads only.
+
+    `history` is the conversation since the open question (the coach's replies and the
+    athlete's earlier answers); `text` is the athlete's latest message. Everything the athlete
+    has said is read together, so an answer to a follow-up adds to the first one."""
+    history = list(history or [])
     name = answers.get("name") or None
     picked = [s for s in PLANNABLE if s in answers["sports"]]
+    said = "\n".join([t.text for t in history if t.role == "athlete"] + [text]).strip()
     available = model is not None and _available(model)
-    reading, fallback = read(text, picked, today, model, available, strategy)
-    safety = open_answer.safety_in(text) if text.strip() else None
+    reading, fallback = read(said, picked, today, model, available, strategy)
+    race = race_math.read(said)
+    # "Lake Placid on July 26", answering "which race, and when?": once a race has been named,
+    # a date in a reply is its date, even though the reply doesn't name the race again.
+    if history and not reading.event_date and not reading.event_month and (race.event or open_answer.EVENT.search(said.lower())):
+        day, month = open_answer.dates_in(text.lower(), today)
+        if day or month:
+            reading.event_date, reading.event_month, reading.event_quote = day, month, open_answer._shown(text)
+    safety = open_answer.safety_in(said) if said else None
     base = {"read_by": reading.read_by, "model_available": available,
             "safety": {"text": SAFETY[safety[0]], "quote": safety[1], "urgent": safety[0] == "urgent"} if safety else None}
 
@@ -370,12 +397,32 @@ def interpret(answers: dict, text: str, today: date, *, model=None, main_goal: s
     for topic, quote in [("swimming", g.quote) for g in goals if g.sport == "swimming"][:1] + reading.other:
         heard.append(_heard("not_planned", NOT_PLANNED[topic], quote))
     goals = [g for g in goals if g.sport in PLANNABLE]
+    # A time target for a leg is a goal to get faster on that leg, and the athlete's words for
+    # it are the ones with that time in them ("a 2:50 marathon split"), not the whole race.
+    timed = {LEG_SPORT[t.leg]: t for t in race.targets if t.leg in LEG_SPORT}
+    goals = [Goal(g.sport, "faster" if g.aim in ("further", "keep") else g.aim, g.main, _target_quote(timed[g.sport], said) or g.quote)
+             if g.sport in timed else g for g in goals]
     improving = [g for g in goals if g.aim != "keep"]
+
+    stated = len([g for g in improving if g.main]) == 1 or bool(main_goal)  # the athlete said which leads
+    if main_goal == "both" or (history and len(improving) > 1 and BOTH.search(text.lower())):
+        main_goal = f"{improving[0].sport}:{improving[0].aim}" if improving else None
+    elif not main_goal and history and len(improving) > 1 and len([g for g in improving if g.main]) != 1:
+        named = _named_in(text, improving)
+        main_goal = f"{named.sport}:{named.aim}" if named else None
+        stated = bool(named)
+    # Legs of one race are one objective, not goals to choose between: the planner still needs
+    # one to lead, so it's the one the athlete put first, and the card says so.
+    connected = (race.event in race_math.TRIATHLONS and len(improving) > 1
+                 and {g.sport for g in improving} <= set(LEG_SPORT.values()) and len([g for g in improving if g.main]) != 1)
+    if connected and not main_goal:
+        order = [LEG_SPORT[t.leg] for t in race.targets if t.leg in LEG_SPORT] + [g.sport for g in improving]
+        main_goal = next(f"{g.sport}:{g.aim}" for sport in order for g in improving if g.sport == sport)
 
     chosen = _main_choice(main_goal)
     if chosen:
-        said = next((g.quote for g in goals if g.sport == chosen.sport), None)
-        chosen = Goal(chosen.sport, chosen.aim, True, said)
+        quote = next((g.quote for g in goals if g.sport == chosen.sport), None)
+        chosen = Goal(chosen.sport, chosen.aim, True, quote)
         improving = [chosen] + [g for g in improving if g.sport != chosen.sport]
         goals = [chosen] + [g for g in goals if g.sport != chosen.sport]
     mains = [g for g in improving if g.main]
@@ -384,10 +431,13 @@ def interpret(answers: dict, text: str, today: date, *, model=None, main_goal: s
     if main is None:
         sports = [s for s in picked if s not in dropped] or picked
         if len(improving) > 1:
+            labels = [GOAL_LABELS[(g.sport, g.aim)].lower() for g in improving]
             return {**base, "status": "choose_main", "input": None, "profile": None, "heard": heard, "notes": notes,
-                    "reply": "You've got more than one goal. Which matters most right now?",
-                    "follow_up": {"key": "main_goal", "options": [_choice(g.sport, g.aim) for g in improving]}}
-        if not text.strip():
+                    "reply": f"You've named two separate goals, {_joined(labels)}. Your week can lead with one and keep the other "
+                             "going, or treat them equally. Which would you like? You can say it in your own words.",
+                    "follow_up": {"key": "main_goal", "options": [_choice(g.sport, g.aim) for g in improving]
+                                  + [{"value": "both", "label": "Both equally"}]}}
+        if not said:
             reply = "Which of these is closest to what you want?"
         elif fallback:
             reply = fallback + " Which of these is closest to what you want?"
@@ -430,6 +480,13 @@ def interpret(answers: dict, text: str, today: date, *, model=None, main_goal: s
     for sport in dropped:
         goal_heard.append(_heard("goal", f"No {SPORT_NOUNS[sport]}", next(g.quote for g in reading.goals if g.sport == sport), "goals"))
     heard[:0] = goal_heard
+    if race.event in race_math.TRIATHLONS and len([s for s, (role, _, _) in ordered if role in ("primary", "secondary")]) > 1:
+        legs = [f"a {t.written} {'bike split' if t.leg == 'bike' else 'run' if t.leg == 'run' else 'swim'}" for t in race.targets]
+        lead = SPORT_NOUNS[main.sport]
+        why = "as you said" if stated else "because you named it first"
+        heard.insert(0, _heard("race", f"One race: {race_math.EVENTS[race.event][0]}" + (f", with {_joined(legs)}" if legs else "")
+                               + f". The legs are planned together, and the week leans toward {lead} {why}. Say so if that's wrong.",
+                               None, "goals"))
 
     if target:
         heard.append(_heard("date", f"Race day: {_date_label(target)}. I've saved it, though plans don't build toward a date yet.",
@@ -470,12 +527,68 @@ def interpret(answers: dict, text: str, today: date, *, model=None, main_goal: s
                 "reply": "I couldn't turn that into a plan. Which of these is closest to what you want?",
                 "follow_up": {"key": "main_goal", "options": options}}
 
+    # The same words under several parts (a triathlon names three sports) are shown once.
+    seen: set[str] = set()
+    for item in heard:
+        if item["quote"] in seen:
+            item["quote"] = None
+        elif item["quote"]:
+            seen.add(item["quote"])
+
     others = [s for s, _ in ordered if s != main.sport]
-    swims = any(g.sport == "swimming" for g in reading.goals)
-    profile = {"display_name": name or "", "birth_year": today.year - answers["age"] if answers.get("age") else None,
-               "primary_sport": main.sport, "additional_sports": others + (["triathlon"] if swims else [])}
-    return {**base, "status": "ready", "input": setup, "profile": profile, "heard": heard, "notes": notes,
-            "reply": fill("Here's what I heard{, name}. Tap anything that's wrong.", name), "follow_up": None}
+    swims = any(g.sport == "swimming" for g in reading.goals) or race.event in race_math.TRIATHLONS
+    # No age here: it's checked (13 and over) but kept only on the phone, with the measurements.
+    profile = {"display_name": name or "", "primary_sport": main.sport, "additional_sports": others + (["triathlon"] if swims else [])}
+
+    # The coach answers what they wrote, and may ask what would most change the plan. The
+    # summary is ready either way: the athlete can answer or go straight to it.
+    status, reply, reply_by = "ready", fill("Here's what I heard{, name}. Tap anything that's wrong.", name), None
+    rounds = sum(1 for t in history if t.role == "athlete")
+    if available and said and rounds <= MAX_FOLLOW_UPS:
+        facts = _facts(answers, heard, race, miles=False)
+        try:
+            spoken = dialogue.respond(model, facts=facts, history=history, text=text or said, mode="onboarding")
+        except providers.ModelUnavailable:
+            spoken = None
+        if spoken:
+            reply_by = spoken.read_by
+            if rounds < MAX_FOLLOW_UPS:
+                reply, status = spoken.text, "conversation" if dialogue.asks(spoken.text) else "ready"
+            else:
+                # The last round: the summary shows next, so a question here would go unanswered.
+                kept = dialogue.without_asking(spoken.text)
+                reply = (kept + " " if kept else "") + "Here's what I heard. Tap anything that's wrong."
+    elif rounds:
+        reply = fill("Thanks{, name}. Here's what I heard. Tap anything that's wrong.", name)
+    return {**base, "status": status, "input": setup, "profile": profile, "heard": heard, "notes": notes,
+            "reply": reply, "reply_by": reply_by, "follow_up": None}
+
+
+def _target_quote(target, text: str) -> str | None:
+    pattern = re.compile(re.escape(target.written))
+    sentence = next((s for s in open_answer.sentences(text) if pattern.search(s)), None)
+    return open_answer.clause_with(sentence, pattern) if sentence else None
+
+
+def _facts(answers: dict, heard: list[dict], race, *, miles: bool) -> list[str]:
+    """What the coach knows at this point of onboarding: the setup answers, what was read from
+    the athlete's words, and their race targets worked out."""
+    sessions = answers.get("recent_sessions_per_week")
+    lines = [
+        "Setup answers: " + "; ".join(part for part in [
+            f"name {answers['name']}" if answers.get("name") else "",
+            f"age {answers['age']}" if answers.get("age") else "",
+            "sports " + ", ".join(SPORT_NOUNS[s] for s in answers["sports"]),
+            f"experience: {next(o['label'] for o in QUESTIONS[3]['options'] if o['value'] == answers['experience']).lower()}",
+            f"{sessions} sessions in a usual week" if sessions is not None else "sessions a week: not sure",
+            "can train " + ", ".join(WEEKDAYS[d] for d in sorted(answers["days"])),
+            f"up to {planner.hours_label(answers['weekly_minutes'])} a week",
+        ] if part) + ".",
+    ]
+    lines += race_math.facts(race, miles=miles)
+    if heard:
+        lines.append("What Baseline has read from their words so far: " + "; ".join(h["text"] for h in heard) + ".")
+    return lines + dialogue.LIMITS[:2]
 
 
 def _available(model) -> bool:

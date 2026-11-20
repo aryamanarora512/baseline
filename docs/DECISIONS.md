@@ -4,7 +4,79 @@ Each entry records what we chose, why, and what would make us change it. Newest 
 
 ---
 
-### 060 · Onboarding as a conversation with the coach (stage 1: the server)
+### 061 · The coach talks: the model writes replies from facts code works out
+**Chose (athlete's request, 19 Nov 2026):** when someone talks to the coach rather than giving it a command, the model writes the reply. Code still works out every fact, and code still checks every reply.
+- **The trigger:** "I want to train for a sub-4:30 Ironman bike split and a 2:50 marathon split" got "You've got more than one goal. Which matters most right now?" with two buttons.
+
+**Why it happened (traced through the code):**
+- **Routing:** rules ran first and sent talk to fixed handlers. A goal sentence became a plan draft. "Don't want to miss tomorrow's intervals" read as blocking a day. "Talk through whether this is realistic" matched a library entry. (`understanding.py`, `service.py`)
+- **The model only sorted messages:** it chose one of a fixed list of intents, with no "just talk" among them. Code wrote every sentence (056, 058), so nothing could explain how two targets interact.
+- **No memory:** the app sent one message at a time and the server kept none, so a follow-up had no context.
+- **Onboarding split race legs:** `onboarding.py` asked "which matters most" whenever two goals had no stated favourite, even for legs of one race. The app then showed only buttons, with no text box.
+- **Not the cause:**
+  - The prompt.
+  - The model files: qwen3:8b, Q4_K_M, the correct chat template.
+  - Cut-off replies: replies were code templates.
+
+**How:**
+- **Routing:**
+  - Safety rules still come first.
+  - Plain commands still go to rules ("I can't train Saturday" becomes a proposal, with no model call).
+  - Anything conversational (`understanding.is_conversational`) goes to `coach/dialogue.py`.
+- **Facts come from code:**
+  - The athlete's plan, recent training, FTP, setup and Baseline's limits.
+  - `race_math.py` works out targets: 4:30 over 180.2 km is 40.0 km/h, and a 2:50 marathon is 4:02 per km.
+  - It marks legs of one triathlon as one race and keeps past results ("I ran a 3:05 last spring") apart from targets.
+  - It flags a time with no unit (4:34) as ambiguous.
+  - It quotes back what the athlete already said about dates.
+- **History:** the app sends the last 10 turns with each message. The server reads them for that reply and stores nothing.
+- **Checks after the model writes:**
+  - Every number must appear in the facts or the conversation.
+  - Code looks for known failures: asking the athlete to pick between race legs, judging an ambiguous number, praising pushing through exhaustion, calling a target doable without grounds, re-asking a date.
+  - A failed reply is written once more, with notes. Sentences that still break a rule are removed. Empty openers ("Got it") are taken off.
+- **Actions:**
+  - Talking changes nothing.
+  - A wanted change to this week goes through the existing rules and becomes a proposal to approve.
+  - Talking about a goal offers "Build me a plan", but builds nothing unless the athlete asks for a plan.
+- **Onboarding:**
+  - Race legs become one objective. The card says which leads and why.
+  - A stated priority wins.
+  - "Which leads?" can be answered in words or with "Both equally".
+  - The coach may answer and ask up to two rounds of questions. "Show me what you heard" skips them.
+  - The summary has a text box for corrections.
+- **Without the model:** the old rules answer. A conversational change request gets an honest "needs the model" reply instead of a guessed proposal.
+
+**What this changes from 056 and 058:** those kept the model away from writing, because it invented numbers. It still can't: a number with no source is removed. Library answers, reports, workouts and proposals are unchanged and still written by code.
+
+**Measured (all on 19 Nov 2026):**
+- **Mocked Django tests:** 549 pass with the model unreachable. They cover routing, state, grounding, the checks, history validation, and no plan or proposal from talk.
+- **iOS tests:** 103 pass, including history encoding and the new conversation status.
+- **Live replies (`manage.py dialogue_eval --runs 3`, qwen3:8b, 7 conversations × 3):**
+  - 15 of 21 passed every check. Median 4.8 s, slowest 14.1 s.
+  - The checks were made request-aware and stricter during the work. Earlier runs, re-scored with today's checker: 12 of 21.
+  - Thinking mode, tried once before the final fixes: 7 of 13, median 24.8 s, and it went back to asking which leg mattered more.
+- **Regression runs, rules only:**
+  - `conversation_eval`: 28 of 30, against 29 before. The new miss is by design: an FTP goal sentence now offers a plan instead of drafting one.
+  - `onboarding_eval`: 32 of 32.
+- **On the simulator, with a throwaway account (deleted after):**
+  - The Ironman message gave one connected objective, the bike-to-run tradeoff, and two questions: which race and when, and current fitness.
+  - The answer "Lake Placid on July 26… 3:05 marathon last spring" was used without being asked for again.
+  - "Actually the run matters more" moved the plan's lead to running.
+
+**Known limits (the model, not the plumbing):**
+- qwen3:8b still sometimes:
+  - calls an ambiguous pace "a good start" (the sentence is then removed, sometimes with its useful question);
+  - doesn't name a month already given;
+  - picks a priority for the athlete instead of asking.
+- These checks are proxies, and every reply is saved in `coach/evals/results/` for reading.
+
+**Revisit:**
+- Try a stronger model when the API is hosted. That costs money, so it needs the athlete's go-ahead.
+- Write a held-back set of conversations before tuning further. The seven here were tuned on.
+
+---
+
+### 060 · Onboarding as a conversation with the coach
 **Chose (athlete's request, 15 Nov 2026):** setup becomes a conversation instead of two forms.
 - **Fixed questions, asked by code:** name, age, sports, where they're starting from, sessions a week, days, weekly time, and equipment if they lift. Each has answers to tap. A typed answer is read by rules (`coach/onboarding.py`), which ask again rather than guess.
 - **One open question:** "Now tell me what you're really after." `coach/open_answer.py` reads the answer into a fixed form: goals with their roles, a race date, days that are out, time of day, longest session, and what Baseline can't plan.
@@ -19,7 +91,9 @@ Each entry records what we chose, why, and what would make us change it. Newest 
   - Two goals and no clear favourite gets "Which matters most?"
   - Nothing is saved. The app saves what the athlete confirms through `profile/` and `training-setup/`.
   - The open answer is read once and dropped; a test checks that it's in no table afterwards.
-- **Age:** `Profile.birth_year` holds the year only (reversible migration). Under 13s can't sign up, because Baseline doesn't collect a parent's consent. Nothing reads the year to set training yet. The library's one age note (older lifters may need two sessions a week to keep muscle) could use it once reviewed.
+- **Age:** it's checked on the server: under 13s are stopped, because Baseline doesn't collect a parent's consent. It's never stored there.
+  - The year of birth goes to the body measurements on the phone, which already held it and never reach the server (decision 026). The measurements form opens with that year filled in, so nobody is asked twice.
+  - Stage 1 briefly added `Profile.birth_year`. Migration 0006 removes it again. Keeping it would have stored the same thing twice, once on a server that doesn't need it.
 - **A race date** is saved on the main goal, and the athlete is told plans don't build toward a date yet.
 
 **Measured (`manage.py onboarding_eval`):**
@@ -48,6 +122,27 @@ Everything it reads goes on the card for the athlete to correct, but these are w
 - The athlete wanted the opening to feel like talking to a coach: a few basic questions, then room to say anything.
 - The planner still needs exact inputs. So code asks what it must know, the model reads only the open part, and every reading is shown with the words it came from before anything is saved.
 - Keeping the open answer would mean storing private, often health-related writing that the plan doesn't need.
+
+**Stage 2, the app (`Screens/Onboarding/`):**
+- **A new account opens on the conversation.** "Use forms instead" switches to the old forms.
+- **Questions and answers:**
+  - Each question appears as the coach's line, with its answers to tap underneath.
+  - The text box below takes typed answers. Return keeps the keyboard up for the next typed question.
+  - Tapping one of your own earlier answers goes back to that question.
+- **The open answer** is shown while the lamp works ("Reading what you wrote…"). Then comes the card of what was heard, with any safety note first.
+- **Changes and saving:**
+  - Tapping a part of the card saves the answers and opens the setup flow at that question.
+  - "See my week" opens the setup flow at its review step.
+  - Setup only counts as done once "Start this plan" succeeds. Until then, cancelling returns to the card.
+- **Under 13:** the athlete can correct a typo ("That's not my age"), delete the account they just made, or log out.
+- **A race date survives edits:** it's kept through the setup flow (`PlanDraft`) unless the main goal changes. A second goal also keeps being faster or further.
+- **Checked on the iPhone 17 Pro simulator** with a throwaway account, which was then deleted. The model read "I want to run my first half marathon in April and keep lifting twice a week. I can't train on Mondays. My knee gets sore on long runs."
+  - It found a main goal of run further, keep lifting, an event in April 2027, no Mondays, and a safety note quoting the sore knee.
+  - The planner built a 4-hour week from that.
+- **Fixed while checking:**
+  - The rules didn't read the iPhone's curly apostrophe in "I’m".
+  - "My knee gets sore" got no safety note: a body part near a pain word now counts.
+  - A quote was a whole sentence where a clause says it, and the same quote was repeated under every part of a triathlon.
 
 **Revisit:**
 - Write a new held-back set before fixing the misses above.

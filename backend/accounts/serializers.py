@@ -1,9 +1,8 @@
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError as DjangoValidationError
-from django.utils import timezone
 from rest_framework import serializers
 
-from .models import MAX_AGE, MIN_AGE, Profile, User, normalize_email
+from .models import Profile, User, normalize_email
 from .sports import SPORTS, normalize_additional_sports
 
 
@@ -62,7 +61,6 @@ class ProfileSerializer(serializers.ModelSerializer):
             "goal",
             "threshold_hr",
             "max_hr",
-            "birth_year",
             "primary_sport",
             "additional_sports",
             "powerlifting_emphasis",
@@ -79,16 +77,6 @@ class ProfileSerializer(serializers.ModelSerializer):
     def validate_threshold_hr(self, value):
         if value is not None and not 100 <= value <= 220:
             raise serializers.ValidationError("Enter a threshold heart rate between 100 and 220 bpm.")
-        return value
-
-    def validate_birth_year(self, value):
-        if value is None:
-            return value
-        this_year = timezone.now().year
-        if value > this_year - MIN_AGE:
-            raise serializers.ValidationError(f"Baseline is for athletes {MIN_AGE} and over.")
-        if value < this_year - MAX_AGE:
-            raise serializers.ValidationError("Enter the year you were born.")
         return value
 
     def validate_max_hr(self, value):

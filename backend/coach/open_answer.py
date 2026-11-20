@@ -81,6 +81,19 @@ def found_in(quote, text: str) -> str | None:
     return _shown(match.group(0)) if match else None
 
 
+# A colon or comma between digits is part of a number ("4:30", "1,500"), not a break.
+CLAUSE_BREAK = re.compile(r"(?<!\d)[,:]|[,:](?!\d)|;|\s(?:and|but|so|though|although|because|while|then)\s", re.IGNORECASE)
+
+
+def clause_with(sentence: str, pattern: re.Pattern) -> str:
+    """The part of a sentence, between commas and joining words, where the pattern matches,
+    so a quote is the athlete's few words rather than a whole paragraph."""
+    for clause in CLAUSE_BREAK.split(sentence):
+        if pattern.search(_lower(clause)):
+            return _shown(clause.strip(" .!?"))
+    return _shown(sentence)
+
+
 def _sentence_with(quote: str, text: str) -> str:
     for sentence in sentences(text):
         if _lower(quote.rstrip("…")) in _lower(sentence):
@@ -97,7 +110,7 @@ STRENGTH_MORE = re.compile(r"\b(bench\w*|press\w*|pull-?ups?|lifts?|powerlift\w*
 SPORT_EVIDENCE = {sport: re.compile(pattern) for sport, pattern in SPORT_WORDS}
 SPORT_EVIDENCE["swimming"] = SWIM
 
-FASTER_MORE = re.compile(FASTER.pattern + r"|\bsub[- ]?\d|\bbreak(ing)? \d|\bbeat\w*\b|\bunder \d|\bquick\w*|\bclimb\w*")
+FASTER_MORE = re.compile(FASTER.pattern + r"|\bsub[- ]?\d|\bbreak(ing)? \d|\bbeat\w*\b|\bunder \d|\bquick\w*|\bclimb\w*|\bsplits?\b")
 FURTHER_MORE = re.compile(FURTHER.pattern + r"|\b(finish\w*|first|stamina|go long|without stopping|non-?stop|the whole way|"
                                             r"work up to|build up to)\b")
 KEEP = re.compile(r"\b(keep|still|maintain\w*|hold on to|carry on|continue|keep up|ticking over|not lose)\b")
@@ -109,7 +122,8 @@ WANT = re.compile(r"\b(want|wanna|like to|love to|hope|hoping|goal|aim|trying|tr
 # Naming an event is wanting something from it, even without "I want".
 RACE = re.compile(r"\b(race|racing|marathon|5k|10k|event|tri|triathlon|ironman|70\.3|fondo|sportive|century|competition|ultra|"
                   r"duathlon|charity|signed up|entered|registered)\b")
-PRIORITY = re.compile(r"\b(main(ly)?|most(ly)?|priority|above all|focus|biggest|number one|more than anything|matters most)\b")
+PRIORITY = re.compile(r"\b(main(ly)?|most(ly)?|priority|above all|focus|biggest|number one|more than anything|matters? (most|more)|"
+                      r"more important|protect(ing)? my)\b")
 PRIORITY_REACH = 60
 STRONGER_WORDS = re.compile(r"\b(strong\w*|heav\w*|strength|pr|pb|max|bench|squat\w*|deadlift\w*|press|bodyweight|\d+ ?(kg|lbs?|pounds))\b")
 
@@ -177,6 +191,13 @@ def _rules_goals(text: str, picked: list[str]) -> list[Goal]:
         wants = bool(WANT.search(lowered) or RACE.search(lowered))
         quote = _shown(sentence)
         first: dict[str, tuple[int, int]] = {}
+
+        def said(sport: str) -> str:
+            if sport in ("swimming", "cycling", "running") and TRIATHLON.search(_lower(sentence)):
+                return clause_with(sentence, TRIATHLON)
+            evidence = STRENGTH_MORE if sport == "strength" and not SPORT_EVIDENCE[sport].search(_lower(sentence)) else SPORT_EVIDENCE[sport]
+            return clause_with(sentence, evidence) if evidence.search(_lower(sentence)) else quote
+
         for at, end, sport in mentions:
             first.setdefault(sport, (at, end))
         previous_end, previous_aim = 0, None
@@ -197,7 +218,7 @@ def _rules_goals(text: str, picked: list[str]) -> list[Goal]:
                 if not wants and not has_aim_evidence(sport, aim, lowered):
                     aim = None
             if aim:
-                goals[sport] = Goal(sport, aim, False, quote)
+                goals[sport] = Goal(sport, aim, False, said(sport))
                 previous_end, previous_aim = end, aim
         # "I want to get faster" names no sport, but if they picked only one, it's that one.
         if not mentions and len(picked) == 1 and picked[0] not in goals:
@@ -325,13 +346,19 @@ def _rules_unavailable(text: str) -> tuple[set[int], str | None]:
 LONGEST = re.compile(r"\b(no more than|not more than|no longer than|at most|max(imum)?( of)?|up to|longest|cap(ped)? at|only (have|got|get)|"
                      r"(can'?t|cannot|can not|won'?t)\b[^.!?]{0,15}\bmore than)\b")
 SESSION_WORDS = re.compile(r"\b(session|at a time|in one go|ride|run|workout|a day|per day|each day|longest|in a day)\b")
+# "My longest ride lately was 5 hours" says what they've done, not how long a session can be.
+LONGEST_DONE = re.compile(r"\blongest\b[^.!?]{0,40}\b(was|were|has been|lately|recently|so far|ever|last (week|weekend|month|year))\b")
+
+
+def describes_done(sentence: str) -> bool:
+    return bool(LONGEST_DONE.search(_lower(sentence)))
 
 
 def _rules_longest(text: str) -> tuple[int | None, str | None]:
     for sentence in sentences(text):
         lowered = _lower(sentence)
         found = LONGEST.search(lowered)
-        if not found:
+        if not found or describes_done(sentence):
             continue
         clause = lowered[found.start():]
         minutes = mentioned_minutes(clause)
@@ -355,13 +382,15 @@ def read_with_rules(text: str, today: date, picked: list[str]) -> Reading:
         if EVENT.search(lowered) and reading.event_date is None and reading.event_month is None:
             day, month = dates_in(lowered, today)
             if day or month:
-                reading.event_date, reading.event_month, reading.event_quote = day, month, _shown(sentence)
+                reading.event_date, reading.event_month = day, month
+                reading.event_quote = clause_with(sentence, re.compile(rf"\b{MONTH}\b"))
         times = {key for key, pattern in TIME_WORDS.items() if pattern.search(lowered)}
         if len(times) == 1 and reading.time_of_day is None:
-            reading.time_of_day, reading.time_quote = times.pop(), _shown(sentence)
+            reading.time_of_day = times.pop()
+            reading.time_quote = clause_with(sentence, TIME_WORDS[reading.time_of_day])
         for topic, pattern in OTHER_WORDS.items():
             if pattern.search(lowered) and topic not in [t for t, _ in reading.other]:
-                reading.other.append((topic, _shown(sentence)))
+                reading.other.append((topic, clause_with(sentence, pattern)))
     unavailable, reading.days_quote = _rules_unavailable(text)
     reading.unavailable = tuple(sorted(unavailable))
     reading.longest_minutes, reading.longest_quote = _rules_longest(text)
@@ -376,6 +405,12 @@ HEALTH = re.compile(r"\b(pain|painful|hurts?|hurting|hurt my|injur\w*|sprain\w*|
                     r"pregnan\w*|concussion)\b")
 
 
+# "My knee gets sore on long runs": a joint or a common injury spot near a word for pain.
+BODY_PAIN = re.compile(r"\b(knees?|hips?|ankles?|achilles|shins?|back|shoulders?|wrists?|elbows?|neck|foot|feet|heels?|hamstrings?|"
+                       r"calf|calves|groin|it band)\b[^.!?]{0,25}\b(sore|soreness|hurts?|hurting|aches?|aching|pain\w*|injur\w*|"
+                       r"tight|twinge\w*|niggle\w*|flares? up|playing up|swollen)\b")
+
+
 def safety_in(text: str) -> tuple[str, str] | None:
     """("urgent" or "health", their words), or None."""
     for sentence in sentences(text):
@@ -383,7 +418,8 @@ def safety_in(text: str) -> tuple[str, str] | None:
         if understanding.URGENT.search(lowered):
             return "urgent", _shown(sentence)
     for sentence in sentences(text):
-        if HEALTH.search(_lower(sentence)):
+        lowered = _lower(sentence)
+        if HEALTH.search(lowered) or BODY_PAIN.search(lowered):
             return "health", _shown(sentence)
     return None
 
@@ -542,7 +578,8 @@ def checked(answer: dict, text: str, today: date, picked: list[str], read_by: st
     minutes = answer.get("longest_session_minutes")
     if minutes is not None:
         quote = found_in(answer.get("longest_quote"), text)
-        if isinstance(minutes, int) and 30 <= minutes <= 600 and quote and mentioned_minutes(_lower(quote)) == minutes:
+        if isinstance(minutes, int) and 30 <= minutes <= 600 and quote and mentioned_minutes(_lower(quote)) == minutes \
+                and not describes_done(_sentence_with(quote, text)):
             reading.longest_minutes, reading.longest_quote = minutes, quote
         else:
             dropped += 1

@@ -97,6 +97,9 @@ struct MeasurementsForm: View {
         let pounds = profile?.weightUnit == .lb
         draft = store.current.map { MeasurementDraft($0, imperial: imperial, weightInPounds: pounds) }
             ?? MeasurementDraft(imperial: imperial, weightInPounds: pounds)
+        if store.current == nil, let year = store.suggestedBirthYear {
+            draft.birthYear = String(year)
+        }
     }
 
     private func save() {

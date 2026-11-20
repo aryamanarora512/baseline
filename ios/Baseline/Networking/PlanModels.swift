@@ -18,6 +18,8 @@ struct SetupGoal: Codable, Hashable, Sendable {
     var sport: String
     var role: String
     var kind: String
+    /// A race day, as "2027-06-14", on the main goal. Plans don't build toward it yet.
+    var targetDate: String? = nil
 }
 
 struct SetupDay: Codable, Hashable, Sendable {
@@ -324,6 +326,10 @@ struct PlanDraft: Equatable, Sendable {
     var weeklyMinutes = 240
     var longest: Int?
     var equipment = "full_gym"
+    /// Kept from the saved setup so changing other answers doesn't lose them: the race day on
+    /// the main goal, and whether the second goal is faster or further.
+    var mainTargetDate: String?
+    var savedSecondary: SetupGoal?
 
     init() {}
 
@@ -333,6 +339,8 @@ struct PlanDraft: Equatable, Sendable {
             mainGoal = state.goalOptions.first { $0.sport == main.sport && $0.kind == main.kind }
         }
         improving = state.goals.first { $0.role == "secondary" }?.sport
+        mainTargetDate = state.goals.first { $0.role == "primary" }?.targetDate
+        savedSecondary = state.goals.first { $0.role == "secondary" }
         experience = state.experience
         recent = state.recentSessionsPerWeek
         days = Set(state.days.map(\.weekday))
@@ -372,16 +380,17 @@ struct PlanDraft: Equatable, Sendable {
     }
 
     mutating func choose(goal: TrainingSetupState.GoalOption) {
+        if goal != mainGoal { mainTargetDate = nil }  // the race day belonged to the old goal
         mainGoal = goal
         if improving == goal.sport { improving = nil }
     }
 
     var input: TrainingSetupInput? {
         guard let main = mainGoal else { return nil }
-        var goals = [SetupGoal(sport: main.sport, role: "primary", kind: main.kind)]
+        var goals = [SetupGoal(sport: main.sport, role: "primary", kind: main.kind, targetDate: mainTargetDate)]
         for sport in otherSports {
             goals.append(sport == improving
-                ? SetupGoal(sport: sport, role: "secondary", kind: sport == "strength" ? "stronger" : "further")
+                ? SetupGoal(sport: sport, role: "secondary", kind: sport == "strength" ? "stronger" : (savedSecondary?.sport == sport ? savedSecondary!.kind : "further"))
                 : SetupGoal(sport: sport, role: "maintain", kind: ""))
         }
         return TrainingSetupInput(

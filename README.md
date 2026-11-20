@@ -16,6 +16,7 @@ The plan and architecture are in [docs/BASELINE_2.md](docs/BASELINE_2.md).
 | Plan: a visual week, each session in full, done, skipped, missed, and moved. Hold and drag a block to move a session | Working, tested |
 | Coach, on every tab: say or type what's different, watch the week change, then approve or undo. Rules first, then `qwen3:8b` on Ollama, falling back to rules if the model can't be reached | Working, tested on 79 sentences written by one person |
 | Coach as a training partner: "I played soccer, should I still train?", "How am I doing?" as a report with charts, "Design a workout", a 15-minute recovery routine, what you did this week, how to improve, and honest answers about triathlon and swimming. Every reply comes from your plan and recordings; any change it suggests still needs your approval | Working, tested on 50 questions written by one person |
+| Coach in conversation: talk it through ("is a sub-4:30 Ironman bike and a 2:50 marathon realistic?", "I'm exhausted but don't want to miss intervals") and the model replies, remembering the conversation while the coach is open. Facts and race maths come from code, every number is checked against them, and talking changes nothing | Working; 15 of 21 live replies passed every check on 7 conversations written by one person (decision 061) |
 | Coach knowledge: 39 entries from 47 papers, each checked against PubMed. Answers are the library's own words, picked by the model, with the papers one tap away; off-topic questions are declined | Working, tested on 92 questions written by one person; **entries written from abstracts, not reviewed by a person** |
 | A new plan from one sentence ("improve my FTP, four hours a week, I lift twice"): built, checked, and explained, then reviewed before anything is saved | Working, tested |
 | Progress opens with your goals: one measure per goal and a plain verdict | Working, tested |
@@ -159,6 +160,12 @@ To score the kind of reply to questions a triathlete asked, for an invented athl
 cd backend && .venv/bin/python manage.py conversation_eval --model qwen3:8b
 ```
 
+To score the coach in conversation (decision 061): seven conversations, such as two Ironman targets, a pace with no unit, and "I'm exhausted but don't want to miss intervals", checked for meaning, with every reply saved for reading. `--runs 3` repeats each, since replies vary; `--think` tries thinking mode:
+
+```bash
+cd backend && .venv/bin/python manage.py dialogue_eval --runs 3
+```
+
 To score how onboarding reads the open answer ("what are you really after?") into goals, dates, days, and limits:
 
 ```bash
@@ -179,8 +186,9 @@ The model's instructions are in `backend/coach/config/`. Settings: `COACH_PROVID
 cd backend && .venv/bin/python manage.py test
 ```
 
-516 tests, including:
-- **Onboarding as a conversation:** typed answers read by rules (a birth year works for an age, "4–5 hours" is 4, "weekdays except Wednesday"); under 13s are told Baseline isn't for them; the setup it reads is one the forms would accept, and saving it starts a plan; two goals and no favourite asks which matters most; a model's goal, date, day, or session length is dropped unless the athlete's own words back it, a month it didn't name never becomes a race day, and days they *can* train are never taken as days they can't; safety comes from rules even when the model says nothing; nothing is saved, and the open answer is in no table afterwards.
+549 tests, including:
+- **The coach in conversation:** each of the seven conversations is talked through, never sent to a fixed reply, and changes nothing; a plain command still goes to rules with no model call; race targets reach the model worked out (40.0 km/h, 4:02 per km), legs of one race are never a choice, past results aren't targets, and a pace with no unit is flagged; a number with no source is rewritten or removed, as is praise for pushing through exhaustion, a verdict on a target, or a re-asked date; history is validated and never stored; talking about a goal offers a plan but builds nothing.
+- **Onboarding as a conversation:** typed answers read by rules (a birth year works for an age, "4–5 hours" is 4, "weekdays except Wednesday"); under 13s are told Baseline isn't for them, and the age is never stored on the server; the setup it reads is one the forms would accept, and saving it starts a plan; two goals and no favourite asks which matters most; a model's goal, date, day, or session length is dropped unless the athlete's own words back it, a month it didn't name never becomes a race day, and days they *can* train are never taken as days they can't; safety comes from rules even when the model says nothing; nothing is saved, and the open answer is in no table afterwards.
 - **Coach as a training partner:** "2 hours of soccer" is about legs, not time, and sleep hours aren't training minutes; a rest day is named and recovery offered; a hard day right after a big game is eased only with approval, and one days later stays; a short night never claims a second session; a designed workout swaps in only with approval and keeps its sport; the report draws real recordings; swims count but never reach the plan.
 - **Knowledge library:** every entry and source loads and links up, a draft is never served, unknown sources and fields are refused, off-topic questions find nothing, a model's own words never reach the athlete (only the library's), and questions about their own plan or numbers skip the library.
 - **Session library and planner-2:** every session fills its time at every length and week, ladders only add work, alternatives end somewhere a beginner can go, hard work grows across a block, runs stay within 10% of the longest recent one, sweet spot without an FTP becomes tempo and says so, and 600 random setups all pass every whole-plan check.
@@ -209,7 +217,7 @@ cd backend && .venv/bin/python manage.py test
 xcodebuild test -project ios/Baseline.xcodeproj -scheme Baseline -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
 ```
 
-87 tests pin the app–server contract (including decoding responses recorded from the real API in `BaselineTests/Fixtures`), plus measurement validation, unit conversion, "Not sure" handling, per-account files, backup exclusion, the dial's snapping and set suggestions, and Today's greeting fitting the day.
+103 tests pin the app–server contract (including decoding responses recorded from the real API in `BaselineTests/Fixtures`), plus measurement validation, unit conversion, "Not sure" handling, per-account files, backup exclusion, the dial's snapping and set suggestions, Today's greeting fitting the day, onboarding's answers, setups, and race dates surviving edits in the setup flow, and the conversation sent with each coach message.
 
 CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs the backend suite against PostgreSQL 16 and the iOS tests on a macOS runner on every push.
 
@@ -259,11 +267,11 @@ All endpoints are under `/api/` and use JSON. Authenticated endpoints need `Auth
 | GET | `today/` | ✓ | Today's sessions, what's next, the block, every day of the training path, the primary goal, and one line on your goals |
 | GET | `progress/goals/` | ✓ | Each goal's measure and verdict, and the block's moons |
 | GET | `coach/` | ✓ | Whether the model is reachable, and suggestions. Loads the model in the background |
-| POST | `coach/message/` | ✓ | `{text, context?}` → a reply, and a proposal if it's a change. Changes nothing. `context` is the line they tapped to open the coach |
+| POST | `coach/message/` | ✓ | `{text, context?, history?}` → a reply, and a proposal if it's a change. Changes nothing. `context` is the line they tapped to open the coach; `history` is the conversation so far (`[{role, text}]`, last 10 read), used for this reply and never stored |
 | POST | `coach/move/` | ✓ | `{session_id, date}` → a proposal for moving that session |
 | GET | `coach/onboarding/` | ✓ | The first conversation: its questions, tap answers, and the open question, and whether the model is running |
 | POST | `coach/onboarding/answer/` | ✓ | `{key, text, days?}` → a typed answer to one question, read by rules, or a question to ask again |
-| POST | `coach/onboarding/interpret/` | ✓ | `{answers, text, main_goal?}` → the setup and profile it comes to, what was heard with the athlete's words behind each part, and a follow-up if one is needed. Saves nothing, and the open answer isn't kept |
+| POST | `coach/onboarding/interpret/` | ✓ | `{answers, text, main_goal?, history?}` → the setup and profile it comes to, what was heard with the athlete's words behind each part, the coach's reply, and a status: `ready`, `conversation` (the coach asked something; the summary is ready too), or `choose_main` / `choose_goal` with answers to tap. Saves nothing, and neither the open answer nor the conversation is kept |
 | POST | `coach/proposals/{id}/approve/` | ✓ | Applies a proposal after checking it again (409 if the plan changed first) |
 | POST | `coach/proposals/{id}/decline/` | ✓ | Declines it |
 | POST | `coach/proposals/{id}/undo/` | ✓ | Restores every session it changed (409 if they've changed since) |

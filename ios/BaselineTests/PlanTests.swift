@@ -226,6 +226,18 @@ struct CoachChatTests {
         #expect(reply.reply.contains("Next"))
     }
 
+    @Test func aMessageCarriesTheConversationBeforeIt() throws {
+        let earlier = (1...7).flatMap { n in
+            [ConversationTurn(role: .athlete, text: "Question \(n)"), ConversationTurn(role: .coach, text: "Answer \(n)")]
+        }
+        let message = CoachMessage(text: "And the run?", context: nil, history: Array(earlier.suffix(ConversationTurn.limit)))
+        let body = try #require(try JSONSerialization.jsonObject(with: APIClient.encoder.encode(message)) as? [String: Any])
+        let sent = try #require(body["history"] as? [[String: String]])
+        #expect(sent.count == 10, "the most the server reads")
+        #expect(sent.first == ["role": "athlete", "text": "Question 3"] && sent.last == ["role": "coach", "text": "Answer 7"])
+        #expect(body["text"] as? String == "And the run?")
+    }
+
     @Test func aKnowledgeAnswerCarriesItsSources() throws {
         let reply = try APIClient.decoder.decode(CoachReply.self, from: fixture("coach-reply-knowledge"))
         #expect(reply.proposal == nil && reply.draft == nil)

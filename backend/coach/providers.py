@@ -110,6 +110,27 @@ class OllamaProvider:
             raise ModelUnavailable(str(problem)) from problem
         return ((answer.get("message") or {}).get("content") or "").strip()
 
+    # Qwen3's recommended sampling for its non-thinking mode, used where the model writes to the
+    # athlete. Greedy decoding (temperature 0) stays for reading a sentence into a fixed form.
+    CONVERSATION_OPTIONS = {"temperature": 0.7, "top_p": 0.8, "top_k": 20, "min_p": 0, "num_ctx": 8192}
+
+    def converse(self, messages: list[dict], schema: dict, *, length: int = 700) -> dict | None:
+        """A whole conversation (system, then alternating user and assistant turns) answered
+        in a fixed JSON form. None when the answer isn't a JSON object."""
+        thinking = getattr(self, "think", False)  # only dialogue_eval turns this on, to compare
+        options = {**self.CONVERSATION_OPTIONS, "temperature": 0.6, "top_p": 0.95} if thinking else self.CONVERSATION_OPTIONS
+        body = {"model": self.model, "stream": False, "think": thinking, "keep_alive": "30m", "messages": messages,
+                "format": schema, "options": {**options, "num_predict": length * 4 if thinking else length}}
+        try:
+            answer = self.transport("/api/chat", body, settings.OLLAMA_TIMEOUT_SECONDS)
+        except (OSError, ValueError) as problem:
+            raise ModelUnavailable(str(problem)) from problem
+        try:
+            value = json.loads(((answer.get("message") or {}).get("content") or "").strip())
+        except ValueError:
+            return None
+        return value if isinstance(value, dict) else None
+
     def fill(self, system: str, text: str, schema: dict, *, length: int = 400) -> dict | None:
         """The model's answer to a fixed form, as parsed JSON. None when it isn't usable.
         Whoever asks still checks every field; this only says the answer is a JSON object."""

@@ -9,7 +9,8 @@ from .sports import visible_views
 
 
 # Who Baseline is for. Under 13s need a parent's consent to have an account, which Baseline
-# doesn't collect, so they can't sign up.
+# doesn't collect, so onboarding stops them. The age itself is never stored here: the year of
+# birth lives with the body measurements, on the athlete's phone only (decision 026).
 MIN_AGE, MAX_AGE = 13, 100
 
 
@@ -98,10 +99,6 @@ class Profile(models.Model):
     threshold_hr = models.PositiveSmallIntegerField(null=True, blank=True)
     # Highest heart rate the athlete knows they reach. Shown as "% of max" beside the zones.
     max_hr = models.PositiveSmallIntegerField(null=True, blank=True)
-    # The year they were born, from the age they gave in onboarding. Only the year is kept.
-    # Nothing reads it to set training yet; it's there so age can count once reviewed
-    # evidence says how (decision 060).
-    birth_year = models.PositiveSmallIntegerField(null=True, blank=True)
 
     primary_sport = models.CharField(max_length=16, choices=Sport.choices, blank=True)
     additional_sports = models.JSONField(default=list, blank=True)

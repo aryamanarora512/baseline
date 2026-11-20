@@ -31,7 +31,8 @@ class FakeModel(providers.OllamaProvider):
         remaining = list(answers)
 
         def transport(path, body, timeout):
-            answer = remaining.pop(0)
+            # Out of answers, it behaves like a model that stopped responding.
+            answer = remaining.pop(0) if remaining else OSError("no more answers")
             if isinstance(answer, Exception):
                 raise answer
             return {"message": {"content": answer if isinstance(answer, str) else json.dumps(answer)}}
@@ -59,6 +60,7 @@ class TypedAnswerTests(SimpleTestCase):
 
     def test_a_name_however_it_is_given(self):
         self.assertEqual(self.read("name", "i'm sam")["value"], "Sam")
+        self.assertEqual(self.read("name", "I’m Sam")["value"], "Sam")  # as the iPhone keyboard types it
         self.assertEqual(self.read("name", "Call me Ana-Lucía.")["value"], "Ana-Lucía")
         self.assertFalse(self.read("name", "42")["ok"])
 
@@ -132,7 +134,8 @@ class RulesReadingTests(SimpleTestCase):
         result = self.interpret("Get stronger and run a 5k")
         self.assertEqual(result["status"], "choose_main")
         self.assertIsNone(result["input"])
-        self.assertEqual({o["value"] for o in result["follow_up"]["options"]}, {"strength:stronger", "running:faster"})
+        self.assertEqual({o["value"] for o in result["follow_up"]["options"]}, {"strength:stronger", "running:faster", "both"})
+        self.assertIn("in your own words", result["reply"])
         answered = self.interpret("Get stronger and run a 5k", main_goal="strength:stronger")
         self.assertEqual([g["role"] for g in answered["input"]["goals"]], ["primary", "secondary"])
         self.assertEqual(answered["input"]["goals"][0]["sport"], "strength")
@@ -170,6 +173,9 @@ class RulesReadingTests(SimpleTestCase):
         result = self.interpret("My knee hurts on long runs, but I want to run further.")
         self.assertIn("doctor or physio", result["safety"]["text"])
         self.assertFalse(result["safety"]["urgent"])
+        sore = self.interpret("I want to run further. My knee gets sore on long runs.")
+        self.assertEqual(sore["safety"]["quote"], "My knee gets sore on long runs.")
+        self.assertIsNone(self.interpret("My knees are fine, I just want to run further.")["safety"])
         urgent = self.interpret("I get chest pain when I run hard. I want to run faster.")
         self.assertTrue(urgent["safety"]["urgent"])
         self.assertIn("medical help now", urgent["safety"]["text"])
@@ -178,9 +184,9 @@ class RulesReadingTests(SimpleTestCase):
         result = self.interpret("Lose about 10 pounds and get my 10k time down.", answers={"sports": ["running"]})
         self.assertIn("I don't plan for weight loss", " ".join(h["text"] for h in result["heard"]))
 
-    def test_the_profile_keeps_only_the_birth_year(self):
+    def test_the_profile_never_carries_the_age(self):
         profile = self.interpret("I want to run faster")["profile"]
-        self.assertEqual(profile, {"display_name": "Sam", "birth_year": 2005, "primary_sport": "running", "additional_sports": ["strength"]})
+        self.assertEqual(profile, {"display_name": "Sam", "primary_sport": "running", "additional_sports": ["strength"]})
         self.assertEqual(self.interpret("I want to run faster")["reply"], "Here's what I heard, Sam. Tap anything that's wrong.")
 
 
@@ -315,24 +321,12 @@ class OnboardingApiTests(TestCase):
         self.assertEqual(list(TrainingGoal.objects.filter(owner=other).values_list("sport", "role", "kind")), before)
 
 
-class BirthYearTests(TestCase):
-    def setUp(self):
-        self.user = make_user("year@example.com")
-        self.client = client_for(self.user)
-
-    def patch(self, year):
-        return self.client.patch("/api/profile/", json.dumps({"birth_year": year}), content_type="application/json")
-
-    def test_only_a_plausible_year_for_someone_13_or_over(self):
-        self.assertEqual(self.patch(2005).status_code, 200)
-        self.assertEqual(self.patch(date.today().year - 5).status_code, 400)
-        self.assertIn("13 and over", self.patch(date.today().year - 5).json()["birth_year"][0])
-        self.assertEqual(self.patch(1890).status_code, 400)
-        self.assertEqual(self.patch(None).status_code, 200)
-
-    def test_it_comes_with_the_export(self):
-        self.patch(2005)
-        self.assertEqual(self.client.get("/api/account/export/").json()["profile"]["birth_year"], 2005)
+class AgeIsNeverStoredTests(TestCase):
+    def test_the_profile_has_no_age_or_birth_year(self):
+        client = client_for(make_user("age@example.com"))
+        profile = client.get("/api/profile/").json()
+        self.assertFalse({"age", "birth_year"} & set(profile))
+        self.assertFalse(any("birth" in f.name or f.name == "age" for f in Profile._meta.get_fields()))
 
 
 class QuoteTests(SimpleTestCase):

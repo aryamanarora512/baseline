@@ -34,6 +34,8 @@ enum AppConfig {
 struct RootView: View {
     @Environment(Session.self) private var session
     @Environment(MeasurementStore.self) private var measurements
+    /// Setup is a conversation with the coach unless the athlete asks for the forms.
+    @State private var usesForms = false
 
     var body: some View {
         Group {
@@ -48,7 +50,11 @@ struct RootView: View {
                 if let account = session.account, measurements.loadedAccount != account.email {
                     LaunchView()  // reading this account's measurements from disk
                 } else if let step = setupStep {
-                    SetupFlow(startingAt: step)
+                    if usesForms {
+                        SetupFlow(startingAt: step)
+                    } else {
+                        OnboardingConversation { usesForms = true }
+                    }
                 } else if measurements.current == nil {
                     MeasurementsGate()
                 } else {

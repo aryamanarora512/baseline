@@ -24,3 +24,4 @@ fixtures/fit/
 backend/.lan-secret-key
 backend/db.pre-2.0-backup.sqlite3
 backend/db.pre-coach-backup.sqlite3
+backend/db.*-backup.sqlite3

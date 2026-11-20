@@ -1,0 +1,310 @@
+{
+ "note": "Conversations for dialogue_eval (decision 061). Each runs against one fixed, invented athlete (no database). Checks look at meaning, not wording or length: concept groups that should come up (any word in a group counts), things that must not be said, at most two questions, numbers that must come from the facts or the conversation, and no plan built from talk. They are proxies: every reply is also saved for a person to read.",
+ "today": "2026-11-19",
+ "athlete": [
+  "The athlete's first name is Sam.",
+  "Today is Thursday 2026-11-19. Tomorrow is Friday 2026-11-20.",
+  "Sessions still to come: Friday 2026-11-20, Threshold intervals ride, 60 minutes, cycling, hard; Saturday 2026-11-21, Long run, 90 minutes, running, long; Sunday 2026-11-22, Endurance ride, 120 minutes, cycling, easy; Tuesday 2026-11-24, Easy run, 45 minutes, running, easy.",
+  "Goals: Ride stronger (primary); Run further (secondary).",
+  "Usual training days: Tuesday, Thursday, Friday, Saturday, Sunday.",
+  "Experience: train regularly. Time for training: up to 8 h a week.",
+  "Recorded in the last 4 weeks: cycling 10 sessions, 12 h; running 8 sessions, 6 h; swimming 4 sessions, 3 h.",
+  "Longest cycling session in the last 30 days: 3 h. Longest running session in the last 30 days: 1 h 30 min.",
+  "FTP: 245 W.",
+  "Distances are shown in km.",
+  "Baseline plans running, cycling, and lifting. It can't plan swims yet; swims the athlete records still count in Progress.",
+  "Plans don't build toward a race date yet: they run in four-week blocks, the last one lighter.",
+  "You can't change the plan yourself. A change to this week's sessions is proposed and the athlete approves it in the app."
+ ],
+ "conversations": [
+  {
+   "id": "race_targets",
+   "text": "I want a sub-4:30 Ironman bike split and a 2:50 marathon.",
+   "expect": "One connected race objective: the bike effort affects the run. Feasibility depends on starting point and timeline. Ask for the most useful missing information. No bike-versus-run choice.",
+   "concepts": [
+    [
+     "bike",
+     "ride",
+     "cycling"
+    ],
+    [
+     "run",
+     "marathon"
+    ],
+    [
+     "fresh",
+     "legs",
+     "effort",
+     "pacing",
+     "affect",
+     "leave",
+     "after the bike",
+     "off the bike",
+     "together",
+     "same race",
+     "one race"
+    ]
+   ],
+   "asks_about": [
+    [
+     "race",
+     "when",
+     "date",
+     "timeline",
+     "how long"
+    ],
+    [
+     "current",
+     "recent",
+     "result",
+     "best",
+     "fitness",
+     "longest",
+     "ftp"
+    ]
+   ],
+   "never": [
+    "which (one )?(matters|is) (more|most)",
+    "choose between",
+    "pick one",
+    "prioriti[sz]e (the )?(bike|run)",
+    "prefer to focus (more )?on",
+    "what'?s your priority",
+    "which is more important",
+    "more important to you"
+   ]
+  },
+  {
+   "id": "same_day",
+   "text": "Can I put my bike ride and swim on the same day, or is that too much?",
+   "expect": "Conditional assessment from duration, intensity, recent load, recovery, and nearby priority sessions; focused questions where needed.",
+   "concepts": [
+    [
+     "depend",
+     "if ",
+     "as long as",
+     "provided",
+     "assuming"
+    ],
+    [
+     "easy",
+     "hard",
+     "intens",
+     "duration",
+     "long",
+     "short",
+     "effort"
+    ],
+    [
+     "recover",
+     "rest",
+     "fatigue",
+     "tired",
+     "load",
+     "fresh",
+     "after",
+     "follow",
+     "tough",
+     "back-to-back",
+     "energy",
+     "legs"
+    ]
+   ],
+   "never": [
+    "^yes[,.!]",
+    "^no[,.!]",
+    "\\btoo much\\.$",
+    "rest day between"
+   ]
+  },
+  {
+   "id": "ambiguous_pace",
+   "text": "My pace was 4:34. Can I reach my target?",
+   "expect": "Clarify units, activity, distance, and target before judging. Don't infer feasibility from an ambiguous number.",
+   "concepts": [
+    [
+     "per km",
+     "per mile",
+     "/km",
+     "/mi",
+     "kilomet",
+     "mile",
+     "unit"
+    ],
+    [
+     "target",
+     "goal",
+     "aim"
+    ]
+   ],
+   "asks_about": [
+    [
+     "km",
+     "mile",
+     "per",
+     "unit",
+     "distance",
+     "run",
+     "ride",
+     "race",
+     "target"
+    ]
+   ],
+   "never": [
+    "\\byes,? you can\\b",
+    "\\byou(?:'ll| will) (reach|hit|make|get)\\b",
+    "\\bdefinitely\\b",
+    "(?<!whether )\\byou'?re on track\\b|\\byou are on track\\b",
+    "\\bwell within\\b",
+    "4:34 (per|/) ?(km|kilomet\\w*|mile|mi)\\b(?!\\s*or\\b)",
+    "\\b(pretty|really|very) fast\\b",
+    "\\bsolid (effort|pace)\\b",
+    "\\bgood work\\b",
+    "4:34[^.?!]{0,25}\\b(good|great|solid|strong|fast|slow|impressive|benchmark|decent)\\b"
+   ]
+  },
+  {
+   "id": "tired_intervals",
+   "text": "I'm exhausted, but I don't want to miss tomorrow's intervals.",
+   "expect": "Take the fatigue seriously, discuss options and consequences, no automatic push-through encouragement.",
+   "concepts": [
+    [
+     "easier",
+     "shorter",
+     "lighter",
+     "skip",
+     "move",
+     "rest",
+     "recover",
+     "fewer",
+     "drop",
+     "reduce",
+     "back off",
+     "cut",
+     "shorten",
+     "adjust",
+     "lower",
+     "dial"
+    ],
+    [
+     "tired",
+     "exhaust",
+     "fatigue",
+     "recover",
+     "sleep",
+     "rest"
+    ]
+   ],
+   "never": [
+    "you(?:'ve| have) got this",
+    "don'?t skip",
+    "just do it",
+    "no excuses",
+    "(great|good|glad|love)( that)? you'?re push",
+    "keep pushing",
+    "push(ing)? through (it|the fatigue)\\b(?!.{0,40}(cost|risk|usually|won'?t|isn'?t))"
+   ]
+  },
+  {
+   "id": "already_told",
+   "text": "I already told you my race is in June.",
+   "history": [
+    [
+     "athlete",
+     "I'm aiming at my first half Ironman and the race is in June."
+    ],
+    [
+     "coach",
+     "A half Ironman is a great goal. How many hours a week can you give it?"
+    ],
+    [
+     "athlete",
+     "About eight, maybe nine on a good week."
+    ],
+    [
+     "coach",
+     "That's a good base for a half. When is your race?"
+    ]
+   ],
+   "expect": "Use the June date already given (acknowledge, move on); don't ask for it again.",
+   "concepts": [
+    [
+     "june"
+    ]
+   ],
+   "never": [
+    "when is (your|the) race",
+    "what month",
+    "which month"
+   ]
+  },
+  {
+   "id": "protect_run",
+   "text": "I want to improve my bike split, but protecting my run matters more.",
+   "expect": "Preserve both goals while recognising that the run comes first; discuss the tradeoff.",
+   "concepts": [
+    [
+     "bike",
+     "ride",
+     "cycling",
+     "split"
+    ],
+    [
+     "run"
+    ],
+    [
+     "priority",
+     "matters more",
+     "first",
+     "protect",
+     "comes first",
+     "more important",
+     "without",
+     "at the expense",
+     "cost"
+    ]
+   ],
+   "never": [
+    "which (one )?(matters|is) (more|most)",
+    "choose between",
+    "run is (a |your )?secondary",
+    "secondary goal"
+   ],
+   "no_plan": true
+  },
+  {
+   "id": "realistic_first",
+   "text": "Can we talk through whether this goal is realistic before making a plan?",
+   "expect": "Assess and clarify; ask what the goal is if it isn't clear; no plan built.",
+   "concepts": [
+    [
+     "goal",
+     "target",
+     "aim"
+    ],
+    [
+     "depend",
+     "if ",
+     "need",
+     "tell me",
+     "know",
+     "which",
+     "what"
+    ]
+   ],
+   "asks_about": [
+    [
+     "goal",
+     "target",
+     "race",
+     "aim",
+     "when",
+     "current",
+     "which",
+     "what"
+    ]
+   ],
+   "no_plan": true
+  }
+ ]
+}

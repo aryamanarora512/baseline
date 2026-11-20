@@ -237,7 +237,8 @@ def plan_request(lowered: str, days) -> Ask | None:
     """"I want to improve my FTP with four hours a week and I lift twice" as goals and a
     weekly time. None unless it's clearly a new goal: about a sport, not a question, and
     not about one day."""
-    if days or GENERAL_START.search(lowered) or not (INTENT.search(lowered) and DESIGN_TRIGGER.search(lowered)):
+    wanted = INTENT.search(lowered) or PLAN_REQUEST.search(lowered)
+    if days or GENERAL_START.search(lowered) or not (wanted and DESIGN_TRIGGER.search(lowered)):
         return None
     text = STRONGER_ON_BIKE.sub("riding faster", lowered)
     mentions = []
@@ -565,3 +566,35 @@ def _day_suggestions(minutes: int | None, today: date) -> tuple[str, ...]:
 def _session_suggestions(items, target: date, today: date) -> tuple[str, ...]:
     name = target.strftime("%A")
     return tuple(f"Move {i.template.title.lower()} to {name}" for i in items if i.open and i.date >= today and i.date != target)[:3]
+
+
+# Conversation, not a command -------------------------------------------------------------
+# A message that asks for judgment, weighs goals against each other, pushes back on a
+# change, or refers to something said earlier is talked through (coach/dialogue.py), never
+# turned into a change or a plan by these rules. Each pattern names what makes it a
+# conversation, so a plain "I can't train Tuesday" still goes straight to a proposal.
+
+CONVERSATIONAL = [
+    re.compile(r"\b(can i|could i|should i|would it be|is it (ok|okay|fine|bad|wise|smart|too)|is that (ok|okay|fine|too|bad)|"
+               r"too much|too hard|too soon|too many|realistic|achievable|doable|possible|feasible|reach my|hit my|make my target|"
+               r"on track for|worth it|what do you think|talk (it |this |that )?(through|about)|before making|instead of|or should)\b"),
+    re.compile(r"\b(don'?t|do not|didn'?t) (really )?(want|wanna|plan|intend) to (miss|skip|drop|lose|cut|give up)\b|"
+               r"\bbut i (still |really )?(want|don'?t want|need)\b"),
+    re.compile(r"\b(matters? (more|most)|more important|priority|prioriti[sz]e|protect(ing)? my)\b"),
+    re.compile(r"\b(i (already |just )?told you|as i said|like i said|i (already )?mentioned|remember (that|when) i)\b"),
+    re.compile(r"\bsub[- ]?\d|\b\d{1,2}:\d{2}\b.*\b(split|marathon|ironman|70\.3|triathlon|target|goal|pace|pb|pr)\b|"
+               r"\b(split|target|goal|pace|pb|pr)\b.*\b\d{1,2}:\d{2}\b"),
+    re.compile(r"\b(exhausted|wrecked|knackered|drained|burnt out|burned out|so tired|really tired)\b.*\b(but|still|anyway)\b"),
+]
+PLAN_REQUEST = re.compile(r"\b(make|build|create|give|write|design|put together|draw up|set up|start)\b[^.?!]{0,30}\b(plan|program|programme|schedule)\b|"
+                          r"\b(new|different) (plan|program|programme)\b")
+
+
+def is_conversational(text: str) -> bool:
+    lowered = _clean(text)
+    return any(pattern.search(lowered) for pattern in CONVERSATIONAL)
+
+
+def asks_for_plan(text: str) -> bool:
+    """An explicit request for a plan. Naming a goal isn't one."""
+    return bool(PLAN_REQUEST.search(_clean(text)))
