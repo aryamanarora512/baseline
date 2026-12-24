@@ -248,8 +248,9 @@ extension Session {
         try await authorized { try await api.get("/api/coach/") }
     }
 
-    func sendToCoach(_ text: String, context: String? = nil) async throws -> CoachReply {
-        try await authorized { try await api.send("POST", "/api/coach/message/", body: CoachMessage(text: text, context: context), timeout: 60) }
+    func sendToCoach(_ text: String, context: String? = nil, history: [ConversationTurn] = []) async throws -> CoachReply {
+        let message = CoachMessage(text: text, context: context, history: Array(history.suffix(ConversationTurn.limit)))
+        return try await authorized { try await api.send("POST", "/api/coach/message/", body: message, timeout: 60) }
     }
 
     func proposeMove(sessionID: Int, to date: String) async throws -> CoachReply {

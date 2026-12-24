@@ -11,7 +11,8 @@ important_notes = [
   "In an 8-week trial of 43 trained lifters, adding load and adding reps both worked. Differences were small and of questionable practical importance.",
 ]
 in_baseline = "Lift targets add a rep up to the top of a 6–8 range, then add weight and drop the reps. A target always comes from what you actually lifted."
-keywords = ["progressive overload", "progression", "add weight", "add reps", "more weight", "double progression", "get stronger"]
+keywords = ["progressive overload", "progression", "add weight", "add reps", "more weight", "double progression", "get stronger",
+            "improve my squat", "bigger squat", "bench", "deadlift"]
 evidence = "review"
 sources = ["41843416", "36199287"]
 status = "source_checked"
@@ -30,7 +31,8 @@ important_notes = [
   "In the low- versus high-load meta-analysis, all sets went to failure, so light loads were lifted very hard.",
 ]
 in_baseline = "Lifts use 6–8 reps, stopping about 2 reps short of failure."
-keywords = ["heavy", "light", "load", "reps", "hypertrophy", "muscle size", "build muscle", "strength", "light weights", "specificity", "rep range"]
+keywords = ["heavy", "light", "load", "reps", "hypertrophy", "muscle size", "build muscle", "strength", "light weights", "specificity", "rep range",
+            "squat", "stronger squat", "how heavy", "percent of max"]
 evidence = "review"
 sources = ["41843416", "28834797"]
 status = "source_checked"

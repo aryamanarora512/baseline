@@ -5,6 +5,7 @@ plan_changes decides what that does to the week; nothing is written until the at
 approves, and approving checks everything again.
 """
 
+import re
 import threading
 from datetime import date, timedelta
 
@@ -12,10 +13,11 @@ from django.db import transaction
 from django.utils import timezone
 
 from training import plan_changes, plan_service, plan_templates, planner
-from training.models import PlannedSession, ScheduleConstraint, TrainingPlan
+from accounts.models import Profile
+from training.models import PlannedSession, ScheduleConstraint, TrainingPlan, TrainingSetup
 from training.plan_changes import Change, ChangeRejected, Edit
 
-from . import conversation, design, knowledge, providers, understanding
+from . import conversation, design, dialogue, knowledge, providers, retrieval, understanding
 from .context import CoachContext
 from .models import CoachActionProposal
 from .understanding import Ask
@@ -74,8 +76,13 @@ def _relative_day(day: date, today: date) -> str:
 
 # A message ------------------------------------------------------------------------
 
-def handle_message(user, text: str, *, provider=None, today: date | None = None, note: str = "") -> dict:
+def handle_message(user, text: str, *, provider=None, today: date | None = None, note: str = "",
+                   history: list[dialogue.Turn] = ()) -> dict:
+    """Interpret first, then choose what to do. A message that asks for judgment or weighs
+    goals is talked through by the model (coach/dialogue.py) with the conversation so far.
+    A plain command ("I can't train Tuesday") still goes straight to the rules and a proposal."""
     text = text.strip()[:MAX_TEXT]
+    history = list(history)[-dialogue.MAX_HISTORY:]
     # Symptoms come first and never depend on a model.
     safety = understanding.safety_reply(text)
     if safety:
@@ -84,6 +91,17 @@ def handle_message(user, text: str, *, provider=None, today: date | None = None,
     context = CoachContext(user, today)
     context.note = note[:MAX_CONTEXT]
     provider = provider or providers.current_provider()
+    talker = _talker(provider)
+    # Mid-conversation, a message the rules can't place ("I squat 100 kg for 5") is an answer
+    # to the coach, so it's talked through without first asking the model what it is.
+    conversational = understanding.is_conversational(text) or (
+        bool(history) and understanding.interpret(text, context.today, context.items).action in providers.UNSURE)
+    talked = False
+    if conversational and talker:
+        out, talked = _talk(context, text, history, talker, provider), True
+        if out:
+            return out
+
     model_available = True if provider.uses_model else None
     try:
         ask = provider.decide(text, context)
@@ -93,10 +111,92 @@ def handle_message(user, text: str, *, provider=None, today: date | None = None,
         ask = providers.RulesProvider().decide(text, context)
     source = ask.decided_by or provider.name
 
-    out = _act(context, ask, text, source)
+    if talker and not talked and model_available is not False and _worth_talking(ask, text):
+        out = _talk(context, text, history, talker, provider)
+        if out:
+            return out
+    if conversational and ask.action in CHANGE_ACTIONS:
+        # Without the model, a message like "I don't want to miss tomorrow" must not become a
+        # proposal to move tomorrow. Say so, and offer the plain commands that do work.
+        return {**_response(NEED_MODEL, suggestions=_starters(context)), "source": "rules", "model_available": False,
+                "topic": "conversation"}
+    if ask.action == "design" and not understanding.asks_for_plan(text):
+        out = _plan_offer(ask)
+    else:
+        out = _act(context, ask, text, source)
     out["source"], out["model_available"] = source, model_available
     out["topic"] = out.get("topic") or ask.action
     return out
+
+
+NEED_MODEL = ("I need my language model to talk that through properly, and it isn't running right now. "
+              "I can still change a session, show what's next, or report how you're doing.")
+# Rule outcomes that are really conversation: when the model is running, it answers these.
+TALK_ACTIONS = {"triathlon", "readiness", "improve", "change_goals", "unsupported", "clarify", "general", "invalid"}
+DEFINITION = re.compile(r"^(what is|what's|what are|what does|whats|explain|define|how does|how do .+ work|why (do|does|is|are))\b")
+
+
+def _talker(provider):
+    """The model that writes replies, when this provider has one."""
+    if isinstance(provider, providers.OllamaProvider):
+        return provider
+    return getattr(provider, "model", None) if provider.uses_model else None
+
+
+def _worth_talking(ask: Ask, text: str) -> bool:
+    if ask.action in TALK_ACTIONS:
+        return True
+    if ask.action == "knowledge":
+        return not DEFINITION.search(text.strip().lower())
+    if ask.action == "design":
+        return not understanding.asks_for_plan(text)
+    return ask.action in ("chat", "none") and not ask.reply
+
+
+def _talk(context: CoachContext, text: str, history: list[dialogue.Turn], talker, provider) -> dict | None:
+    """The model's reply, checked (coach/dialogue.py). None when it can't be used, so the rules answer."""
+    profile = Profile.for_user(context.user)
+    facts = dialogue.athlete_facts(context) + dialogue.conversation_facts(
+        text, history, miles=profile.distance_unit == "mi", saved_ftp=context.read_metric("ftp").get("ftp_watts"),
+        weight_unit=profile.weight_unit, user=context.user, today=context.today)
+    material = retrieval.gather(text, history)
+    try:
+        reply = dialogue.respond(talker, facts=facts, history=history, text=text, material=material)
+    except providers.ModelUnavailable:
+        return None
+    if reply is None:
+        return None
+    out = _response(reply.text, source=reply.read_by, model_available=True, topic="conversation")
+    out["sources"] = retrieval.citations(reply.sources, material)
+    if reply.action == "change_schedule" and context.plan is not None:
+        # The model only says a change is wanted. The rules work out which one, and it's
+        # checked and held for approval like any other.
+        try:
+            ask = provider.decide(text, context)
+        except providers.ModelUnavailable:
+            ask = providers.RulesProvider().decide(text, context)
+        if ask.action in CHANGE_ACTIONS:
+            change = _change(context, ask, text, reply.read_by)
+            out["proposal"] = change["proposal"]
+            if change["proposal"] is None:
+                out["reply"] = f"{reply.text} {change['reply']}"
+    elif reply.action == "build_plan":
+        ask = understanding.plan_request(understanding._clean(text), [])
+        if ask and understanding.asks_for_plan(text) and TrainingSetup.objects.filter(owner=context.user).exists():
+            draft = design.draft_reply(context, ask)
+            out["draft"], out["action"] = draft["draft"], draft["action"]
+        else:
+            out["action"] = "build_plan" if context.plan is None else "change_goals"
+    return out
+
+
+def _plan_offer(ask: Ask) -> dict:
+    """Naming a goal doesn't build a plan: offer to, in words the plan rules understand."""
+    wanted = [design.GOAL_LABELS[(sport, kind)] for sport, role, kind in ask.goals if role != "maintain" and (sport, kind) in design.GOAL_LABELS]
+    kept = [f"keep {design.SPORT_NAMES[sport]}" for sport, role, _ in ask.goals if role == "maintain"]
+    offer = "Build me a plan to " + " and ".join(wanted + kept) if wanted else "Build me a new plan"
+    return _response("I can build a week around that whenever you want. Nothing changes until you start it.",
+                     suggestions=(offer,), topic="design_offer")
 
 
 def _act(context: CoachContext, ask: Ask, text: str, source: str) -> dict:

@@ -7,6 +7,10 @@ struct PlanSetupFlow: View {
     @Environment(Session.self) private var session
     /// A week the coach already built. The flow opens on it, and starting it saves its answers first.
     var prefill: CoachPlanDraft? = nil
+    /// Opens on this question with the saved answers, such as the week itself after onboarding.
+    var startAt: PlanDraft.Question? = nil
+    /// Called once the plan has started, before `close`. Cancelling doesn't call it.
+    var onStarted: (() async -> Void)? = nil
     let close: () -> Void
 
     @State private var state: TrainingSetupState?
@@ -111,6 +115,9 @@ struct PlanSetupFlow: View {
             if let prefill {
                 proposal = prefill.proposal
                 step = draft.questions.count - 1
+            } else if let startAt, let index = draft.questions.firstIndex(of: startAt) {
+                if startAt == .review { proposal = try await session.planProposal() }
+                step = index
             }
             state = loaded
         } catch {
@@ -143,6 +150,7 @@ struct PlanSetupFlow: View {
         do {
             if let prefill { try await session.saveTrainingSetup(prefill.input) }
             try await session.startPlan()
+            await onStarted?()
             close()
         } catch {
             problem = (error as? APIError ?? .unreachable).errorDescription

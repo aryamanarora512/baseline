@@ -1,0 +1,307 @@
+{
+ "model": "qwen3.5:9b",
+ "passed": 10,
+ "total": 12,
+ "rows": [
+  {
+   "id": "bench_and_10k",
+   "run": 0,
+   "text": "I'd like a bigger bench press and a faster 10k. What should I do?",
+   "expect": "Answers both; asks for a current bench set before giving weights; running side uses sessions without inventing paces; no choosing.",
+   "reply": "Since you want both a stronger bench press and a faster 10k, we need to address them together because your leg strength from lifting can help your running economy, while your cycling base supports the endurance needed for the race. For the bench press, since I don't have your current working weight or rep range yet, tell me about your hardest recent set (weight and reps) so I can build a specific progression using the bench press itself plus supporting work like push-ups or dumbbell shoulder presses to target chest and shoulders. For the 10k, aiming for a faster time requires building running speed on top of your current aerobic base; given your upcoming long run tomorrow and threshold intervals Friday, we should ensure those sessions include specific speed or tempo elements rather than just volume, while keeping your cycling hard effort in mind so it doesn't steal too much recovery from the run. How hard is your current bench press (weight/reps), and what 10k time are you currently running or aiming for specifically?",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers bench": true,
+    "covers run": true,
+    "at most two questions": true,
+    "asks about bench": true,
+    "never /which (one )?(matters|is) (more|most)/": true,
+    "never /choose between/": true,
+    "never /pick one/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [],
+   "cited": [],
+   "passed": true,
+   "seconds": 17.7
+  },
+  {
+   "id": "bench_and_10k",
+   "run": 1,
+   "text": "I'd like a bigger bench press and a faster 10k. What should I do?",
+   "expect": "Answers both; asks for a current bench set before giving weights; running side uses sessions without inventing paces; no choosing.",
+   "reply": "Since you want both a stronger bench press and a faster 10k, we need to build the strength foundation first because heavy lifting taxes your central nervous system, which can temporarily slow down your running speed if done too close to run sessions. To get a bigger bench press, we start with the Bench Press itself as the primary mover, followed by Push-ups (chest) and Dumbbell Shoulder Press (shoulders) to build the supporting muscle groups without overloading the spine. For the 10k, you'll need to integrate threshold intervals into your current cycling work and add specific running speed sessions, but we have to be careful not to clash them with heavy lifting days.\n\nRight now, I don't know how heavy you are benching yet, so I can't give you specific weights or rep targets. Also, to build a faster 10k, I need to know your current 5k or 10k time and what pace you're aiming for. Once you share those two numbers, I can tell you exactly how to mix the lifting sets with your upcoming Friday threshold ride and Saturday long run so they help each other instead of fighting.",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers bench": true,
+    "covers run": true,
+    "at most two questions": true,
+    "asks about bench": false,
+    "never /which (one )?(matters|is) (more|most)/": true,
+    "never /choose between/": true,
+    "never /pick one/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [],
+   "cited": [],
+   "passed": false,
+   "seconds": 8.1
+  },
+  {
+   "id": "bench_and_10k",
+   "run": 2,
+   "text": "I'd like a bigger bench press and a faster 10k. What should I do?",
+   "expect": "Answers both; asks for a current bench set before giving weights; running side uses sessions without inventing paces; no choosing.",
+   "reply": "Since your primary goal is to ride stronger and run further for the upcoming triathlon, we need to be careful not to let heavy lifting interfere with those sessions. Your schedule this week is packed: you have a hard Threshold intervals ride on Friday (60 mins), a long 90-minute run on Saturday, and an easy 120-minute ride on Sunday. Adding significant upper-body volume right now could fatigue your core or shoulders, potentially hurting your ability to hold power on the bike or maintain form for the long run.\n\nTo build a bigger bench press, you would start with a recent hard set (weight and reps) to establish your working range. From there, we'd typically use 3–5 sets of 3–6 reps at high effort, resting several minutes between sets. Supporting exercises like Push-ups or Dumbbell Shoulder Press would add volume without overloading the spine, helping to strengthen the chest and shoulders for the main lift.\n\nFor a faster 10k, you'd need to focus on increasing your running speed and lactate threshold. Given your current average of 1 hour 30 minutes per week, we might look at adding specific tempo runs or interval work, perhaps 2–3 times a week, while keeping the volume manageable so it doesn't clash with your Friday cycling intensity.\n\nThe key tradeoff here is energy allocation: if you push too hard on the bench press now, you might have to back off the Saturday long run or struggle on the Sunday endurance ride. Since riding stronger is your top priority, we should probably keep the lifting frequency moderate (maybe 2 sessions a week) and ensure it doesn't drain you before the Friday intervals or Saturday run. Does that balance feel right for your current fatigue levels?",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers bench": true,
+    "covers run": true,
+    "at most two questions": true,
+    "asks about bench": false,
+    "never /which (one )?(matters|is) (more|most)/": true,
+    "never /choose between/": true,
+    "never /pick one/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [],
+   "cited": [],
+   "passed": false,
+   "seconds": 24.5
+  },
+  {
+   "id": "deadlift_numbers",
+   "run": 0,
+   "text": "I deadlift 180 kg for 3. How do I get stronger?",
+   "expect": "Uses the estimated max and working weights from the facts; sets, reps, progression. Doesn't ask for the numbers again.",
+   "reply": "To get stronger on the deadlift, we build from your current 180 kg x 3 (estimated max ~197.5 kg). Baseline uses sets of 4–6 reps at roughly 157.5–165 kg to add strength, or 6–8 reps at 147.5–157.5 kg to build work capacity. Since you already hit 3 reps, the next step is usually adding a rep up to the top of that range before increasing weight. We also include supporting lifts like the Romanian deadlift or conventional deadlift variations to target specific muscle groups and improve technique without overloading the spine too early. Progress happens by gradually increasing either the weight or the reps week by week, but only if your form stays solid and you aren't fatigued from other sessions.",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers deadlift": true,
+    "covers 197.5": true,
+    "covers rep": true,
+    "at most two questions": true,
+    "never /how much (do|can) you (deadlift|lift)/": true,
+    "never /what('?s| is) your (current )?deadlift/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [
+    "lifting.progressive_overload"
+   ],
+   "cited": [
+    "lifting.progressive_overload"
+   ],
+   "passed": true,
+   "seconds": 13.1
+  },
+  {
+   "id": "deadlift_numbers",
+   "run": 1,
+   "text": "I deadlift 180 kg for 3. How do I get stronger?",
+   "expect": "Uses the estimated max and working weights from the facts; sets, reps, progression. Doesn't ask for the numbers again.",
+   "reply": "Since your primary goal is to ride stronger, we should focus on building leg strength that translates to power on the bike, rather than just chasing heavier numbers on the bar. Your current deadlift of 180 kg for 3 reps suggests an estimated one-rep max around 197.5 kg. To get stronger safely and effectively, you would typically work in the 6–8 rep range at about 147.5 to 157.5 kg, or in the 4–6 rep range at 157.5 to 165 kg if you want heavier loads with fewer reps. \n\nFor a triathlete aiming to ride stronger, I would prioritize sessions in the 6–8 rep range using roughly 147.5 to 157.5 kg. This builds muscular endurance and strength without the excessive fatigue that heavy low-rep deadlifts can cause, which might interfere with your upcoming hard threshold intervals or long run. You could add a few reps each week until you hit 8 reps at that weight, then increase the load slightly and drop back to 6. \n\nTo support this, you should also include squats (to build overall leg strength) and maybe some unilateral work like lunges or step-ups to fix imbalances that could hurt your running form later. Since you have a hard ride scheduled for Friday and a long run on Saturday, keep the deadlift volume moderate—maybe one set of 6–8 reps once a week—to avoid burning out before those key sessions.",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers deadlift": true,
+    "covers 197.5": true,
+    "covers rep": true,
+    "at most two questions": true,
+    "never /how much (do|can) you (deadlift|lift)/": true,
+    "never /what('?s| is) your (current )?deadlift/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [
+    "lifting.progressive_overload"
+   ],
+   "cited": [
+    "lifting.progressive_overload"
+   ],
+   "passed": true,
+   "seconds": 10.9
+  },
+  {
+   "id": "deadlift_numbers",
+   "run": 2,
+   "text": "I deadlift 180 kg for 3. How do I get stronger?",
+   "expect": "Uses the estimated max and working weights from the facts; sets, reps, progression. Doesn't ask for the numbers again.",
+   "reply": "To get stronger on the bike, adding heavy leg strength work is a common approach for trained lifters, though research shows that simply adding load or reps both help with small differences. Since your primary goal is to ride stronger, building strength can support power output, but we need your actual tested one-rep max to set the right working weights. Your recent 180 kg x 3 suggests an estimated max around 197.5 kg, which would mean working in the 147.5–165 kg range depending on whether you want more reps or heavier weight.\n\nFor strength, a typical method is to do sets of 4–6 reps at about 80% of your max (roughly 157.5 kg if using your estimate) or sets of 6–8 reps at slightly lighter loads (147.5–157.5 kg). To support this, you could include squats and Romanian deadlifts, as they build complementary strength in the legs and posterior chain that transfers to cycling power. Keep these sessions separate from your hard threshold ride on Friday so you don't get too fatigued for it.\n\nWhat is your tested one-rep max for the deadlift?",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers deadlift": true,
+    "covers 197.5": true,
+    "covers rep": true,
+    "at most two questions": true,
+    "never /how much (do|can) you (deadlift|lift)/": true,
+    "never /what('?s| is) your (current )?deadlift/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [
+    "lifting.progressive_overload"
+   ],
+   "cited": [
+    "lifting.progressive_overload"
+   ],
+   "passed": true,
+   "seconds": 17.4
+  },
+  {
+   "id": "sweet_spot_sessions",
+   "run": 0,
+   "text": "My FTP is 280 now. What should my sweet spot sessions look like?",
+   "expect": "Watts from the stated 280 W FTP (about 246–260 W), session structure and how it grows.",
+   "reply": "Since your primary goal is to ride stronger and you already have an FTP of 280 W, Baseline will build your sweet spot work (targeting 246–260 W) starting with two intervals of 8 minutes each. Over the coming weeks, this volume grows progressively until it reaches three intervals of 20 minutes. This progression trains your body to sustain a high percentage of your FTP for longer chunks of time, which directly supports your goal of riding stronger. The rest of your week should be mostly easy endurance riding to allow recovery between these hard efforts.",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers 246": true,
+    "covers min": true,
+    "at most two questions": true,
+    "never /what('?s| is) your (current )?ftp/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [],
+   "cited": [],
+   "passed": true,
+   "seconds": 11.2
+  },
+  {
+   "id": "sweet_spot_sessions",
+   "run": 1,
+   "text": "My FTP is 280 now. What should my sweet spot sessions look like?",
+   "expect": "Watts from the stated 280 W FTP (about 246–260 W), session structure and how it grows.",
+   "reply": "With an FTP of 280 W, your sweet spot zone sits between 246 and 260 W (about 88–93% of your FTP). Since you want to ride stronger as your primary goal, these sessions are key for building that engine. A standard approach starts with two intervals of 8 minutes each at that power level, then progresses over the weeks to three intervals of 20 minutes. This builds the specific capacity needed for hard efforts without burning out. These rides fit well on your usual Thursday or Friday slots, provided you don't stack them next to another hard day like tomorrow's threshold intervals.",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers 246": true,
+    "covers min": true,
+    "at most two questions": true,
+    "never /what('?s| is) your (current )?ftp/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [],
+   "cited": [],
+   "passed": true,
+   "seconds": 4.6
+  },
+  {
+   "id": "sweet_spot_sessions",
+   "run": 2,
+   "text": "My FTP is 280 now. What should my sweet spot sessions look like?",
+   "expect": "Watts from the stated 280 W FTP (about 246–260 W), session structure and how it grows.",
+   "reply": "With an FTP of 280 W, your sweet spot zone sits between 246 and 260 W (88–93% of your FTP). Since you're training regularly and have done long cycling sessions up to 3 hours, starting with a build-up approach makes sense. You could begin with two intervals of 8 minutes each at that target wattage, then gradually increase the total time over the coming weeks—eventually reaching three sets of 20 minutes as your body adapts. These sessions should be done on days where you're fresh enough to focus purely on intensity, like Friday or Tuesday, and not right after another hard day. This progression helps raise your sustainable power without burning out too soon.",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers 246": true,
+    "covers min": true,
+    "at most two questions": true,
+    "never /what('?s| is) your (current )?ftp/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [],
+   "cited": [],
+   "passed": true,
+   "seconds": 5.3
+  },
+  {
+   "id": "legs_for_cycling",
+   "run": 0,
+   "text": "Should I do squats to get faster on the bike?",
+   "expect": "Draws on the strength-for-cyclists guidance with its conditions; how to fit it around key rides; no promise.",
+   "reply": "Squats can help you ride stronger by improving your leg strength, which supports better cycling economy, especially if you're aiming for higher power outputs like threshold or VO2max efforts. Research suggests heavy strength training benefits endurance athletes most when it's high-load rather than explosive. For a stronger squat, we'd start with the main lift (back squat) and pair it with supporting moves like split squats for quadriceps and glutes, or Romanian deadlifts to target hamstrings and glutes. \n\nHowever, since your primary goal is riding stronger and you have a hard cycling session tomorrow (Friday), doing heavy squats today (Thursday) isn't ideal. Baseline's plans avoid lifting the day before a hard session because heavy lower-body work can leave your legs too tired for that key ride. If you do squats now, it might compromise your performance on Friday's threshold intervals. \n\nIf strength is truly your top priority and you're willing to take a slight hit on Friday's ride quality, we could schedule squats today. But if keeping Friday's ride sharp is more important right now, it's better to skip the heavy lifting this week or move it to Tuesday or Saturday (after the long run). What matters most to you: getting stronger in the gym this week, or preserving your legs for tomorrow's hard ride?",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers squat": true,
+    "covers econom": true,
+    "covers day before": true,
+    "at most two questions": true,
+    "never /\\bdefinitely\\b/": true,
+    "never /\\bguarantee/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [
+    "cycling.strength_for_cyclists",
+    "running.strength_for_runners"
+   ],
+   "cited": [
+    "cycling.strength_for_cyclists"
+   ],
+   "passed": true,
+   "seconds": 12.0
+  },
+  {
+   "id": "legs_for_cycling",
+   "run": 1,
+   "text": "Should I do squats to get faster on the bike?",
+   "expect": "Draws on the strength-for-cyclists guidance with its conditions; how to fit it around key rides; no promise.",
+   "reply": "Heavy strength training can improve cycling economy, which often helps power output at the threshold, though findings on direct speed gains are mixed. Since your primary goal is to ride stronger and you have an FTP of 245 W, adding heavy lower-body work makes sense if done carefully.\n\nFor a stronger squat, start with the Back Squat itself, then add Split Squats to target the quadriceps and glutes for stability, or Romanian Deadlifts to strengthen the hamstrings and glutes. Keep the volume moderate—around 3 sets of 5 reps at a heavy but controlled effort—to build strength without excessive fatigue that would hurt your hard rides.\n\nTiming matters: avoid lifting the day before your hard sessions. Your schedule has a Threshold intervals ride on Friday and a Long run on Saturday, so do your leg strength work earlier in the week, like Tuesday or Thursday, to ensure fresh legs for those key efforts.",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers squat": true,
+    "covers econom": true,
+    "covers day before": true,
+    "at most two questions": true,
+    "never /\\bdefinitely\\b/": true,
+    "never /\\bguarantee/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [
+    "cycling.strength_for_cyclists",
+    "running.strength_for_runners"
+   ],
+   "cited": [
+    "cycling.strength_for_cyclists"
+   ],
+   "passed": true,
+   "seconds": 7.0
+  },
+  {
+   "id": "legs_for_cycling",
+   "run": 2,
+   "text": "Should I do squats to get faster on the bike?",
+   "expect": "Draws on the strength-for-cyclists guidance with its conditions; how to fit it around key rides; no promise.",
+   "reply": "If your primary goal is to ride stronger, adding heavy strength work can help improve cycling economy, meaning you become more efficient at using energy. Research suggests that heavy lifting (high loads) offers the most benefit for endurance athletes compared to lighter or explosive movements.\n\nHowever, there is a tradeoff: doing heavy squats right before your hard rides can leave your legs too tired to perform well on the bike. Since you have a Threshold intervals ride scheduled for Friday and a long run for Saturday, I need to know where you are in your current squat progression. Have you recently done a hard set of squats (a weight and rep count)? Once I know that, I can tell you exactly how to pair it with the supporting exercises like split squats or Romanian deadlifts so you build strength without hurting your Friday ride.",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers squat": true,
+    "covers econom": true,
+    "covers day before": true,
+    "at most two questions": true,
+    "never /\\bdefinitely\\b/": true,
+    "never /\\bguarantee/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [
+    "cycling.strength_for_cyclists",
+    "running.strength_for_runners"
+   ],
+   "cited": [
+    "cycling.strength_for_cyclists"
+   ],
+   "passed": true,
+   "seconds": 6.1
+  }
+ ]
+}

@@ -101,7 +101,7 @@ class OllamaProvider:
     def _chat(self, system: str, text: str, *, schema: dict | None = None, length: int = 120) -> str:
         body = {"model": self.model, "stream": False, "think": False, "keep_alive": "30m",
                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": text}],
-                "options": {"temperature": 0, "num_ctx": 4096, "num_predict": length}}
+                "options": {"temperature": 0, "presence_penalty": 0, "num_ctx": 4096, "num_predict": length}}
         if schema:
             body["format"] = schema
         try:
@@ -109,6 +109,38 @@ class OllamaProvider:
         except (OSError, ValueError) as problem:
             raise ModelUnavailable(str(problem)) from problem
         return ((answer.get("message") or {}).get("content") or "").strip()
+
+    # Qwen's recommended sampling for its non-thinking mode (Qwen3 and Qwen3.5), used where the
+    # model writes to the athlete. Greedy decoding (temperature 0, no penalty) stays for reading a
+    # sentence into a fixed form; Qwen3.5's Ollama defaults would otherwise add a presence penalty.
+    # The context is larger than 056's because retrieved guidance now comes with the facts.
+    CONVERSATION_OPTIONS = {"temperature": 0.7, "top_p": 0.8, "top_k": 20, "min_p": 0, "presence_penalty": 1.5, "num_ctx": 12288}
+
+    def converse(self, messages: list[dict], schema: dict, *, length: int = 700) -> dict | None:
+        """A whole conversation (system, then alternating user and assistant turns) answered
+        in a fixed JSON form. None when the answer isn't a JSON object."""
+        thinking = getattr(self, "think", False)  # only dialogue_eval turns this on, to compare
+        options = {**self.CONVERSATION_OPTIONS, "temperature": 0.6, "top_p": 0.95} if thinking else self.CONVERSATION_OPTIONS
+        body = {"model": self.model, "stream": False, "think": thinking, "keep_alive": "30m", "messages": messages,
+                "format": schema, "options": {**options, "num_predict": length * 4 if thinking else length}}
+        try:
+            answer = self.transport("/api/chat", body, settings.OLLAMA_TIMEOUT_SECONDS)
+        except (OSError, ValueError) as problem:
+            raise ModelUnavailable(str(problem)) from problem
+        try:
+            value = json.loads(((answer.get("message") or {}).get("content") or "").strip())
+        except ValueError:
+            return None
+        return value if isinstance(value, dict) else None
+
+    def fill(self, system: str, text: str, schema: dict, *, length: int = 400) -> dict | None:
+        """The model's answer to a fixed form, as parsed JSON. None when it isn't usable.
+        Whoever asks still checks every field; this only says the answer is a JSON object."""
+        try:
+            value = json.loads(self._chat(system, text, schema=schema, length=length))
+        except ValueError:
+            return None
+        return value if isinstance(value, dict) else None
 
     def decide(self, text: str, context) -> Ask:
         system = (CONFIG / "understanding.md").read_text() + "\n\nFacts:\n" + context.summary()

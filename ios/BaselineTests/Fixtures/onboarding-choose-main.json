@@ -1,0 +1,26 @@
+{
+ "read_by": "rules",
+ "model_available": false,
+ "safety": null,
+ "status": "choose_main",
+ "input": null,
+ "profile": null,
+ "heard": [],
+ "notes": [
+  "My language model isn't running right now, so I can only pick out simple phrases. Check what I picked up."
+ ],
+ "reply": "You've got more than one goal. Which matters most right now?",
+ "follow_up": {
+  "key": "main_goal",
+  "options": [
+   {
+    "value": "strength:stronger",
+    "label": "Get stronger"
+   },
+   {
+    "value": "running:faster",
+    "label": "Run faster"
+   }
+  ]
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "read_by": "rules",
+ "model_available": true,
+ "safety": null,
+ "status": "conversation",
+ "input": {
+  "goals": [
+   {
+    "sport": "cycling",
+    "role": "primary",
+    "kind": "faster",
+    "target_date": null
+   },
+   {
+    "sport": "running",
+    "role": "secondary",
+    "kind": "faster",
+    "target_date": null
+   }
+  ],
+  "experience": "experienced",
+  "recent_sessions_per_week": 8,
+  "weekly_minutes": 720,
+  "longest_session_minutes": null,
+  "equipment": "full_gym",
+  "days": [
+   {
+    "weekday": 0,
+    "time_of_day": ""
+   },
+   {
+    "weekday": 1,
+    "time_of_day": ""
+   },
+   {
+    "weekday": 2,
+    "time_of_day": ""
+   },
+   {
+    "weekday": 3,
+    "time_of_day": ""
+   },
+   {
+    "weekday": 4,
+    "time_of_day": ""
+   },
+   {
+    "weekday": 5,
+    "time_of_day": ""
+   },
+   {
+    "weekday": 6,
+    "time_of_day": ""
+   }
+  ]
+ },
+ "profile": {
+  "display_name": "Sam",
+  "primary_sport": "cycling",
+  "additional_sports": [
+   "running",
+   "triathlon"
+  ]
+ },
+ "heard": [
+  {
+   "topic": "race",
+   "text": "One race: Ironman, with a 4:30 bike split and a 2:50 run. The legs are planned together, and the week leans toward riding because you named it first. Say so if that's wrong.",
+   "quote": null,
+   "field": "goals"
+  },
+  {
+   "topic": "goal",
+   "text": "Main goal: ride stronger",
+   "quote": "30 Ironman bike split",
+   "field": "goals"
+  },
+  {
+   "topic": "goal",
+   "text": "Second goal: run faster",
+   "quote": null,
+   "field": "goals"
+  },
+  {
+   "topic": "not_planned",
+   "text": "Swims aren't planned yet. Any you record still show in Progress.",
+   "quote": null,
+   "field": null
+  }
+ ],
+ "notes": [],
+ "reply": "Those targets belong to one Ironman: how hard you ride the 180.2 km decides how fresh your legs are for the marathon. Which race is it, and when? And what's a recent long ride or race that shows where you are now?",
+ "reply_by": "ollama:fake",
+ "follow_up": null
+}

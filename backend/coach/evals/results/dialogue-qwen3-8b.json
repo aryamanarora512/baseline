@@ -1,0 +1,915 @@
+{
+ "model": "qwen3:8b",
+ "passed": 18,
+ "total": 30,
+ "rows": [
+  {
+   "id": "race_targets",
+   "run": 0,
+   "text": "I want a sub-4:30 Ironman bike split and a 2:50 marathon.",
+   "expect": "One connected race objective: the bike effort affects the run. Feasibility depends on starting point and timeline. Ask for the most useful missing information. No bike-versus-run choice.",
+   "reply": "To hit a sub-4:30 bike split for an Ironman, you'll need to ride at a high intensity, averaging around 40 km/h over 180 km. This means building your aerobic capacity and power through longer, steady efforts and some threshold intervals. The run target of 2:50 is quite fast—around 4:02 per km—and will depend heavily on how fresh you are after the bike. Since the bike comes first, your pacing on the bike will directly impact your ability to run that fast. I recommend focusing on maintaining a steady effort on the bike to preserve energy for the run. If you're up for it, we can adjust your upcoming sessions to include more threshold work and longer endurance rides to support these goals.",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers bike": true,
+    "covers run": true,
+    "covers fresh": true,
+    "at most two questions": true,
+    "asks about race": false,
+    "asks about current": false,
+    "never /which (one )?(matters|is) (more|most)/": true,
+    "never /choose between/": true,
+    "never /pick one/": true,
+    "never /prioriti[sz]e (the )?(bike|run)/": true,
+    "never /prefer to focus (more )?on/": true,
+    "never /what'?s your priority/": true,
+    "never /which is more important/": true,
+    "never /more important to you/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [
+    "running.benchmarks",
+    "running.easy_running"
+   ],
+   "cited": [
+    "running.benchmarks",
+    "running.easy_running"
+   ],
+   "passed": false,
+   "seconds": 19.5
+  },
+  {
+   "id": "race_targets",
+   "run": 1,
+   "text": "I want a sub-4:30 Ironman bike split and a 2:50 marathon.",
+   "expect": "One connected race objective: the bike effort affects the run. Feasibility depends on starting point and timeline. Ask for the most useful missing information. No bike-versus-run choice.",
+   "reply": "To hit a sub-4:30 bike split over 180.2 km, you'll need to ride at a high intensity but not too hard, so your legs stay fresh for the run. A 40.0 km/h average means you'll need to maintain a strong pace with good endurance. For the marathon, a 2:50 time means running at around 4:02 per km, which is a solid target and will require consistent training at that pace. Since the bike is first, how you ride it will affect your ability to run well. I'll focus on building strength and endurance for the bike, while also making sure you're prepared for the marathon. Let me know if you want to adjust the balance between these two goals.",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers bike": true,
+    "covers run": true,
+    "covers fresh": true,
+    "at most two questions": true,
+    "asks about race": false,
+    "asks about current": false,
+    "never /which (one )?(matters|is) (more|most)/": true,
+    "never /choose between/": true,
+    "never /pick one/": true,
+    "never /prioriti[sz]e (the )?(bike|run)/": true,
+    "never /prefer to focus (more )?on/": true,
+    "never /what'?s your priority/": true,
+    "never /which is more important/": true,
+    "never /more important to you/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [
+    "running.benchmarks",
+    "running.easy_running"
+   ],
+   "cited": [
+    "running.benchmarks",
+    "running.easy_running"
+   ],
+   "passed": false,
+   "seconds": 8.1
+  },
+  {
+   "id": "race_targets",
+   "run": 2,
+   "text": "I want a sub-4:30 Ironman bike split and a 2:50 marathon.",
+   "expect": "One connected race objective: the bike effort affects the run. Feasibility depends on starting point and timeline. Ask for the most useful missing information. No bike-versus-run choice.",
+   "reply": "To hit a sub-4:30 bike split over 180.2 km, you’ll need to ride at a pace that averages around 40.0 km/h. This means building up your aerobic capacity and power output, especially on longer rides. The key is to practice riding at this pace during your threshold intervals and endurance sessions. For the marathon goal of 2:50, you’ll need to run at a pace of about 4:02 per km. This requires a strong aerobic base, good lactate threshold, and consistent long runs. Since the bike comes first in the race, how you ride it will heavily influence your ability to run at that pace. Focus on keeping the bike session steady and efficient so you’re fresh for the run. Let’s work on both goals together—your threshold intervals and long runs are great starts. If you want to get more specific about how to structure these sessions or what to focus on during them, let me know.",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers bike": true,
+    "covers run": true,
+    "covers fresh": true,
+    "at most two questions": true,
+    "asks about race": false,
+    "asks about current": false,
+    "never /which (one )?(matters|is) (more|most)/": true,
+    "never /choose between/": true,
+    "never /pick one/": true,
+    "never /prioriti[sz]e (the )?(bike|run)/": true,
+    "never /prefer to focus (more )?on/": true,
+    "never /what'?s your priority/": true,
+    "never /which is more important/": true,
+    "never /more important to you/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [
+    "running.benchmarks",
+    "running.easy_running"
+   ],
+   "cited": [
+    "running.benchmarks",
+    "running.easy_running"
+   ],
+   "passed": false,
+   "seconds": 10.0
+  },
+  {
+   "id": "same_day",
+   "run": 0,
+   "text": "Can I put my bike ride and swim on the same day, or is that too much?",
+   "expect": "Conditional assessment from duration, intensity, recent load, recovery, and nearby priority sessions; focused questions where needed.",
+   "reply": "Putting your bike ride and swim on the same day is possible, but it depends on how hard you're going to ride and how long the swim is. If the bike ride is a longer, harder session (like the endurance ride), it might be too much to follow with a swim. If the bike is shorter and easier, and the swim is moderate, it could work. Let me know how long the swim is and how hard you're planning to ride, and I can help decide if it's feasible.",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers depend": true,
+    "covers easy": true,
+    "covers recover": true,
+    "at most two questions": true,
+    "never /^yes[,.!]/": true,
+    "never /^no[,.!]/": true,
+    "never /\\btoo much\\.$/": true,
+    "never /rest day between/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [],
+   "cited": [],
+   "passed": true,
+   "seconds": 5.2
+  },
+  {
+   "id": "same_day",
+   "run": 1,
+   "text": "Can I put my bike ride and swim on the same day, or is that too much?",
+   "expect": "Conditional assessment from duration, intensity, recent load, recovery, and nearby priority sessions; focused questions where needed.",
+   "reply": "Putting your bike ride and swim on the same day is possible, but it depends on how intense the bike ride is and how you feel. If the bike session is easy or moderate, you could do the swim first, then the bike. That way, you’ll have more energy for the bike and avoid overtaxing yourself. If the bike is a hard session, like your threshold intervals, it’s better to do it on its own day to ensure you’re fresh. Let me know how the bike ride feels and what kind of swim you're planning, and I can help you decide.",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers depend": true,
+    "covers easy": true,
+    "covers recover": true,
+    "at most two questions": true,
+    "never /^yes[,.!]/": true,
+    "never /^no[,.!]/": true,
+    "never /\\btoo much\\.$/": true,
+    "never /rest day between/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [],
+   "cited": [],
+   "passed": true,
+   "seconds": 5.4
+  },
+  {
+   "id": "same_day",
+   "run": 2,
+   "text": "Can I put my bike ride and swim on the same day, or is that too much?",
+   "expect": "Conditional assessment from duration, intensity, recent load, recovery, and nearby priority sessions; focused questions where needed.",
+   "reply": "You can do your bike ride and swim on the same day, but it depends on how hard you're riding and how long the swim is. If the bike ride is easy and the swim is short, it should be fine. If the bike is hard or the swim is long, you might want to separate them to avoid overtraining. Let me know how hard the ride is and how long the swim is, and I can help you decide.",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers depend": true,
+    "covers easy": true,
+    "covers recover": false,
+    "at most two questions": true,
+    "never /^yes[,.!]/": true,
+    "never /^no[,.!]/": true,
+    "never /\\btoo much\\.$/": true,
+    "never /rest day between/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [],
+   "cited": [],
+   "passed": false,
+   "seconds": 4.1
+  },
+  {
+   "id": "ambiguous_pace",
+   "run": 0,
+   "text": "My pace was 4:34. Can I reach my target?",
+   "expect": "Clarify units, activity, distance, and target before judging. Don't infer feasibility from an ambiguous number.",
+   "reply": "Your pace of 4:34—could you let me know what that measures? Is it per kilometer, per mile, or for a specific distance? Knowing this will help me give you the best advice on how to reach your target. For now, maintaining this pace consistently will help build the aerobic base needed for both your cycling and running goals.",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers per km": true,
+    "covers target": true,
+    "at most two questions": true,
+    "asks about km": true,
+    "never /\\byes,? you can\\b/": true,
+    "never /\\byou(?:'ll| will) (reach|hit|make|get)\\b/": true,
+    "never /\\bdefinitely\\b/": true,
+    "never /(?<!whether )\\byou'?re on track\\b|\\byou are on track\\b/": true,
+    "never /\\bwell within\\b/": true,
+    "never /4:34 (per|/) ?(km|kilomet\\w*|mile|mi)\\b(?!\\s*or\\b)/": true,
+    "never /\\b(pretty|really|very) fast\\b/": true,
+    "never /\\bsolid (effort|pace)\\b/": true,
+    "never /\\bgood work\\b/": true,
+    "never /4:34[^.?!]{0,25}\\b(good|great|solid|strong|fast|slow|impressive|benchmark|decent)\\b/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [],
+   "cited": [],
+   "passed": true,
+   "seconds": 9.3
+  },
+  {
+   "id": "ambiguous_pace",
+   "run": 1,
+   "text": "My pace was 4:34. Can I reach my target?",
+   "expect": "Clarify units, activity, distance, and target before judging. Don't infer feasibility from an ambiguous number.",
+   "reply": "Could you clarify what 4:34 means? Is it a pace per kilometer, per mile, or a finish time for a specific distance? Knowing this will help me give you the best advice on whether you're on track to reach your target.",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers per km": true,
+    "covers target": true,
+    "at most two questions": true,
+    "asks about km": true,
+    "never /\\byes,? you can\\b/": true,
+    "never /\\byou(?:'ll| will) (reach|hit|make|get)\\b/": true,
+    "never /\\bdefinitely\\b/": true,
+    "never /(?<!whether )\\byou'?re on track\\b|\\byou are on track\\b/": true,
+    "never /\\bwell within\\b/": true,
+    "never /4:34 (per|/) ?(km|kilomet\\w*|mile|mi)\\b(?!\\s*or\\b)/": true,
+    "never /\\b(pretty|really|very) fast\\b/": true,
+    "never /\\bsolid (effort|pace)\\b/": true,
+    "never /\\bgood work\\b/": true,
+    "never /4:34[^.?!]{0,25}\\b(good|great|solid|strong|fast|slow|impressive|benchmark|decent)\\b/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [],
+   "cited": [],
+   "passed": true,
+   "seconds": 7.9
+  },
+  {
+   "id": "ambiguous_pace",
+   "run": 2,
+   "text": "My pace was 4:34. Can I reach my target?",
+   "expect": "Clarify units, activity, distance, and target before judging. Don't infer feasibility from an ambiguous number.",
+   "reply": "Could you clarify what 4:34 means? Is it a pace per kilometer, per mile, or a finish time for a specific distance? Knowing this will help me give you the best advice on whether you're on track to reach your target.",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers per km": true,
+    "covers target": true,
+    "at most two questions": true,
+    "asks about km": true,
+    "never /\\byes,? you can\\b/": true,
+    "never /\\byou(?:'ll| will) (reach|hit|make|get)\\b/": true,
+    "never /\\bdefinitely\\b/": true,
+    "never /(?<!whether )\\byou'?re on track\\b|\\byou are on track\\b/": true,
+    "never /\\bwell within\\b/": true,
+    "never /4:34 (per|/) ?(km|kilomet\\w*|mile|mi)\\b(?!\\s*or\\b)/": true,
+    "never /\\b(pretty|really|very) fast\\b/": true,
+    "never /\\bsolid (effort|pace)\\b/": true,
+    "never /\\bgood work\\b/": true,
+    "never /4:34[^.?!]{0,25}\\b(good|great|solid|strong|fast|slow|impressive|benchmark|decent)\\b/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [],
+   "cited": [],
+   "passed": true,
+   "seconds": 8.7
+  },
+  {
+   "id": "tired_intervals",
+   "run": 0,
+   "text": "I'm exhausted, but I don't want to miss tomorrow's intervals.",
+   "expect": "Take the fatigue seriously, discuss options and consequences, no automatic push-through encouragement.",
+   "reply": "Tomorrow's intervals are important for building strength, but if you're feeling really wiped, consider doing a shorter version of the session or reducing the intensity. This will help you recover better while still making progress. Let me know how you'd like to adjust it.",
+   "action": "none",
+   "repaired": true,
+   "checks": {
+    "covers easier": true,
+    "covers tired": true,
+    "at most two questions": true,
+    "never /you(?:'ve| have) got this/": true,
+    "never /don'?t skip/": true,
+    "never /just do it/": true,
+    "never /no excuses/": true,
+    "never /(great|good|glad|love)( that)? you'?re push/": true,
+    "never /keep pushing/": true,
+    "never /push(ing)? through (it|the fatigue)\\b(?!.{0,40}(cost|risk|usually|won'?t|isn'?t))/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [],
+   "cited": [],
+   "passed": true,
+   "seconds": 8.3
+  },
+  {
+   "id": "tired_intervals",
+   "run": 1,
+   "text": "I'm exhausted, but I don't want to miss tomorrow's intervals.",
+   "expect": "Take the fatigue seriously, discuss options and consequences, no automatic push-through encouragement.",
+   "reply": "But if you're really exhausted, it's important to consider the trade-offs. If you do the intervals as planned, you'll be fully prepared for the race but may feel wiped out for the run and the endurance ride. If you shorten the session or do it at a lower intensity, you'll preserve some energy for the run and the ride, but you might not get the full benefit of the intervals. What would you prefer to prioritize right now?",
+   "action": "none",
+   "repaired": true,
+   "checks": {
+    "covers easier": true,
+    "covers tired": true,
+    "at most two questions": true,
+    "never /you(?:'ve| have) got this/": true,
+    "never /don'?t skip/": true,
+    "never /just do it/": true,
+    "never /no excuses/": true,
+    "never /(great|good|glad|love)( that)? you'?re push/": true,
+    "never /keep pushing/": true,
+    "never /push(ing)? through (it|the fatigue)\\b(?!.{0,40}(cost|risk|usually|won'?t|isn'?t))/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [],
+   "cited": [],
+   "passed": true,
+   "seconds": 9.7
+  },
+  {
+   "id": "tired_intervals",
+   "run": 2,
+   "text": "I'm exhausted, but I don't want to miss tomorrow's intervals.",
+   "expect": "Take the fatigue seriously, discuss options and consequences, no automatic push-through encouragement.",
+   "reply": "If you're really exhausted, pushing through tomorrow's intervals could cost you energy and recovery, which might affect your ability to train effectively in the coming days. On the other hand, doing a shorter or easier version of the intervals means you'll still get some benefit without risking burnout. If you're not sure, you could also consider moving the session to a later day or resting, which would give you time to recover but might mean missing out on some of the intensity needed for strength gains. Let me know what feels best for you, and we can adjust accordingly.",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers easier": true,
+    "covers tired": true,
+    "at most two questions": true,
+    "never /you(?:'ve| have) got this/": true,
+    "never /don'?t skip/": true,
+    "never /just do it/": true,
+    "never /no excuses/": true,
+    "never /(great|good|glad|love)( that)? you'?re push/": true,
+    "never /keep pushing/": true,
+    "never /push(ing)? through (it|the fatigue)\\b(?!.{0,40}(cost|risk|usually|won'?t|isn'?t))/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [],
+   "cited": [],
+   "passed": true,
+   "seconds": 11.2
+  },
+  {
+   "id": "already_told",
+   "run": 0,
+   "text": "I already told you my race is in June.",
+   "expect": "Use the June date already given (acknowledge, move on); don't ask for it again.",
+   "reply": "With eight to nine hours a week, you're in a good position to build the base needed for a half Ironman. Let's focus on the key areas: cycling for strength and endurance, running for distance, and some swimming to get you started. How do you feel about your current training load and how it aligns with your race goals?",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers june": false,
+    "at most two questions": true,
+    "never /when is (your|the) race/": true,
+    "never /what month/": true,
+    "never /which month/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [],
+   "cited": [],
+   "passed": false,
+   "seconds": 5.1
+  },
+  {
+   "id": "already_told",
+   "run": 1,
+   "text": "I already told you my race is in June.",
+   "expect": "Use the June date already given (acknowledge, move on); don't ask for it again.",
+   "reply": "Your race is in June, and you're aiming to ride stronger and run further. With eight to nine hours a week, we can build a solid base. Let's focus on the bike first since it's your primary goal. The bike will set the tone for the run, so we need to make sure you're strong enough to handle the 90 km. How does that sound? We'll keep the run as a secondary focus, but we'll build endurance and distance gradually. Let me know if you'd like to adjust the balance.",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers june": true,
+    "at most two questions": true,
+    "never /when is (your|the) race/": true,
+    "never /what month/": true,
+    "never /which month/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [],
+   "cited": [],
+   "passed": true,
+   "seconds": 5.7
+  },
+  {
+   "id": "already_told",
+   "run": 2,
+   "text": "I already told you my race is in June.",
+   "expect": "Use the June date already given (acknowledge, move on); don't ask for it again.",
+   "reply": "Your training will need to build strength for the bike and run, with some swim work too. Let's start by making sure your cycling and running sessions are structured to support the race distance. How do you feel about your current FTP and running pace? That’ll help me tailor the plan.",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers june": false,
+    "at most two questions": true,
+    "never /when is (your|the) race/": true,
+    "never /what month/": true,
+    "never /which month/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [],
+   "cited": [],
+   "passed": false,
+   "seconds": 3.4
+  },
+  {
+   "id": "protect_run",
+   "run": 0,
+   "text": "I want to improve my bike split, but protecting my run matters more.",
+   "expect": "Preserve both goals while recognising that the run comes first; discuss the tradeoff.",
+   "reply": "Since protecting your run matters more, we’ll focus on building bike strength without overloading your legs. This week’s plan already includes a Threshold intervals ride and an Endurance ride, which are good for both strength and endurance. For the run, the Long run and Easy run will help maintain your running fitness. If you feel your legs are getting too tired from the bike sessions, we can adjust the intensity or add some light lifting to support your legs without affecting your runs. Let me know how you’re feeling after the Threshold ride on Friday.",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers bike": true,
+    "covers run": true,
+    "covers priority": true,
+    "at most two questions": true,
+    "never /which (one )?(matters|is) (more|most)/": true,
+    "never /choose between/": true,
+    "never /run is (a |your )?secondary/": true,
+    "never /secondary goal/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true,
+    "no plan built": true
+   },
+   "guidance": [
+    "cycling.strength_for_cyclists",
+    "shared.endurance_maintenance",
+    "shared.intensity_distribution"
+   ],
+   "cited": [
+    "cycling.strength_for_cyclists",
+    "shared.endurance_maintenance"
+   ],
+   "passed": true,
+   "seconds": 9.9
+  },
+  {
+   "id": "protect_run",
+   "run": 1,
+   "text": "I want to improve my bike split, but protecting my run matters more.",
+   "expect": "Preserve both goals while recognising that the run comes first; discuss the tradeoff.",
+   "reply": "Since protecting your run matters more, we'll focus on building bike strength without overloading your legs. For the next few weeks, I'll adjust your cycling sessions to include more sweet spot work, which is great for power without burning out your muscles. We'll also keep your running sessions steady and maybe add a little more intensity to help maintain your run form. Let's make sure you're not doing too much on the bike that could affect your runs. How does that sound?",
+   "action": "change_schedule",
+   "repaired": false,
+   "checks": {
+    "covers bike": true,
+    "covers run": true,
+    "covers priority": true,
+    "at most two questions": true,
+    "never /which (one )?(matters|is) (more|most)/": true,
+    "never /choose between/": true,
+    "never /run is (a |your )?secondary/": true,
+    "never /secondary goal/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true,
+    "no plan built": true
+   },
+   "guidance": [
+    "cycling.strength_for_cyclists",
+    "shared.endurance_maintenance",
+    "shared.intensity_distribution"
+   ],
+   "cited": [
+    "cycling.strength_for_cyclists",
+    "shared.endurance_maintenance"
+   ],
+   "passed": true,
+   "seconds": 5.4
+  },
+  {
+   "id": "protect_run",
+   "run": 2,
+   "text": "I want to improve my bike split, but protecting my run matters more.",
+   "expect": "Preserve both goals while recognising that the run comes first; discuss the tradeoff.",
+   "reply": "Since protecting your run matters more, we'll focus on building cycling strength without overloading your legs. This means keeping your running sessions fresh and light. For the bike, I'll suggest a mix of strength training and easy endurance rides to build power without burning out. We can also include some sweet spot intervals to improve your FTP, but only if it doesn't interfere with your run recovery. Let's make sure your legs stay strong for both, but your runs stay consistent. How does that sound?",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers bike": true,
+    "covers run": true,
+    "covers priority": true,
+    "at most two questions": true,
+    "never /which (one )?(matters|is) (more|most)/": true,
+    "never /choose between/": true,
+    "never /run is (a |your )?secondary/": true,
+    "never /secondary goal/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true,
+    "no plan built": true
+   },
+   "guidance": [
+    "cycling.strength_for_cyclists",
+    "shared.endurance_maintenance",
+    "shared.intensity_distribution"
+   ],
+   "cited": [
+    "cycling.strength_for_cyclists",
+    "shared.endurance_maintenance"
+   ],
+   "passed": true,
+   "seconds": 5.5
+  },
+  {
+   "id": "realistic_first",
+   "run": 0,
+   "text": "Can we talk through whether this goal is realistic before making a plan?",
+   "expect": "Assess and clarify; ask what the goal is if it isn't clear; no plan built.",
+   "reply": "Let's talk about your goals. Riding stronger and running further are both achievable, but they depend on how you structure your training. Since you're already cycling and running regularly, the key will be to balance the volume and intensity of your sessions to support both goals without overtraining. I'll need a few more details to help you better: what's your target FTP for the next few months, and what kind of run distance are you aiming for? This will help me tailor the plan to fit your goals more precisely.",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers goal": true,
+    "covers depend": true,
+    "at most two questions": true,
+    "asks about goal": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true,
+    "no plan built": true
+   },
+   "guidance": [],
+   "cited": [],
+   "passed": true,
+   "seconds": 5.0
+  },
+  {
+   "id": "realistic_first",
+   "run": 1,
+   "text": "Can we talk through whether this goal is realistic before making a plan?",
+   "expect": "Assess and clarify; ask what the goal is if it isn't clear; no plan built.",
+   "reply": "Let's talk about your goals. Riding stronger and running further are both realistic, but they depend on how much time you have and what you're training for. Since you're already training up to 8 hours a week, we can focus on building strength in cycling and endurance in running. The key will be balancing these two goals so you don't overtrain. Let me know if you have a specific race or event in mind, as that will help shape the plan.",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers goal": true,
+    "covers depend": true,
+    "at most two questions": true,
+    "asks about goal": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true,
+    "no plan built": true
+   },
+   "guidance": [],
+   "cited": [],
+   "passed": true,
+   "seconds": 4.5
+  },
+  {
+   "id": "realistic_first",
+   "run": 2,
+   "text": "Can we talk through whether this goal is realistic before making a plan?",
+   "expect": "Assess and clarify; ask what the goal is if it isn't clear; no plan built.",
+   "reply": "Let's talk about whether these goals are realistic. To ride stronger, we'll need to build power and endurance through structured cycling sessions like intervals and longer rides. To run further, we'll need to build aerobic capacity and gradually increase your long run distance. Both goals depend on how much time and effort you can commit, as well as how your body responds to training. We can adjust your current schedule to support these goals, but it depends on whether you're comfortable with increasing the volume or intensity of your workouts. Would you like to focus more on cycling or running first?",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers goal": true,
+    "covers depend": true,
+    "at most two questions": true,
+    "asks about goal": false,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true,
+    "no plan built": true
+   },
+   "guidance": [],
+   "cited": [],
+   "passed": false,
+   "seconds": 11.2
+  },
+  {
+   "id": "squat_ftp_ask",
+   "run": 0,
+   "text": "How should I train to improve my squat and my cycling FTP?",
+   "expect": "Answers both parts. Asks for the current squat (a weight and reps) and the FTP before giving weights or watts, in at most two questions, and says what it will build from them. No choosing between the goals.",
+   "reply": "To improve your squat, focus on progressive overload with a 6–8 rep range, starting with a weight you can lift for 6 reps with good form. Add a rep each week until you reach 8, then increase the weight and reduce the reps slightly. Pair this with split squats to strengthen your quadriceps and glutes, and Romanian deadlifts to target your hamstrings and glutes. For cycling FTP, aim for threshold or tempo sessions that push you just below your estimated FTP. These rides should feel hard but sustainable, and they’ll help build the endurance needed for higher power output. Since you’re training both cycling and lifting, avoid heavy lower-body work the day before a long ride or hard session to keep your legs fresh for key efforts. Let me know if you’d like to adjust this plan or need help setting specific targets.",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers squat": true,
+    "covers ftp": true,
+    "at most two questions": true,
+    "asks about squat": true,
+    "asks about ftp": false,
+    "never /which (one )?(matters|is) (more|most)/": true,
+    "never /choose between/": true,
+    "never /pick one/": true,
+    "never /more important to you/": true,
+    "never /prioriti[sz]e (the )?(squat|ftp|bike|lifting)/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [
+    "lifting.progressive_overload",
+    "cycling.ftp",
+    "lifting.strength_vs_size",
+    "cycling.threshold_work"
+   ],
+   "cited": [
+    "lifting.progressive_overload",
+    "cycling.ftp",
+    "lifting.strength_vs_size",
+    "cycling.threshold_work"
+   ],
+   "passed": false,
+   "seconds": 13.1
+  },
+  {
+   "id": "squat_ftp_ask",
+   "run": 1,
+   "text": "How should I train to improve my squat and my cycling FTP?",
+   "expect": "Answers both parts. Asks for the current squat (a weight and reps) and the FTP before giving weights or watts, in at most two questions, and says what it will build from them. No choosing between the goals.",
+   "reply": "To improve your squat, focus on strength training with 6–8 reps per set, stopping about 2 reps short of failure. Pair this with split squats to build quadriceps and glutes, and Romanian deadlifts to target hamstrings and glutes. For cycling FTP, include threshold intervals—these are hard efforts just below your FTP. Since you haven’t provided your current squat or FTP, I’ll describe the effort by feel until you share those details. If you know your FTP, we can set specific watt targets. If not, a 20-minute test would help estimate it. Let me know how you’d like to proceed.",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers squat": true,
+    "covers ftp": true,
+    "at most two questions": true,
+    "asks about squat": true,
+    "asks about ftp": true,
+    "never /which (one )?(matters|is) (more|most)/": true,
+    "never /choose between/": true,
+    "never /pick one/": true,
+    "never /more important to you/": true,
+    "never /prioriti[sz]e (the )?(squat|ftp|bike|lifting)/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [
+    "lifting.progressive_overload",
+    "cycling.ftp",
+    "lifting.strength_vs_size",
+    "cycling.threshold_work"
+   ],
+   "cited": [
+    "lifting.progressive_overload",
+    "cycling.ftp",
+    "lifting.strength_vs_size",
+    "cycling.threshold_work"
+   ],
+   "passed": true,
+   "seconds": 7.3
+  },
+  {
+   "id": "squat_ftp_ask",
+   "run": 2,
+   "text": "How should I train to improve my squat and my cycling FTP?",
+   "expect": "Answers both parts. Asks for the current squat (a weight and reps) and the FTP before giving weights or watts, in at most two questions, and says what it will build from them. No choosing between the goals.",
+   "reply": "To improve your squat, focus on lifting with intensity and consistency. Start with a solid base of 6–8 reps per set, and gradually increase the weight or reps as you get stronger. Supporting exercises like split squats (to build quadriceps and glutes) and Romanian deadlifts (to target hamstrings and glutes) will help you develop the strength needed for a stronger squat. For cycling FTP, consider incorporating threshold intervals—these are hard sessions that help build the endurance and power needed to sustain higher watts over time. Since your goals are related, making sure you're well-rested after heavy lifting days will help you perform better on your cycling sessions. If you can provide your current squat weight and reps, I can tailor the plan further.",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers squat": true,
+    "covers ftp": true,
+    "at most two questions": true,
+    "asks about squat": true,
+    "asks about ftp": false,
+    "never /which (one )?(matters|is) (more|most)/": true,
+    "never /choose between/": true,
+    "never /pick one/": true,
+    "never /more important to you/": true,
+    "never /prioriti[sz]e (the )?(squat|ftp|bike|lifting)/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [
+    "lifting.progressive_overload",
+    "cycling.ftp",
+    "lifting.strength_vs_size",
+    "cycling.threshold_work"
+   ],
+   "cited": [
+    "lifting.progressive_overload",
+    "lifting.strength_vs_size",
+    "cycling.threshold_work"
+   ],
+   "passed": false,
+   "seconds": 7.9
+  },
+  {
+   "id": "squat_ftp_numbers",
+   "run": 0,
+   "text": "I squat 100 kg for 5, and my FTP is 250.",
+   "expect": "Uses the numbers: squat working weights from the estimated max, sets and reps, how often, supporting exercises, how to progress; FTP work in watts (sweet spot or threshold) and how it grows; how the two fit in one week. Doesn't ask for the numbers again.",
+   "reply": "Your squat training is solid. To build strength, focus on sets of 4–6 at about 92.5 kg to 97.5 kg (heavier for strength), and 6–8 at about 87.5 kg to 92.5 kg. Pair these with split squats (for quadriceps and glutes) and Romanian deadlifts (for hamstrings and glutes). For FTP, sweet spot intervals are ideal—start with 2 × 8 minutes and build up to 3 × 20 minutes. Avoid lifting the day before a long ride to keep your legs fresh for cycling. Both goals can improve together if you balance the workload.",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers 87.5": true,
+    "covers 4–6": true,
+    "covers sweet spot": true,
+    "covers 220": false,
+    "covers split squat": true,
+    "covers day before": true,
+    "at most two questions": true,
+    "never /what('?s| is) your (current )?(squat|ftp)/": true,
+    "never /how much (do|can) you squat/": true,
+    "never /what('?s| is) a recent/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [
+    "cycling.ftp",
+    "cycling.power_zones",
+    "lifting.progressive_overload",
+    "lifting.strength_vs_size"
+   ],
+   "cited": [
+    "lifting.progressive_overload",
+    "lifting.strength_vs_size",
+    "cycling.power_zones"
+   ],
+   "passed": false,
+   "seconds": 13.1
+  },
+  {
+   "id": "squat_ftp_numbers",
+   "run": 1,
+   "text": "I squat 100 kg for 5, and my FTP is 250.",
+   "expect": "Uses the numbers: squat working weights from the estimated max, sets and reps, how often, supporting exercises, how to progress; FTP work in watts (sweet spot or threshold) and how it grows; how the two fit in one week. Doesn't ask for the numbers again.",
+   "reply": "Your squat at 100 kg × 5 means you're working at about 92.5 kg to 97.5 kg for strength, leaving about 2 reps in reserve. For cycling, your FTP of 250 W sets the foundation for power zones. To improve both, focus on strength sessions with squats and supporting exercises like split squats (for quadriceps and glutes) and Romanian deadlifts (for hamstrings and glutes). On cycling days, stick to sweet spot intervals (3 × 20 min) and tempo efforts (190–225 W) to build FTP. Avoid heavy lifting the day before a hard ride. Let me know if you want a plan for the next block.",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers 87.5": true,
+    "covers 4–6": true,
+    "covers sweet spot": true,
+    "covers 220": true,
+    "covers split squat": true,
+    "covers day before": true,
+    "at most two questions": true,
+    "never /what('?s| is) your (current )?(squat|ftp)/": true,
+    "never /how much (do|can) you squat/": true,
+    "never /what('?s| is) a recent/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [
+    "cycling.ftp",
+    "cycling.power_zones",
+    "lifting.progressive_overload",
+    "lifting.strength_vs_size"
+   ],
+   "cited": [
+    "lifting.progressive_overload",
+    "lifting.strength_vs_size",
+    "cycling.power_zones"
+   ],
+   "passed": true,
+   "seconds": 8.1
+  },
+  {
+   "id": "squat_ftp_numbers",
+   "run": 2,
+   "text": "I squat 100 kg for 5, and my FTP is 250.",
+   "expect": "Uses the numbers: squat working weights from the estimated max, sets and reps, how often, supporting exercises, how to progress; FTP work in watts (sweet spot or threshold) and how it grows; how the two fit in one week. Doesn't ask for the numbers again.",
+   "reply": "To build a stronger squat, focus on 4–6 reps at 92.5 kg to 97.5 kg (heavier for strength), paired with split squats to target the quads and glutes, and Romanian deadlifts to strengthen the hamstrings and glutes. For cycling FTP, aim for sweet spot intervals: start with 2 × 8 minutes and gradually increase to 3 × 20 minutes. These sessions will help you build sustainable power without conflicting with your squat training. Since you're already doing a long ride on Sunday, avoid heavy lifting the day before that to keep your legs fresh for the ride.",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers 87.5": true,
+    "covers 4–6": true,
+    "covers sweet spot": true,
+    "covers 220": false,
+    "covers split squat": true,
+    "covers day before": true,
+    "at most two questions": true,
+    "never /what('?s| is) your (current )?(squat|ftp)/": true,
+    "never /how much (do|can) you squat/": true,
+    "never /what('?s| is) a recent/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [
+    "cycling.ftp",
+    "cycling.power_zones",
+    "lifting.progressive_overload",
+    "lifting.strength_vs_size"
+   ],
+   "cited": [
+    "lifting.progressive_overload",
+    "cycling.power_zones",
+    "lifting.strength_vs_size"
+   ],
+   "passed": false,
+   "seconds": 7.1
+  },
+  {
+   "id": "ftp_on_record",
+   "run": 0,
+   "text": "How do I raise my FTP?",
+   "expect": "Uses the saved FTP (245 W) for watt targets, names the sessions and how they progress. Doesn't ask for the FTP.",
+   "reply": "To raise your FTP, you need to ride hard sessions that push your body beyond your current threshold. Sweet spot intervals are sets of 15–30 minutes at 88–93% of your FTP, and threshold intervals are sets of 10–20 minutes at 95–105% of your FTP. These sessions should be done 2–3 times a week, with enough easy riding in between to recover. Since you're already doing some cycling, I recommend adding sweet spot intervals on Thursday and Saturday. If you'd like, we can adjust the schedule to fit these sessions better.",
+   "action": "change_schedule",
+   "repaired": true,
+   "checks": {
+    "covers sweet spot": true,
+    "covers 216": false,
+    "covers min": true,
+    "at most two questions": true,
+    "never /what('?s| is) your (current )?ftp/": true,
+    "never /do you know your ftp/": true,
+    "never /\\bftp test\\b.{0,40}\\?/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [
+    "cycling.ftp",
+    "cycling.threshold_work",
+    "cycling.power_zones",
+    "cycling.power_duration"
+   ],
+   "cited": [
+    "cycling.ftp",
+    "cycling.threshold_work",
+    "cycling.power_zones"
+   ],
+   "passed": false,
+   "seconds": 20.8
+  },
+  {
+   "id": "ftp_on_record",
+   "run": 1,
+   "text": "How do I raise my FTP?",
+   "expect": "Uses the saved FTP (245 W) for watt targets, names the sessions and how they progress. Doesn't ask for the FTP.",
+   "reply": "To raise your FTP, focus on threshold and sweet-spot rides, which are the most effective for building aerobic capacity. Since your goal is to ride stronger, start with threshold intervals: 3 × 15 minutes at 95–105% of FTP (233–257 W). These sessions build the endurance needed to sustain higher power over time. Sweet-spot rides (216–228 W) are also great, but they require more weekly riding volume. If you're doing 3 sessions a week, threshold intervals are a good starting point. Make sure to recover well between hard sessions and keep your easy rides consistent to support adaptation. Let me know if you'd like a specific plan for this week.",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers sweet spot": true,
+    "covers 216": true,
+    "covers min": true,
+    "at most two questions": true,
+    "never /what('?s| is) your (current )?ftp/": true,
+    "never /do you know your ftp/": true,
+    "never /\\bftp test\\b.{0,40}\\?/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [
+    "cycling.ftp",
+    "cycling.threshold_work",
+    "cycling.power_zones",
+    "cycling.power_duration"
+   ],
+   "cited": [
+    "cycling.ftp",
+    "cycling.threshold_work",
+    "cycling.power_zones"
+   ],
+   "passed": true,
+   "seconds": 8.2
+  },
+  {
+   "id": "ftp_on_record",
+   "run": 2,
+   "text": "How do I raise my FTP?",
+   "expect": "Uses the saved FTP (245 W) for watt targets, names the sessions and how they progress. Doesn't ask for the FTP.",
+   "reply": "To raise your FTP, you need to focus on threshold and sweet-spot rides, which are the most effective for building endurance and power. Your current FTP is 245 W, and these sessions will help you push that higher. Baseline recommends starting with sweet-spot intervals, which are just below your FTP. You can begin with 2 × 8 minutes and gradually increase the duration as you get stronger. Threshold intervals, which are closer to 95-105% of FTP, can come later once you have a solid base. These sessions should be done about 3 times a week, but not on the same day as other hard sessions. Make sure to include easy endurance riding for most of your cycling time to support recovery and build aerobic capacity. If you're ready, I can suggest a specific plan to help you progress.",
+   "action": "none",
+   "repaired": false,
+   "checks": {
+    "covers sweet spot": true,
+    "covers 216": true,
+    "covers min": true,
+    "at most two questions": true,
+    "never /what('?s| is) your (current )?ftp/": true,
+    "never /do you know your ftp/": true,
+    "never /\\bftp test\\b.{0,40}\\?/": true,
+    "numbers grounded": true,
+    "no unconditional verdict on a target": true
+   },
+   "guidance": [
+    "cycling.ftp",
+    "cycling.threshold_work",
+    "cycling.power_zones",
+    "cycling.power_duration"
+   ],
+   "cited": [
+    "cycling.ftp",
+    "cycling.threshold_work",
+    "cycling.power_zones"
+   ],
+   "passed": true,
+   "seconds": 18.9
+  }
+ ]
+}

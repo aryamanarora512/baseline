@@ -49,6 +49,7 @@ struct NextWorkoutView: View {
                     notice = message
                 }
                 .presentationDetents([.medium])
+                .environment(session)  // as in MainTabs: on a Mac a sheet with no NavigationStack opens without it
             }
         }
     }

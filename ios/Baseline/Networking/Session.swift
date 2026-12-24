@@ -61,6 +61,20 @@ final class Session {
         begin(try await api.send("POST", "/api/auth/login/", body: ["email": email, "password": password]))
     }
 
+    #if targetEnvironment(macCatalyst)
+    /// The Mac app's sample athlete: a year of invented training, labelled as such. The first
+    /// time, the server imports the year, which takes several seconds. `prepare` runs with the
+    /// account's email before the screens change.
+    func openSampleAthlete(prepare: (String) throws -> Void) async throws {
+        var asking = api
+        asking.token = nil
+        let opened: SignedIn = try await asking.send("POST", "/api/desktop/sample-athlete/", body: ["time_zone": TimeZone.current.identifier],
+                                                     timeout: 120, headers: ["X-Baseline-Launch": MacServer.shared.secret])
+        try prepare(opened.account.email)
+        begin(opened)
+    }
+    #endif
+
     /// Revokes this device's token on the server, then forgets it locally even if the server is unreachable.
     func logOut() async {
         try? await api.sendWithoutResponse("POST", "/api/auth/logout/")

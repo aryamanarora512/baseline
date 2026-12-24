@@ -2,7 +2,7 @@ import SwiftUI
 
 @main
 struct BaselineApp: App {
-    @State private var session = Session(api: APIClient(baseURL: AppConfig.apiBaseURL), tokenStore: KeychainTokenStore())
+    @State private var session = Session(api: APIClient(baseURL: AppConfig.apiBaseURL), tokenStore: AppConfig.tokenStore)
     @State private var measurements = MeasurementStore()
 
     init() {
@@ -14,26 +14,53 @@ struct BaselineApp: App {
             RootView()
                 .environment(session)
                 .environment(measurements)
-                .task { await session.start() }
+                .task {
+                    #if targetEnvironment(macCatalyst)
+                    await MacServer.shared.untilReady()
+                    #endif
+                    await session.start()
+                }
+                #if targetEnvironment(macCatalyst)
+                .phoneShapedWindow()
+                #endif
         }
+        #if targetEnvironment(macCatalyst)
+        .commands { MacCommands(session: session, measurements: measurements) }
+        #endif
     }
 }
 
+@MainActor
 enum AppConfig {
     /// Set per build configuration with the BASELINE_API_BASE_URL build setting.
+    /// The Mac app runs its own server, inside the app (Mac/MacServer.swift).
     static let apiBaseURL: URL = {
+        #if targetEnvironment(macCatalyst)
+        return MacServer.shared.baseURL
+        #else
         guard let value = Bundle.main.object(forInfoDictionaryKey: "BaselineAPIBaseURL") as? String,
               let url = URL(string: value), url.scheme != nil else {
             fatalError("BaselineAPIBaseURL is missing from Info.plist. Check the BASELINE_API_BASE_URL build setting.")
         }
         return url
+        #endif
     }()
+
+    static var tokenStore: TokenStore {
+        #if targetEnvironment(macCatalyst)
+        FileTokenStore()
+        #else
+        KeychainTokenStore()
+        #endif
+    }
 }
 
 /// Chooses the top-level screen: welcome, setup, the measurements gate, or the main tabs.
 struct RootView: View {
     @Environment(Session.self) private var session
     @Environment(MeasurementStore.self) private var measurements
+    /// Setup is a conversation with the coach unless the athlete asks for the forms.
+    @State private var usesForms = false
 
     var body: some View {
         Group {
@@ -48,7 +75,11 @@ struct RootView: View {
                 if let account = session.account, measurements.loadedAccount != account.email {
                     LaunchView()  // reading this account's measurements from disk
                 } else if let step = setupStep {
-                    SetupFlow(startingAt: step)
+                    if usesForms {
+                        SetupFlow(startingAt: step)
+                    } else {
+                        OnboardingConversation { usesForms = true }
+                    }
                 } else if measurements.current == nil {
                     MeasurementsGate()
                 } else {

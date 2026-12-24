@@ -200,7 +200,8 @@ def fake_model(*answers):
     remaining = list(answers)
 
     def transport(path, body, timeout):
-        answer = remaining.pop(0)
+        # Out of answers, it behaves like a model that stopped responding.
+        answer = remaining.pop(0) if remaining else OSError("no more answers")
         if isinstance(answer, Exception):
             raise answer
         return {"message": {"content": answer if isinstance(answer, str) else json.dumps(answer)}}

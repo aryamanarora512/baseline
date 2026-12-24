@@ -7,6 +7,19 @@ struct CoachMessage: Encodable, Sendable {
     var text: String
     /// What the athlete tapped to open the coach, such as an insight on Today.
     var context: String?
+    /// The conversation so far, oldest first, so a reply can follow on from it. The server
+    /// reads it for this one reply and never stores it.
+    var history: [ConversationTurn] = []
+}
+
+/// One side of an exchange with the coach, as the server reads conversation history.
+struct ConversationTurn: Codable, Hashable, Sendable {
+    enum Role: String, Codable, Sendable { case athlete, coach }
+    var role: Role
+    var text: String
+
+    /// The most the server reads; older turns are left off.
+    static let limit = 10
 }
 
 struct CoachMove: Encodable, Sendable {
@@ -119,16 +132,21 @@ struct CoachRoutine: Decodable, Sendable {
 }
 
 /// One paper an answer rests on. The answer's words are the library's, written from its abstract.
+/// Where an answer came from: a paper behind a library entry, or a page of one of the
+/// coach's own documents (decision 063), which has no link and hasn't been reviewed.
 struct CoachSource: Decodable, Identifiable, Sendable {
+    var kind: String? = "paper"
     var concept: String
     var title: String
     var journal: String
-    var year: Int
+    var year: Int?
     var design: String
     var url: String
+    var page: Int?
     /// False until a person has signed off the library entry.
     var reviewed: Bool
-    var id: String { url }
+    var isDocument: Bool { kind == "document" }
+    var id: String { isDocument ? "\(title)#\(page ?? 0)" : url }
 }
 
 /// A week the coach built from what the athlete asked for. Starting it saves `input`, the

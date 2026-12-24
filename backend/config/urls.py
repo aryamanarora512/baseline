@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib import admin
 from django.urls import include, path
 
@@ -10,3 +11,6 @@ urlpatterns = [
     path("api/", include("coach.urls")),
     *page_urlpatterns,
 ]
+
+if settings.DESKTOP:  # the Mac app's sample athlete; a deployed API doesn't have this address
+    urlpatterns.append(path("api/desktop/", include("desktop.urls")))

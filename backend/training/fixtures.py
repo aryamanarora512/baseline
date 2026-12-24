@@ -1,7 +1,7 @@
 """Synthetic FIT files for tests and local demos.
 
-These are genuine FIT binaries written with Garmin's official encoder, but the
-workouts are invented: device "development", file names starting "synthetic-".
+These are genuine FIT binaries, written with Garmin's official encoder (or Baseline's own in
+the Mac app, which doesn't carry the SDK: fit_format.py), but the workouts are invented: device "development", file names starting "synthetic-".
 They exercise the import path; they are not evidence that real device exports
 from any particular watch or app import correctly.
 """
@@ -10,7 +10,10 @@ import random
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 
-from garmin_fit_sdk import Encoder, Profile
+try:
+    from garmin_fit_sdk import Encoder, Profile
+except ImportError:
+    from .fit_format import Encoder, Profile
 
 _MESG = {name: int(num) for num, name in Profile["types"]["mesg_num"].items()}
 YARD = 0.9144

@@ -8,6 +8,12 @@ from django.utils import timezone
 from .sports import visible_views
 
 
+# Who Baseline is for. Under 13s need a parent's consent to have an account, which Baseline
+# doesn't collect, so onboarding stops them. The age itself is never stored here: the year of
+# birth lives with the body measurements, on the athlete's phone only (decision 026).
+MIN_AGE, MAX_AGE = 13, 100
+
+
 def normalize_email(email: str) -> str:
     """Emails are matched case-insensitively, so store them lowercased."""
     return email.strip().lower()

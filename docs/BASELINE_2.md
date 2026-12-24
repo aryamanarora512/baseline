@@ -114,7 +114,7 @@ Decided by measuring, not by reputation. The numbers are in [DECISIONS.md](DECIS
 
 **Runtime:** Ollama on the Mac, listening only on `127.0.0.1`, with its cloud features off. Only Django talks to it. Each iPhone stores nothing and sends text.
 
-**Model:** `qwen3:8b`: Apache 2.0, 5.2 GB on disk, about 5.6 GB in memory while loaded. A clear sentence never reaches it, because the rules answer first.
+**Model:** `qwen3.5:9b` since decision 062 (Apache 2.0, 6.6 GB on disk with its image encoder). Before that, `qwen3:8b`: 5.2 GB on disk, about 5.6 GB in memory while loaded. A clear sentence never reaches it, because the rules answer first.
 
 **How it's used:** it answers in a fixed JSON form that Ollama enforces, and that answer becomes one checked action. Its words reach you in only one case, a general training question, and then only if every number in them was in what it was given.
 

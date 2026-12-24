@@ -1,0 +1,112 @@
+{
+ "read_by": "rules",
+ "model_available": false,
+ "safety": {
+  "text": "You mentioned pain, an injury, or a health condition. I can't assess that, but a doctor or physio can. Please check with one before hard sessions.",
+  "quote": "My knee hurts on long runs.",
+  "urgent": false
+ },
+ "status": "ready",
+ "input": {
+  "goals": [
+   {
+    "sport": "running",
+    "role": "primary",
+    "kind": "further",
+    "target_date": "2027-07-12"
+   },
+   {
+    "sport": "cycling",
+    "role": "secondary",
+    "kind": "further",
+    "target_date": null
+   },
+   {
+    "sport": "strength",
+    "role": "maintain",
+    "kind": "",
+    "target_date": null
+   }
+  ],
+  "experience": "some",
+  "recent_sessions_per_week": 4,
+  "weekly_minutes": 360,
+  "longest_session_minutes": null,
+  "equipment": "full_gym",
+  "days": [
+   {
+    "weekday": 1,
+    "time_of_day": ""
+   },
+   {
+    "weekday": 2,
+    "time_of_day": ""
+   },
+   {
+    "weekday": 3,
+    "time_of_day": ""
+   },
+   {
+    "weekday": 5,
+    "time_of_day": ""
+   },
+   {
+    "weekday": 6,
+    "time_of_day": ""
+   }
+  ]
+ },
+ "profile": {
+  "display_name": "Sam",
+  "primary_sport": "running",
+  "additional_sports": [
+   "cycling",
+   "strength",
+   "triathlon"
+  ]
+ },
+ "heard": [
+  {
+   "topic": "goal",
+   "text": "Main goal: run further",
+   "quote": "Training for Ironman 70.3 Lake Placid on July 12",
+   "field": "goals"
+  },
+  {
+   "topic": "goal",
+   "text": "Second goal: ride further",
+   "quote": null,
+   "field": "goals"
+  },
+  {
+   "topic": "goal",
+   "text": "Keep lifting",
+   "quote": "I'd like to keep lifting",
+   "field": "goals"
+  },
+  {
+   "topic": "not_planned",
+   "text": "Swims aren't planned yet. Any you record still show in Progress.",
+   "quote": null,
+   "field": null
+  },
+  {
+   "topic": "date",
+   "text": "Race day: Monday, July 12, 2027. I've saved it, though plans don't build toward a date yet.",
+   "quote": null,
+   "field": "goals"
+  },
+  {
+   "topic": "days",
+   "text": "No training on Mondays",
+   "quote": "I can't train on Mondays.",
+   "field": "days"
+  }
+ ],
+ "notes": [
+  "My language model isn't running right now, so I can only pick out simple phrases. Check what I picked up.",
+  "I've assumed you lift in a full gym. Change it if you don't."
+ ],
+ "reply": "Here's what I heard, Sam. Tap anything that's wrong.",
+ "follow_up": null
+}

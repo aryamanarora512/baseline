@@ -33,6 +33,7 @@ struct PlanScreen: View {
             }
             .presentationDetents([.medium, .large])
             .presentationBackground(Color(hex: 0x1B2730))
+            .environment(session)  // as in MainTabs: on a Mac a sheet with no NavigationStack opens without it
         }
         .task(id: "\(start ?? "now")-\(session.dataVersion)") { await load() }
     }

@@ -24,3 +24,13 @@ fixtures/fit/
 backend/.lan-secret-key
 backend/db.pre-2.0-backup.sqlite3
 backend/db.pre-coach-backup.sqlite3
+backend/db.*-backup.sqlite3
+
+# The coach's documents (decision 063): books and papers may be copyrighted or private, so
+# they stay on this machine unless you decide otherwise. The README there is kept.
+backend/coach/documents/*
+!backend/coach/documents/README.md
+backend/coach/tests/documents/.index.*
+
+# Mac app build output and the downloaded Python runtime (mac/build-dmg.sh)
+mac/build/
