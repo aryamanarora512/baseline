@@ -59,67 +59,59 @@ struct OnboardingConversation: View {
     var body: some View {
         VStack(spacing: 0) {
             header
-            ScrollViewReader { proxy in
-                ScrollView {
-                    VStack(alignment: .leading, spacing: Spacing.l) {
-                        CoachLamp(mood: busy || stage == .reading ? .thinking : .idle, size: 64)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, Spacing.s)
-                        ForEach(lines) { line in
-                            row(line)
-                                .id(line.id)
-                                .transition(reduceMotion ? .opacity : .opacity.combined(with: .offset(y: 8)))
+            // One moment at a time, in the middle of the screen: the coach's question or reply,
+            // and the answers to tap. Answering fades it out and the next one in. Something long
+            // (a reply with a method in it, or what was heard) scrolls inside the same space.
+            GeometryReader { space in
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        ZStack {
+                            moment
+                                .id(momentID)
+                                .transition(fade)
                         }
-                        if case .asking(let index) = stage, !questions[index].options.isEmpty {
-                            options(questions[index], index: index)
-                                .transition(.opacity)
-                        }
-                        if stage == .followUp, let choices = result?.followUp?.options {
-                            FlowLayout {
-                                ForEach(choices) { choice in
-                                    Chip(title: choice.label, selected: false) { Task { await choose(choice) } }.disabled(busy)
-                                }
-                            }
-                        }
-                        if stage == .reading {
-                            HStack(spacing: Spacing.s) {
-                                CoachLamp(mood: .thinking, size: 14)
-                                Text(script?.modelAvailable == true ? "Reading what you wrote…" : "Reading that…")
-                                    .font(Typeface.callout).foregroundStyle(.inkMuted)
-                            }
-                        }
-                        if stage == .heard, let result {
-                            OnboardingHeardCard(result: result) { field in Task { await open(at: question(for: field)) } }
-                                .id("heard")
-                                .transition(reduceMotion ? .opacity : .opacity.combined(with: .offset(y: 8)))
-                        }
-                        FormAlert(message: problem)
-                        // Scrolling targets this rather than the answers themselves: while one set fades
-                        // out and the next fades in, an id on either would match both.
-                        Color.clear.frame(height: 1).id("end")
+                        .frame(maxWidth: .infinity, minHeight: space.size.height)
+                        .id("top")
                     }
-                    .padding(.horizontal, Spacing.page)
-                    .padding(.bottom, Spacing.l)
+                    .scrollBounceBehavior(.basedOnSize)
+                    .scrollDismissesKeyboard(.interactively)
+                    .onChange(of: momentID) { _, _ in proxy.scrollTo("top", anchor: .top) }
                 }
-                .scrollDismissesKeyboard(.interactively)
-                .onChange(of: lines.count) { _, _ in scrollToEnd(proxy) }
-                .onChange(of: stage) { _, _ in scrollToEnd(proxy) }
-                .onChange(of: typing) { _, _ in scrollToEnd(proxy) }
             }
             composer
         }
         .pageBackground()
         .task { if script == nil { await load() } }
         .sensoryFeedback(.success, trigger: stage == .heard) { _, now in now }
+        .onChange(of: momentID) { _, _ in
+            if let current = currentCoachLine, stage != .reading {
+                AccessibilityNotification.Announcement(current.text).post()
+            }
+        }
         .fullScreenCover(item: $opening) { opening in
             PlanSetupFlow(startAt: opening.question, onStarted: { await finish() }) { self.opening = nil }
         }
     }
 
-    // MARK: - Transcript
+    // MARK: - The moment on screen
 
     private var header: some View {
         HStack {
+            if let back = previousQuestion, !busy {
+                Button {
+                    rewind(to: back)
+                } label: {
+                    HStack(spacing: 4) {
+                        Image(systemName: "chevron.left").imageScale(.small)
+                        Text("Back")
+                    }
+                }
+                .font(Typeface.callout)
+                .foregroundStyle(.inkMuted)
+                .frame(minHeight: 40)
+                .accessibilityHint("Goes back to the last question you answered")
+                .transition(.opacity)
+            }
             Spacer()
             Button("Use forms instead", action: useForms)
                 .font(Typeface.callout)
@@ -129,48 +121,121 @@ struct OnboardingConversation: View {
         .padding(.horizontal, Spacing.page)
     }
 
-    @ViewBuilder
-    private func row(_ line: Line) -> some View {
-        switch line.speaker {
-        case .coach:
-            VStack(alignment: .leading, spacing: Spacing.xs) {
-                Text(line.text).font(Typeface.lead).fixedSize(horizontal: false, vertical: true)
-                if let detail = line.detail {
-                    Text(detail).font(Typeface.callout).foregroundStyle(.inkMuted).fixedSize(horizontal: false, vertical: true)
-                }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .accessibilityElement(children: .combine)
-        case .athlete:
-            Button { if let question = line.question { rewind(to: question) } } label: {
-                Text(line.text)
-                    .font(Typeface.body)
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.horizontal, Spacing.m)
-                    .padding(.vertical, Spacing.s)
-                    .background(.surfaceRaised, in: .rect(cornerRadius: Metrics.cardRadius))
-            }
-            .buttonStyle(.plain)
-            // Not tappable while the coach is reading, but not dimmed either: nothing is wrong.
-            .allowsHitTesting(!busy && line.question != nil)
-            .frame(maxWidth: .infinity, alignment: .trailing)
-            .padding(.leading, Spacing.xxxl)
-            .accessibilityLabel("You said: \(line.text)")
-            .accessibilityHint(line.question == nil ? "" : "Changes this answer")
+    /// What the coach said last: the question being asked, or its reply.
+    private var currentCoachLine: Line? { lines.last { $0.speaker == .coach } }
+
+    /// What the athlete said just before it, shown small above a reply so the reply has its context.
+    private var lastSaid: Line? {
+        guard let current = currentCoachLine, let at = lines.firstIndex(of: current), at > 0 else { return nil }
+        let before = lines[at - 1]
+        guard before.speaker == .athlete else { return nil }
+        switch stage {
+        case .asking, .open: return before.question == nil ? before : nil  // only when the coach is asking again
+        default: return before
         }
     }
 
-    /// After the layout settles, so a question and its answers are never left under the text box.
-    /// What was heard is read from its top; everything else shows the newest line and its answers.
-    private func scrollToEnd(_ proxy: ScrollViewProxy) {
-        let heard = stage == .heard
-        Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(120))
-            withAnimation(reduceMotion ? nil : Motion.standard) {
-                proxy.scrollTo(heard ? "heard" : "end", anchor: heard ? .top : .bottom)
-            }
+    /// The coach's welcome, shown with the first question until something has been answered.
+    private var intro: Line? {
+        guard lines.count >= 2, lines[0].speaker == .coach, !lines.contains(where: { $0.speaker == .athlete }) else { return nil }
+        return lines[0]
+    }
+
+    /// The question "Back" returns to: the last one answered.
+    private var previousQuestion: Int? {
+        lines.last { $0.speaker == .athlete && $0.question != nil }?.question
+    }
+
+    /// Changes when a new moment should replace the one on screen.
+    private var momentID: String {
+        switch stage {
+        case .reading: "reading"
+        case .loading: "loading"
+        case .heard: "heard-\(currentCoachLine?.id.uuidString ?? "")"
+        default: currentCoachLine?.id.uuidString ?? "start"
         }
+    }
+
+    /// The old moment fades out, then the new one fades in. With Reduce Motion it only fades.
+    private var fade: AnyTransition {
+        if reduceMotion { return .opacity.animation(Motion.quick) }
+        return .asymmetric(
+            insertion: .opacity.combined(with: .offset(y: 10)).animation(Motion.standard.delay(0.14)),
+            removal: .opacity.combined(with: .offset(y: -10)).animation(Motion.quick)
+        )
+    }
+
+    /// Short questions sit centred; a longer reply reads better from the left.
+    private func isLong(_ text: String) -> Bool { text.count > 160 || text.contains("\n") }
+
+    @ViewBuilder
+    private var moment: some View {
+        let line = stage == .reading ? nil : currentCoachLine
+        let long = line.map { isLong($0.text) || stage == .heard } ?? false
+        VStack(alignment: long ? .leading : .center, spacing: Spacing.l) {
+            CoachLamp(mood: busy || stage == .reading ? .thinking : .idle, size: 56)
+                .frame(maxWidth: .infinity)
+            if let said = lastSaid, stage != .reading {
+                Button { if let question = said.question { rewind(to: question) } } label: {
+                    Text(said.text)
+                        .font(Typeface.callout)
+                        .foregroundStyle(.inkMuted)
+                        .lineLimit(3)
+                        .multilineTextAlignment(long ? .leading : .center)
+                }
+                .buttonStyle(.plain)
+                .allowsHitTesting(!busy && said.question != nil)
+                .accessibilityLabel("You said: \(said.text)")
+                .accessibilityHint(said.question == nil ? "" : "Changes this answer")
+            }
+            if let intro, stage != .reading {
+                Text(intro.text)
+                    .font(Typeface.body)
+                    .foregroundStyle(.inkMuted)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if stage == .reading {
+                Text(script?.modelAvailable == true ? "Reading what you wrote…" : "Reading that…")
+                    .font(Typeface.lead)
+                    .foregroundStyle(.inkMuted)
+            } else if let line {
+                VStack(alignment: long ? .leading : .center, spacing: Spacing.s) {
+                    Text(line.text)
+                        .font(long ? Typeface.lead : Typeface.title2)
+                        .multilineTextAlignment(long ? .leading : .center)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if let detail = line.detail, !detail.isEmpty {
+                        Text(detail)
+                            .font(Typeface.callout)
+                            .foregroundStyle(.inkMuted)
+                            .multilineTextAlignment(long ? .leading : .center)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: long ? .leading : .center)
+                .accessibilityElement(children: .combine)
+                .accessibilityAddTraits(.isHeader)
+            }
+            if case .asking(let index) = stage, !questions[index].options.isEmpty {
+                options(questions[index], index: index)
+            }
+            if stage == .followUp, let choices = result?.followUp?.options {
+                FlowLayout(centered: !long) {
+                    ForEach(choices) { choice in
+                        Chip(title: choice.label, selected: false) { Task { await choose(choice) } }.disabled(busy)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: long ? .leading : .center)
+            }
+            if stage == .heard, let result {
+                OnboardingHeardCard(result: result) { field in Task { await open(at: question(for: field)) } }
+            }
+            FormAlert(message: problem)
+        }
+        .padding(.horizontal, Spacing.page)
+        .padding(.vertical, Spacing.xl)
+        .frame(maxWidth: 560)
     }
 
     // MARK: - Answering
@@ -235,7 +300,7 @@ struct OnboardingConversation: View {
                 }
             }
         } else if !question.options.isEmpty {
-            FlowLayout {
+            FlowLayout(centered: true) {
                 ForEach(question.options, id: \.self) { option in
                     Chip(title: option.label, selected: picked.contains(option.value)) {
                         if question.multiple { toggle(option.value) } else { record(option.value, label: option.label, at: index) }
@@ -243,6 +308,7 @@ struct OnboardingConversation: View {
                     .disabled(busy)
                 }
             }
+            .frame(maxWidth: .infinity)
             if question.multiple {
                 Button("Done") { recordPicked(question, at: index) }
                     .buttonStyle(.primary)

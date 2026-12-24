@@ -29,10 +29,14 @@ EMPTY = {"status": "ready", "goals": None, "choices": None, "target_date": None,
 
 def outcome(result: dict, case: dict) -> dict:
     """The parts of a result the cases describe, in the cases' terms."""
-    got = dict(EMPTY, status=result["status"])
-    if result["status"] == "choose_main":
+    # Since decision 061 the coach may reply with a question ("conversation") while the summary
+    # is already made, and the athlete can go straight to it. This scores how the answer was
+    # read, so that counts as ready; the reply itself is scored by dialogue_eval.
+    status = "ready" if result["status"] == "conversation" else result["status"]
+    got = dict(EMPTY, status=status)
+    if status == "choose_main":
         got["choices"] = sorted(o["value"] for o in result["follow_up"]["options"])
-    if result["status"] == "ready":
+    if status == "ready":
         setup = result["input"]
         got["goals"] = sorted([g["sport"], g["role"], g["kind"]] for g in setup["goals"])
         primary = next(g for g in setup["goals"] if g["role"] == "primary")

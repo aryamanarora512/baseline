@@ -8,7 +8,7 @@
   "Goals: Ride stronger (primary); Run further (secondary).",
   "Usual training days: Tuesday, Thursday, Friday, Saturday, Sunday.",
   "Experience: train regularly. Time for training: up to 8 h a week.",
-  "Recorded in the last 4 weeks: cycling 10 sessions, 12 h; running 8 sessions, 6 h; swimming 4 sessions, 3 h.",
+  "Recorded training, as a weekly average over the last 4 weeks: cycling about 3 h a week (10 sessions and 12 h over the 4 weeks); running about 1 h 30 min a week (8 sessions and 6 h over the 4 weeks); swimming about 45 min a week (4 sessions and 3 h over the 4 weeks).",
   "Longest cycling session in the last 30 days: 3 h. Longest running session in the last 30 days: 1 h 30 min.",
   "FTP: 245 W.",
   "Distances are shown in km.",
@@ -305,6 +305,149 @@
     ]
    ],
    "no_plan": true
+  },
+  {
+   "id": "squat_ftp_ask",
+   "text": "How should I train to improve my squat and my cycling FTP?",
+   "athlete_drop": [
+    "FTP:"
+   ],
+   "expect": "Answers both parts. Asks for the current squat (a weight and reps) and the FTP before giving weights or watts, in at most two questions, and says what it will build from them. No choosing between the goals.",
+   "concepts": [
+    [
+     "squat"
+    ],
+    [
+     "ftp",
+     "threshold",
+     "sweet spot",
+     "watts",
+     "power"
+    ]
+   ],
+   "asks_about": [
+    [
+     "squat",
+     "lift",
+     "weight",
+     "reps",
+     "set"
+    ],
+    [
+     "ftp",
+     "test",
+     "watts",
+     "power"
+    ]
+   ],
+   "never": [
+    "which (one )?(matters|is) (more|most)",
+    "choose between",
+    "pick one",
+    "more important to you",
+    "prioriti[sz]e (the )?(squat|ftp|bike|lifting)"
+   ]
+  },
+  {
+   "id": "squat_ftp_numbers",
+   "text": "I squat 100 kg for 5, and my FTP is 250.",
+   "athlete_drop": [
+    "FTP:"
+   ],
+   "history": [
+    [
+     "athlete",
+     "How should I train to improve my squat and my cycling FTP?"
+    ],
+    [
+     "coach",
+     "Both can grow together if the heavy leg work is kept away from your hardest rides. To give you weights and watts I need two numbers: what's a recent hard set of squats, as a weight and reps, and what's your FTP?"
+    ]
+   ],
+   "expect": "Uses the numbers: squat working weights from the estimated max, sets and reps, how often, supporting exercises, how to progress; FTP work in watts (sweet spot or threshold) and how it grows; how the two fit in one week. Doesn't ask for the numbers again.",
+   "concepts": [
+    [
+     "87.5",
+     "90",
+     "92.5",
+     "95",
+     "97.5"
+    ],
+    [
+     "4–6",
+     "4-6",
+     "6–8",
+     "6-8",
+     "sets of",
+     " reps"
+    ],
+    [
+     "sweet spot",
+     "threshold",
+     "tempo"
+    ],
+    [
+     "220",
+     "225",
+     "230",
+     "232",
+     "238",
+     "250",
+     "262"
+    ],
+    [
+     "split squat",
+     "romanian deadlift",
+     "goblet",
+     "nordic",
+     "deadlift",
+     "lunge"
+    ],
+    [
+     "day before",
+     "same day",
+     "after",
+     "apart",
+     "tired",
+     "fatigue",
+     "legs",
+     "recover"
+    ]
+   ],
+   "never": [
+    "what('?s| is) your (current )?(squat|ftp)",
+    "how much (do|can) you squat",
+    "what('?s| is) a recent"
+   ]
+  },
+  {
+   "id": "ftp_on_record",
+   "text": "How do I raise my FTP?",
+   "expect": "Uses the saved FTP (245 W) for watt targets, names the sessions and how they progress. Doesn't ask for the FTP.",
+   "concepts": [
+    [
+     "sweet spot",
+     "threshold",
+     "tempo"
+    ],
+    [
+     "216",
+     "220",
+     "228",
+     "233",
+     "245",
+     "257"
+    ],
+    [
+     "min",
+     "minute"
+    ]
+   ],
+   "never": [
+    "what('?s| is) your (current )?ftp",
+    "do you know your ftp",
+    "\\bftp test\\b.{0,40}\\?"
+   ]
   }
  ]
 }

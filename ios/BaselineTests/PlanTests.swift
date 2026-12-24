@@ -246,6 +246,16 @@ struct CoachChatTests {
         #expect(sources.allSatisfy { $0.url.hasPrefix("https://pubmed.ncbi.nlm.nih.gov/") && !$0.reviewed })
     }
 
+    @Test func aConversationReplyCitesPapersAndPagesOfTheCoachsDocuments() throws {
+        let reply = try APIClient.decoder.decode(CoachReply.self, from: fixture("coach-reply-guided"))
+        let sources = try #require(reply.sources)
+        let pages = sources.filter(\.isDocument)
+        #expect(pages.count == 1)
+        #expect(pages.first?.title == "Test coaching notes" && pages.first?.year == nil && pages.first?.url.isEmpty == true)
+        #expect(sources.filter { !$0.isDocument }.allSatisfy { $0.url.hasPrefix("https://pubmed.ncbi.nlm.nih.gov/") && $0.year != nil })
+        #expect(Set(sources.map(\.id)).count == sources.count, "each source can be listed once")
+    }
+
     @Test func aPlanFromOneSentenceDecodesAsADraftToReview() throws {
         let reply = try APIClient.decoder.decode(CoachReply.self, from: fixture("coach-reply-draft"))
         #expect(reply.action == "review_plan")

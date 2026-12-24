@@ -1,0 +1,48 @@
+{
+ "reply": "Both can grow together if heavy squats stay away from your key rides. What's a recent hard set of squats, as a weight and reps, and what's your FTP?",
+ "proposal": null,
+ "suggestions": [],
+ "action": null,
+ "source": "ollama:fake",
+ "model_available": true,
+ "safety": false,
+ "sources": [
+  {
+   "concept": "Progressive overload",
+   "title": "American College of Sports Medicine Position Stand. Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: An Overview of Reviews.",
+   "journal": "Med Sci Sports Exerc",
+   "year": 2026,
+   "design": "Position stand: an overview of 137 systematic reviews, over 30,000 healthy adults",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41843416/",
+   "reviewed": false,
+   "kind": "paper"
+  },
+  {
+   "concept": "Progressive overload",
+   "title": "Progressive overload without progressing load? The effects of load or repetition progression on muscular adaptations.",
+   "journal": "PeerJ",
+   "year": 2022,
+   "design": "Randomised trial of 43 trained lifters over 8 weeks",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36199287/",
+   "reviewed": false,
+   "kind": "paper"
+  },
+  {
+   "kind": "document",
+   "concept": "Test coaching notes",
+   "title": "Test coaching notes",
+   "page": null,
+   "journal": "",
+   "year": null,
+   "design": "",
+   "url": "",
+   "reviewed": false,
+   "id": "doc:33747d2c87:0"
+  }
+ ],
+ "draft": null,
+ "report": null,
+ "workout": null,
+ "routine": null,
+ "topic": "conversation"
+}

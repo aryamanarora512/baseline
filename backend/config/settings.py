@@ -7,6 +7,7 @@ is required unless DJANGO_DEBUG=1 is set explicitly for local development.
 """
 
 import os
+import sys
 from datetime import timedelta
 from pathlib import Path
 
@@ -39,6 +40,9 @@ if not SECRET_KEY:
         SECRET_KEY = "dev-only-insecure-key-do-not-use-in-production"
     else:
         raise ImproperlyConfigured("DJANGO_SECRET_KEY must be set when DJANGO_DEBUG is off.")
+
+# Running privately inside the Mac app (desktop/server.py, decision 065), not as a deployed API.
+DESKTOP = env_bool("BASELINE_DESKTOP", False)
 
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1")
 CSRF_TRUSTED_ORIGINS = env_list("DJANGO_CSRF_TRUSTED_ORIGINS")
@@ -166,7 +170,11 @@ REST_FRAMEWORK = {
 # The coach's language model. It runs on this machine through Ollama and is only ever
 # reached from here; if it can't be reached, the coach falls back to its rules and says so.
 COACH_PROVIDER = os.environ.get("COACH_PROVIDER", "ollama")  # ollama or rules
-COACH_MODEL = os.environ.get("COACH_MODEL", "qwen3:8b")
+COACH_MODEL = os.environ.get("COACH_MODEL", "qwen3.5:9b")  # decision 062
+# PDFs, Markdown, or text the coach draws on when it answers (coach/documents.py, decision 063).
+COACH_DOCUMENTS_DIR = Path(os.environ.get("COACH_DOCUMENTS_DIR", BASE_DIR / "coach" / "documents"))
+if sys.argv[1:2] == ["test"]:  # tests always read the same invented documents, never yours
+    COACH_DOCUMENTS_DIR = BASE_DIR / "coach" / "tests" / "documents"
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
 OLLAMA_TIMEOUT_SECONDS = float(os.environ.get("OLLAMA_TIMEOUT_SECONDS", "45"))
 

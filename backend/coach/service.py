@@ -17,7 +17,7 @@ from accounts.models import Profile
 from training.models import PlannedSession, ScheduleConstraint, TrainingPlan, TrainingSetup
 from training.plan_changes import Change, ChangeRejected, Edit
 
-from . import conversation, design, dialogue, knowledge, providers, understanding
+from . import conversation, design, dialogue, knowledge, providers, retrieval, understanding
 from .context import CoachContext
 from .models import CoachActionProposal
 from .understanding import Ask
@@ -92,7 +92,10 @@ def handle_message(user, text: str, *, provider=None, today: date | None = None,
     context.note = note[:MAX_CONTEXT]
     provider = provider or providers.current_provider()
     talker = _talker(provider)
-    conversational = understanding.is_conversational(text)
+    # Mid-conversation, a message the rules can't place ("I squat 100 kg for 5") is an answer
+    # to the coach, so it's talked through without first asking the model what it is.
+    conversational = understanding.is_conversational(text) or (
+        bool(history) and understanding.interpret(text, context.today, context.items).action in providers.UNSURE)
     talked = False
     if conversational and talker:
         out, talked = _talk(context, text, history, talker, provider), True
@@ -152,15 +155,19 @@ def _worth_talking(ask: Ask, text: str) -> bool:
 
 def _talk(context: CoachContext, text: str, history: list[dialogue.Turn], talker, provider) -> dict | None:
     """The model's reply, checked (coach/dialogue.py). None when it can't be used, so the rules answer."""
-    miles = Profile.for_user(context.user).distance_unit == "mi"
-    facts = dialogue.athlete_facts(context) + dialogue.conversation_facts(text, history, miles=miles)
+    profile = Profile.for_user(context.user)
+    facts = dialogue.athlete_facts(context) + dialogue.conversation_facts(
+        text, history, miles=profile.distance_unit == "mi", saved_ftp=context.read_metric("ftp").get("ftp_watts"),
+        weight_unit=profile.weight_unit, user=context.user, today=context.today)
+    material = retrieval.gather(text, history)
     try:
-        reply = dialogue.respond(talker, facts=facts, history=history, text=text)
+        reply = dialogue.respond(talker, facts=facts, history=history, text=text, material=material)
     except providers.ModelUnavailable:
         return None
     if reply is None:
         return None
     out = _response(reply.text, source=reply.read_by, model_available=True, topic="conversation")
+    out["sources"] = retrieval.citations(reply.sources, material)
     if reply.action == "change_schedule" and context.plan is not None:
         # The model only says a change is wanted. The rules work out which one, and it's
         # checked and held for approval like any other.

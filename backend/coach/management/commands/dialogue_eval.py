@@ -3,6 +3,7 @@
     python manage.py dialogue_eval                 qwen3:8b as the app runs it (no thinking)
     python manage.py dialogue_eval --think         the same model with its thinking mode on, to compare
     python manage.py dialogue_eval --runs 3        each conversation several times (replies are sampled)
+    python manage.py dialogue_eval --holdout       the conversations kept back from tuning (decision 063)
 
 It never touches the database: the athlete is fixed and invented (coach/evals/dialogue_conversations.json).
 Checks are proxies for meaning, never wording or length: ideas that should come up, things
@@ -20,7 +21,7 @@ from pathlib import Path
 
 from django.core.management.base import BaseCommand
 
-from coach import dialogue, providers
+from coach import dialogue, providers, retrieval
 from coach.dialogue import Turn
 
 HERE = Path(__file__).resolve().parents[2] / "evals"
@@ -55,9 +56,12 @@ class Command(BaseCommand):
         parser.add_argument("--think", action="store_true", help="Turn the model's thinking mode on.")
         parser.add_argument("--runs", type=int, default=1, help="Run each conversation this many times.")
         parser.add_argument("--save", action="store_true", help="Write the replies and checks to coach/evals/results/.")
+        parser.add_argument("--holdout", action="store_true", help="Use the conversations kept back from tuning.")
+        parser.add_argument("--only", action="append", default=[], help="Run only this conversation id; repeat for several.")
 
     def handle(self, *args, **options):
-        data = json.loads((HERE / "dialogue_conversations.json").read_text())
+        set_name = "dialogue_holdout" if options["holdout"] else "dialogue_conversations"
+        data = json.loads((HERE / f"{set_name}.json").read_text())
         model = providers.OllamaProvider(model=options["model"])
         model.think = options["think"]
         if not model.available():
@@ -66,13 +70,19 @@ class Command(BaseCommand):
         label = f"{model.model}{' thinking' if model.think else ''}"
         rows, seconds = [], []
         for case in data["conversations"]:
+            if options["only"] and case["id"] not in options["only"]:
+                continue
             history = [Turn(role, text) for role, text in case.get("history", [])]
-            facts = data["athlete"] + dialogue.conversation_facts(case["text"], history)
-            corpus = "\n".join(facts + [t.text for t in history] + [case["text"]])
+            # The same facts and guidance the app would give the model, for this invented athlete.
+            athlete = [line for line in data["athlete"] if not any(line.startswith(p) for p in case.get("athlete_drop", []))]
+            saved = next((int(m.group(1)) for line in athlete if (m := re.match(r"FTP: (\d+) W", line))), None)
+            facts = athlete + dialogue.conversation_facts(case["text"], history, saved_ftp=saved)
+            material = retrieval.gather(case["text"], history)
+            corpus = "\n".join(facts + [m.text for m in material] + [t.text for t in history] + [case["text"]])
             for run in range(options["runs"]):
                 started = time.monotonic()
                 try:
-                    reply = dialogue.respond(model, facts=facts, history=history, text=case["text"])
+                    reply = dialogue.respond(model, facts=facts, history=history, text=case["text"], material=material)
                 except providers.ModelUnavailable as problem:
                     self.stdout.write(f"  {case['id']}: model stopped responding ({problem})")
                     continue
@@ -81,17 +91,20 @@ class Command(BaseCommand):
                 result = checks(case, text, action, corpus) if reply else {"usable reply": False}
                 rows.append({"id": case["id"], "run": run, "text": case["text"], "expect": case["expect"], "reply": text,
                              "action": action, "repaired": bool(reply and reply.repaired), "checks": result,
+                             "guidance": [m.id for m in material], "cited": list(reply.sources) if reply else [],
                              "passed": all(result.values()), "seconds": round(seconds[-1], 1)})
                 failed = [name for name, ok in result.items() if not ok]
                 self.stdout.write(f"\n[{case['id']} #{run + 1}] {'pass' if not failed else 'FAIL: ' + ', '.join(failed)}"
                                   f"  ({rows[-1]['seconds']} s{', sentences removed' if rows[-1]['repaired'] else ''}, action {action})")
                 self.stdout.write(f"  athlete: {case['text']}\n  coach:   {text}")
+                if material:
+                    self.stdout.write(f"  cited:   {', '.join(rows[-1]['cited']) or 'nothing'} (of {len(material)} found)")
         passed = sum(r["passed"] for r in rows)
         self.stdout.write(f"\n{label}: {passed}/{len(rows)} replies passed every check. "
                           f"Median {statistics.median(seconds):.1f} s, slowest {max(seconds):.1f} s." if seconds else "\nNothing ran.")
         if options["save"]:
             folder = HERE / "results"
             folder.mkdir(exist_ok=True)
-            name = f"dialogue-{label.replace(':', '-').replace(' ', '-')}.json"
+            name = f"{'dialogue_holdout' if options['holdout'] else 'dialogue'}-{label.replace(':', '-').replace(' ', '-')}.json"
             (folder / name).write_text(json.dumps({"model": label, "passed": passed, "total": len(rows), "rows": rows},
                                                   indent=1, ensure_ascii=False) + "\n")

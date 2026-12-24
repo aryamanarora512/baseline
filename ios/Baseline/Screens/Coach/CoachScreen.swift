@@ -425,11 +425,19 @@ private struct DraftCard: View {
     }
 }
 
-/// The papers behind an answer, folded away until asked for. Each opens on PubMed.
+/// What an answer drew on, folded away until asked for: papers behind library entries, which
+/// open on PubMed, and pages of the coach's own documents.
 private struct SourcesNote: View {
     let sources: [CoachSource]
     @State private var isOpen = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private var summary: String {
+        let papers = sources.filter { !$0.isDocument }.count, pages = sources.count - papers
+        if pages == 0 { return papers == 1 ? "From 1 source in Baseline's library" : "From \(papers) sources in Baseline's library" }
+        if papers == 0 { return pages == 1 ? "From the coach's documents" : "From \(pages) pages of the coach's documents" }
+        return "From Baseline's library and the coach's documents"
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.s) {
@@ -438,7 +446,7 @@ private struct SourcesNote: View {
             } label: {
                 HStack(spacing: 6) {
                     Image(systemName: "book.closed")
-                    Text(sources.count == 1 ? "From 1 source in Baseline's library" : "From \(sources.count) sources in Baseline's library")
+                    Text(summary)
                     Image(systemName: isOpen ? "chevron.up" : "chevron.down").imageScale(.small)
                 }
                 .font(Typeface.caption)
@@ -450,19 +458,30 @@ private struct SourcesNote: View {
             .accessibilityHint(isOpen ? "Hides the sources" : "Shows the sources")
             if isOpen {
                 ForEach(sources) { source in
-                    if let url = URL(string: source.url) {
+                    if source.isDocument {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(source.title).font(Typeface.caption).multilineTextAlignment(.leading)
+                            Text(source.page.map { "Page \($0), from the coach's documents." } ?? "From the coach's documents.")
+                                .font(Typeface.caption).foregroundStyle(.inkMuted)
+                        }
+                        .fixedSize(horizontal: false, vertical: true)
+                    } else if let url = URL(string: source.url) {
                         Link(destination: url) {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(source.title).font(Typeface.caption).multilineTextAlignment(.leading)
-                                Text("\(source.journal), \(String(source.year)). \(source.design).")
+                                Text([source.journal, source.year.map(String.init)].compactMap { $0 }.joined(separator: ", ") + ". \(source.design).")
                                     .font(Typeface.caption).foregroundStyle(.inkMuted).multilineTextAlignment(.leading)
                             }
                             .fixedSize(horizontal: false, vertical: true)
                         }
                     }
                 }
-                if sources.contains(where: { !$0.reviewed }) {
-                    Text("Written from each paper's abstract. Not yet reviewed by a person.")
+                if sources.contains(where: { !$0.reviewed && !$0.isDocument }) {
+                    Text("Library entries are written from each paper's abstract. Not yet reviewed by a person.")
+                        .font(Typeface.caption).foregroundStyle(.inkMuted)
+                }
+                if sources.contains(where: \.isDocument) {
+                    Text("The coach's documents are added by whoever runs Baseline, and aren't reviewed.")
                         .font(Typeface.caption).foregroundStyle(.inkMuted)
                 }
             }

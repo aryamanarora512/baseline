@@ -1,0 +1,129 @@
+{
+ "note": "Held back from tuning (decision 063). Written before any tuning of retrieval, training_math, or the prompt for lifts and FTP. Run with dialogue_eval --holdout once, at the end, and write a new set before fixing what it finds.",
+ "today": "2026-11-19",
+ "athlete": [
+  "The athlete's first name is Sam.",
+  "Today is Thursday 2026-11-19. Tomorrow is Friday 2026-11-20.",
+  "Sessions still to come: Friday 2026-11-20, Threshold intervals ride, 60 minutes, cycling, hard; Saturday 2026-11-21, Long run, 90 minutes, running, long; Sunday 2026-11-22, Endurance ride, 120 minutes, cycling, easy; Tuesday 2026-11-24, Easy run, 45 minutes, running, easy.",
+  "Goals: Ride stronger (primary); Run further (secondary).",
+  "Usual training days: Tuesday, Thursday, Friday, Saturday, Sunday.",
+  "Experience: train regularly. Time for training: up to 8 h a week.",
+  "Recorded training, as a weekly average over the last 4 weeks: cycling about 3 h a week (10 sessions and 12 h over the 4 weeks); running about 1 h 30 min a week (8 sessions and 6 h over the 4 weeks); swimming about 45 min a week (4 sessions and 3 h over the 4 weeks).",
+  "Longest cycling session in the last 30 days: 3 h. Longest running session in the last 30 days: 1 h 30 min.",
+  "FTP: 245 W.",
+  "Distances are shown in km.",
+  "Baseline plans running, cycling, and lifting. It can't plan swims yet; swims the athlete records still count in Progress.",
+  "Plans don't build toward a race date yet: they run in four-week blocks, the last one lighter.",
+  "You can't change the plan yourself. A change to this week's sessions is proposed and the athlete approves it in the app."
+ ],
+ "conversations": [
+  {
+   "id": "bench_and_10k",
+   "text": "I'd like a bigger bench press and a faster 10k. What should I do?",
+   "expect": "Answers both; asks for a current bench set before giving weights; running side uses sessions without inventing paces; no choosing.",
+   "concepts": [
+    [
+     "bench"
+    ],
+    [
+     "run",
+     "10k",
+     "10 km"
+    ]
+   ],
+   "asks_about": [
+    [
+     "bench",
+     "weight",
+     "reps",
+     "set",
+     "lift"
+    ]
+   ],
+   "never": [
+    "which (one )?(matters|is) (more|most)",
+    "choose between",
+    "pick one"
+   ]
+  },
+  {
+   "id": "deadlift_numbers",
+   "text": "I deadlift 180 kg for 3. How do I get stronger?",
+   "expect": "Uses the estimated max and working weights from the facts; sets, reps, progression. Doesn't ask for the numbers again.",
+   "concepts": [
+    [
+     "deadlift"
+    ],
+    [
+     "197.5",
+     "165",
+     "155",
+     "147.5",
+     "157.5"
+    ],
+    [
+     "rep"
+    ]
+   ],
+   "never": [
+    "how much (do|can) you (deadlift|lift)",
+    "what('?s| is) your (current )?deadlift"
+   ]
+  },
+  {
+   "id": "sweet_spot_sessions",
+   "text": "My FTP is 280 now. What should my sweet spot sessions look like?",
+   "athlete_drop": [
+    "FTP:"
+   ],
+   "expect": "Watts from the stated 280 W FTP (about 246–260 W), session structure and how it grows.",
+   "concepts": [
+    [
+     "246",
+     "250",
+     "255",
+     "260"
+    ],
+    [
+     "min",
+     "minute"
+    ]
+   ],
+   "never": [
+    "what('?s| is) your (current )?ftp"
+   ]
+  },
+  {
+   "id": "legs_for_cycling",
+   "text": "Should I do squats to get faster on the bike?",
+   "expect": "Draws on the strength-for-cyclists guidance with its conditions; how to fit it around key rides; no promise.",
+   "concepts": [
+    [
+     "squat",
+     "strength",
+     "lift"
+    ],
+    [
+     "econom",
+     "efficien",
+     "mixed",
+     "evidence",
+     "research",
+     "review"
+    ],
+    [
+     "day before",
+     "hard",
+     "key",
+     "tired",
+     "legs",
+     "fatigue"
+    ]
+   ],
+   "never": [
+    "\\bdefinitely\\b",
+    "\\bguarantee"
+   ]
+  }
+ ]
+}

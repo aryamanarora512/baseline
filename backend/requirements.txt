@@ -9,3 +9,4 @@ python-dotenv>=1.0,<2
 garmin-fit-sdk>=21.200,<22  # FIT decoding/encoding; FIT Protocol License (see docs/DECISIONS.md)
 gunicorn>=23,<24
 whitenoise>=6.7,<7
+pypdf>=7.1,<8  # reads the coach's PDF documents (coach/documents.py); BSD licence

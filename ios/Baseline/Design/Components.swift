@@ -197,6 +197,8 @@ extension View {
 /// a line sizing never reserved and overlap whatever follows.
 struct FlowLayout: Layout {
     var spacing: CGFloat = Spacing.s
+    /// Each row centred, for answers under a centred question.
+    var centered = false
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let width = proposal.width ?? .infinity
@@ -217,17 +219,28 @@ struct FlowLayout: Layout {
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
         let width = proposal.width ?? bounds.width
-        var x: CGFloat = 0, y = bounds.minY, rowHeight: CGFloat = 0
-        for view in subviews {
+        // Rows first, so each can be centred once its width is known.
+        var rows: [[(index: Int, size: CGSize)]] = [[]]
+        var x: CGFloat = 0
+        for (index, view) in subviews.enumerated() {
             let size = view.sizeThatFits(.unspecified)
             if wraps(x: x, adding: size.width, within: width) {
-                y += rowHeight + spacing
+                rows.append([])
                 x = 0
-                rowHeight = 0
             }
-            view.place(at: CGPoint(x: bounds.minX + x, y: y), proposal: ProposedViewSize(size))
+            rows[rows.count - 1].append((index, size))
             x += size.width + spacing
-            rowHeight = max(rowHeight, size.height)
+        }
+        var y = bounds.minY
+        for row in rows where !row.isEmpty {
+            let rowWidth = row.map(\.size.width).reduce(0, +) + spacing * CGFloat(row.count - 1)
+            var x = bounds.minX + (centered ? max(0, (bounds.width - rowWidth) / 2) : 0)
+            let rowHeight = row.map(\.size.height).max() ?? 0
+            for item in row {
+                subviews[item.index].place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(item.size))
+                x += item.size.width + spacing
+            }
+            y += rowHeight + spacing
         }
     }
 

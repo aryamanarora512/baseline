@@ -22,7 +22,7 @@ from accounts.models import MAX_AGE, MIN_AGE
 from training import plan_service, plan_templates, planner
 from training.models import TrainingSetup
 
-from . import dialogue, open_answer, providers, race_math
+from . import training_math, dialogue, open_answer, providers, race_math
 from .open_answer import Goal, Reading
 from .understanding import NUMBER_WORDS, SPORT_WORDS, mentioned_minutes
 
@@ -79,7 +79,9 @@ def model() -> providers.OllamaProvider | None:
 
 
 def script(model_available: bool) -> dict:
-    return {"intro": INTRO, "questions": QUESTIONS,
+    device = "Mac" if settings.DESKTOP else "phone"  # the Mac app runs this same script (decision 065)
+    questions = [{**q, "detail": q["detail"].replace("this phone", f"this {device}")} if q.get("detail") else q for q in QUESTIONS]
+    return {"intro": INTRO, "questions": questions,
             "open_question": {**OPEN_QUESTION, "note": None if model_available else WITHOUT_MODEL},
             "model_available": model_available}
 
@@ -545,7 +547,8 @@ def interpret(answers: dict, text: str, today: date, *, model=None, main_goal: s
     status, reply, reply_by = "ready", fill("Here's what I heard{, name}. Tap anything that's wrong.", name), None
     rounds = sum(1 for t in history if t.role == "athlete")
     if available and said and rounds <= MAX_FOLLOW_UPS:
-        facts = _facts(answers, heard, race, miles=False)
+        everything = "\n".join([t.text for t in history if t.role == "athlete"] + [text or said])
+        facts = _facts(answers, heard, race, miles=False, said=everything)
         try:
             spoken = dialogue.respond(model, facts=facts, history=history, text=text or said, mode="onboarding")
         except providers.ModelUnavailable:
@@ -570,9 +573,9 @@ def _target_quote(target, text: str) -> str | None:
     return open_answer.clause_with(sentence, pattern) if sentence else None
 
 
-def _facts(answers: dict, heard: list[dict], race, *, miles: bool) -> list[str]:
+def _facts(answers: dict, heard: list[dict], race, *, miles: bool, said: str = "") -> list[str]:
     """What the coach knows at this point of onboarding: the setup answers, what was read from
-    the athlete's words, and their race targets worked out."""
+    the athlete's words, and their race targets, lifts, and FTP worked out."""
     sessions = answers.get("recent_sessions_per_week")
     lines = [
         "Setup answers: " + "; ".join(part for part in [
@@ -586,6 +589,7 @@ def _facts(answers: dict, heard: list[dict], race, *, miles: bool) -> list[str]:
         ] if part) + ".",
     ]
     lines += race_math.facts(race, miles=miles)
+    lines += training_math.facts(said)  # nothing logged or saved yet: only what they've said
     if heard:
         lines.append("What Baseline has read from their words so far: " + "; ".join(h["text"] for h in heard) + ".")
     return lines + dialogue.LIMITS[:2]

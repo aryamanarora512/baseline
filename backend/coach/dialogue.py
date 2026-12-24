@@ -3,8 +3,10 @@ conversation so far.
 
 This is the one place the model writes to the athlete (decision 061). What keeps it honest:
 - Facts come from code. The athlete's plan, recent training, FTP and setup are read here,
-  and race targets are worked out by race_math, so the model has numbers to use instead of
-  numbers to invent.
+  race targets are worked out by race_math, and lifts and FTP by training_math, so the model
+  has numbers to use instead of numbers to invent.
+- Guidance comes from retrieval (coach/retrieval.py): the library entries and the coach's
+  own documents that match the message, which the reply cites (decision 063).
 - Every number in a reply is checked against those facts and the conversation. A reply with
   numbers they don't support is written again, and if it still has them, those sentences go.
 - Talking changes nothing. The model can say a change to this week looks wanted
@@ -25,16 +27,20 @@ from accounts.models import Profile
 from training import plan_service, planner
 from training.models import Activity, TrainingGoal, TrainingSetup
 
-from . import race_math
+from . import race_math, retrieval, training_math
 
 CONFIG = Path(__file__).parent / "config"
 ACTIONS = ("none", "change_schedule", "build_plan")
 SCHEMA = {"type": "object",
           "properties": {"reply": {"type": "string"}, "action": {"type": "string", "enum": list(ACTIONS)}},
           "required": ["reply", "action"]}
+# With guidance to draw on, the reply also says which pieces it used.
+CITED_SCHEMA = {"type": "object",
+                "properties": {**SCHEMA["properties"], "sources": {"type": "array", "items": {"type": "string"}, "maxItems": 6}},
+                "required": ["reply", "action", "sources"]}
 MAX_HISTORY = 10
 MAX_TURN = 800
-MAX_REPLY = 1600
+MAX_REPLY = 2400  # room for a method for two goals; cut at a sentence end
 LIMITS = [
     "Baseline plans running, cycling, and lifting. It can't plan swims yet; swims the athlete records still count in Progress.",
     "Plans don't build toward a race date yet: they run in four-week blocks, the last one lighter.",
@@ -54,6 +60,7 @@ class Reply:
     action: str
     read_by: str
     repaired: bool = False  # sentences that still broke a rule after the rewrite were taken out
+    sources: tuple[str, ...] = ()  # the guidance it says it used, only ids it was given
 
 
 # Facts -------------------------------------------------------------------------------
@@ -81,8 +88,10 @@ def athlete_facts(context) -> list[str]:
     for sport, seconds in recent.values_list("sport", "timer_seconds"):
         by_sport.setdefault(sport, []).append(seconds or 0)
     if by_sport:
-        parts = [f"{sport} {len(times)} sessions, {planner.hours_label(round(sum(times) / 60))}" for sport, times in sorted(by_sport.items())]
-        lines.append("Recorded in the last 4 weeks: " + "; ".join(parts) + ".")
+        # Totals for all four weeks, with the weekly average beside them: a total alone reads as a week.
+        parts = [f"{sport} about {planner.hours_label(max(5, 5 * round(sum(times) / 60 / 4 / 5)))} a week "
+                 f"({len(times)} sessions and {planner.hours_label(round(sum(times) / 60))} over the 4 weeks)" for sport, times in sorted(by_sport.items())]
+        lines.append("Recorded training, as a weekly average over the last 4 weeks: " + "; ".join(parts) + ".")
     else:
         lines.append("No training recorded in the last 4 weeks.")
     for sport, minutes in plan_service.longest_recent(user).items():
@@ -100,11 +109,14 @@ WHEN_WORDS = re.compile(r"\b((?i:january|february|march|april|june|july|august|s
                         r"(?i:next (week|month|year|spring|summer|fall|autumn|winter)))\b")
 
 
-def conversation_facts(text: str, history: list[Turn], *, miles: bool = False) -> list[str]:
-    """Race targets in anything the athlete has said, worked out, and anything they've already
-    said about when, quoted, so the reply uses it instead of asking again."""
+def conversation_facts(text: str, history: list[Turn], *, miles: bool = False, saved_ftp: int | None = None,
+                       weight_unit: str = "kg", user=None, today=None) -> list[str]:
+    """Race targets in anything the athlete has said, worked out; lifts and FTP worked out
+    the same way (training_math); and anything they've already said about when, quoted, so
+    the reply uses it instead of asking again."""
     said = "\n".join([t.text for t in history if t.role == "athlete"] + [text])
     lines = race_math.facts(race_math.read(said), miles=miles)
+    lines += training_math.facts(said, user=user, today=today, saved_ftp=saved_ftp, unit=weight_unit)
     for turn in history:
         if turn.role != "athlete":
             continue
@@ -153,10 +165,26 @@ RE_ASK_DATE = re.compile(r"\b(when is (your|the) race|what month|which month|whe
 VERDICT = re.compile(r"\b(doable|achievable|realistic|unrealistic|within (your )?reach|out of reach|impossible|not possible|"
                      r"very possible|easily)\b")
 CONDITION = re.compile(r"\b(if|whether|depends?|depending|could|might|may|hard to say|too early|without knowing|once|until)\b")
+# Calling a method proven or the best, which the library's entries don't do: they say what was
+# studied, in whom, and what's only a convention (sweet spot is one).
+OVERCLAIM = re.compile(r"\b(most proven|proven (way|method)|scientifically proven|is proven|are proven|best (way|method)|most effective (way|method)|"
+                       r"guarantee[sd]?|always works|science says)\b")
 
 
 def _sentences(text: str) -> list[str]:
-    return [s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s]
+    return [s for s, _ in _pieces(text)]
+
+
+def _pieces(text: str) -> list[tuple[str, str]]:
+    """Sentences (and list lines) with the space after each, so a reply can be put back
+    together with its line breaks after a sentence is taken out."""
+    parts = re.split(r"((?<=[.!?])[ \t]+|[ \t]*\n\s*)", text.strip())
+    pieces = list(zip(parts[0::2], parts[1::2] + [""]))
+    return [(s, gap) for s, gap in pieces if s.strip()]
+
+
+def _join(pieces: list[tuple[str, str]]) -> str:
+    return "".join(s + gap for s, gap in pieces).strip()
 
 
 def _wrong_with(sentence: str, facts_text: str, history: list[Turn], text: str) -> str | None:
@@ -176,6 +204,9 @@ def _wrong_with(sentence: str, facts_text: str, history: list[Turn], text: str) 
     if VERDICT.search(lowered) and not CONDITION.search(lowered):
         return ("Don't call the target doable, realistic, or out of reach: there isn't enough to judge that yet. "
                 "Say what it depends on instead.")
+    if OVERCLAIM.search(lowered):
+        return ("Don't call a method proven, guaranteed, or the best. Say what the guidance says about its evidence, "
+                "including when it's only a coaching convention.")
     if EXHAUSTED.search(text.lower()) and PUSH.search(lowered):
         return "They're exhausted. Don't praise pushing through it: say what each option costs and gains."
     month = re.search(MONTHS, " ".join(t.text for t in history if t.role == "athlete").lower())
@@ -199,7 +230,8 @@ FILLER = re.compile(r"^(?i:got it|understood|great (?:question|goal)|sure(?: thi
 # A reply asks for something with a question mark or with words like these, and either way
 # the athlete should get the chance to answer.
 ASKING = re.compile(r"\?|\b(i'?ll need to know|i need to know|i'?d need to know|let me know|tell me|it would help to know|"
-                    r"(could|can) you (share|tell))\b", re.IGNORECASE)
+                    r"(could|can) you (share|tell)|if you (can )?(share|provide|give me|send)|if you know (your|it|them)\b|(i|we)(?:'d| would| will|'ll)? need (your|a|to know))\b",
+                    re.IGNORECASE)
 
 
 def asks(text: str) -> bool:
@@ -208,7 +240,7 @@ def asks(text: str) -> bool:
 
 def without_asking(text: str) -> str:
     """The reply without the sentences that ask for something."""
-    return " ".join(s for s in re.split(r"(?<=[.!?])\s+", text) if not asks(s)).strip()
+    return _join([(s, gap) for s, gap in _pieces(text) if not asks(s)])
 
 
 def _drop_wrong(reply: str, corpus: str, facts: list[str], history: list[Turn], text: str) -> str:
@@ -216,43 +248,70 @@ def _drop_wrong(reply: str, corpus: str, facts: list[str], history: list[Turn], 
     one of the problems above. Losing a sentence is better than telling the athlete something
     made up or judged without grounds."""
     facts_text = "\n".join(facts)
-    return " ".join(s for s in _sentences(reply)
-                    if not ungrounded(s, corpus) and not _wrong_with(s, facts_text, history, text)).strip()
+    return _join([(s, gap) for s, gap in _pieces(reply) if not ungrounded(s, corpus) and not _wrong_with(s, facts_text, history, text)])
+
+
+# The design rules (docs/DESIGN.md) have no bold or italic, and a chat bubble has no headings.
+MARKDOWN = re.compile(r"\*\*(.+?)\*\*|__(.+?)__|(?<![\w*])\*(?!\s)([^*\n]+?)(?<!\s)\*(?![\w*])")
+
+
+def plain(text: str) -> str:
+    text = MARKDOWN.sub(lambda m: next(g for g in m.groups() if g is not None), text)
+    text = re.sub(r"^\s{0,3}#{1,6}\s+", "", text, flags=re.MULTILINE)
+    return re.sub(r"^\s*[*•]\s+", "- ", text, flags=re.MULTILINE)
+
+
+def clip(text: str, limit: int = MAX_REPLY) -> str:
+    """At most `limit` characters, ending at a sentence or line, never mid-word."""
+    if len(text) <= limit:
+        return text
+    kept = []
+    for sentence, gap in _pieces(text):
+        if len(_join(kept + [(sentence, "")])) > limit:
+            break
+        kept.append((sentence, gap))
+    return _join(kept) or text[:limit].rsplit(" ", 1)[0]
 
 
 # The reply ------------------------------------------------------------------------------
 
-def _parse(answer) -> tuple[str, str] | None:
+def _parse(answer, given: set[str] = frozenset()) -> tuple[str, str, tuple[str, ...]] | None:
     if not isinstance(answer, dict):
         return None
     reply, action = answer.get("reply"), answer.get("action")
     if not isinstance(reply, str) or not reply.strip():
         return None
-    return reply.strip(), action if action in ACTIONS else "none"
+    cited = answer.get("sources")
+    cited = tuple(dict.fromkeys(c for c in cited if isinstance(c, str) and c in given)) if isinstance(cited, list) else ()
+    return plain(reply.strip()), action if action in ACTIONS else "none", cited
 
 
-def prompt(facts: list[str], mode: str) -> str:
+def prompt(facts: list[str], mode: str, material=()) -> str:
     system = (CONFIG / "dialogue.md").read_text()
     if mode == "onboarding":
         system += "\n" + (CONFIG / "dialogue_onboarding.md").read_text()
-    return system + "\nFacts:\n" + "\n".join(f"- {line}" for line in facts)
+    return system + "\nFacts:\n" + "\n".join(f"- {line}" for line in facts) + "\n" + retrieval.as_prompt(list(material))
 
 
-def messages(facts: list[str], history: list[Turn], text: str, mode: str) -> list[dict]:
+def messages(facts: list[str], history: list[Turn], text: str, mode: str, material=()) -> list[dict]:
     turns = [{"role": "user" if t.role == "athlete" else "assistant", "content": t.text[:MAX_TURN]}
              for t in history[-MAX_HISTORY:] if t.text.strip()]
-    return [{"role": "system", "content": prompt(facts, mode)}, *turns, {"role": "user", "content": text}]
+    return [{"role": "system", "content": prompt(facts, mode, material)}, *turns, {"role": "user", "content": text}]
 
 
-def respond(model, *, facts: list[str], history: list[Turn], text: str, mode: str = "coach") -> Reply | None:
+def respond(model, *, facts: list[str], history: list[Turn], text: str, mode: str = "coach", material=()) -> Reply | None:
     """The model's reply, checked. None when its answer can't be used, so the caller falls
-    back. ModelUnavailable is left for the caller."""
-    asked = messages(facts, history, text, mode)
-    parsed = _parse(model.converse(asked, SCHEMA))
+    back. ModelUnavailable is left for the caller. `material` is the guidance retrieval found
+    (retrieval.gather); numbers in it count as grounded, like the facts."""
+    material = list(material)
+    given = {m.id for m in material}
+    schema = CITED_SCHEMA if material else SCHEMA
+    asked = messages(facts, history, text, mode, material)
+    parsed = _parse(model.converse(asked, schema), given)
     if parsed is None:
         return None
-    reply, action = parsed
-    corpus = "\n".join(facts + [t.text for t in history] + [text])
+    reply, action, cited = parsed
+    corpus = "\n".join(facts + [m.text for m in material] + [t.text for t in history] + [text])
     repaired = False
     wrong = problems(reply, facts, history, text)
     numbers = ungrounded(reply, corpus)
@@ -261,10 +320,11 @@ def respond(model, *, facts: list[str], history: list[Turn], text: str, mode: st
     if wrong:
         # One rewrite with what was wrong; the better of the two is kept.
         note = "(A note from Baseline, not the athlete. Write your reply again. " + " ".join(wrong) + ")"
-        again = _parse(model.converse([*asked, {"role": "assistant", "content": json.dumps({"reply": reply, "action": action})},
-                                       {"role": "user", "content": note}], SCHEMA))
+        first = {"reply": reply, "action": action, **({"sources": list(cited)} if material else {})}
+        again = _parse(model.converse([*asked, {"role": "assistant", "content": json.dumps(first)},
+                                       {"role": "user", "content": note}], schema), given)
         if again and len(problems(again[0], facts, history, text)) + bool(ungrounded(again[0], corpus)) < len(wrong):
-            reply, action = again
+            reply, action, cited = again
         if ungrounded(reply, corpus) or problems(reply, facts, history, text):
             reply, repaired = _drop_wrong(reply, corpus, facts, history, text), True
     trimmed = FILLER.sub("", reply, count=1)
@@ -272,4 +332,4 @@ def respond(model, *, facts: list[str], history: list[Turn], text: str, mode: st
         reply = trimmed[0].upper() + trimmed[1:]
     if not reply:
         return None
-    return Reply(reply[:MAX_REPLY], "none" if mode == "onboarding" else action, model.name, repaired)
+    return Reply(clip(reply), "none" if mode == "onboarding" else action, model.name, repaired, cited)

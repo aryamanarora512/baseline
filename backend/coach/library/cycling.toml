@@ -141,7 +141,7 @@ important_notes = [
   "This comes from a 2014 narrative review of endurance-trained athletes.",
 ]
 in_baseline = "Plans avoid lifting the day before your hard or long session."
-keywords = ["lift", "lifting", "weights", "squats", "gym", "strength", "cyclist", "cycling economy", "bike", "ride faster"]
+keywords = ["lift", "lifting", "weights", "squats", "gym", "strength", "cyclist", "cycling economy", "strength for cycling", "lifting for cyclists"]
 evidence = "review"
 sources = ["23914932"]
 status = "source_checked"
