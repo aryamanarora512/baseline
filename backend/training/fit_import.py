@@ -1,4 +1,5 @@
-"""Read FIT activity files with Garmin's official SDK.
+"""Read FIT activity files with Garmin's official SDK, or with Baseline's own reader in the
+Mac app, which isn't allowed to carry the SDK (fit_format.py, decision 065).
 
 parse_fit() turns file bytes into plain ParsedSession records and never touches
 the database, so the import view can preview a file and later save it inside a
@@ -9,7 +10,10 @@ file is not a trustworthy record of a workout.
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 
-from garmin_fit_sdk import Decoder, Stream
+try:
+    from garmin_fit_sdk import Decoder, Stream
+except ImportError:
+    from .fit_format import Decoder, Stream
 
 PARSER_VERSION = "fit-2"  # fit-2: per-second records (power, heart rate, cadence)
 MAX_SAMPLES = 86_400

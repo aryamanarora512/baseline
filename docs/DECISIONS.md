@@ -4,6 +4,114 @@ Each entry records what we chose, why, and what would make us change it. Newest 
 
 ---
 
+### 062 · The coach's model is Qwen 3.5 9B
+**Chose (athlete's request, 20 Nov 2026):** `qwen3.5:9b` on Ollama instead of `qwen3:8b`, for both reading sentences and writing replies. The athlete plans to fine-tune it later.
+- **What it is:** 9.0B parameters, Q4_K_M, Apache 2.0. Ollama ships it with an image encoder, so it's 6.6 GB on disk against 5.2 GB. Ollama 0.40 handles its chat format and turns thinking off when asked.
+- **Settings:**
+  - Replies use Qwen's non-thinking sampling (temperature 0.7, top_p 0.8, top_k 20, presence penalty 1.5).
+  - Reading a sentence stays greedy, with the presence penalty set to 0 explicitly, because Qwen 3.5's Ollama defaults would otherwise add one.
+  - The context went from 8,192 to 12,288 tokens for the retrieved guidance.
+- **Measured, same day, same code, same checks:**
+
+| | `qwen3.5:9b` | `qwen3:8b` |
+| --- | --- | --- |
+| Conversation, 10 tuning conversations × 3 | 19/30 | 18/30 |
+| Conversation, 4 held-back conversations × 3 (written before tuning, run once) | **10/12** | 8/12 |
+| Conversation, median / slowest reply | 9.9 s / 23.1 s | 8.1 s / 20.8 s |
+| Changes to the week, model alone (48 sentences) | 46/48, 1 wrong change | 46/48, 2 wrong changes |
+| Changes to the week, rules then model (as the app runs) | 48/48 | 48/48 |
+| Library answers, model picking passages (44 + 8 off-topic) | 43/44, 8/8 declined | 43/44, 8/8 declined |
+| Library answers, model writing its own sentences | 44/44 | 41/44 |
+| Model alone, no library | 22/44 | 20/44 |
+| Onboarding, open answer read by rules then model (32) | 31/32 | **32/32** |
+
+  The two are close. Qwen 3.5 is ahead on the held-back conversations and on writing from the library, a little slower, and one case behind on onboarding: "a bad knee from an old ACL tear" was marked as something Baseline can't plan. That onboarding run switched between the two models, so its times aren't comparable. `onboarding_eval` now scores the summary when the coach replies with a question too (status "conversation"), as decision 061 intended; before, every such case counted as wrong. All of the sets are small and written by one person, so a difference of one or two isn't meaningful on its own.
+- **What it still gets wrong (read from the saved replies):**
+  - It asks for an FTP that's already recorded.
+  - It sometimes leaves out supporting exercises.
+  - Once it brought up "the upcoming triathlon", which the athlete never mentioned. Swims were in their log.
+  - "Is this goal realistic?" got questions about baseline numbers, but not which goal they meant.
+- **`conversation_eval` with a model is now 11/30 for both models.** That's not a regression: it scores which fixed handler a question reaches, and since decision 061 those questions are answered in conversation. Rules alone still score 28/30. One real change shows there: "What should I eat before a long ride?" used to be declined as outside the library, and the model now answers it from general knowledge.
+- **Fine-tuning later:** train the open weights (`Qwen/Qwen3.5-9B`), not Ollama's 4-bit file, then serve the result under its own `COACH_MODEL` name and run the same evals before switching. `manage.py coach_sft_export` writes the tuning conversations exactly as the app sends them, for a person to answer; held-back sets are refused (docs/COACH_KNOWLEDGE.md).
+- **Revisit:** if it's too slow on the machine that will host it, or once a fine-tune beats it on the held-back set.
+
+### 063 · The coach reads before it answers: retrieval from the library and your documents, and numbers worked out for lifts and FTP
+**Chose (athlete's request, 20 Nov 2026):** "If I ask how to train to improve my squat and cycling FTP, it should work out what exercises, rep ranges and weights to use, after asking my current numbers, then tell me how to improve FTP", and "if I can drop in PDF documents to train the model, that would be great". The guidance from the earlier writeup wasn't showing in answers.
+
+**Why it wasn't showing (traced):** the coach in conversation (`coach/dialogue.py`, decision 061) was never given the library. The library only answered definition questions through its own path (decision 056). And a sentence with a number that wasn't in the facts was removed, so "3 sets of 4–6 at 92.5 kg" or "sweet spot at 220–232 W" could never survive: there was nothing to ground them in.
+
+**How it works now:**
+- **Retrieval** (`coach/retrieval.py`): the library entries, and passages from the coach's documents, that match the message go in front of the model as quoted reference material, never as instructions. A question about two things ("my squat and my cycling FTP") is searched part by part, so one topic can't crowd out the other; a message about one thing isn't split. Guidance needs to match at least 45% of what the message is about, because a loose match pulled replies off topic (a deload entry for "is this goal realistic?"). A follow-up like "I squat 100 kg for 5" also gets the guidance for the question it answers. Numbers in the guidance count as grounded. The reply says which pieces it used, only ids it was given are kept, and the app shows them under the reply: papers link to PubMed, document pages say where they're from and that they aren't reviewed.
+- **Your documents** (`coach/documents.py`): drop PDFs, `.md`, or `.txt` into `backend/coach/documents/`. Each file is read once into passages of a few sentences, each with its page, with running headers, footers, and page numbers removed. An index file keeps them by content hash, and every message checks the folder's listing, so a new file is used from the next message, and a removed one is gone. Search is the library's own keyword ranking (BM25) and word handling, with word rarity judged across the library too, so a folder of one file still works. The folder is kept out of git, because books and papers may be copyrighted. `manage.py coach_documents` lists what was read and what couldn't be (a scanned PDF has no text), and tries a search.
+- **Numbers worked out by code** (`coach/training_math.py`), from what the athlete said, their log, or their saved FTP, using rules the planner already uses:
+  - **Lifts:** "I squat 100 kg for 5" gives an estimated max of 117.5 kg (Epley, as the app already uses), then sets of 4–6 at 92.5–97.5 kg and 6–8 at 87.5–92.5 kg, leaving about 2 reps in reserve as Baseline's lifts do.
+  - **Progression:** Baseline's own double progression (+5 kg for lower-body lifts).
+  - **Supporting exercises:** what Baseline's gym sessions pair the lift with (split squat, Romanian deadlift).
+  - **FTP:** the planner's zones in watts with their percentages, and how its sweet-spot, threshold, and 4 × 4 sessions grow, with who each one suits.
+  - **Missing or unclear numbers:** a missing number becomes a fact that says so, so the model asks instead of guessing. A weight with no reps or unit is flagged the same way.
+- **Instructions** (`config/dialogue.md`):
+  - answer every part, and coach the method: exercises and why, sets, reps, effort, frequency, progression;
+  - weights and watts only from the facts;
+  - ask only for numbers about what was asked;
+  - keep the guidance's conditions, and never call a method proven or the best.
+- **New per-sentence checks:** calling a method proven, the best, or guaranteed (the library says sweet spot is only a convention, and the model called it "the most proven method"); bold markdown removed; list lines kept when a sentence is taken out.
+- **Mid-conversation routing:** a message the rules can't place, while a conversation is going, is an answer to the coach. It goes straight to the reply instead of first asking the model what it is.
+
+**Why retrieval, not training, for documents:** a fine-tune can't cite where an answer came from, can't be undone by deleting a file, and blurs facts. Retrieval keeps every source checkable, and the model only has to read. Fine-tuning stays the last step, for how the coach talks (docs/COACH_KNOWLEDGE.md).
+
+**Embeddings weren't added:** keyword search finds the right entries for the messages measured here, and an embedding model is a new download (none is approved). The retriever is one function, so embeddings can be added beside BM25 if documents with different wording than the questions start missing.
+
+**Measured:**
+- **The athlete's example, in the app (simulator, throwaway account, deleted after):** "I want to improve my squat and my cycling FTP" → the coach asked for a recent squat set and the FTP, and said what it would build from them. "I squat 100 kg for 5 and my FTP is 250" → estimated max 117.5 kg, sets of 4–6 at 92.5–97.5 kg, split squats and Romanian deadlifts, sweet spot at 220–232 W from 2 × 8 minutes, easy rides at 140–188 W, and no lifting the day before a hard ride. Every number there came from `training_math`.
+- **Live, `dialogue_eval` (Qwen 3.5 9B):**
+  - The three new conversations (asking first, using the numbers, using a saved FTP) passed 5 of 9 runs on the tuning set.
+  - The held-back set passed 10 of 12: a bench press with a faster 10k, a deadlift with numbers, sweet-spot sessions from a stated FTP, and squats for cycling.
+  - Every reply that had guidance cited at least one piece (21 of 21).
+- **Failures that are the checker, not the reply:** a request written across three sentences counts as three questions, and "schedule squats away from Friday's ride" isn't on the list of words for timing. These were left as they are, so both models are measured the same way.
+- **No "before" reply was recorded for the squat-and-FTP question.** The cause above was traced in the code, not measured.
+- **Mocked tests:** 577 backend tests and 104 iOS tests pass. The PDF test is skipped until `pypdf` is installed.
+
+**Not done:**
+- PDFs need the `pypdf` package. Installing it was blocked in this session, so PDF reading is tested only by a test that runs once it's installed; text and Markdown work now.
+- No real documents have been tried yet: only invented ones in `coach/tests/documents/`.
+- **Looked at, not tuned on:** while checking the topic split, I printed what retrieval finds for the held-back messages (not the model's replies). Nothing was changed because of it.
+
+### 065 · A Mac app with the whole server inside, given away as a DMG
+**Chose (athlete's request, 24 Dec 2026):** "download a DMG from the internet to add to my Mac and use it", like RapidRAW, with everything else the same and the algorithms as the reason to download it. The iPhone app can't do that alone, because it only draws what the server works out, and that server runs on one development Mac.
+
+**How it works:**
+- **The same screens.** The iPhone's SwiftUI code is built for the Mac with Catalyst, in a phone-shaped window. No screen was redesigned. What only a Mac needs is in the menu bar or `ios/Baseline/Mac/`.
+- **The same algorithms.** The Django server comes along, with a redistributable Python (python-build-standalone 3.13), in the app's Resources. 82 MB installed, a 23 MB download. Nothing was rewritten in Swift, so there's still one implementation of every number.
+- **Private to the Mac.** The app opens a listening socket on 127.0.0.1 and hands it to the server, so there's no port to collide with and nothing outside the Mac can connect. The server holds a pipe from the app and stops when the app goes, even on a force-quit (checked).
+- **Its data** is in `~/Library/Application Support/Baseline`, readable by that Mac user only: the database, a key made on first launch, the token, measurements, and the coach's documents. Before an update changes the database, a copy is kept.
+- **A sample athlete.** With no training there's nothing for the algorithms to show, so the menu bar offers a year of invented training in an account of its own, imported through the ordinary path. The name says sample, every activity is called "Synthetic …", and the endpoint behind it exists only in the Mac app and answers only the app that started the server.
+
+**Garmin's SDK isn't in it.** Its licence (section 2c) forbids passing it to others, which decision 015 already flagged. The licence does allow using the FIT protocol in your own software, so `training/fit_format.py` reads and writes the five messages Baseline uses, from the published protocol. The server still uses the SDK (015 stands); tests hold the two to identical results. Two differences: a device is named by its maker alone, and heart rate stored separately by some chest straps isn't merged. It also reads compressed timestamps, which the SDK's Python version refuses. This is my reading of the licence, not a lawyer's.
+
+**What changed because it's a Mac, not a phone:**
+- Sentences about where data lives say "this Mac" (`ThisDevice`).
+- The token is in a file beside the database rather than the Keychain, which would ask again after every update of an app without a paid signature, and would protect nothing that isn't already in that folder.
+- "Forgot password" opens the reset page in the browser, because there's no email: the accounts exist only on that Mac.
+
+**Found by running it, and fixed:**
+- The coach, the approve-a-change sheet, and the schedule sheet crashed on a Mac. Screens opened with no NavigationStack lose the shared session there. It's now passed by hand, and the crash was reproduced with and without the fix.
+- The "Speak replies" switch drew as a "not allowed" sign, because a system control was behind the header's blur shader. The cause isn't specific to the Mac, so the iPhone very likely showed it too, but that wasn't checked.
+- The tab bar was cut off at the bottom of the window.
+
+**Not done:**
+- **Notarising.** It needs Apple's paid programme ($99 a year). Until then each person allows the app once in System Settings, and the README says so. The build script has the signing path, not yet run.
+- **Intel Macs.** Only Apple silicon is built.
+- **Not tested:** macOS 14 and 15, push-to-talk on a Mac, and PDF documents (`pypdf` still isn't installed, 063).
+
+**Revisit:** if people use it, notarise it and add update checks.
+
+### 064 · Setup asks one thing at a time, in the middle of the screen
+**Chose (athlete's request, 20 Nov 2026):** the first-run conversation no longer scrolls like a chat. One moment fills the screen: the lamp, the coach's question or reply, and the answers to tap, centred. Answering fades it out and the next one in. The text box stays at the bottom throughout, so typing still works at every step (decision 061).
+**How it works:** the transcript is still kept (`lines`), because Back, "change this answer", and the conversation sent with each reply depend on it. Only the view changed: it shows the coach's latest line, keyed by that line's id, so a new line is a new moment. The old one fades out in `Motion.quick` while the new one waits 0.14 s and fades in over `Motion.standard`, with a 10-point drift; with Reduce Motion it only fades. Long content (a reply with a method in it, or what was heard) scrolls inside the same space and reads from the left; short questions are centred. What the athlete just said sits small above a reply, tappable to change it. VoiceOver announces each new question.
+**Added:** Back, top left, returns to the last question answered (the transcript's rewind, which already existed). The coach's welcome shows with the first question. Chip rows can be centred (`FlowLayout(centered:)`); rows with a description stay full width, so they line up.
+**Kept on purpose:** motion only follows a tap or a reply arriving (docs/DESIGN.md), no progress bar (the number of questions changes with the answers, so a bar would jump), and "Use forms instead".
+**Checked:** on the iPhone 17 Pro simulator with a throwaway account, through name, age, sports, experience, sessions, days, time, equipment, the open answer, and the coach's reply; Back from a later question; 104 iOS tests.
+
 ### 061 · The coach talks: the model writes replies from facts code works out
 **Chose (athlete's request, 19 Nov 2026):** when someone talks to the coach rather than giving it a command, the model writes the reply. Code still works out every fact, and code still checks every reply.
 - **The trigger:** "I want to train for a sub-4:30 Ironman bike split and a 2:50 marathon split" got "You've got more than one goal. Which matters most right now?" with two buttons.

@@ -80,7 +80,7 @@ struct MeasurementsForm: View {
                 }
             }
 
-            Text("Stored only on this iPhone and protected by your passcode. These measurements are never sent to Baseline's servers, aren't included in iCloud backups, and aren't shared with anyone. They'll be used only by Baseline's own analysis, on this iPhone.")
+            Text("\(ThisDevice.measurementsKept) These measurements are never sent to Baseline's servers, aren't included in \(ThisDevice.backups), and aren't shared with anyone. They'll be used only by Baseline's own analysis, on this \(ThisDevice.name).")
                 .font(Typeface.callout)
                 .foregroundStyle(.inkMuted)
                 .fixedSize(horizontal: false, vertical: true)
@@ -114,7 +114,7 @@ struct MeasurementsForm: View {
                 try store.save(measurements)
                 onSaved()
             } catch {
-                saveProblem = "Your measurements couldn't be saved on this iPhone. Make sure it has free space and try again."
+                saveProblem = "Your measurements couldn't be saved on this \(ThisDevice.name). Make sure it has free space and try again."
             }
         }
     }

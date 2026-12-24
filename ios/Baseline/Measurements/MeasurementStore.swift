@@ -23,7 +23,7 @@ final class MeasurementStore {
     private let directory: URL
 
     init(directory: URL? = nil) {
-        self.directory = directory ?? URL.applicationSupportDirectory.appending(path: "Measurements", directoryHint: .isDirectory)
+        self.directory = directory ?? ThisDevice.dataFolder.appending(path: "Measurements", directoryHint: .isDirectory)
     }
 
     nonisolated static func fileName(for email: String) -> String {
@@ -53,6 +53,9 @@ final class MeasurementStore {
         let file = url(for: account)
         try Self.encoder.encode(measurements).write(to: file, options: [.atomic, .completeFileProtection])
         try Self.excludeFromBackup(file)
+        #if targetEnvironment(macCatalyst)  // a Mac has no Data Protection, so the file's own permissions do the job
+        try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: file.path)
+        #endif
         current = measurements
     }
 

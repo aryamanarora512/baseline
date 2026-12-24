@@ -101,3 +101,21 @@ Migrations run on every start. That's fine with one instance. With several, run 
 ## Choosing a host
 
 Anything that runs a Docker image next to managed PostgreSQL works: Render, Railway, Fly.io, or Google Cloud Run with Cloud SQL. For a first deployment, Render or Railway are the simplest (web service + database + HTTPS from one dashboard). Fly.io is cheaper at small scale but more hands-on. Free tiers tend to sleep the server or expire the database, which would lose data. An always-on service with a persistent, backed-up database costs a small monthly amount; check current pricing before choosing.
+
+## Releasing the Mac app
+
+```bash
+mac/build-dmg.sh
+```
+
+This builds the app, puts the server inside, refuses to go on if it finds a database, a key, an activity file, or this Mac's paths in there, signs it, and writes `mac/build/Baseline-mac-apple-silicon.dmg`. The first run downloads the redistributable Python it carries and checks its hash.
+
+1. Raise `MARKETING_VERSION` (both app configurations in the Xcode project) and build.
+2. Open the DMG, copy the app out, and check it: the sample athlete, the coach, a `.fit` import, and that quitting leaves no `baseline-server` running.
+3. Publish it with the same file name, so the README's download link keeps working:
+
+```bash
+gh release create v0.1.0 mac/build/Baseline-mac-apple-silicon.dmg --title "Baseline 0.1.0 for Mac" --notes-file docs/releases/0.1.0.md
+```
+
+**Without a paid Apple developer account** ($99 a year) the app is signed "ad hoc". It runs, but macOS makes each person allow it once in System Settings. With one, set `SIGN_IDENTITY` and `NOTARY_PROFILE` (see the script) and it's signed and notarised, and opens normally. That path is written but hasn't been run.

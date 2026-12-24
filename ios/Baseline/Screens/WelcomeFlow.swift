@@ -197,7 +197,7 @@ struct ForgotPasswordView: View {
 
     var body: some View {
         AuthPage(title: "Reset your password",
-                 intro: sentMessage == nil ? "Enter the email you signed up with. We'll send a link to choose a new password in your browser." : nil) {
+                 intro: sentMessage == nil ? ThisDevice.resetIntro : nil) {
             if let sentMessage {
                 FormAlert(message: sentMessage, tone: .info)
                 #if DEBUG
@@ -225,7 +225,8 @@ struct ForgotPasswordView: View {
         busy = true
         problem = nil
         do {
-            sentMessage = try await session.requestPasswordReset(email: email)
+            let answer = try await session.requestPasswordReset(email: email)
+            sentMessage = ThisDevice.resetAnswer ?? answer
         } catch {
             problem = error as? APIError ?? .unreachable
         }

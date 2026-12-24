@@ -2,7 +2,7 @@ import SwiftUI
 
 @main
 struct BaselineApp: App {
-    @State private var session = Session(api: APIClient(baseURL: AppConfig.apiBaseURL), tokenStore: KeychainTokenStore())
+    @State private var session = Session(api: APIClient(baseURL: AppConfig.apiBaseURL), tokenStore: AppConfig.tokenStore)
     @State private var measurements = MeasurementStore()
 
     init() {
@@ -14,20 +14,45 @@ struct BaselineApp: App {
             RootView()
                 .environment(session)
                 .environment(measurements)
-                .task { await session.start() }
+                .task {
+                    #if targetEnvironment(macCatalyst)
+                    await MacServer.shared.untilReady()
+                    #endif
+                    await session.start()
+                }
+                #if targetEnvironment(macCatalyst)
+                .phoneShapedWindow()
+                #endif
         }
+        #if targetEnvironment(macCatalyst)
+        .commands { MacCommands(session: session, measurements: measurements) }
+        #endif
     }
 }
 
+@MainActor
 enum AppConfig {
     /// Set per build configuration with the BASELINE_API_BASE_URL build setting.
+    /// The Mac app runs its own server, inside the app (Mac/MacServer.swift).
     static let apiBaseURL: URL = {
+        #if targetEnvironment(macCatalyst)
+        return MacServer.shared.baseURL
+        #else
         guard let value = Bundle.main.object(forInfoDictionaryKey: "BaselineAPIBaseURL") as? String,
               let url = URL(string: value), url.scheme != nil else {
             fatalError("BaselineAPIBaseURL is missing from Info.plist. Check the BASELINE_API_BASE_URL build setting.")
         }
         return url
+        #endif
     }()
+
+    static var tokenStore: TokenStore {
+        #if targetEnvironment(macCatalyst)
+        FileTokenStore()
+        #else
+        KeychainTokenStore()
+        #endif
+    }
 }
 
 /// Chooses the top-level screen: welcome, setup, the measurements gate, or the main tabs.

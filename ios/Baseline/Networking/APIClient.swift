@@ -90,8 +90,9 @@ struct APIClient: Sendable {
         try Self.decode(await perform("GET", path, query: query, body: nil))
     }
 
-    func send<Response: Decodable>(_ method: String, _ path: String, body: some Encodable, timeout: TimeInterval = 20) async throws -> Response {
-        try Self.decode(await perform(method, path, body: Self.encoder.encode(body), timeout: timeout))
+    func send<Response: Decodable>(_ method: String, _ path: String, body: some Encodable, timeout: TimeInterval = 20,
+                                   headers: [String: String] = [:]) async throws -> Response {
+        try Self.decode(await perform(method, path, body: Self.encoder.encode(body), timeout: timeout, headers: headers))
     }
 
     /// For endpoints that answer 204 No Content.
@@ -118,7 +119,7 @@ struct APIClient: Sendable {
 
     private func perform(
         _ method: String, _ path: String, query: [String: String] = [:], body: Data?,
-        contentType: String = "application/json", timeout: TimeInterval = 20
+        contentType: String = "application/json", timeout: TimeInterval = 20, headers: [String: String] = [:]
     ) async throws -> Data {
         var url = baseURL.appending(path: path)
         if !query.isEmpty {
@@ -135,6 +136,7 @@ struct APIClient: Sendable {
         if let token {
             request.setValue("Token \(token)", forHTTPHeaderField: "Authorization")
         }
+        for (name, value) in headers { request.setValue(value, forHTTPHeaderField: name) }
 
         let data: Data
         let response: URLResponse

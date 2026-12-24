@@ -21,6 +21,7 @@ enum MainTab: String, CaseIterable, Identifiable {
 struct MainTabView: View {
     @State private var selection = MainTab.today
     @State private var coach = CoachPresenter()
+    @Environment(Session.self) private var session
     @Namespace private var coachZoom
 
     var body: some View {
@@ -37,12 +38,13 @@ struct MainTabView: View {
                 CoachOrbButton().zoomSource(id: "coach", in: coachZoom)
             }
             .padding(.horizontal, 12)
-            .padding(.bottom, -11)  // sits 23 pt above the screen edge, as in the reference
+            .padding(.bottom, ThisDevice.tabBarPadding)
         }
         .ignoresSafeArea(.keyboard, edges: .bottom)  // the bar stays put instead of riding up on the keyboard
         .environment(coach)
         .fullScreenCover(isPresented: $coach.isPresented) {
             CoachScreen(opening: coach.opening) { coach.isPresented = false }
+                .environment(session)  // passed on by hand: on a Mac this screen opens without it
                 .zoomDestination(id: "coach", in: coachZoom)
         }
     }

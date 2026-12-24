@@ -49,6 +49,7 @@ struct ProfileScreen: View {
                 ProfileSection(title: "Coach") {
                     CoachDetails()
                 }
+                .scrollBlur(.uniform)  // the switch is a system control, which the blur's shader can't draw
 
                 ProfileSection(title: "Training zones") {
                     TrainingZonesCard()
@@ -58,7 +59,7 @@ struct ProfileScreen: View {
                     if let saved = measurements.current {
                         MeasurementRows(saved: saved, profile: profile)
                     }
-                    Text("Stored only on this iPhone. Never sent to Baseline's servers or shared.")
+                    Text("Stored only on this \(ThisDevice.name). Never sent to Baseline's servers or shared.")
                         .font(Typeface.callout).foregroundStyle(.inkMuted)
                     NavigationLink("Edit measurements", value: EditDestination.measurements).buttonStyle(.secondary)
                 }
@@ -118,7 +119,7 @@ struct ProfileScreen: View {
         guard var json = (try? JSONSerialization.jsonObject(with: serverExport)) as? [String: Any],
               let local = measurements.exportObject() else { return serverExport }
         json["device_only_measurements"] = [
-            "note": "Stored only on this iPhone; never sent to Baseline's servers.",
+            "note": "Stored only on this \(ThisDevice.name); never sent to Baseline's servers.",
             "measurements": local,
         ]
         return (try? JSONSerialization.data(withJSONObject: json, options: [.prettyPrinted, .sortedKeys])) ?? serverExport
@@ -148,7 +149,7 @@ private struct CoachDetails: View {
                 DetailRow(label: "Runs on", value: status.modelAvailable ? status.provider.replacingOccurrences(of: "ollama:", with: "") : "Baseline's rules")
             }
             Toggle("Speak replies", isOn: $speaksReplies).font(Typeface.body)
-            Text("Your voice is turned into text on this iPhone and never sent or kept. Your words go only to your Baseline server, which runs the model itself. "
+            Text("Your voice is turned into text on this \(ThisDevice.name) and never sent or kept. \(ThisDevice.whereWordsGo) "
                  + "Nothing goes to an outside AI service, and conversations aren't saved.")
                 .font(Typeface.callout).foregroundStyle(.inkMuted).fixedSize(horizontal: false, vertical: true)
         }
@@ -302,12 +303,12 @@ private struct DeleteMeasurementsButton: View {
     @State private var confirming = false
 
     var body: some View {
-        Button("Delete measurements from this iPhone…") { confirming = true }
+        Button("Delete measurements from this \(ThisDevice.name)…") { confirming = true }
             .buttonStyle(.destructive)
             .confirmationDialog("Delete your measurements?", isPresented: $confirming, titleVisibility: .visible) {
                 Button("Delete", role: .destructive) { try? measurements.delete() }
             } message: {
-                Text("They're removed from this iPhone. Baseline will ask for them again before you continue.")
+                Text("They're removed from this \(ThisDevice.name). Baseline will ask for them again before you continue.")
             }
     }
 }
